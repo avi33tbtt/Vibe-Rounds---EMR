@@ -2,12 +2,13 @@
 // S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
 // Every call goes through guard.authorize first (permission + audit row), then writes inside one transaction.
 // Nothing is ever updated or deleted: a change is a new row in emr.resource (S2.01 triggers enforce that).
-// Not here (S2.03b): checks of a resource's own content (required fields, codes, that the patient exists).
+// A resource's content is checked by validate.js and the patient must exist (S2.03b); coding-system rules are S2.05.
 // Call these on a connection that is not already inside a transaction (see guard.js).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const { authorize } = require('../auth/guard');
+const { validate } = require('./validate');
 
-class ValidationError extends Error { constructor(m) { super(m); this.name = 'ValidationError'; this.code = 'INVALID'; } }
+class ValidationError extends Error { constructor(m, problems) { super(m); this.name = 'ValidationError'; this.code = 'INVALID'; this.problems = problems || [m]; } }
 class NotFoundError extends Error { constructor(m) { super(m); this.name = 'NotFoundError'; this.code = 'NOT_FOUND'; } }
 class ConflictError extends Error { constructor(m) { super(m); this.name = 'ConflictError'; this.code = 'CONFLICT'; } }
 
@@ -29,7 +30,17 @@ function shape(r) {
   if (typeof r.id !== 'string' || !ID.test(r.id)) throw new ValidationError('resource id must be 1 to 64 letters, digits, "-" or "."');
   const pid = patientIdOf(r);
   if (!NO_PATIENT.has(r.resourceType) && !pid) throw new ValidationError(r.resourceType + ' must refer to its patient (subject or patient as "Patient/<id>")');
+  const problems = validate(r);
+  if (problems.length) throw new ValidationError(problems.join('; '), problems);
   return pid;
+}
+
+// A record needs an existing Patient that was not entered in error.
+async function patientMustExist(client, type, pid) {
+  if (type === 'Patient' || NO_PATIENT.has(type)) return;
+  const r = await client.query("SELECT status FROM emr.current WHERE type = 'Patient' AND id = $1", [pid]);
+  if (!r.rows.length) throw new ValidationError(`Patient/${pid} does not exist`);
+  if (r.rows[0].status === 'entered-in-error') throw new ValidationError(`Patient/${pid} was entered in error; no record can be added to it`);
 }
 const stamp = (r, version) => ({ ...r, meta: { ...(r.meta || {}), versionId: String(version) } });
 
@@ -62,6 +73,7 @@ async function create(client, user, resource) {
   const type = resource.resourceType;
   await authorize(client, user, 'create', type, { id: typeof resource.id === 'string' ? resource.id : undefined, patientId: patientIdOf(resource) });
   const pid = shape(resource);
+  await patientMustExist(client, type, pid);
   if (await current(client, type, resource.id)) throw new ConflictError(`${type}/${resource.id} already exists; amend it instead`);
   return insert(client, user, type, resource.id, 1, pid, 'active', stamp(resource, 1));
 }
