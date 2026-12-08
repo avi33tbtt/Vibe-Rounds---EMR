@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S4.02c** (S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
+**Next row: S4.02d** (S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -122,7 +122,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S4.02** [EMR] E4.2 chart and problems. Split into a, b, c, d; tick when all are done
   - [x] **S4.02a** [EMR] Chart read route: patient and problem list. Done: `GET /api/patients/:id/chart`; `test/server-patients-db.test.js` 4/4 on PostgreSQL 16 (lab and admin refused; entered-in-error left out)
   - [x] **S4.02b** [EMR] SNOMED CT search route and problem writes (add, change status, entered in error). Done: `src/server/problems.js`; `markEnteredInError` takes `expectedVersion`; `test/server-problems-db.test.js` 3/3 and the server and resource-store tests (24/24) on PostgreSQL 16. Search uses a loaded SNOMED release, else the unverified demo subset
-  - [ ] **S4.02c** [EMR] Chart screen: Open shows summary and problem list. Done when: seen in a browser
+  - [x] **S4.02c** [EMR] Chart screen: Open shows summary and problem list. Done: seen in Chromium (list, empty list, a late answer for another patient not drawn, a failed load not shown as empty, lab refused, nothing left after sign out, 375 px); server tests 11/11
   - [ ] **S4.02d** [EMR] Add and correct a problem on screen. Done when: seen in a browser, keyboard works
 - [ ] **S4.03** [EMR] E4.3 allergies and medications
 - [ ] **S4.04** [EMR] E4.4 encounters and vitals

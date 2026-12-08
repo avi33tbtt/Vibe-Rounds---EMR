@@ -55,7 +55,14 @@
     <section id="opened" class="card" aria-labelledby="openedName" tabindex="-1" hidden>
       <h3 id="openedName"></h3>
       <p id="openedDetail"></p>
-      <p>The chart is not built yet.</p>
+      <h4>Problems</h4>
+      <p id="problemStatus" role="status"></p>
+      <div class="scroll">
+        <table id="problems" hidden>
+          <thead><tr><th>Problem</th><th>SNOMED CT code</th><th>Status</th><th>Certainty</th><th>Onset</th></tr></thead>
+          <tbody id="problemRows"></tbody>
+        </table>
+      </div>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">

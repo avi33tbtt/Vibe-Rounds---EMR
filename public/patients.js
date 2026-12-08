@@ -1,12 +1,37 @@
 'use strict';
-// S4.01d: search, register, open. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
+// S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 let asked = 0;   // only the newest search may draw; also raised on sign out, so a late answer shows nothing
 
-function open_(p) {
+let charted = 0;   // only the newest chart may draw, so one patient's problems never appear under another's name
+
+function clearChart() {
+  charted++;
+  $('opened').hidden = true;
+  $('problemRows').replaceChildren();
+  $('problems').hidden = true;
+  $('openedName').textContent = $('openedDetail').textContent = $('problemStatus').textContent = '';
+}
+
+async function open_(p) {
+  clearChart();
+  const mine = charted;
   $('openedName').textContent = `${p.family || ''}, ${p.given || ''}`;
   $('openedDetail').textContent = `${p.gender || 'sex not recorded'} · born ${p.birthDate || 'not recorded'} · MRN ${p.mrn || 'none'} · id ${p.id}`;
+  $('problemStatus').textContent = 'Loading…';
   $('opened').hidden = false;
   $('opened').focus();
+  const r = await api(`/patients/${encodeURIComponent(p.id)}/chart`);
+  if (mine !== charted) return;
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  // a failure must never look like an empty problem list
+  if (r.status !== 200) { $('problemStatus').textContent = 'Problems not loaded: ' + (r.status === 403 ? 'your role cannot see them.' : r.body.error); return; }
+  $('problemRows').replaceChildren(...r.body.problems.map((x) => {
+    const tr = document.createElement('tr');
+    for (const v of [x.display, x.code, x.clinicalStatus, x.verificationStatus, x.onset]) tr.insertCell().textContent = v || 'not recorded';
+    return tr;
+  }));
+  $('problems').hidden = !r.body.problems.length;
+  $('problemStatus').textContent = r.body.problems.length ? `${r.body.problems.length} problem(s).` : 'No problems recorded.';
 }
 
 function draw(patients) {
@@ -38,7 +63,7 @@ async function search() {
 }
 
 $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); search(); });
-$('close').addEventListener('click', () => { $('opened').hidden = true; $('q').focus(); });
+$('close').addEventListener('click', () => { clearChart(); $('q').focus(); });
 
 $('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -60,10 +85,10 @@ $('registerForm').addEventListener('submit', async (e) => {
 document.addEventListener('session', ({ detail: user }) => {
   asked++;
   draw([]);
-  $('listStatus').textContent = $('openedName').textContent = $('openedDetail').textContent = $('registerError').textContent = '';
+  $('listStatus').textContent = $('registerError').textContent = '';
+  clearChart();
   $('searchForm').reset();
   $('registerForm').reset();
-  $('opened').hidden = true;
   $('register').open = false;
   $('register').hidden = !user || !['doctor', 'nurse'].includes(user.role);
   if (user) search();
