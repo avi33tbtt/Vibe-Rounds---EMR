@@ -149,6 +149,34 @@
           <button class="btn-primary" type="submit">Start encounter</button>
         </form>
       </details>
+      <h4>Vital signs</h4>
+      <p id="vitalStatus" role="status"></p>
+      <div class="scroll">
+        <table id="vitals" hidden>
+          <thead><tr><th>Measured</th><th>Vital sign</th><th>Reading</th><th><span class="sr-only">Change</span></th></tr></thead>
+          <tbody id="vitalRows"></tbody>
+        </table>
+      </div>
+      <p id="vitalError" class="error" role="alert"></p>
+      <details id="addVital" hidden>
+        <summary>Record a vital sign</summary>
+        <form id="vitalForm">
+          <label for="vitalKind">Vital sign</label>
+          <select id="vitalKind" required><option value="">Choose</option><option value="bp">Blood pressure</option><option value="hr">Heart rate</option><option value="temp">Body temperature</option></select>
+          <div id="vitalBp" hidden>
+            <label for="vitalSystolic">Systolic (mm[Hg])</label><input id="vitalSystolic" type="number" step="any" inputmode="decimal">
+            <label for="vitalDiastolic">Diastolic (mm[Hg])</label><input id="vitalDiastolic" type="number" step="any" inputmode="decimal">
+          </div>
+          <div id="vitalSingle" hidden>
+            <label for="vitalValue" id="vitalValueLabel">Value</label><input id="vitalValue" type="number" step="any" inputmode="decimal">
+          </div>
+          <div id="vitalUnitRow" hidden>
+            <label for="vitalUnit">Unit</label><select id="vitalUnit"><option value="Cel">Celsius</option><option value="[degF]">Fahrenheit</option></select>
+          </div>
+          <label for="vitalWhen">Measured (optional, default now)</label><input id="vitalWhen" type="datetime-local">
+          <button class="btn-primary" type="submit">Record</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -172,5 +200,6 @@
 <script src="/allergies.js"></script>
 <script src="/medications.js"></script>
 <script src="/encounters.js"></script>
+<script src="/vitals.js"></script>
 </body>
 </html>

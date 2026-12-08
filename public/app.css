@@ -44,3 +44,5 @@ td select { margin-right:var(--space-2); }
 #encounterForm { max-width:360px; }
 #encounterError { padding:0; }
 td button { margin-right:var(--space-2); }
+#vitalForm { max-width:360px; }
+#vitalError { padding:0; }
