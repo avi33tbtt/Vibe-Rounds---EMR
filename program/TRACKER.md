@@ -7,7 +7,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
-| S0 Baseline: prove what exists, decide what is open | 1 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
+| S0 Baseline: prove what exists, decide what is open | 2 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 0 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
@@ -17,12 +17,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.03** (S0.02 waits for the owner's real-key run)
+**Next row: S0.04** (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
-- [ ] **S0.03** [VCC] Run `npm test` on the current main; record the baseline
+- [x] **S0.03** [VCC] Run `npm test` on the current main; record the baseline
 - [ ] **S0.04** [Case] Run IMPROVE_PLAN SNAPSHOT test list (steps 1 to 4); then TASKS.md E5, F4
 - [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
 - [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
@@ -130,3 +130,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | plan | Programme written; no row started |
 | 2026-12-08 | S0.01 | Passed: VCF `npm test` 34/34 after two fixes; builder and mapper UI-CHECK passed in headless Chromium |
 | 2026-12-08 | S0.02 | Partly passed: three LLM selftests pass; Fill UI-CHECK 1-14 and AI settings (no key) pass in headless Chromium; real-key steps open for the owner |
+| 2026-12-08 | S0.03 | Passed: VCC `npm test` 9 selftests, 0 failed (also with a real Marketplace clone, commit 7c98b05); baseline in VCC `CHANGES.md` |
