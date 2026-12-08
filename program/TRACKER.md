@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2c** (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2d** (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -29,7 +29,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [ ] **S0.04b2** [Case] Fix the 13 failing tests in 11 files (list in Case IMPROVE_PLAN LOG). Split below; tick when a to f are done. Done when `npm test` has no failure on a throwaway database
     - [x] **S0.04b2a** [Case] `output-ui`: svg role is `group` for a run result (D08 openable points); test expectation updated. Done: `node --test test/output-ui.test.js` 34/34
     - [x] **S0.04b2b** [Case] `refranges-ui` (the page also uses `/api/lab-ranges/import`; test list updated) and `case-compare-ui` (fake DOM had no `window`, which the page now uses for `vrFlagCell`). Done: both files pass, 10/10
-    - [ ] **S0.04b2c** [Case] `connect-login`: the Connect/login safe-by-construction regex matches `innerHTML`/storage/external src in the connect script (cause not yet read). Done when the file passes
+    - [x] **S0.04b2c** [Case] `connect-login`: the only match was the "project site" chip link in `index.html` (a plain anchor, `rel=noopener`, loads nothing); the test now exempts it, as `ui-shell` already does. Done: file passes 7/7
     - [ ] **S0.04b2d** [Case] `import-sources` (2 tests): the stub pool has no COPY, so the source write fails; fix the stub or the code path. Done when the file passes
     - [ ] **S0.04b2e** [Case] `llm-settings-ui` (2 tests: an element is missing, `addEventListener` of undefined). Done when the file passes
     - [ ] **S0.04b2f** [Case] `llm-send`, `llm-settings-route`, `llm-stub`: the module `llm-stub.js` and `llm-send.js` are missing from the repo; find out if they were never committed or were renamed. Done when the three files pass
@@ -146,3 +146,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.04b1 | Partly: `npm test` 1415 tests, 13 fail in 11 files (was 16 in 14). Better fix for the V4 range bug: view option `ranges` (range and flag only, no free text) instead of `text`. Rest is S0.04b2 |
 | 2026-12-08 | S0.04b2 | Split into a to g (13 failures: 6 need no decision, 2 need the owner). S0.04b2a done: `output-ui` 34/34; the code was right (D08 group role), the test was stale |
 | 2026-12-08 | S0.04b2b | Passed: `refranges-ui` and `case-compare-ui` 10/10. Both were stale tests (new import route; `window` missing in the fake DOM); no code change |
+| 2026-12-08 | S0.04b2c | Passed: `connect-login` 7/7. Stale test (project-site link added later); no code change |
