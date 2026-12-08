@@ -6,7 +6,10 @@
 // The test code and display are taken from the order (the caller cannot choose them); the server writes status `final`, the category and the
 // UCUM system. One current result per order: a wrong result is retired (entered in error) and entered again, as with vitals. The permission
 // matrix works on types, so doctor and nurse could write any Observation; this module lets only the lab role write a lab result.
-// Doctor, nurse, viewer and lab read; admin is refused. Acknowledgement (S4.05c) completes the order.
+// Doctor, nurse, viewer and lab read; admin is refused.
+// S4.05c: POST /api/patients/:id/lab-results/:obsId/acknowledge { expectedVersion }  doctor only. Writes a Provenance (append only) that targets the
+// result (its first target is the patient, as the store requires), with the doctor as agent and the server clock as `recorded`, and completes the order if it is still active. A result is acknowledged
+// once (a second is 409); the list shows who and when; an acknowledged result can no longer be retired by the lab (409).
 const crypto = require('node:crypto');
 const { authorize, ForbiddenError } = require('../auth/guard');
 const S = require('../store/resources');
@@ -23,11 +26,11 @@ const labOnly = (user) => { if (!user || user.role !== 'lab') throw new Forbidde
 const isLabOrder = (json) => (json.category || []).some((c) => (c.coding || []).some((k) => k.code === 'laboratory'));
 const refId = (ref, type) => (ref && typeof ref.reference === 'string' && ref.reference.startsWith(type + '/') ? ref.reference.slice(type.length + 1) : null);
 
-const result = (row, orders) => {
+const result = (row, orders, acks = new Map()) => {
   const r = row.json, c = (r.code && r.code.coding && r.code.coding[0]) || {}, q = r.valueQuantity || {};
   const orderId = refId((r.basedOn || [])[0], 'ServiceRequest'), o = orderId && orders.get(orderId);
   return { id: r.id, version: row.version, code: c.code || null, display: c.display || null, value: q.value === undefined ? null : q.value, unit: q.code || q.unit || null,
-    effective: r.effectiveDateTime || null, orderId, orderStatus: o ? o.status : null };
+    effective: r.effectiveDateTime || null, orderId, orderStatus: o ? o.status : null, acknowledged: acks.get(r.id) || null };
 };
 
 function numberOf(v) {
@@ -39,6 +42,24 @@ function unitOf(u) {
   if (typeof u !== 'string' || !/^[\x21-\x7e]{1,30}$/.test(u)) throw new S.ValidationError('unit must be a UCUM unit: 1 to 30 characters with no spaces');
   return u;
 }
+
+const ACTIVITY = { coding: [{ system: 'urn:vibe-rounds:local:provenance-activity', code: 'acknowledge', display: 'Result acknowledged' }] };
+const WHO = 'urn:vibe-rounds:local:user';
+
+// Acknowledgements of the patient's results, by result id: { by, at }. The first one written stays (append only).
+async function acksOf(client, patientId) {
+  const r = await client.query(
+    `SELECT r.json FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
+     WHERE c.type = 'Provenance' AND c.patient_id = $1 AND c.status = 'active' AND r.json @> $2::jsonb ORDER BY r.json->>'recorded', r.id`,
+    [patientId, JSON.stringify({ activity: ACTIVITY })]);
+  const m = new Map();
+  for (const { json } of r.rows) {
+    const who = (json.agent || [])[0] && json.agent[0].who;
+    for (const t of json.target || []) { const id = refId(t, 'Observation'); if (id && !m.has(id)) m.set(id, { by: (who && who.display) || null, at: json.recorded }); }
+  }
+  return m;
+}
+const isLabResult = (json) => (json.category || []).some((c) => (c.coding || []).some((k) => k.system === CAT && k.code === 'laboratory'));
 
 // The order must exist, belong to this patient, be a lab order that is not entered in error, and still be active.
 async function activeOrder(client, user, patientId, orderId) {
@@ -72,7 +93,8 @@ function labResultRoutes(pool) {
           WHERE c.type = 'ServiceRequest' AND c.patient_id = $1 AND c.id = ANY($2)`, [patient.id, ids]);
         o.rows.forEach((x) => orders.set(x.json.id, x.json));
       }
-      res.json({ results: r.rows.map((x) => result(x, orders)) });
+      const acks = await acksOf(pool, patient.id);
+      res.json({ results: r.rows.map((x) => result(x, orders, acks)) });
     });
 
     api.post('/patients/:id/lab-results', withClient(async (client, req, res) => {
@@ -100,11 +122,32 @@ function labResultRoutes(pool) {
       await authorize(client, req.user, 'mark_error', 'Observation', { id: obsId, patientId: id });
       labOnly(req.user);
       const row = await S.get(client, req.user, 'Observation', obsId);
-      if (row.patient_id !== id || !(row.json.category || []).some((c) => (c.coding || []).some((k) => k.system === CAT && k.code === 'laboratory'))) {
-        throw new S.NotFoundError('this patient has no such lab result');
-      }
+      if (row.patient_id !== id || !isLabResult(row.json)) throw new S.NotFoundError('this patient has no such lab result');
+      if ((await acksOf(client, id)).has(obsId)) throw new S.ConflictError('this result was acknowledged and can no longer be retired');
       const done = await S.markEnteredInError(client, req.user, 'Observation', obsId, { expectedVersion: versionOf(bodyOf(req)) });
       res.json({ id: done.id, version: done.version });
+    }));
+
+    api.post('/patients/:id/lab-results/:obsId/acknowledge', withClient(async (client, req, res) => {
+      const { id, obsId } = req.params;
+      await authorize(client, req.user, 'acknowledge', 'Observation', { id: obsId, patientId: id });
+      const expectedVersion = versionOf(bodyOf(req));
+      const row = await S.get(client, req.user, 'Observation', obsId);
+      if (row.patient_id !== id || row.status !== 'active' || !isLabResult(row.json)) throw new S.NotFoundError('this patient has no such lab result');
+      if (row.version !== expectedVersion) throw new S.ConflictError('this result changed; reload and try again');
+      if ((await acksOf(client, id)).has(obsId)) throw new S.ConflictError('this result was already acknowledged');
+      // The order first: if the Provenance then fails, a retry finds the order already complete and only writes the Provenance.
+      const oid = refId((row.json.basedOn || [])[0], 'ServiceRequest');
+      if (oid) {
+        const o = await S.get(client, req.user, 'ServiceRequest', oid);
+        if (o.patient_id === id && o.status === 'active' && o.json.status === 'active') await S.amend(client, req.user, { ...o.json, status: 'completed' }, { expectedVersion: o.version });
+      }
+      const prov = await S.create(client, req.user, { resourceType: 'Provenance', id: crypto.randomUUID(), target: [{ reference: 'Patient/' + id }, { reference: 'Observation/' + obsId }],   // the store finds the patient from the first target (S2.03a)
+        
+        recorded: new Date().toISOString(), activity: ACTIVITY,
+        agent: [{ type: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/provenance-participant-type', code: 'author' }] },
+          who: { identifier: { system: WHO, value: String(req.user.id) }, display: req.user.username } }] });
+      res.status(201).json({ id: prov.id, version: prov.version });
     }));
   };
 }
