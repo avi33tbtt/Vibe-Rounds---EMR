@@ -4,6 +4,8 @@
 ## 1. Goal
 The EMR records coded FHIR data, gets form suggestions from VCF and signals from VCC-FHIR, and feeds both analytics apps. The Marketplace holds pathways, encyclopedia and analytics modules.
 
+**Required end result:** the user can browse the Connectome (VCC) visually in a UI: a graph of concepts, relationships, pathways and analytics (stage S8, rows S8.01 to S8.09).
+
 ## 2. Repositories
 | Short | Repo | Role |
 |---|---|---|
@@ -50,11 +52,11 @@ Coding rule: SNOMED CT for everything except LOINC for labs and RxNorm for drugs
 | S5 | Forms from VCF | S1, S4 |
 | S6 | Signals from VCC-FHIR | S1, S4 |
 | S7 | Marketplace: pathways, encyclopedia, analytics modules | S5, S6 |
-| S8 | Explorer, interoperability, hardening, release | S7 |
+| S8 | Visual Connectome explorer, interoperability, hardening, release | S7 |
 
 S5 and S6 do not depend on each other. S7 content work (S7.01 to S7.04) may start after S1 if you want a second track.
 
-**Milestones:** M1 (end of S4) EMR to analytics. M2 (end of S6) recommendations back into the EMR. M3 (end of S8) released demo.
+**Milestones:** M1 (end of S4) EMR to analytics. M2 (end of S6) recommendations back into the EMR. M3 (end of S8) visual Connectome browsing and released demo.
 
 ## 6. Risks
 | Risk | Response |

@@ -15,7 +15,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 0 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
-| S8 Explorer, interoperability, hardening, release | 0 / 8 | [stages/S8-release.md](stages/S8-release.md) |
+| S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
 **Next row: S0.01**
 
@@ -101,15 +101,22 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
 
-## S8. Explorer, interoperability, hardening, release
-- [ ] **S8.01** [VCC] T-075, T-076, T-076b explorer API, list browser, Marketplace view
-- [ ] **S8.02** [VCC] T-077, T-078, T-079, T-079b graph canvas and modes
-- [ ] **S8.03** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility; integration EMR-3
-- [ ] **S8.04** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
-- [ ] **S8.05** [EMR] E7.1 FHIR export and staged import
-- [ ] **S8.06** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
-- [ ] **S8.07** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
-- [ ] **S8.08** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
+## S8. Visual Connectome explorer, interoperability, hardening, release
+- [ ] **S8.01** [VCC] T-075 explorer API (read-only)
+- [ ] **S8.02** [VCC] T-076 searchable list browser with filters
+- [ ] **S8.03** [VCC] T-076b Marketplace value view
+- [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN)
+- [ ] **S8.05** [VCC] T-078 detail panel and version history
+- [ ] **S8.06** [VCC] T-079 four browsing modes: global, concept, pathway, analytics
+- [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
+- [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code)
+- [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
+- [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility; integration EMR-3
+- [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
+- [ ] **S8.12** [EMR] E7.1 FHIR export and staged import
+- [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
+- [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
+- [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
 
 ## Later, not scheduled
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
