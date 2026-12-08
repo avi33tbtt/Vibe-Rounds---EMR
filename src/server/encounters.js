@@ -91,4 +91,4 @@ function encounterRoutes(pool) {
   };
 }
 
-module.exports = { encounterRoutes, CLASSES };
+module.exports = { encounterRoutes, CLASSES, timeOf };
