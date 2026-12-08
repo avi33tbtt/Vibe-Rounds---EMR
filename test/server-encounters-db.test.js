@@ -63,6 +63,18 @@ test('start, list, finish, entered in error; class display and status come from 
   assert.deepStrictEqual(await list(pid), []);
 });
 
+test('a date-time without seconds (what a browser sends) is stored with :00 seconds', { skip }, async () => {
+  const pid = await patient(), url = `/patients/${pid}/encounters`;
+  const a = await call('nurse', url, { class: 'AMB', start: '2026-12-01T09:00' });
+  assert.strictEqual(a.status, 201);
+  assert.strictEqual((await stored(a.body.id)).period.start, '2026-12-01T09:00:00');
+  const z = await call('nurse', url, { class: 'AMB', start: '2026-12-01T09:00Z' });
+  assert.strictEqual((await stored(z.body.id)).period.start, '2026-12-01T09:00:00Z');
+  const done = await call('nurse', `${url}/${a.body.id}/status`, { status: 'finished', end: '2026-12-01T09:45', expectedVersion: 1 });
+  assert.strictEqual(done.status, 200);
+  assert.strictEqual((await stored(a.body.id)).period.end, '2026-12-01T09:45:00');
+});
+
 test('finish with no time uses now; cancel; newest first; the three classes', { skip }, async () => {
   const pid = await patient(), url = `/patients/${pid}/encounters`;
   const old = (await call('doctor', url, { class: 'IMP', start: '2026-01-05' })).body.id;

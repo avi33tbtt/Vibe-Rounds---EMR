@@ -33,7 +33,8 @@ function timeOf(value, what) {
   if (value === undefined || value === null || value === '') return new Date().toISOString();
   if (typeof value !== 'string' || !DATE.test(value) || Number.isNaN(Date.parse(value))) throw new S.ValidationError(`${what} must be a date or a date and time`);
   if (Date.parse(value) > LATE()) throw new S.ValidationError(`${what} cannot be in the future`);
-  return value;
+  // a browser date-time field sends HH:MM; the store (FHIR) needs seconds, so fill in :00
+  return value.replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?=Z|[+-]\d{2}:\d{2}|$)/, '$1:00');
 }
 
 // Permission first, then the record, which must belong to the patient in the address.

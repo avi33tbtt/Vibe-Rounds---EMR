@@ -131,6 +131,24 @@
           <button class="btn-primary" type="submit">Add medication</button>
         </form>
       </details>
+      <h4>Encounters</h4>
+      <p id="encounterStatus" role="status"></p>
+      <div class="scroll">
+        <table id="encounters" hidden>
+          <thead><tr><th>Type</th><th>Status</th><th>Started</th><th>Ended</th><th><span class="sr-only">Change</span></th></tr></thead>
+          <tbody id="encounterRows"></tbody>
+        </table>
+      </div>
+      <p id="encounterError" class="error" role="alert"></p>
+      <details id="addEncounter" hidden>
+        <summary>Start an encounter</summary>
+        <form id="encounterForm">
+          <label for="encounterClass">Type</label>
+          <select id="encounterClass" required><option value="">Choose</option><option value="AMB">Ambulatory (visit)</option><option value="EMER">Emergency</option><option value="IMP">Inpatient (admission)</option></select>
+          <label for="encounterStart">Started (optional, default now)</label><input id="encounterStart" type="datetime-local">
+          <button class="btn-primary" type="submit">Start encounter</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -153,5 +171,6 @@
 <script src="/problems.js"></script>
 <script src="/allergies.js"></script>
 <script src="/medications.js"></script>
+<script src="/encounters.js"></script>
 </body>
 </html>

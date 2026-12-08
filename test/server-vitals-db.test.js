@@ -61,6 +61,13 @@ test('record bp, heart rate and temperature; the server writes codes, units, cat
   assert.deepStrictEqual([v[2].values[0].value, v[2].values[0].unit, v[2].encounterId, v[2].version], [76, '/min', null, 1]);
 });
 
+test('a date-time without seconds is stored with :00 seconds', { skip }, async () => {
+  const pid = await patient();
+  const r = await call('nurse', `/patients/${pid}/vitals`, { kind: 'hr', value: 70, effective: '2026-12-01T09:05' });
+  assert.strictEqual(r.status, 201);
+  assert.strictEqual((await stored(r.body.id)).effectiveDateTime, '2026-12-01T09:05:00');
+});
+
 test('numbers out of range, a wrong unit or a bad time are refused and store nothing', { skip }, async () => {
   const pid = await patient(), url = `/patients/${pid}/vitals`;
   const rows = async () => +(await pool.query("SELECT count(*) n FROM emr.resource WHERE type = 'Observation'")).rows[0].n;
