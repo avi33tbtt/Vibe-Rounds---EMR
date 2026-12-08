@@ -76,7 +76,8 @@ function makeCatalog(records, label) {
     scored.sort((x, y) => y.score - x.score || x.e.displayNorm.localeCompare(y.e.displayNorm) || x.e.concept.code.localeCompare(y.e.concept.code));
     return scored.slice(0, limit).map(s => copy(s.e.concept));
   }
-  return { label, size: items.length, lookup, search, all: () => items.map(e => copy(e.concept)) };
+  // entries(): each concept with its normalised search terms, so S2.06d can store a loaded release as it is
+  return { label, size: items.length, lookup, search, all: () => items.map(e => copy(e.concept)), entries: () => items.map(e => ({ ...e.concept, terms: [...e.terms] })) };
 }
 
 let demoCatalog = null;
@@ -89,4 +90,4 @@ function demo() {
   return demoCatalog;
 }
 
-module.exports = { lookup: (...a) => demo().lookup(...a), search: (...a) => demo().search(...a), demo, makeCatalog, TerminologyError, SYSTEM_URIS };
+module.exports = { norm, checkSystem, lookup: (...a) => demo().lookup(...a), search: (...a) => demo().search(...a), demo, makeCatalog, TerminologyError, SYSTEM_URIS };
