@@ -13,6 +13,11 @@ const DEFAULT_TTL_SECONDS = 8 * 3600;
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 let dummyHash; // hash of a throwaway password, checked when the user does not exist
 
+// The same rule as the CHECK in migrations/0002 (lower case letters, digits, dot, underscore, hyphen; 3 to 64 characters), so a start-up
+// setting can be refused with a plain message instead of a database error. Returns a sentence, or null when the name is fine.
+const usernameProblem = (name) => (typeof name === 'string' && /^[a-z0-9._-]{3,64}$/.test(name) ? null
+  : 'a user name must be 3 to 64 characters of lower case letters, digits, dot, underscore or hyphen (no @, no spaces)');
+
 async function createUser(client, { username, password, role }) {
   if (!ROLES.includes(role)) throw new Error('unknown role: ' + role);
   const hash = await hashPassword(password);
@@ -54,4 +59,4 @@ async function revokeAllSessions(client, userId) {
   return (await client.query('UPDATE emr.sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL', [userId])).rowCount;
 }
 
-module.exports = { createUser, login, checkSession, logout, revokeAllSessions, AuthError, DEFAULT_TTL_SECONDS };
+module.exports = { usernameProblem, createUser, login, checkSession, logout, revokeAllSessions, AuthError, DEFAULT_TTL_SECONDS };
