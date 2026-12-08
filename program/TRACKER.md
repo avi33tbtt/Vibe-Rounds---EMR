@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2e** (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2g** (waits for the owner; the next buildable row is S0.04c) (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -31,8 +31,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [x] **S0.04b2b** [Case] `refranges-ui` (the page also uses `/api/lab-ranges/import`; test list updated) and `case-compare-ui` (fake DOM had no `window`, which the page now uses for `vrFlagCell`). Done: both files pass, 10/10
     - [x] **S0.04b2c** [Case] `connect-login`: the only match was the "project site" chip link in `index.html` (a plain anchor, `rel=noopener`, loads nothing); the test now exempts it, as `ui-shell` already does. Done: file passes 7/7
     - [x] **S0.04b2d** [Case] `import-sources`: the stub's async `query` returned a rejected promise for the COPY request that nobody awaited; the stub now throws at once, so the route falls back to safe mode as the test intends. Done: file passes 3/3
-    - [ ] **S0.04b2e** [Case] `llm-settings-ui` (2 tests: an element is missing, `addEventListener` of undefined). Done when the file passes
-    - [ ] **S0.04b2f** [Case] `llm-send`, `llm-settings-route`, `llm-stub`: the module `llm-stub.js` and `llm-send.js` are missing from the repo; find out if they were never committed or were renamed. Done when the three files pass
+    - [~] **S0.04b2e** [Case] `llm-settings-ui`: tests the server-side AI settings form that Case TASKS.md A6 removed (settings are now browser-side, `llm-browser.js`, covered by `llm-browser-ui.test.js`). Fix is deletion, see b2f. Built, not run (nothing left to run)
+    - [~] **S0.04b2f** [Case] `llm-send`, `llm-settings-route`, `llm-stub`: the modules `llm-send.js` and `llm-stub.js` were deleted on purpose in A6 (TASKS.md A6 lists these four test files for deletion; B1 says "left over from A6"). Delete `test/llm-send.test.js`, `test/llm-settings-route.test.js`, `test/llm-stub.test.js`, `test/llm-settings-ui.test.js`. Done when `npm test` no longer lists them and nothing else requires those modules (checked: nothing does)
     - [ ] **S0.04b2g** [Owner] decides `permissions` (POLICY for `/api/lab-ranges*`, `/api/lab-units`) and `vendor` (accept the `security.js` change); Claude then applies it. Done when both files pass
   - [ ] **S0.04c** [Case] TASKS.md E5 and F4 tests (E5: edge cases for insight-prompt; F4: fake-DOM test of the Saved outputs card). Done when both tests exist and pass
 - [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
@@ -148,3 +148,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.04b2b | Passed: `refranges-ui` and `case-compare-ui` 10/10. Both were stale tests (new import route; `window` missing in the fake DOM); no code change |
 | 2026-12-08 | S0.04b2c | Passed: `connect-login` 7/7. Stale test (project-site link added later); no code change |
 | 2026-12-08 | S0.04b2d | Passed: `import-sources` 3/3. Test stub fixed (sync throw on COPY); no code change |
+| 2026-12-08 | S0.04b2e/f | Found: the 4 LLM test files test server LLM code that A6 deleted on purpose; they are leftovers. Fix is deleting them (list delivered). Not run; `run tests` confirms |
