@@ -10,14 +10,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
-| S3 Feed to the two analytics apps | 5 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
+| S3 Feed to the two analytics apps | 6 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 0 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S3.07** (needs a browser check; S3.06d is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
+**Next row: S4.01** (split first; S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -111,7 +111,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [ ] **S3.06b3** [Cohort] Vaccination coverage must count SNOMED CT vaccine codes (CVX only today). Needs SNOMED codes verified against a SNOMED release. Done when: the second KNOWN GAP test is turned into a passing count
   - [x] **S3.06c** [Cohort] EMR-3: `vibe_readonly` reads `fhir_*_emr` and cannot reach schema `emr`; check the Cohort `db-readonly.sql`. Done when: a real PostgreSQL test with a real role passes Done: `emr-readonly.test.js` 4/4 in Cohort
   - [x] **S3.06d** [Cohort] Security, found in S3.06c: close `users`, `sessions`, `audit_log`, `app_settings` to `vibe_readonly` when the app creates them after `db-readonly.sql` ran; also `saved_sessions` and `pattern_runs` (both closed). Done: KNOWN GAP test flipped, `emr-readonly.test.js` 4/4 in Cohort
-- [ ] **S3.07** [EMR] E3.4 open scope `batch:emr` in the case app and run a cohort
+- [x] **S3.07** [EMR] E3.4 open scope `batch:emr` in the case app and run a cohort. Done: PostgreSQL 16, real `vibe_readonly` role, 12 synthetic patients (seed 7, 136 resources, 0 projection failures); in Chromium the Case Explorer listed all 12 under `Batch: emr` and opened one record; a Cohort app cohort on `emr` (SNOMED 44054006) counted 8, as in the database, and V2 condition prevalence showed 8 diabetes, 3 also hypertension. No code changed. Seen, not fixed: starting Case and Cohort at the same moment on an empty shared database made Cohort's schema and sign-in setup fail (duplicate key); starting one after the other works
 
 ## S4. EMR clinical screens
 - [ ] **S4.01** [EMR] E4.1 app shell and Patients

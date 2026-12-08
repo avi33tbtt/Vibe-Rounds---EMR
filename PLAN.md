@@ -176,7 +176,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 - [ ] **E3.1 (M)** Outbox and projector for the nine tables. Done when: rows equal `mapResource` output.
 - [ ] **E3.2 (M)** De-identifier allow-list. Done when: planted names, MRN and free text never appear in the feed.
 - [ ] **E3.3 (S)** Rebuild, grants, entered-in-error, BP component rows. Done when: real-PostgreSQL test passes.
-- [ ] **E3.4 (S)** Case app opens a synthetic EMR patient from scope `batch:emr`. Done when: seen in a browser.
+- [x] **E3.4 (S)** Case app opens a synthetic EMR patient from scope `batch:emr`. Done when: seen in a browser.
 
 **Phase 4: clinical screens** (each M, done when its route and browser checks pass)
 - [ ] **E4.1** Shell and Patients  - [ ] **E4.2** Chart and problems  - [ ] **E4.3** Allergies and medications
