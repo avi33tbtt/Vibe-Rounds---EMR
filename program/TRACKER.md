@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S4.01** (split first; S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
+**Next row: S4.01b** (S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -114,7 +114,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S3.07** [EMR] E3.4 open scope `batch:emr` in the case app and run a cohort. Done: PostgreSQL 16, real `vibe_readonly` role, 12 synthetic patients (seed 7, 136 resources, 0 projection failures); in Chromium the Case Explorer listed all 12 under `Batch: emr` and opened one record; a Cohort app cohort on `emr` (SNOMED 44054006) counted 8, as in the database, and V2 condition prevalence showed 8 diabetes, 3 also hypertension. No code changed. Seen, not fixed: starting Case and Cohort at the same moment on an empty shared database made Cohort's schema and sign-in setup fail (duplicate key); starting one after the other works
 
 ## S4. EMR clinical screens
-- [ ] **S4.01** [EMR] E4.1 app shell and Patients
+- [ ] **S4.01** [EMR] E4.1 app shell and Patients. Split into a, b, c, d; tick when all are done
+  - [x] **S4.01a** [EMR] HTTP app: sign in, who am I, sign out, API gate, security headers; `npm start` (loopback). Done: `test/server-auth-db.test.js` 4/4 on PostgreSQL 16; `npm start` starts
+  - [ ] **S4.01b** [EMR] Patient routes: search and register through the resource store (permission and audit). Done when: route tests pass on a real PostgreSQL, with a refused role
+  - [ ] **S4.01c** [EMR] App shell page: sign in, app bar, tabs, banner, vendored tokens, no CDN. Done when: seen in a browser
+  - [ ] **S4.01d** [EMR] Patients tab: search, register, open (the chart itself is S4.02). Done when: seen in a browser, keyboard works
 - [ ] **S4.02** [EMR] E4.2 chart and problems
 - [ ] **S4.03** [EMR] E4.3 allergies and medications
 - [ ] **S4.04** [EMR] E4.4 encounters and vitals

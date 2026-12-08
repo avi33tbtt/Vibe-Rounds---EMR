@@ -1,0 +1,78 @@
+'use strict';
+// S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
+// The session token is in an HttpOnly, SameSite=Strict cookie and never in a response body. A POST must be application/json,
+// so a form on another site cannot send one. Not done here (S8.14): HTTPS (Secure cookie), rate limiting, lockout.
+const express = require('express');
+const A = require('../auth/accounts');
+
+const COOKIE = 'emr_session';
+const tokenOf = (req) => {
+  for (const part of String(req.headers.cookie || '').split(';')) {
+    const [k, v] = part.trim().split('=');
+    if (k === COOKIE) return v;
+  }
+  return undefined;
+};
+const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/' };
+const fail = (res, status, code, error) => res.status(status).json({ code, error });
+const publicUser = (u) => ({ username: u.username, role: u.role });
+
+// `pool` is a pg Pool. `routes(api)` adds signed-in routes; each one finds the user in req.user.
+function createApp({ pool, routes, logger = console } = {}) {
+  if (!pool) throw new Error('createApp needs a pool');
+  const app = express();
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set({ 'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
+    next();
+  });
+
+  const api = express.Router();
+  api.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (!['GET', 'HEAD'].includes(req.method) && !req.is('application/json') && req.headers['content-type'] !== 'application/json') {
+      return fail(res, 415, 'JSON_REQUIRED', 'send application/json');
+    }
+    next();
+  });
+  api.use(express.json({ limit: '1mb' }));
+
+  api.post('/auth/login', async (req, res) => {
+    const { username, password } = req.body || {};
+    if (typeof username !== 'string' || typeof password !== 'string') return fail(res, 400, 'BAD_REQUEST', 'username and password are required');
+    const s = await A.login(pool, username, password);
+    res.cookie(COOKIE, s.token, { ...cookieOptions, expires: new Date(s.expiresAt) });
+    res.json({ user: publicUser(s.user) });
+  });
+
+  // Everything below needs a session
+  api.use(async (req, res, next) => {
+    req.user = await A.checkSession(pool, tokenOf(req));
+    if (!req.user) return fail(res, 401, 'AUTH_REQUIRED', 'sign in required');
+    next();
+  });
+  api.get('/auth/me', (req, res) => res.json({ user: publicUser(req.user) }));
+  api.post('/auth/logout', async (req, res) => {
+    await A.logout(pool, tokenOf(req));
+    res.clearCookie(COOKIE, cookieOptions);
+    res.json({ ok: true });
+  });
+  if (routes) routes(api);
+  api.use((req, res) => fail(res, 404, 'NOT_FOUND', 'no such route'));
+  app.use('/api', api);
+
+  const STATUS = { AuthError: [401, 'BAD_LOGIN'], ForbiddenError: [403, 'FORBIDDEN'], ValidationError: [400, 'INVALID'],
+    NotFoundError: [404, 'NOT_FOUND'], ConflictError: [409, 'CONFLICT'] };
+  app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const known = STATUS[err.name];
+    if (known) return fail(res, known[0], known[1], err.message);
+    if (err.status >= 400 && err.status < 500) return fail(res, err.status, 'BAD_REQUEST', 'the request could not be read');
+    logger.error('request failed:', err.message);
+    fail(res, 500, 'INTERNAL', 'something went wrong');   // no detail: it can hold SQL or patient data
+  });
+  return app;
+}
+
+module.exports = { createApp, COOKIE };

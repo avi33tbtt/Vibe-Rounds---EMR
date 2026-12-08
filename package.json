@@ -9,9 +9,11 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "feed:rebuild": "node scripts/feed-rebuild.js"
+    "feed:rebuild": "node scripts/feed-rebuild.js",
+    "start": "node scripts/serve.js"
   },
   "dependencies": {
+    "express": "^5.3.0",
     "pg": "^8.23.1"
   }
 }
