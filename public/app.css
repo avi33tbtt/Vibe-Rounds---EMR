@@ -48,3 +48,5 @@ td button { margin-right:var(--space-2); }
 #vitalError { padding:0; }
 #labOrderForm { max-width:360px; }
 #labOrderError { padding:0; }
+#labResultForm { max-width:360px; }
+#labResultError { padding:0; }

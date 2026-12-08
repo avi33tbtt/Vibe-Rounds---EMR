@@ -203,10 +203,22 @@
       <p id="labResultStatus" role="status"></p>
       <div class="scroll">
         <table id="labResults" hidden>
-          <thead><tr><th>Measured</th><th>Test</th><th>LOINC code</th><th>Value</th><th>Unit</th><th>Order status</th><th>Acknowledged</th></tr></thead>
+          <thead><tr><th>Measured</th><th>Test</th><th>LOINC code</th><th>Value</th><th>Unit</th><th>Order status</th><th>Acknowledged</th><th><span class="sr-only">Change</span></th></tr></thead>
           <tbody id="labResultRows"></tbody>
         </table>
       </div>
+      <p id="labResultError" class="error" role="alert"></p>
+      <details id="addLabResult" hidden>
+        <summary>Enter a lab result</summary>
+        <p id="labResultOrderStatus" role="status"></p>
+        <form id="labResultForm">
+          <label for="labResultOrder">Order</label><select id="labResultOrder" required></select>
+          <label for="labResultValue">Value</label><input id="labResultValue" type="number" step="any" inputmode="decimal" required>
+          <label for="labResultUnit">Unit (UCUM)</label><input id="labResultUnit" maxlength="30" autocomplete="off" required>
+          <label for="labResultWhen">Measured (optional, default now)</label><input id="labResultWhen" type="datetime-local">
+          <button class="btn-primary" type="submit">Save result</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
