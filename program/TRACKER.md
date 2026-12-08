@@ -7,7 +7,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
-| S0 Baseline: prove what exists, decide what is open | 5 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
+| S0 Baseline: prove what exists, decide what is open | 6 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 0 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2g** (waits for the owner; the next buildable row is S0.05c) (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2g** (waits for the owner; the next buildable row is S1.01; S0.09 and S0.10 are also owner rows) (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -46,7 +46,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S0.06b** [Cohort] F4: `disease-modules/ckd.json` added (data only), 7 `ckd_*` analytics in the catalog with no builder change. Done: `npm test` exit 0, `check:disease` 87/87, new `check:disease:ckd` 5/5. Two self-test lines that pinned the three-profile list were relaxed
   - [x] **S0.06c** [Cohort] G1: `docs/CASE_COHORT_PARITY.md` written and linked from the README. Same codes (all 15 drug classes checked by script) and core numbers; seven differences listed; 18 unused cohort thresholds found
 - [x] **S0.07** [Cohort] `PLAN.md` checklist checked against the code: 6 of 7 lines ticked with evidence; "Final zip delivered" kept unticked (not applicable, owner decides). Two notes for the owner: `diseases.js` and `drop-disease-tables.sql` are still in the repo (unloaded, kept by rule R3); the optional "import old browser sessions" button was not built. `npm test` exit 0
-- [ ] **S0.08** [Market] Run `scripts/check-market.js` and CI
+- [x] **S0.08** [Market] Run `scripts/check-market.js` and CI. Done: clean run, see log
 - [ ] **S0.09** [Owner] Confirm D-01 to D-07 in MASTER_PLAN section 4 (EMR E0.2)
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
 
@@ -166,3 +166,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.06b | Passed and pushed: `ckd.json` loads with no builder change; self-test count pins fixed (test change only); ckd checked on planted patients. Left open: HOW_TO step 6 (CKD playbook in `index.html`, so it shows under "Other analytics") and `check:disease:e2e` reporting 4 V1 problems because the script registers without the text helpers (older than this row). Neither is scheduled |
 | 2026-12-08 | S0.06c | Passed and pushed: Cohort `docs/CASE_COHORT_PARITY.md`. Findings for later rows: 3 differences change a number for the same patient (HbA1c band edge at 9.0; per-patient vs fixed HbA1c target; BP stage by either reading vs systolic only); 18 profile thresholds are read by no cohort analytic. S0.06 done |
 | 2026-12-08 | S0.07 | Passed and pushed: Cohort `PLAN.md` checklist ticked line by line with code evidence (sessions table is `saved_sessions`; drill-down, chat and disease examples all present and self-tested). Left for the owner: delete or keep `diseases.js`; drop or tick "Final zip delivered" |
+| 2026-12-08 | S0.08 | Passed: Marketplace at 7c98b05 with CCIS pinned at 590dd54. `node --test test/*.test.js` 68 pass, 0 fail, 1 skip (the STUDIO_DIR byte-equal check, skipped by design when STUDIO_DIR is unset); `build-catalog.js --check` passed; `check-market.js --ccis` passed. GitHub Actions CI on main: both runs at 7c98b05 completed with success. No code change in Marketplace |
