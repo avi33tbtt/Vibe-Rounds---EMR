@@ -1,0 +1,70 @@
+'use strict';
+// S4.01d: search, register, open. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
+let asked = 0;   // only the newest search may draw; also raised on sign out, so a late answer shows nothing
+
+function open_(p) {
+  $('openedName').textContent = `${p.family || ''}, ${p.given || ''}`;
+  $('openedDetail').textContent = `${p.gender || 'sex not recorded'} · born ${p.birthDate || 'not recorded'} · MRN ${p.mrn || 'none'} · id ${p.id}`;
+  $('opened').hidden = false;
+  $('opened').focus();
+}
+
+function draw(patients) {
+  $('rows').replaceChildren(...patients.map((p) => {
+    const tr = document.createElement('tr');
+    for (const v of [p.family, p.given, p.gender, p.birthDate, p.mrn]) tr.insertCell().textContent = v || '';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Open';
+    b.setAttribute('aria-label', `Open ${p.family || ''}, ${p.given || ''}`);
+    b.addEventListener('click', () => open_(p));
+    tr.insertCell().append(b);
+    return tr;
+  }));
+  $('list').hidden = !patients.length;
+}
+
+async function search() {
+  const mine = ++asked;
+  draw([]);
+  $('listStatus').textContent = 'Searching…';
+  const r = await api('/patients?q=' + encodeURIComponent($('q').value));
+  if (mine !== asked) return;
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  if (r.status !== 200) { $('listStatus').textContent = r.status === 403 ? 'Your role cannot see patients.' : r.body.error; return; }
+  draw(r.body.patients);
+  const n = r.body.patients.length;
+  $('listStatus').textContent = r.body.more ? `Showing the first ${n}. Search to narrow the list.` : `${n} patient(s).`;
+}
+
+$('searchForm').addEventListener('submit', (e) => { e.preventDefault(); search(); });
+$('close').addEventListener('click', () => { $('opened').hidden = true; $('q').focus(); });
+
+$('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = e.submitter || $('registerForm').querySelector('button');
+  button.disabled = true;                 // one click, one patient
+  $('registerError').textContent = '';
+  const r = await api('/patients', Object.fromEntries(new FormData($('registerForm'))));
+  button.disabled = false;
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  if (r.status !== 201) { $('registerError').textContent = r.body.error; return; }
+  $('registerForm').reset();
+  $('register').open = false;
+  $('q').value = r.body.patient.id;
+  await search();
+  open_(r.body.patient);
+});
+
+// On every sign in or out, nothing of the last user stays on the page. The server enforces the roles; hiding is only tidiness.
+document.addEventListener('session', ({ detail: user }) => {
+  asked++;
+  draw([]);
+  $('listStatus').textContent = $('openedName').textContent = $('openedDetail').textContent = $('registerError').textContent = '';
+  $('searchForm').reset();
+  $('registerForm').reset();
+  $('opened').hidden = true;
+  $('register').open = false;
+  $('register').hidden = !user || !['doctor', 'nurse'].includes(user.role);
+  if (user) search();
+});

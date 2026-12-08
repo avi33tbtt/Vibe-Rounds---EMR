@@ -21,3 +21,15 @@ button.btn-primary:hover:not(:disabled) { background:var(--accent-hover); }
 .chip { padding:2px 10px; border:1px solid var(--line); border-radius:var(--radius-pill); font-size:12px; color:var(--muted); background:var(--bg); }
 .error { color:var(--bad); margin:0; padding:0 var(--space-4); }
 .signin .error { padding:0; }
+/* S4.01d: Patients tab */
+main[role="tabpanel"] > * { margin-bottom:var(--space-3); }
+.card h2, .card h3 { margin-top:0; }
+form.row { display:flex; flex-wrap:wrap; align-items:center; }
+select { min-height:44px; font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius-sm); }
+summary { min-height:44px; line-height:44px; cursor:pointer; font-weight:600; }
+#registerForm { max-width:360px; }
+#registerForm .error { padding:0; }
+.scroll { position:relative; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:var(--space-2); border-bottom:1px solid var(--line); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }

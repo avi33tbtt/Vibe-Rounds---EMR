@@ -17,6 +17,7 @@ function show(user, message = '') {
   $('signinError').textContent = user ? '' : message;
   $('shellError').textContent = '';
   if (!user) $('username').focus();
+  document.dispatchEvent(new CustomEvent('session', { detail: user }));   // patients.js loads or clears its data
 }
 
 $('signinForm').addEventListener('submit', async (e) => {

@@ -11,13 +11,13 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 6 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
-| S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
+| S4 EMR clinical screens | 1 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 0 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S4.01d** (S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
+**Next row: S4.02** (split first; S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -114,11 +114,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S3.07** [EMR] E3.4 open scope `batch:emr` in the case app and run a cohort. Done: PostgreSQL 16, real `vibe_readonly` role, 12 synthetic patients (seed 7, 136 resources, 0 projection failures); in Chromium the Case Explorer listed all 12 under `Batch: emr` and opened one record; a Cohort app cohort on `emr` (SNOMED 44054006) counted 8, as in the database, and V2 condition prevalence showed 8 diabetes, 3 also hypertension. No code changed. Seen, not fixed: starting Case and Cohort at the same moment on an empty shared database made Cohort's schema and sign-in setup fail (duplicate key); starting one after the other works
 
 ## S4. EMR clinical screens
-- [ ] **S4.01** [EMR] E4.1 app shell and Patients. Split into a, b, c, d; tick when all are done
+- [x] **S4.01** [EMR] E4.1 app shell and Patients. Split into a, b, c, d; tick when all are done
   - [x] **S4.01a** [EMR] HTTP app: sign in, who am I, sign out, API gate, security headers; `npm start` (loopback). Done: `test/server-auth-db.test.js` 4/4 on PostgreSQL 16; `npm start` starts
   - [x] **S4.01b** [EMR] Patient routes: search and register through the resource store (permission and audit). Done: `src/server/patients.js`; `test/server-patients-db.test.js` 3/3 and `test/server-auth-db.test.js` 4/4 on PostgreSQL 16 (viewer and admin refused and audited). Not handled: duplicate MRN; no way yet to create a non-admin user outside code (the admin made by `npm start` cannot see patients)
   - [x] **S4.01c** [EMR] App shell page: sign in, app bar, tabs, banner, vendored tokens, no CDN. Done: `public/` served by the app; seen in Chromium at 1200 px light and 375 px dark (keyboard sign in and out, wrong password, reload keeps the session, no outside request, no sideways scroll); server and vendor-token tests pass
-  - [ ] **S4.01d** [EMR] Patients tab: search, register, open (the chart itself is S4.02). Done when: seen in a browser, keyboard works
+  - [x] **S4.01d** [EMR] Patients tab: search, register, open (the chart itself is S4.02). Done: `public/patients.js`; seen in Chromium (register and open by keyboard, HTML in a name shown as text, nothing left after sign out, viewer has no register form, admin told it cannot see patients, no sideways scroll at 375 px); server tests 7/7
 - [ ] **S4.02** [EMR] E4.2 chart and problems
 - [ ] **S4.03** [EMR] E4.3 allergies and medications
 - [ ] **S4.04** [EMR] E4.4 encounters and vitals

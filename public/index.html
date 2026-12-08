@@ -37,9 +37,43 @@
   </nav>
   <p id="shellError" class="error" role="alert"></p>
   <main id="panel-patients" role="tabpanel" aria-labelledby="tab-patients">
-    <div class="card"><h2>Patients</h2><p>Search and registration are not built yet.</p></div>
+    <div class="card">
+      <h2>Patients</h2>
+      <form id="searchForm" class="row" role="search">
+        <label for="q">Name, MRN or id</label>
+        <input id="q" maxlength="100" autocomplete="off">
+        <button class="btn-primary" type="submit">Search</button>
+      </form>
+      <p id="listStatus" role="status"></p>
+      <div class="scroll">
+        <table id="list" hidden>
+          <thead><tr><th>Family name</th><th>Given name</th><th>Sex</th><th>Birth date</th><th>MRN</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <section id="opened" class="card" aria-labelledby="openedName" tabindex="-1" hidden>
+      <h3 id="openedName"></h3>
+      <p id="openedDetail"></p>
+      <p>The chart is not built yet.</p>
+      <button type="button" id="close">Close</button>
+    </section>
+    <details id="register" class="card">
+      <summary>Register a patient (synthetic only)</summary>
+      <form id="registerForm" autocomplete="off">
+        <label for="family">Family name</label><input id="family" name="family" maxlength="100" required>
+        <label for="given">Given name</label><input id="given" name="given" maxlength="100" required>
+        <label for="gender">Sex</label>
+        <select id="gender" name="gender" required><option value="">Choose</option><option>female</option><option>male</option><option>other</option><option>unknown</option></select>
+        <label for="birthDate">Birth date</label><input id="birthDate" name="birthDate" type="date" required>
+        <label for="mrn">MRN (optional)</label><input id="mrn" name="mrn" maxlength="100">
+        <button class="btn-primary" type="submit">Register</button>
+        <p id="registerError" class="error" role="alert"></p>
+      </form>
+    </details>
   </main>
 </div>
 <script src="/app.js"></script>
+<script src="/patients.js"></script>
 </body>
 </html>
