@@ -164,6 +164,22 @@
           <tbody id="immunizationRows"></tbody>
         </table>
       </div>
+      <p id="immunizationError" class="error" role="alert"></p>
+      <details id="addImmunization" hidden>
+        <summary>Record an immunization</summary>
+        <form id="vaccineSearchForm" class="row" role="search">
+          <label for="vaccineQ">Search SNOMED CT</label>
+          <input id="vaccineQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="vaccineSearchStatus" role="status"></p>
+        <form id="immunizationForm">
+          <label for="vaccineCode">Vaccine</label><select id="vaccineCode" required></select>
+          <label for="vaccineDate">Date given</label><input id="vaccineDate" type="date" required>
+          <label for="vaccineLot">Lot (optional)</label><input id="vaccineLot" maxlength="50" autocomplete="off">
+          <button class="btn-primary" type="submit">Record immunization</button>
+        </form>
+      </details>
       <h4>Encounters</h4>
       <p id="encounterStatus" role="status"></p>
       <div class="scroll">

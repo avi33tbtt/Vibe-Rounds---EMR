@@ -43,6 +43,8 @@ td select { margin-right:var(--space-2); }
 #medicationError { padding:0; }
 #procedureForm { max-width:360px; }
 #procedureError { padding:0; }
+#immunizationForm { max-width:360px; }
+#immunizationError { padding:0; }
 #encounterForm { max-width:360px; }
 #encounterError { padding:0; }
 td button { margin-right:var(--space-2); }
