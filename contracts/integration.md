@@ -8,7 +8,7 @@ Source of the rules: `PLAN.md` sections 4, 5 and 7. `test/integration-contract.t
 |---|---|---|
 | EMR to VCF | Built in VCF | Captured from VCF `5e44157`, run with `--demo` |
 | EMR to VCC | **Proposed.** The API is not built (VCC T-070, row S6.11) | The signal object is VCC `docs/examples/signal.json` (`b522cfc`); the envelope is new |
-| Feed rows | Mapping vendored; projector not built (row S3.02) | Computed with `vendor/case-map.js` |
+| Feed rows | Mapping vendored; projector built (S3.02c) but writes records as they are, with no de-identification until S3.03 | Computed with `vendor/case-map.js` |
 
 ## 1. Rules for every call
 - Server side only, over loopback. Neither service has authentication or TLS. The browser never calls them.
