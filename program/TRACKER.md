@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2g** (waits for the owner; the next buildable row is S0.04c) (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2g** (waits for the owner; the next buildable row is S0.04c2) (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -34,7 +34,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [~] **S0.04b2e** [Case] `llm-settings-ui`: tests the server-side AI settings form that Case TASKS.md A6 removed (settings are now browser-side, `llm-browser.js`, covered by `llm-browser-ui.test.js`). Fix is deletion, see b2f. Built, not run (nothing left to run)
     - [~] **S0.04b2f** [Case] `llm-send`, `llm-settings-route`, `llm-stub`: the modules `llm-send.js` and `llm-stub.js` were deleted on purpose in A6 (TASKS.md A6 lists these four test files for deletion; B1 says "left over from A6"). Delete `test/llm-send.test.js`, `test/llm-settings-route.test.js`, `test/llm-stub.test.js`, `test/llm-settings-ui.test.js`. Done when `npm test` no longer lists them and nothing else requires those modules (checked: nothing does)
     - [ ] **S0.04b2g** [Owner] decides `permissions` (POLICY for `/api/lab-ranges*`, `/api/lab-units`) and `vendor` (accept the `security.js` change); Claude then applies it. Done when both files pass
-  - [ ] **S0.04c** [Case] TASKS.md E5 and F4 tests (E5: edge cases for insight-prompt; F4: fake-DOM test of the Saved outputs card). Done when both tests exist and pass
+  - [~] **S0.04c** [Case] TASKS.md E5 and F4 tests. Split below; tick when both are done
+    - [x] **S0.04c1** [Case] E5: edge cases for insight-prompt in new `test/insight-prompt-edge.test.js` (7 tests). Done: with `insight-prompt.test.js` 14/14 pass; E5 ticked in TASKS.md
+    - [ ] **S0.04c2** [Case] F4: fake-DOM test of the Saved outputs card (`savOut*` ids in `index.html`, routes in `saved-outputs.js`). Done when the test exists and passes
 - [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
 - [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
 - [ ] **S0.07** [Cohort] `PLAN.md` checklist is all unticked: check the code and tick or keep each line
@@ -149,3 +151,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.04b2c | Passed: `connect-login` 7/7. Stale test (project-site link added later); no code change |
 | 2026-12-08 | S0.04b2d | Passed: `import-sources` 3/3. Test stub fixed (sync throw on COPY); no code change |
 | 2026-12-08 | S0.04b2e/f | Found: the 4 LLM test files test server LLM code that A6 deleted on purpose; they are leftovers. Fix is deleting them (list delivered). Not run; `run tests` confirms |
+| 2026-12-08 | S0.04c1 | Passed: E5 edge-case test added, 14/14 with the existing insight-prompt tests; no code bug found. F4 is S0.04c2 |
