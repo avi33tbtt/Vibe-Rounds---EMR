@@ -22,7 +22,7 @@ test.before(async () => {
   pool = new Pool({ connectionString: u.toString() });
   const c = await pool.connect(); await migrate(c); c.release();
   await A.createUser(pool, { username: 'doc', password: PW, role: 'doctor' });
-  for (const role of ['viewer', 'admin']) await A.createUser(pool, { username: role, password: PW, role });
+  for (const role of ['viewer', 'admin', 'lab']) await A.createUser(pool, { username: role, password: PW, role });
   srv = createApp({ pool, routes: require('../src/server/patients').patientRoutes(pool), logger: { error() {} } }).listen(0, '127.0.0.1');
   await new Promise((r) => srv.once('listening', r));
   base = `http://127.0.0.1:${srv.address().port}/api`;
@@ -70,4 +70,30 @@ test('bad input is refused', { skip }, async () => {
   }
   assert.strictEqual((await call('doc', '/patients?q=a&q=b')).status, 400);
   assert.strictEqual(await count(), before);
+});
+
+test('chart: problems of this patient only, newest onset first, entered-in-error left out', { skip }, async () => {
+  const S = require('../src/store/resources');
+  const make = async () => (await call('doc', '/patients', { ...NEW, mrn: '' })).body.patient.id;
+  const a = await make(), b = await make();
+  const doctor = (await pool.query("SELECT id, username, role FROM emr.users WHERE username = 'doc'")).rows[0];
+  const client = await pool.connect();
+  const add = (pid, id, onset) => S.create(client, doctor, { resourceType: 'Condition', id, subject: { reference: 'Patient/' + pid }, onsetDateTime: onset,
+    clinicalStatus: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'active' }] },
+    code: { coding: [{ system: 'http://snomed.info/sct', code: '44054006', display: 'Diabetes mellitus type 2' }] } });
+  try {
+    await add(a, 'old', '2020-01-01'); await add(a, 'new', '2024-01-01'); await add(a, 'wrong', '2025-01-01'); await add(b, 'other', '2023-01-01');
+    await S.markEnteredInError(client, doctor, 'Condition', 'wrong');
+  } finally { client.release(); }
+  const r = await call('viewer', `/patients/${a}/chart`);
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(r.body.patient.id, a);
+  assert.deepStrictEqual(r.body.problems.map((p) => p.id), ['new', 'old']);
+  assert.deepStrictEqual(r.body.problems[0], { id: 'new', version: 1, code: '44054006', system: 'http://snomed.info/sct',
+    display: 'Diabetes mellitus type 2', clinicalStatus: 'active', verificationStatus: null, onset: '2024-01-01' });
+  for (const who of ['lab', 'admin']) {
+    assert.strictEqual((await call(who, `/patients/${a}/chart`)).status, 403, who);
+    assert.strictEqual((await call(who, '/patients/no-such-patient/chart')).status, 403, who);   // existence not revealed
+  }
+  assert.strictEqual((await call('doc', '/patients/no-such-patient/chart')).status, 404);
 });

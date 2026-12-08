@@ -1,6 +1,7 @@
 'use strict';
 // S4.01b (E4.1): search and register patients. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   GET  /api/patients?q=   current patients (not entered in error) whose name, MRN or id contains q; at most 50
+//   GET  /api/patients/:id/chart   the patient and its problem list (S4.02a); needs read on Patient and on Condition
 //   POST /api/patients      { family, given, gender, birthDate, mrn? } -> a new Patient through the resource store
 // Both go through guard.authorize (permission and audit row). The server chooses the id and builds the resource, so no other field gets in.
 const crypto = require('node:crypto');
@@ -33,6 +34,14 @@ function toResource(body) {
     gender, birthDate, ...(mrn && { identifier: [{ system: MRN_SYSTEM, value: mrn }] }) };
 }
 
+const coding = (c) => (c && c.coding && c.coding[0]) || {};
+const problem = (row) => {
+  const r = row.json, c = coding(r.code);
+  return { id: r.id, version: row.version, code: c.code || null, system: c.system || null, display: c.display || (r.code && r.code.text) || null,
+    clinicalStatus: coding(r.clinicalStatus).code || null, verificationStatus: coding(r.verificationStatus).code || null,
+    onset: r.onsetDateTime || null };
+};
+
 function patientRoutes(pool) {
   return (api) => {
     api.get('/patients', async (req, res) => {
@@ -48,6 +57,18 @@ function patientRoutes(pool) {
            OR EXISTS (SELECT 1 FROM jsonb_array_elements(r.json->'identifier') i WHERE i->>'system' = $2 AND strpos(lower(i->>'value'), lower($1)) > 0))
          ORDER BY lower(r.json#>>'{name,0,family}') NULLS LAST, r.id LIMIT $3`, [q.trim(), MRN_SYSTEM, LIMIT + 1]);
       res.json({ patients: r.rows.slice(0, LIMIT).map((x) => summary(x.json)), more: r.rows.length > LIMIT });
+    });
+
+    api.get('/patients/:id/chart', async (req, res) => {
+      // both permissions before the lookup, so a refused role cannot learn whether a patient exists
+      await authorize(pool, req.user, 'read', 'Condition', { patientId: req.params.id });
+      const patient = await S.get(pool, req.user, 'Patient', req.params.id);
+      if (patient.status !== 'active') throw new S.NotFoundError(`Patient/${patient.id} was entered in error`);
+      const r = await pool.query(
+        `SELECT r.version, r.json FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
+         WHERE c.type = 'Condition' AND c.patient_id = $1 AND c.status = 'active'
+         ORDER BY r.json->>'onsetDateTime' DESC NULLS LAST, r.id`, [patient.id]);
+      res.json({ patient: summary(patient.json), problems: r.rows.map(problem) });
     });
 
     api.post('/patients', async (req, res) => {
