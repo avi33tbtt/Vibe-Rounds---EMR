@@ -1,6 +1,6 @@
 'use strict';
 // S4.06d1: immunization list. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
-// PROTOTYPE. Synthetic data only. Not for clinical use. Entered in error is S4.06d3.
+// PROTOTYPE. Synthetic data only. Not for clinical use. S4.06d3: Entered in error asks first and sends the version on screen.
 // S4.06d2: record. Doctor and nurse see the form (a viewer reads); the server enforces it. Nothing is chosen by default.
 let canWriteImmunization = false, immunizationPatient = null, vaccinesAsked = 0;
 
@@ -17,10 +17,36 @@ async function loadImmunizations(patient, mine) {
   $('immunizationRows').replaceChildren(...r.body.immunizations.map((x) => {
     const tr = document.createElement('tr');
     for (const v of [x.occurrence, x.display, x.code, x.lot]) tr.insertCell().textContent = v || 'not recorded';
+    tr.insertCell().append(...immunizationActions(patient, x));
     return tr;
   }));
   $('immunizations').hidden = !r.body.immunizations.length;
   $('immunizationStatus').textContent = r.body.immunizations.length ? `${r.body.immunizations.length} immunization(s).` : 'No immunizations recorded.';
+}
+
+function immunizationActions(patient, x) {
+  if (!canWriteImmunization) return [];
+  const name = `${x.display || x.code}, ${x.occurrence || 'date not recorded'}`;   // the same vaccine can be on two rows
+  const wrong = document.createElement('button');
+  wrong.type = 'button';
+  wrong.textContent = 'Entered in error';
+  wrong.setAttribute('aria-label', 'Mark entered in error: ' + name);
+  wrong.addEventListener('click', async () => {
+    if (!confirm(`Mark \"${name}\" as entered in error? It leaves the immunization list and cannot be brought back.`)) return;
+    const mine = charted;
+    wrong.disabled = true;
+    $('immunizationError').textContent = '';
+    const r = await api(`/patients/${encodeURIComponent(patient.id)}/immunizations/${encodeURIComponent(x.id)}/entered-in-error`, { expectedVersion: x.version });
+    wrong.disabled = false;
+    if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+    if (mine !== charted) return;
+    if (r.status !== 200) {
+      $('immunizationError').textContent = r.status === 409 ? 'Someone else changed this immunization. The list was read again; check it before changing it.'
+        : r.status === 0 ? 'No answer from the server. Check the list before trying again.' : 'Not saved: ' + r.body.error;
+    }
+    await loadImmunizations(patient, mine);
+  });
+  return [wrong];
 }
 
 function clearVaccineChoices() {
