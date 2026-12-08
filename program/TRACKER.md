@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S1.02** (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02, S0.09 and S0.10 wait for the owner)
+**Next row: S1.02b** (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02, S0.09 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -52,7 +52,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S1. Shared contracts and scaffold
 - [x] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`. Done: GitHub Actions green on `700996f` and `cd5b718`
-- [ ] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance
+- [~] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance. Split (three tasks); tick when a, b and c are done
+  - [x] **S1.02a** [EMR] Vendor the feed DDL (`FHIR_TABLES`, `batchDdl` and helpers, Case `server.js` lines 44 to 79 at `07b64c6`) to `vendor/case-schema.js` with `vendor/vendor-pin.json`. Done: `test/vendor-schema.test.js` 5/5; a changed column (checked with `value NUMERIC` to `TEXT`) makes it fail
+  - [ ] **S1.02b** [EMR] Vendor `mapResource` (Case `server.js` from line 259) to `vendor/case-map.js`, pin it, test with the Case app's own sample resources. Done when its checksum and mapping tests pass
+  - [ ] **S1.02c** [EMR] Vendor the UI tokens (Case `index.html` `:root` blocks) to `vendor/ui-tokens.css` with provenance. Done when its checksum test passes
 - [ ] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3
 - [ ] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows
 - [ ] **S1.05** [EMR] Synthetic DM2 + HTN + fever Bundles shared by all repos (`contracts/fixtures/`)
@@ -171,3 +174,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | run tests | Case main `7ea756e`: `npm test` 1421 tests, 1372 pass, 2 fail, 47 skipped (no PostgreSQL in this session, so database tests skipped; not proven here). The 2 failures are exactly S0.04b2g: `permissions` (POLICY lacks the lab-ranges and lab-units routes) and `vendor` (vendor-pin.json). S0.04b2e and S0.04b2f confirmed `[x]`. S1.01 still `[~]`: `.github/workflows/` is not in the repo and Actions has no runs; `npm test` passes 6/6 locally. S0.02 still waits for the owner's real-key run |
 | 2026-12-08 | S1.01 | Passed: workflow moved to `.github/workflows/ci.yml` (token now has `workflow` scope); Actions runs on `700996f` and `cd5b718` both success; `test/scaffold.test.js` 6/6. `program/pending/` is now empty |
 | 2026-12-08 | S0.04b2g | Passed and pushed: owner said yes to both. Case `e6549d2`: 7 lab-range and lab-unit routes added to POLICY as `app`; `security.js` accepted in `vendor-pin.json`. `permissions` 3/3; `vendor` 0 fail; full Case `npm test` 1421 tests, 1374 pass, 0 fail, 47 skipped. This session has no PostgreSQL (install failed), so the skipped database tests are not proven. S0.04b2 stays `[~]` until a run on a throwaway PostgreSQL |
+| 2026-12-08 | S1.02a | Passed: S1.02 split into a, b, c (three tasks). a: Case feed DDL vendored verbatim (lines 44 to 79 at `07b64c6`, unchanged at Case main `e6549d2`) with sha256 pin; `test/vendor-schema.test.js` 5/5 locally (nine `fhir_*_emr` tables, exact columns, unique `fhir_resource_id`, indexes); a planted column change made it fail. Ran only this test, not the whole suite |
