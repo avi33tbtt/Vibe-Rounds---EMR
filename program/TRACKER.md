@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2g** (waits for the owner; the next buildable row is S1.01; S0.09 and S0.10 are also owner rows) (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2g** (waits for the owner; the next buildable row is S1.02; S0.09 and S0.10 are also owner rows) (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -51,7 +51,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
 
 ## S1. Shared contracts and scaffold
-- [ ] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`
+- [~] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`. Built and pushed, but the CI workflow is in `program/pending/ci.yml`: [Owner] move it to `.github/workflows/ci.yml` (the token has no `workflow` scope). Tick `[x]` after the first green run
 - [ ] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance
 - [ ] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3
 - [ ] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows
@@ -167,3 +167,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.06c | Passed and pushed: Cohort `docs/CASE_COHORT_PARITY.md`. Findings for later rows: 3 differences change a number for the same patient (HbA1c band edge at 9.0; per-patient vs fixed HbA1c target; BP stage by either reading vs systolic only); 18 profile thresholds are read by no cohort analytic. S0.06 done |
 | 2026-12-08 | S0.07 | Passed and pushed: Cohort `PLAN.md` checklist ticked line by line with code evidence (sessions table is `saved_sessions`; drill-down, chat and disease examples all present and self-tested). Left for the owner: delete or keep `diseases.js`; drop or tick "Final zip delivered" |
 | 2026-12-08 | S0.08 | Passed: Marketplace at 7c98b05 with CCIS pinned at 590dd54. `node --test test/*.test.js` 68 pass, 0 fail, 1 skip (the STUDIO_DIR byte-equal check, skipped by design when STUDIO_DIR is unset); `build-catalog.js --check` passed; `check-market.js --ccis` passed. GitHub Actions CI on main: both runs at 7c98b05 completed with success. No code change in Marketplace |
+| 2026-12-08 | S1.01 | Built: `package.json` (`npm test` = `node --test`), `.gitignore`, README, `DECISIONS.md` (E-01 to E-10, statuses as in PLAN, nothing newly confirmed), `NOTICE.md`, `test/scaffold.test.js` 6/6 locally; workflow file `program/pending/ci.yml` (the push of `.github/workflows/ci.yml` was refused: token lacks `workflow` scope). Not yet `[x]`: needs the file moved and a green CI run |

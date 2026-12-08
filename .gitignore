@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+terminology/licensed/
+node_modules/
+*.log
