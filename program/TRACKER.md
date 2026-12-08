@@ -41,7 +41,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S0.05a** [Case] Pending deletions: `test/first-run-cases.test.js`, `modules/`, `CHANGES.txt` removed; `test/lab-ranges-c12.test.js` now checks `DECISIONS.md` (CD-12) instead of `CHANGES.txt`. Done: that test and `lab-ranges-d`, `scaffold` pass (14/14)
   - [x] **S0.05b** [Case] T16 docs: README gained Import, drill-down, Saved outputs and Architecture sections (claims checked against `import-core.js`, `saved-outputs.js`, `case-drill.js`, the plan). Done: the three tests that read the README pass (with `lab-ranges-d`, 18/18)
   - [x] **S0.05c** [Case] T16 screenshots: header and Import tab at 1280px and 390px, light and dark, plus the source panel. Done: 8 images under `docs/screenshots/`, linked from the README (Screenshots section); T16 ticked in IMPROVE_PLAN
-- [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
+- [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker). Split below; tick when a, b and c are done
+  - [x] **S0.06a** [Cohort] Run tests for E4 and F5. Done: `npm test` exit 0, `check:disease` 87/87, new `check:disease:v1` 4/4 (F5), E4 strip checked on a fake result set
+  - [ ] **S0.06b** [Cohort] F4: add `disease-modules/ckd.json` (data only); it must appear in the catalog with no code change. Done when `npm test` and `check:disease` pass with it
+  - [ ] **S0.06c** [Cohort] G1: `docs/CASE_COHORT_PARITY.md`, parity table of cohort analytic vs case analytic (same codes, thresholds, differences). Done when the file exists and is linked from the README
 - [ ] **S0.07** [Cohort] `PLAN.md` checklist is all unticked: check the code and tick or keep each line
 - [ ] **S0.08** [Market] Run `scripts/check-market.js` and CI
 - [ ] **S0.09** [Owner] Confirm D-01 to D-07 in MASTER_PLAN section 4 (EMR E0.2)
@@ -159,3 +162,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.05a | Passed and pushed: stray files deleted in Case (commit on main); C12 test fixed; 14/14. S0.05 split into a, b, c |
 | 2026-12-08 | S0.05b | Passed and pushed: README sections added. Also fixed my S0.05a push, which had left `lab-ranges-c12` reading the deleted `CHANGES.txt` on main (test and plan edits had not been committed) |
 | 2026-12-08 | S0.05c | Passed and pushed: 8 screenshots (Import tab and source panel, 1280px and 390px, light and dark) taken from the running app on a throwaway PostgreSQL 16 with the demo pack; no page errors; README Screenshots section added; `about-ui`, `lab-ranges-d`, `lab-ranges-c12`, `scaffold` pass (18/18). T16 ticked, S0.05 done |
+| 2026-12-08 | S0.06a | Passed and pushed: Cohort `npm test` exit 0; `check:disease` 87/87 on PGlite; new `disease-v1-check.js` 4/4 proves F5 (V1 text mode); E4 strip run on a fake result set (not in a browser). No code bug. S0.06 split into a, b, c |
