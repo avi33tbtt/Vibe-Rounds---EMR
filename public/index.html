@@ -107,6 +107,30 @@
           <button class="btn-primary" type="submit">Add allergy</button>
         </form>
       </details>
+      <h4>Medications</h4>
+      <p id="medicationStatus" role="status"></p>
+      <div class="scroll">
+        <table id="medications" hidden>
+          <thead><tr><th>Medication</th><th>RxNorm code</th><th>Status</th><th>Started</th><th>Dose</th><th><span class="sr-only">Correct</span></th></tr></thead>
+          <tbody id="medicationRows"></tbody>
+        </table>
+      </div>
+      <p id="medicationError" class="error" role="alert"></p>
+      <details id="addMedication" hidden>
+        <summary>Add a medication</summary>
+        <form id="medSearchForm" class="row" role="search">
+          <label for="medQ">Search RxNorm</label>
+          <input id="medQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="medSearchStatus" role="status"></p>
+        <form id="medicationForm">
+          <label for="medicine">Medication</label><select id="medicine" required></select>
+          <label for="dose">Dose and directions (optional)</label><input id="dose" maxlength="200" autocomplete="off">
+          <label for="medStart">Started (optional)</label><input id="medStart" type="date">
+          <button class="btn-primary" type="submit">Add medication</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -128,5 +152,6 @@
 <script src="/patients.js"></script>
 <script src="/problems.js"></script>
 <script src="/allergies.js"></script>
+<script src="/medications.js"></script>
 </body>
 </html>

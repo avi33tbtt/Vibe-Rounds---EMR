@@ -39,3 +39,5 @@ td select { margin-right:var(--space-2); }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 #allergyForm { max-width:360px; }
 #allergyError { padding:0; }
+#medicationForm { max-width:360px; }
+#medicationError { padding:0; }
