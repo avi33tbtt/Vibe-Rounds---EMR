@@ -2,6 +2,7 @@
 // S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 // The session token is in an HttpOnly, SameSite=Strict cookie and never in a response body. A POST must be application/json,
 // so a form on another site cannot send one. Not done here (S8.14): HTTPS (Secure cookie), rate limiting, lockout.
+const path = require('node:path');
 const express = require('express');
 const A = require('../auth/accounts');
 
@@ -23,10 +24,15 @@ function createApp({ pool, routes, logger = console } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
-    res.set({ 'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    res.set({ 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
     next();
   });
+
+  // The page (S4.01c): files of public/ and the vendored colour tokens. No patient data.
+  const root = path.join(__dirname, '..', '..');
+  app.get('/ui-tokens.css', (req, res) => res.sendFile(path.join(root, 'vendor', 'ui-tokens.css')));
+  app.use(express.static(path.join(root, 'public')));
 
   const api = express.Router();
   api.use((req, res, next) => {

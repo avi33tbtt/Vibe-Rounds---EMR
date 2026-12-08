@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeRounds EMR</title>
+<link rel="stylesheet" href="/ui-tokens.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<!-- S4.01c: app shell. PROTOTYPE. Synthetic data only. Not for clinical use. -->
+<div class="banner">Prototype. Synthetic data only. Not for clinical use.</div>
+<noscript><p class="card">This app needs JavaScript.</p></noscript>
+
+<main id="signin" class="card signin" hidden>
+  <h1>VibeRounds EMR</h1>
+  <form id="signinForm">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn-primary" type="submit">Sign in</button>
+    <p id="signinError" class="error" role="alert"></p>
+  </form>
+</main>
+
+<div id="shell" hidden>
+  <header>
+    <strong>VibeRounds EMR</strong>
+    <span class="spacer"></span>
+    <span class="chip" id="who"></span>
+    <button type="button" id="signout">Sign out</button>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-patients" aria-controls="panel-patients" aria-selected="true">Patients</button>
+  </nav>
+  <p id="shellError" class="error" role="alert"></p>
+  <main id="panel-patients" role="tabpanel" aria-labelledby="tab-patients">
+    <div class="card"><h2>Patients</h2><p>Search and registration are not built yet.</p></div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
