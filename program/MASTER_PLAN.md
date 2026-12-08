@@ -1,0 +1,67 @@
+# Master plan: VibeRounds FHIR stack
+> **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08.
+
+## 1. Goal
+The EMR records coded FHIR data, gets form suggestions from VCF and signals from VCC-FHIR, and feeds both analytics apps. The Marketplace holds pathways, encyclopedia and analytics modules.
+
+## 2. Repositories
+| Short | Repo | Role |
+|---|---|---|
+| EMR | https://github.com/avi33tbtt/Vibe-Rounds---EMR | System of record; hosts this programme |
+| VCF | https://github.com/avi33tbtt/VibeRounds-Context-Forms---VCF | Context forms |
+| VCC | https://github.com/avi33tbtt/VibeRounds-Clinical-Connectome-VCC-FHIR | Knowledge and signals |
+| Case | https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App | Case analytics; schema and UI standard |
+| Cohort | https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App | Cohort analytics |
+| Market | https://github.com/avi33tbtt/Vibe-Rounds---Marketplace | Shared knowledge content |
+
+## 3. Data flow
+```
+             Marketplace (pathways, encyclopedia, analytics modules)
+               |              |                    |
+               v              v                    v
+ user --> EMR --context--> VCF (forms)      Case + Cohort analytics
+           |  <--answers--                         ^
+           |  --context--> VCC (signals)           |
+           +------ de-identified feed fhir_*_emr --+
+```
+Only the EMR writes clinical records. VCF and VCC suggest. If any service is down, the EMR still records.
+
+## 4. Decisions to confirm (row S0.09)
+| ID | Decision (assumed) | EMR PLAN id |
+|---|---|---|
+| D-01 | EMR is a new app, not a converted EMR Enhancer | E-01 |
+| D-02 | Vitals: LOINC first, SNOMED CT second | E-04 |
+| D-03 | Drug allergy RxNorm; other allergies SNOMED CT | E-05 |
+| D-04 | One database: private `emr` schema plus de-identified feed | E-07, E-08 |
+| D-05 | The EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none | Open question 5 |
+| D-06 | VCC order changes: signals (S6) before the visual explorer (S8). This reverses VCC V-017 | new |
+| D-07 | No ICD data entry; add a reviewed export crosswalk only if national reporting needs it | E-06 |
+
+Coding rule: SNOMED CT for everything except LOINC for labs and RxNorm for drugs.
+
+## 5. Stages
+| Stage | What | Needs |
+|---|---|---|
+| S0 | Baseline: prove what exists, decide what is open | nothing |
+| S1 | Shared contracts and scaffold | S0 |
+| S2 | EMR core and terminology | S1 |
+| S3 | Feed to the two analytics apps | S2 |
+| S4 | EMR clinical screens | S3 |
+| S5 | Forms from VCF | S1, S4 |
+| S6 | Signals from VCC-FHIR | S1, S4 |
+| S7 | Marketplace: pathways, encyclopedia, analytics modules | S5, S6 |
+| S8 | Explorer, interoperability, hardening, release | S7 |
+
+S5 and S6 do not depend on each other. S7 content work (S7.01 to S7.04) may start after S1 if you want a second track.
+
+**Milestones:** M1 (end of S4) EMR to analytics. M2 (end of S6) recommendations back into the EMR. M3 (end of S8) released demo.
+
+## 6. Risks
+| Risk | Response |
+|---|---|
+| Built-but-untested work hides failures | S0 comes first |
+| SNOMED CT licence | Demo subsets only until resolved; never commit releases |
+| No clinical reviewer, so nothing is `reviewed` | S5.02 and S6.08 need a named person; otherwise demo mode, labelled |
+| Three suggestion engines (VCF, VCC, Encyclopedia) | Decide at S7.08 |
+| Re-identification through the feed | Allow-list; synthetic data only |
+| VCF and VCC have no authentication | Loopback only until S8.07 |

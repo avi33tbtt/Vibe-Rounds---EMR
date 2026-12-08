@@ -4,6 +4,8 @@
 > Written 2026-12-08 from a read of the eight repos. No code or tests were run.
 > Repo: https://github.com/avi33tbtt/Vibe-Rounds---EMR
 
+> **Task order and status now live in [`program/TRACKER.md`](program/TRACKER.md).** This file is the EMR design; its section 9 boxes are not ticked.
+
 ## 0. Protocol ("do next")
 1. Clone this repo and only the repos the task names (`git clone --depth 1`). If a clone fails, stop.
 2. Read sections 0 to 5 and the one task. Do the first unticked task in section 9 only. Sizes: S or M; split anything bigger.

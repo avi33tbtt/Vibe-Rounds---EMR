@@ -1,0 +1,123 @@
+# Tracker (the only place for task order and status)
+
+> **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08.
+
+Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` blocked (say why).
+
+## Progress
+| Stage | Done / total | File |
+|---|---|---|
+| S0 Baseline: prove what exists, decide what is open | 0 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
+| S1 Shared contracts and scaffold | 0 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
+| S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
+| S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
+| S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
+| S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S6 Signals from VCC-FHIR | 0 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S8 Explorer, interoperability, hardening, release | 0 / 8 | [stages/S8-release.md](stages/S8-release.md) |
+
+**Next row: S0.01**
+
+## S0. Baseline: prove what exists, decide what is open
+- [ ] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
+- [ ] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK)
+- [ ] **S0.03** [VCC] Run `npm test` on the current main; record the baseline
+- [ ] **S0.04** [Case] Run IMPROVE_PLAN SNAPSHOT test list (steps 1 to 4); then TASKS.md E5, F4
+- [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
+- [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
+- [ ] **S0.07** [Cohort] `PLAN.md` checklist is all unticked: check the code and tick or keep each line
+- [ ] **S0.08** [Market] Run `scripts/check-market.js` and CI
+- [ ] **S0.09** [Owner] Confirm D-01 to D-07 in MASTER_PLAN section 4 (EMR E0.2)
+- [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
+
+## S1. Shared contracts and scaffold
+- [ ] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`
+- [ ] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance
+- [ ] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3
+- [ ] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows
+- [ ] **S1.05** [EMR] Synthetic DM2 + HTN + fever Bundles shared by all repos (`contracts/fixtures/`)
+- [ ] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7)
+- [ ] **S1.07** [Market] Integration EMR-2 and EMR-3: confirm D2 wording and ICD-as-crosswalk
+
+## S2. EMR core and terminology
+- [ ] **S2.01** [EMR] E1.1 schema `emr`, append-only triggers
+- [ ] **S2.02** [EMR] E1.2 auth, roles, audit
+- [ ] **S2.03** [EMR] E1.3 resource store with versions and validation
+- [ ] **S2.04** [EMR] E2.1 terminology demo subset and search
+- [ ] **S2.05** [EMR] E2.3 coding-rule validator
+- [ ] **S2.06** [EMR] E2.2 loaders for RF2, LOINC, RxNorm
+
+## S3. Feed to the two analytics apps
+- [ ] **S3.01** [EMR] E3.0 seeded synthetic patients through the resource store
+- [ ] **S3.02** [EMR] E3.1 outbox and projector (nine tables)
+- [ ] **S3.03** [EMR] E3.2 de-identifier allow-list
+- [ ] **S3.04** [EMR] E3.3 rebuild, grants, entered-in-error, BP component rows
+- [ ] **S3.05** [Case] Integration EMR-1, EMR-2, EMR-3 (reserve `emr`, EMR-shaped rows, read-only role)
+- [ ] **S3.06** [Cohort] Integration EMR-1, EMR-2, EMR-3
+- [ ] **S3.07** [EMR] E3.4 open scope `batch:emr` in the case app and run a cohort
+
+## S4. EMR clinical screens
+- [ ] **S4.01** [EMR] E4.1 app shell and Patients
+- [ ] **S4.02** [EMR] E4.2 chart and problems
+- [ ] **S4.03** [EMR] E4.3 allergies and medications
+- [ ] **S4.04** [EMR] E4.4 encounters and vitals
+- [ ] **S4.05** [EMR] E4.5 lab orders, results, acknowledgement
+- [ ] **S4.06** [EMR] E4.6 procedures, immunizations, notes
+- [ ] **S4.07** [EMR] E4.7 coding queue and formulary
+
+## S5. Forms from VCF
+- [ ] **S5.01** [VCF] T-110 full test run, KNOWN-LIMITS
+- [ ] **S5.02** [Owner] Review the three demo relationships and forms (named reviewer, evidence)
+- [ ] **S5.03** [VCF] T-111 tag and first released package; integration EMR-4
+- [ ] **S5.04** [VCF] Integration EMR-2 contract test with the S1.05 Bundles
+- [ ] **S5.05** [VCF] Integration EMR-1 shared UI
+- [ ] **S5.06** [EMR] E5.1 suggest and prefill proxy
+- [ ] **S5.07** [EMR] E5.2 fill, extract, review, save with Provenance
+
+## S6. Signals from VCC-FHIR
+- [ ] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning
+- [ ] **S6.02** [VCC] T-021 SNOMED CT loader and demo subset; integration EMR-1 (ICD as crosswalk only)
+- [ ] **S6.03** [VCC] T-023 terminology edges
+- [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map
+- [ ] **S6.05** [VCC] T-044, T-045 Marketplace sync and diff
+- [ ] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries
+- [ ] **S6.07** [VCC] T-055, T-056 review state and update script
+- [ ] **S6.08** [VCC] T-052, T-054 reviewed edges and publisher
+- [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
+- [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
+- [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
+- [ ] **S6.12** [EMR] E6.1 signals panel
+
+## S7. Marketplace: pathways, encyclopedia, analytics modules
+- [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`
+- [ ] **S7.02** [Market] Encyclopedia 1.1 to 1.5 element schema, bindings, validator
+- [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
+- [ ] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships
+- [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
+- [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
+- [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`)
+- [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines
+- [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
+- [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
+
+## S8. Explorer, interoperability, hardening, release
+- [ ] **S8.01** [VCC] T-075, T-076, T-076b explorer API, list browser, Marketplace view
+- [ ] **S8.02** [VCC] T-077, T-078, T-079, T-079b graph canvas and modes
+- [ ] **S8.03** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility; integration EMR-3
+- [ ] **S8.04** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
+- [ ] **S8.05** [EMR] E7.1 FHIR export and staged import
+- [ ] **S8.06** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
+- [ ] **S8.07** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
+- [ ] **S8.08** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
+
+## Later, not scheduled
+- VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
+- EMR E7.2 CCIS FHIR Mode mapping.
+- Case app IR10b, IR10c.
+- The `CCIS_TASK_TRACKER.md` files belong to the CCIS side and are not part of this programme.
+
+## Log
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-08 | plan | Programme written; no row started |
