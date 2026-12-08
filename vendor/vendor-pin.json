@@ -7,6 +7,12 @@
       "upstreamLines": "44-79",
       "blockSha256": "8f811370778c6cd65cce92e8d6070b57d1c46bb37fec15be0595b1634b33340e",
       "localEdit": "none: the block between the markers is verbatim; only the header and module.exports are added"
+    },
+    "case-map.js": {
+      "upstreamPath": "server.js",
+      "upstreamLines": "225-287",
+      "blockSha256": "2669064f1ee33a7371e67d316b5127b87965a17c146fc27c568f8f9dfc4ace51",
+      "localEdit": "none: the block between the markers is verbatim; only the header, the ORG_TABLE import and module.exports are added"
     }
   }
 }
