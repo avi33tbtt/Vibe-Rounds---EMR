@@ -131,6 +131,31 @@
           <button class="btn-primary" type="submit">Add medication</button>
         </form>
       </details>
+      <h4>Procedures</h4>
+      <p id="procedureStatus" role="status"></p>
+      <div class="scroll">
+        <table id="procedures" hidden>
+          <thead><tr><th>Performed</th><th>Procedure</th><th>SNOMED CT code</th><th>Status</th><th><span class="sr-only">Correct</span></th></tr></thead>
+          <tbody id="procedureRows"></tbody>
+        </table>
+      </div>
+      <p id="procedureError" class="error" role="alert"></p>
+      <details id="addProcedure" hidden>
+        <summary>Record a procedure</summary>
+        <form id="procSearchForm" class="row" role="search">
+          <label for="procQ">Search SNOMED CT</label>
+          <input id="procQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="procSearchStatus" role="status"></p>
+        <form id="procedureForm">
+          <label for="procedureCode">Procedure</label><select id="procedureCode" required></select>
+          <label for="procedureNewStatus">Status</label>
+          <select id="procedureNewStatus"><option>completed</option><option>in-progress</option><option>preparation</option><option>on-hold</option><option>stopped</option><option>not-done</option></select>
+          <label for="procPerformed">Performed</label><input id="procPerformed" type="date" required>
+          <button class="btn-primary" type="submit">Record procedure</button>
+        </form>
+      </details>
       <h4>Encounters</h4>
       <p id="encounterStatus" role="status"></p>
       <div class="scroll">
@@ -241,6 +266,7 @@
 <script src="/problems.js"></script>
 <script src="/allergies.js"></script>
 <script src="/medications.js"></script>
+<script src="/procedures.js"></script>
 <script src="/encounters.js"></script>
 <script src="/vitals.js"></script>
 <script src="/lab-orders.js"></script>

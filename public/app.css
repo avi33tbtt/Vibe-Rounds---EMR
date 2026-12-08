@@ -41,6 +41,8 @@ td select { margin-right:var(--space-2); }
 #allergyError { padding:0; }
 #medicationForm { max-width:360px; }
 #medicationError { padding:0; }
+#procedureForm { max-width:360px; }
+#procedureError { padding:0; }
 #encounterForm { max-width:360px; }
 #encounterError { padding:0; }
 td button { margin-right:var(--space-2); }
