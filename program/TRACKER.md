@@ -8,7 +8,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Stage | Done / total | File |
 |---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 6 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
-| S1 Shared contracts and scaffold | 0 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
+| S1 Shared contracts and scaffold | 1 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
@@ -51,7 +51,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
 
 ## S1. Shared contracts and scaffold
-- [~] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`. Built and pushed, but the CI workflow is in `program/pending/ci.yml`: [Owner] move it to `.github/workflows/ci.yml` (the token has no `workflow` scope). Tick `[x]` after the first green run
+- [x] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`. Done: GitHub Actions green on `700996f` and `cd5b718`
 - [ ] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance
 - [ ] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3
 - [ ] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows
@@ -169,3 +169,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.08 | Passed: Marketplace at 7c98b05 with CCIS pinned at 590dd54. `node --test test/*.test.js` 68 pass, 0 fail, 1 skip (the STUDIO_DIR byte-equal check, skipped by design when STUDIO_DIR is unset); `build-catalog.js --check` passed; `check-market.js --ccis` passed. GitHub Actions CI on main: both runs at 7c98b05 completed with success. No code change in Marketplace |
 | 2026-12-08 | S1.01 | Built: `package.json` (`npm test` = `node --test`), `.gitignore`, README, `DECISIONS.md` (E-01 to E-10, statuses as in PLAN, nothing newly confirmed), `NOTICE.md`, `test/scaffold.test.js` 6/6 locally; workflow file `program/pending/ci.yml` (the push of `.github/workflows/ci.yml` was refused: token lacks `workflow` scope). Not yet `[x]`: needs the file moved and a green CI run |
 | 2026-12-08 | run tests | Case main `7ea756e`: `npm test` 1421 tests, 1372 pass, 2 fail, 47 skipped (no PostgreSQL in this session, so database tests skipped; not proven here). The 2 failures are exactly S0.04b2g: `permissions` (POLICY lacks the lab-ranges and lab-units routes) and `vendor` (vendor-pin.json). S0.04b2e and S0.04b2f confirmed `[x]`. S1.01 still `[~]`: `.github/workflows/` is not in the repo and Actions has no runs; `npm test` passes 6/6 locally. S0.02 still waits for the owner's real-key run |
+| 2026-12-08 | S1.01 | Passed: workflow moved to `.github/workflows/ci.yml` (token now has `workflow` scope); Actions runs on `700996f` and `cd5b718` both success; `test/scaffold.test.js` 6/6. `program/pending/` is now empty |
