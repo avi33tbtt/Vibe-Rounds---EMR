@@ -5,6 +5,7 @@ const { Pool } = require('pg');
 const { migrate } = require('../src/db/migrate');
 const { createUser } = require('../src/auth/accounts');
 const { createApp } = require('../src/server/app');
+const { patientRoutes } = require('../src/server/patients');
 
 async function main() {
   const { EMR_DATABASE_URL: url, EMR_ADMIN_USER: user, EMR_ADMIN_PASSWORD: password, PORT = '3070' } = process.env;
@@ -18,6 +19,6 @@ async function main() {
       await createUser(client, { username: user.toLowerCase(), password, role: 'admin' });
     }
   } finally { client.release(); }
-  createApp({ pool }).listen(Number(PORT), '127.0.0.1', () => console.log(`EMR running at http://127.0.0.1:${PORT}`));
+  createApp({ pool, routes: patientRoutes(pool) }).listen(Number(PORT), '127.0.0.1', () => console.log(`EMR running at http://127.0.0.1:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
