@@ -8,7 +8,7 @@ const SN = rules.systems.snomed.uri, LN = rules.systems.loinc.uri, RX = rules.sy
 
 test('every demo concept has system, version demo-subset and status unverified', () => {
   const d = T.demo();
-  assert.strictEqual(d.size, 14);
+  assert.strictEqual(d.size, 18);
   for (const c of d.all()) { assert.ok(c.system && c.code && c.display); assert.strictEqual(c.version, 'demo-subset'); assert.strictEqual(c.status, 'unverified'); }
 });
 
