@@ -70,3 +70,26 @@ test('viewer reads only; lab and admin are refused; unknown patient', { skip }, 
   assert.strictEqual((await call('doctor', '/patients/no-such/notes', { text: 'x' })).status, 400);
   assert.strictEqual(await count(), before);
 });
+
+test('replace: a new version with its own author and time; history kept; stale, foreign, bad and refused changes write nothing', { skip }, async () => {
+  const pid = await patient(), other = await patient(), url = `/patients/${pid}/notes`;
+  const enc = (await call('doctor', `/patients/${pid}/encounters`, { class: 'AMB' })).body.id;
+  const id = (await call('doctor', url, { text: 'old text', encounter: enc })).body.id;
+  const [before] = (await call('doctor', url)).body.notes;
+  const one = `${url}/${id}/replace`;
+  assert.deepStrictEqual((await call('nurse', one, { text: 'new text', expectedVersion: 1 })).body, { id, version: 2 });
+  const { notes } = (await call('viewer', url)).body;
+  assert.deepStrictEqual(notes.map((n) => [n.text, n.author, n.version, n.encounter]), [['new text', 'nurse', 2, enc]]);
+  assert.ok(notes[0].time > before.time);
+  const history = (await pool.query('SELECT json FROM emr.resource WHERE id = $1 ORDER BY version', [id])).rows;
+  assert.deepStrictEqual(history.map((r) => Buffer.from(r.json.content[0].attachment.data, 'base64').toString()), ['old text', 'new text']);
+  const n = await count();
+  assert.strictEqual((await call('doctor', one, { text: 'late', expectedVersion: 1 })).status, 409);
+  for (const bad of [{ text: 'x' }, { text: 'x', expectedVersion: '2' }, { text: ' ', expectedVersion: 2 }, { text: 'x'.repeat(10001), expectedVersion: 2 }, { text: 'x', expectedVersion: 2, status: 'superseded' }]) {
+    assert.strictEqual((await call('doctor', one, bad)).status, 400, JSON.stringify(bad).slice(0, 60));
+  }
+  assert.strictEqual((await call('doctor', `/patients/${other}/notes/${id}/replace`, { text: 'x', expectedVersion: 2 })).status, 404);
+  assert.strictEqual((await call('doctor', `${url}/no-such/replace`, { text: 'x', expectedVersion: 1 })).status, 404);
+  for (const who of ['viewer', 'lab', 'admin']) assert.strictEqual((await call(who, one, { text: 'x', expectedVersion: 2 })).status, 403, who);
+  assert.strictEqual(await count(), n);
+});
