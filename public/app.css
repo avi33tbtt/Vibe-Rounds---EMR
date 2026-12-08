@@ -49,6 +49,9 @@ td select { margin-right:var(--space-2); }
 .notes li { padding:var(--space-2) 0; border-bottom:1px solid var(--line); }
 .note-meta { margin:0; font-size:.875em; }
 .note-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#noteForm { max-width:560px; }
+#noteForm textarea { font:inherit; color:inherit; border:1px solid var(--line); border-radius:var(--radius-sm); padding:var(--space-2) var(--space-3); background:var(--panel); max-width:100%; }
+#noteError { padding:0; }
 #encounterForm { max-width:360px; }
 #encounterError { padding:0; }
 td button { margin-right:var(--space-2); }

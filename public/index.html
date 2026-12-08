@@ -183,6 +183,15 @@
       <h4>Notes</h4>
       <p id="noteStatus" role="status"></p>
       <ul id="noteList" class="notes" hidden></ul>
+      <p id="noteError" class="error" role="alert"></p>
+      <details id="addNote" hidden>
+        <summary>Add a note</summary>
+        <form id="noteForm">
+          <label for="noteText">Note (plain text, at most 10000 characters)</label>
+          <textarea id="noteText" rows="5" maxlength="10000" required></textarea>
+          <button class="btn-primary" type="submit">Save note</button>
+        </form>
+      </details>
       <h4>Encounters</h4>
       <p id="encounterStatus" role="status"></p>
       <div class="scroll">
