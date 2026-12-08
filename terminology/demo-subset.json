@@ -1,0 +1,22 @@
+{
+  "format": "emr/terminology-demo/1",
+  "banner": "PROTOTYPE. Synthetic data only. Not for clinical use.",
+  "note": "DEMO SUBSET. Draft and synthetic. Codes cover exactly the coded elements of the synthetic fixtures in contracts/fixtures/ and follow the demo subset of VCF src/terminology (VCF commit shallow clone of 2026-12-08). They have NOT been checked against a SNOMED CT, LOINC or RxNorm release, so every concept is status 'unverified'. Verify before any real use. No licensed release content is included; licensed releases load from terminology/licensed/ (git-ignored) in row S2.06.",
+  "version": "demo-subset",
+  "concepts": [
+    { "system": "http://snomed.info/sct", "code": "386661006", "display": "Fever", "synonyms": ["pyrexia", "febrile", "raised temperature", "high temperature"] },
+    { "system": "http://snomed.info/sct", "code": "44054006", "display": "Diabetes mellitus type 2", "synonyms": ["type 2 diabetes", "type II diabetes", "T2DM", "DM2", "diabetes"] },
+    { "system": "http://snomed.info/sct", "code": "38341003", "display": "Hypertensive disorder", "synonyms": ["hypertension", "high blood pressure", "HTN"] },
+    { "system": "http://snomed.info/sct", "code": "271807003", "display": "Skin rash", "synonyms": ["rash", "eruption of skin"] },
+    { "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature", "synonyms": ["temperature", "temp"] },
+    { "system": "http://loinc.org", "code": "4548-4", "display": "Hemoglobin A1c/Hemoglobin.total in Blood", "synonyms": ["HbA1c", "A1c", "glycated hemoglobin", "glycosylated haemoglobin"] },
+    { "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel with all children optional", "synonyms": ["blood pressure", "BP panel", "BP"] },
+    { "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure", "synonyms": ["systolic", "SBP"] },
+    { "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure", "synonyms": ["diastolic", "DBP"] },
+    { "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate", "synonyms": ["pulse", "pulse rate", "HR"] },
+    { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "6809", "display": "Metformin", "synonyms": ["metformin hydrochloride"] },
+    { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "29046", "display": "Lisinopril", "synonyms": ["ACE inhibitor"] },
+    { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "7980", "display": "Penicillin G", "synonyms": ["benzylpenicillin", "penicillin"] },
+    { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "161", "display": "Acetaminophen", "synonyms": ["paracetamol", "APAP"] }
+  ]
+}
