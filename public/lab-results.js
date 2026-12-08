@@ -1,8 +1,8 @@
 'use strict';
-// S4.05e1, e2: lab results list, enter, entered in error. $, api, show, charted come from app.js and patients.js.
-// Only the lab role sees the controls; the server enforces it and judges the number, unit and time. Every change sends the version on screen.
+// S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
+// The lab role enters and retires; a doctor acknowledges (which completes the order, so lab-orders.js is asked to read again); the server enforces it and judges the number, unit and time. Every change sends the version on screen.
 // Server text goes in with textContent only. PROTOTYPE. Synthetic data only. Not for clinical use.
-let canWriteLabResult = false, labResultPatient = null;
+let canWriteLabResult = false, canAckLabResult = false, labResultPatient = null;
 
 async function loadLabResults(patient, mine) {
   const r = await api(`/patients/${encodeURIComponent(patient.id)}/lab-results`);
@@ -57,12 +57,26 @@ async function writeLabResult(patient, path, body, controls) {
       : r.status === 0 ? 'No answer from the server. Check the list before trying again.' : 'Not saved: ' + r.body.error;
   }
   await loadLabResults(patient, mine);
+  if (path.endsWith('/acknowledge')) await loadLabOrders(patient, mine);   // also after a refusal: someone else may have acknowledged
   return ok;
 }
 
 function labResultActions(patient, x) {
-  if (!canWriteLabResult || x.acknowledged) return [];       // an acknowledged result can no longer be retired
+  if (x.acknowledged) return [];       // acknowledged once; it can no longer be retired either
   const name = `${x.display || x.code} ${x.value ?? 'no value'} ${x.unit || ''}`.trim();
+  if (canAckLabResult) {
+    const ack = document.createElement('button');
+    ack.type = 'button';
+    ack.textContent = 'Acknowledge';
+    ack.setAttribute('aria-label', 'Acknowledge: ' + name);
+    ack.addEventListener('click', () => {
+      if (confirm(`Acknowledge "${name}"? This cannot be undone and completes its order if still active.`)) {
+        writeLabResult(patient, '/' + encodeURIComponent(x.id) + '/acknowledge', { expectedVersion: x.version }, [ack]);
+      }
+    });
+    return [ack];
+  }
+  if (!canWriteLabResult) return [];
   const wrong = document.createElement('button');
   wrong.type = 'button';
   wrong.textContent = 'Entered in error';
@@ -81,7 +95,10 @@ function clearAddLabResult() {
   $('labResultError').textContent = '';
 }
 
-document.addEventListener('session', ({ detail: user }) => { canWriteLabResult = !!user && user.role === 'lab'; });
+document.addEventListener('session', ({ detail: user }) => {
+  canWriteLabResult = !!user && user.role === 'lab';
+  canAckLabResult = !!user && user.role === 'doctor';
+});
 document.addEventListener('chart', ({ detail: patient }) => {
   labResultPatient = patient;
   clearAddLabResult();
