@@ -20,6 +20,7 @@ npm test
 | `PLAN.md` | EMR design and task list |
 | `program/` | Programme README, master plan, tracker and stage files |
 | `vendor/` | Code copied from the Case app, each file with its source commit and checksum in `vendor/vendor-pin.json` |
+| `contracts/` | Shared contracts: coding rules (`coding-rules.json`) and their examples |
 | `DECISIONS.md` | Decisions and their status |
 | `NOTICE.md` | Terminology licence notice and data rules |
 | `.github/workflows/ci.yml` | CI: `npm test` on every push and pull request |

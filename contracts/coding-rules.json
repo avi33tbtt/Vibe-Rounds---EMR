@@ -1,0 +1,40 @@
+{
+  "banner": "PROTOTYPE. Synthetic data only. Not for clinical use.",
+  "version": 1,
+  "source": "PLAN.md section 3 (decisions E-03 to E-06, confirmed in DECISIONS.md)",
+  "rule": "coding[0] is the primary system listed for the element. Both analytics apps index only coding[0]. Further codings must be in alsoAllowed.",
+  "systems": {
+    "snomed": { "uri": "http://snomed.info/sct", "name": "SNOMED CT" },
+    "loinc": { "uri": "http://loinc.org", "name": "LOINC" },
+    "rxnorm": { "uri": "http://www.nlm.nih.gov/research/umls/rxnorm", "name": "RxNorm" },
+    "ucum": { "uri": "http://unitsofmeasure.org", "name": "UCUM" },
+    "cvx": { "uri": "http://hl7.org/fhir/sid/cvx", "name": "CVX (vaccine, import only)" },
+    "local": { "uriPrefix": "urn:vibe-rounds:local:", "name": "Local code (placeholder prefix, to be confirmed)" }
+  },
+  "forbidden": {
+    "note": "ICD is never entered or stored (E-06). Refused in any position, as primary or additional coding.",
+    "uriPrefixes": ["http://hl7.org/fhir/sid/icd-9", "http://hl7.org/fhir/sid/icd-10", "http://id.who.int/icd"]
+  },
+  "rules": [
+    { "id": "condition-code", "element": "Condition.code", "primary": ["snomed"], "alsoAllowed": ["local"] },
+    { "id": "observation-finding", "element": "Observation.code", "when": { "category": "default" }, "primary": ["snomed"], "alsoAllowed": [], "note": "symptom, finding, exam answer" },
+    { "id": "observation-lab", "element": "Observation.code", "when": { "category": "laboratory" }, "primary": ["loinc"], "alsoAllowed": ["snomed"] },
+    { "id": "observation-vital", "element": "Observation.code", "when": { "category": "vital-signs" }, "primary": ["loinc"], "alsoAllowed": ["snomed"], "note": "E-04" },
+    { "id": "observation-value", "element": "Observation.valueCodeableConcept", "primary": ["snomed"], "alsoAllowed": [] },
+    { "id": "servicerequest-lab", "element": "ServiceRequest.code", "when": { "category": "laboratory" }, "primary": ["loinc"], "alsoAllowed": ["snomed"] },
+    { "id": "servicerequest-other", "element": "ServiceRequest.code", "when": { "category": "default" }, "primary": ["snomed"], "alsoAllowed": [], "note": "imaging order, procedure order, referral" },
+    { "id": "diagnosticreport-code", "element": "DiagnosticReport.code", "primary": ["loinc"], "alsoAllowed": ["snomed"] },
+    { "id": "procedure-code", "element": "Procedure.code", "primary": ["snomed"], "alsoAllowed": [] },
+    { "id": "medication-code", "element": "medicationCodeableConcept", "appliesTo": ["MedicationStatement", "MedicationRequest", "MedicationAdministration"], "primary": ["rxnorm"], "alsoAllowed": ["local"], "note": "local brand as an additional coding" },
+    { "id": "dose-route-form-site", "element": "dosage route, form, site", "paths": ["MedicationRequest.dosageInstruction.route", "MedicationRequest.dosageInstruction.site", "MedicationStatement.dosage.route", "MedicationStatement.dosage.site"], "primary": ["snomed"], "alsoAllowed": [] },
+    { "id": "specimen-body-site", "element": "Specimen.type, body site", "paths": ["Specimen.type", "Specimen.collection.bodySite", "Procedure.bodySite"], "primary": ["snomed"], "alsoAllowed": [] },
+    { "id": "allergy-substance", "element": "AllergyIntolerance.code", "primary": ["rxnorm", "snomed"], "alsoAllowed": [], "note": "E-05: RxNorm ingredient for a drug allergy, SNOMED CT for food and environmental allergies. Either is a valid coding[0]; which one fits the substance is for the validator's substance class." },
+    { "id": "allergy-reaction", "element": "AllergyIntolerance.reaction.manifestation", "primary": ["snomed"], "alsoAllowed": [] },
+    { "id": "vaccine-code", "element": "Immunization.vaccineCode", "primary": ["snomed"], "alsoAllowed": ["cvx"], "alsoAllowedOnlyOnImport": ["cvx"] },
+    { "id": "units", "element": "Quantity.system", "primary": ["ucum"], "alsoAllowed": [] }
+  ],
+  "fhirRequired": "Status, category and class fields use the HL7 code systems FHIR requires. They are not checked by these rules.",
+  "unmapped": {
+    "handling": "Keep text only. Add no guessed code. List in the Needs coding queue (review states: proposed, approved, edited, rejected)."
+  }
+}

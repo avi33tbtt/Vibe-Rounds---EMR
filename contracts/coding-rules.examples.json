@@ -1,0 +1,41 @@
+{
+  "banner": "PROTOTYPE. Synthetic data only. Codes here are illustrative: the rules check the code system only, not the code.",
+  "valid": [
+    { "name": "type 2 diabetes, SNOMED CT", "element": "Condition.code", "codings": [{ "system": "http://snomed.info/sct", "code": "44054006" }] },
+    { "name": "problem with a local code second", "element": "Condition.code", "codings": [{ "system": "http://snomed.info/sct", "code": "38341003" }, { "system": "urn:vibe-rounds:local:problems", "code": "HTN-01" }] },
+    { "name": "fever as a finding, SNOMED CT", "element": "Observation.code", "codings": [{ "system": "http://snomed.info/sct", "code": "386661006" }] },
+    { "name": "HbA1c lab, LOINC first", "element": "Observation.code", "category": "laboratory", "codings": [{ "system": "http://loinc.org", "code": "4548-4" }] },
+    { "name": "blood pressure vital sign, LOINC then SNOMED CT", "element": "Observation.code", "category": "vital-signs", "codings": [{ "system": "http://loinc.org", "code": "85354-9" }, { "system": "http://snomed.info/sct", "code": "75367002" }] },
+    { "name": "lab order, LOINC", "element": "ServiceRequest.code", "category": "laboratory", "codings": [{ "system": "http://loinc.org", "code": "4548-4" }] },
+    { "name": "referral order, SNOMED CT", "element": "ServiceRequest.code", "codings": [{ "system": "http://snomed.info/sct", "code": "3457005" }] },
+    { "name": "procedure, SNOMED CT", "element": "Procedure.code", "codings": [{ "system": "http://snomed.info/sct", "code": "80146002" }] },
+    { "name": "metformin, RxNorm then local brand", "element": "medicationCodeableConcept", "codings": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "6809" }, { "system": "urn:vibe-rounds:local:formulary", "code": "BRAND-123" }] },
+    { "name": "drug allergy, RxNorm", "element": "AllergyIntolerance.code", "codings": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "7980" }] },
+    { "name": "food allergy, SNOMED CT", "element": "AllergyIntolerance.code", "codings": [{ "system": "http://snomed.info/sct", "code": "91935009" }] },
+    { "name": "reaction, SNOMED CT", "element": "AllergyIntolerance.reaction.manifestation", "codings": [{ "system": "http://snomed.info/sct", "code": "271807003" }] },
+    { "name": "vaccine, SNOMED CT", "element": "Immunization.vaccineCode", "codings": [{ "system": "http://snomed.info/sct", "code": "396425006" }] },
+    { "name": "vaccine with CVX second, on import", "element": "Immunization.vaccineCode", "onImport": true, "codings": [{ "system": "http://snomed.info/sct", "code": "396425006" }, { "system": "http://hl7.org/fhir/sid/cvx", "code": "140" }] },
+    { "name": "coded value, SNOMED CT", "element": "Observation.valueCodeableConcept", "codings": [{ "system": "http://snomed.info/sct", "code": "10828004" }] },
+    { "name": "lab report, LOINC then SNOMED CT", "element": "DiagnosticReport.code", "codings": [{ "system": "http://loinc.org", "code": "58410-2" }, { "system": "http://snomed.info/sct", "code": "26604007" }] },
+    { "name": "unit, UCUM", "element": "Quantity.system", "codings": [{ "system": "http://unitsofmeasure.org", "code": "mm[Hg]" }] }
+  ],
+  "wrong": [
+    { "name": "ICD-10 problem", "element": "Condition.code", "expect": "forbidden-system", "codings": [{ "system": "http://hl7.org/fhir/sid/icd-10", "code": "E11" }] },
+    { "name": "ICD-10 as a second coding", "element": "Condition.code", "expect": "forbidden-system", "codings": [{ "system": "http://snomed.info/sct", "code": "44054006" }, { "system": "http://hl7.org/fhir/sid/icd-10", "code": "E11" }] },
+    { "name": "ICD-10-CM", "element": "Condition.code", "expect": "forbidden-system", "codings": [{ "system": "http://hl7.org/fhir/sid/icd-10-cm", "code": "E11.9" }] },
+    { "name": "local code first on a problem", "element": "Condition.code", "expect": "wrong-primary", "codings": [{ "system": "urn:vibe-rounds:local:problems", "code": "HTN-01" }, { "system": "http://snomed.info/sct", "code": "38341003" }] },
+    { "name": "LOINC on a problem", "element": "Condition.code", "expect": "wrong-primary", "codings": [{ "system": "http://loinc.org", "code": "4548-4" }] },
+    { "name": "SNOMED CT first on a lab result", "element": "Observation.code", "category": "laboratory", "expect": "wrong-primary", "codings": [{ "system": "http://snomed.info/sct", "code": "43396009" }, { "system": "http://loinc.org", "code": "4548-4" }] },
+    { "name": "SNOMED CT first on a vital sign (E-04)", "element": "Observation.code", "category": "vital-signs", "expect": "wrong-primary", "codings": [{ "system": "http://snomed.info/sct", "code": "75367002" }] },
+    { "name": "LOINC on a procedure", "element": "Procedure.code", "expect": "wrong-primary", "codings": [{ "system": "http://loinc.org", "code": "1234-5" }] },
+    { "name": "NDC for a medication", "element": "medicationCodeableConcept", "expect": "wrong-primary", "codings": [{ "system": "http://hl7.org/fhir/sid/ndc", "code": "0002-1234" }] },
+    { "name": "SNOMED CT for a medication", "element": "medicationCodeableConcept", "expect": "wrong-primary", "codings": [{ "system": "http://snomed.info/sct", "code": "109081006" }] },
+    { "name": "RxNorm for a vaccine", "element": "Immunization.vaccineCode", "expect": "wrong-primary", "codings": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "1234" }] },
+    { "name": "CVX first on a vaccine", "element": "Immunization.vaccineCode", "onImport": true, "expect": "wrong-primary", "codings": [{ "system": "http://hl7.org/fhir/sid/cvx", "code": "140" }] },
+    { "name": "CVX second when not importing", "element": "Immunization.vaccineCode", "expect": "wrong-additional", "codings": [{ "system": "http://snomed.info/sct", "code": "396425006" }, { "system": "http://hl7.org/fhir/sid/cvx", "code": "140" }] },
+    { "name": "RxNorm as a second coding on a procedure", "element": "Procedure.code", "expect": "wrong-additional", "codings": [{ "system": "http://snomed.info/sct", "code": "80146002" }, { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "6809" }] },
+    { "name": "LOINC as a coded value", "element": "Observation.valueCodeableConcept", "expect": "wrong-primary", "codings": [{ "system": "http://loinc.org", "code": "LA6576-8" }] },
+    { "name": "SNOMED CT first on a lab report", "element": "DiagnosticReport.code", "expect": "wrong-primary", "codings": [{ "system": "http://snomed.info/sct", "code": "26604007" }] },
+    { "name": "units not UCUM", "element": "Quantity.system", "expect": "wrong-primary", "codings": [{ "system": "http://example.org/units", "code": "mmHg" }] }
+  ]
+}
