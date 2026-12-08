@@ -1,7 +1,7 @@
 'use strict';
 // S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 // The session token is in an HttpOnly, SameSite=Strict cookie and never in a response body. A POST must be application/json,
-// so a form on another site cannot send one. Not done here (S8.14): HTTPS (Secure cookie), rate limiting, lockout.
+// so a form on another site cannot send one. `secureCookie` marks it Secure (set behind HTTPS). Not done here (S8.14): rate limiting, lockout.
 const path = require('node:path');
 const express = require('express');
 const A = require('../auth/accounts');
@@ -14,13 +14,13 @@ const tokenOf = (req) => {
   }
   return undefined;
 };
-const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/' };
 const fail = (res, status, code, error) => res.status(status).json({ code, error });
 const publicUser = (u) => ({ username: u.username, role: u.role });
 
 // `pool` is a pg Pool. `routes(api)` adds signed-in routes; each one finds the user in req.user.
-function createApp({ pool, routes, logger = console } = {}) {
+function createApp({ pool, routes, logger = console, secureCookie = false } = {}) {
   if (!pool) throw new Error('createApp needs a pool');
+  const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/', secure: secureCookie };
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
