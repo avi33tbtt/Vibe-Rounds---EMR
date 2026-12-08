@@ -59,10 +59,26 @@
       <p id="problemStatus" role="status"></p>
       <div class="scroll">
         <table id="problems" hidden>
-          <thead><tr><th>Problem</th><th>SNOMED CT code</th><th>Status</th><th>Certainty</th><th>Onset</th></tr></thead>
+          <thead><tr><th>Problem</th><th>SNOMED CT code</th><th>Status</th><th>Certainty</th><th>Onset</th><th><span class="sr-only">Correct</span></th></tr></thead>
           <tbody id="problemRows"></tbody>
         </table>
       </div>
+      <p id="problemError" class="error" role="alert"></p>
+      <details id="addProblem" hidden>
+        <summary>Add a problem</summary>
+        <form id="conceptForm" class="row" role="search">
+          <label for="conceptQ">Search SNOMED CT</label>
+          <input id="conceptQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="conceptStatus" role="status"></p>
+        <form id="problemForm">
+          <label for="concept">Problem</label><select id="concept" required></select>
+          <label for="certainty">Certainty</label><select id="certainty"><option>confirmed</option><option>provisional</option></select>
+          <label for="onset">Onset (optional)</label><input id="onset" type="date">
+          <button class="btn-primary" type="submit">Add problem</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -82,5 +98,6 @@
 </div>
 <script src="/app.js"></script>
 <script src="/patients.js"></script>
+<script src="/problems.js"></script>
 </body>
 </html>

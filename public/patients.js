@@ -10,6 +10,7 @@ function clearChart() {
   $('problemRows').replaceChildren();
   $('problems').hidden = true;
   $('openedName').textContent = $('openedDetail').textContent = $('problemStatus').textContent = '';
+  document.dispatchEvent(new CustomEvent('chart', { detail: null }));   // problems.js clears its forms
 }
 
 async function open_(p) {
@@ -20,6 +21,11 @@ async function open_(p) {
   $('problemStatus').textContent = 'Loading…';
   $('opened').hidden = false;
   $('opened').focus();
+  document.dispatchEvent(new CustomEvent('chart', { detail: p }));
+  await loadProblems(p, mine);
+}
+
+async function loadProblems(p, mine) {
   const r = await api(`/patients/${encodeURIComponent(p.id)}/chart`);
   if (mine !== charted) return;
   if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
@@ -28,6 +34,7 @@ async function open_(p) {
   $('problemRows').replaceChildren(...r.body.problems.map((x) => {
     const tr = document.createElement('tr');
     for (const v of [x.display, x.code, x.clinicalStatus, x.verificationStatus, x.onset]) tr.insertCell().textContent = v || 'not recorded';
+    tr.insertCell().append(...problemActions(p, x));       // problems.js
     return tr;
   }));
   $('problems').hidden = !r.body.problems.length;

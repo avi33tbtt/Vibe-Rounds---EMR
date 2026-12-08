@@ -11,13 +11,13 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 6 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
-| S4 EMR clinical screens | 1 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
+| S4 EMR clinical screens | 2 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 0 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S4.02d** (S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
+**Next row: S4.03** (split first; S3.07 is done; S3.06b3 waits for SNOMED codes verified against a SNOMED release, see S0.10; S1.06c and S1.07 wait for your confirmation) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -119,11 +119,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S4.01b** [EMR] Patient routes: search and register through the resource store (permission and audit). Done: `src/server/patients.js`; `test/server-patients-db.test.js` 3/3 and `test/server-auth-db.test.js` 4/4 on PostgreSQL 16 (viewer and admin refused and audited). Not handled: duplicate MRN; no way yet to create a non-admin user outside code (the admin made by `npm start` cannot see patients)
   - [x] **S4.01c** [EMR] App shell page: sign in, app bar, tabs, banner, vendored tokens, no CDN. Done: `public/` served by the app; seen in Chromium at 1200 px light and 375 px dark (keyboard sign in and out, wrong password, reload keeps the session, no outside request, no sideways scroll); server and vendor-token tests pass
   - [x] **S4.01d** [EMR] Patients tab: search, register, open (the chart itself is S4.02). Done: `public/patients.js`; seen in Chromium (register and open by keyboard, HTML in a name shown as text, nothing left after sign out, viewer has no register form, admin told it cannot see patients, no sideways scroll at 375 px); server tests 7/7
-- [ ] **S4.02** [EMR] E4.2 chart and problems. Split into a, b, c, d; tick when all are done
+- [x] **S4.02** [EMR] E4.2 chart and problems. Split into a, b, c, d; tick when all are done
   - [x] **S4.02a** [EMR] Chart read route: patient and problem list. Done: `GET /api/patients/:id/chart`; `test/server-patients-db.test.js` 4/4 on PostgreSQL 16 (lab and admin refused; entered-in-error left out)
   - [x] **S4.02b** [EMR] SNOMED CT search route and problem writes (add, change status, entered in error). Done: `src/server/problems.js`; `markEnteredInError` takes `expectedVersion`; `test/server-problems-db.test.js` 3/3 and the server and resource-store tests (24/24) on PostgreSQL 16. Search uses a loaded SNOMED release, else the unverified demo subset
   - [x] **S4.02c** [EMR] Chart screen: Open shows summary and problem list. Done: seen in Chromium (list, empty list, a late answer for another patient not drawn, a failed load not shown as empty, lab refused, nothing left after sign out, 375 px); server tests 11/11
-  - [ ] **S4.02d** [EMR] Add and correct a problem on screen. Done when: seen in a browser, keyboard works
+  - [x] **S4.02d** [EMR] Add and correct a problem on screen. Done: `public/problems.js`; seen in Chromium by keyboard (search, add, change status, version conflict shown, entered in error asks first, nurse has no controls, 375 px); server tests 11/11
 - [ ] **S4.03** [EMR] E4.3 allergies and medications
 - [ ] **S4.04** [EMR] E4.4 encounters and vitals
 - [ ] **S4.05** [EMR] E4.5 lab orders, results, acknowledgement
