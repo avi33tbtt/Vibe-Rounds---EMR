@@ -17,7 +17,7 @@ const total = () => count('SELECT count(*) n FROM emr.resource');
 const cc = (system, code) => ({ coding: [{ system, code }] });
 const meta = { tag: [{ system: 'urn:vcf:tag', code: 'synthetic' }] };
 const cond = (id, pid, extra) => ({ resourceType: 'Condition', id, meta, subject: { reference: 'Patient/' + pid }, code: cc('http://snomed.info/sct', '44054006'), ...extra });
-const obs = (id, pid, extra) => ({ resourceType: 'Observation', id, meta, subject: { reference: 'Patient/' + pid }, status: 'final', code: cc('http://loinc.org', '4548-4'),
+const obs = (id, pid, extra) => ({ resourceType: 'Observation', id, meta, subject: { reference: 'Patient/' + pid }, status: 'final', category: [cc('http://terminology.hl7.org/CodeSystem/observation-category', 'laboratory')], code: cc('http://loinc.org', '4548-4'),
   effectiveDateTime: '2026-09-01', valueQuantity: { value: 7.1, unit: '%' }, ...extra });
 
 test.before(async () => {

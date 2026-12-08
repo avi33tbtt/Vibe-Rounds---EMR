@@ -2,11 +2,12 @@
 // S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
 // Every call goes through guard.authorize first (permission + audit row), then writes inside one transaction.
 // Nothing is ever updated or deleted: a change is a new row in emr.resource (S2.01 triggers enforce that).
-// A resource's content is checked by validate.js and the patient must exist (S2.03b); coding-system rules are S2.05.
+// A resource's content is checked by validate.js and the patient must exist (S2.03b); coding-system rules (S2.05) are checked by coding.js in the same step.
 // Call these on a connection that is not already inside a transaction (see guard.js).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const { authorize } = require('../auth/guard');
 const { validate } = require('./validate');
+const { validateResourceCodings } = require('./coding');
 
 class ValidationError extends Error { constructor(m, problems) { super(m); this.name = 'ValidationError'; this.code = 'INVALID'; this.problems = problems || [m]; } }
 class NotFoundError extends Error { constructor(m) { super(m); this.name = 'NotFoundError'; this.code = 'NOT_FOUND'; } }
@@ -30,7 +31,7 @@ function shape(r) {
   if (typeof r.id !== 'string' || !ID.test(r.id)) throw new ValidationError('resource id must be 1 to 64 letters, digits, "-" or "."');
   const pid = patientIdOf(r);
   if (!NO_PATIENT.has(r.resourceType) && !pid) throw new ValidationError(r.resourceType + ' must refer to its patient (subject or patient as "Patient/<id>")');
-  const problems = validate(r);
+  const problems = validate(r).concat(validateResourceCodings(r).problems.map(p => p.message));
   if (problems.length) throw new ValidationError(problems.join('; '), problems);
   return pid;
 }
