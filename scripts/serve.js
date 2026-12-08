@@ -9,6 +9,7 @@ const { createUser } = require('../src/auth/accounts');
 const { createApp } = require('../src/server/app');
 const { patientRoutes } = require('../src/server/patients');
 const { problemRoutes } = require('../src/server/problems');
+const { allergyRoutes } = require('../src/server/allergies');
 
 async function main() {
   const { EMR_DATABASE_URL: url, EMR_ADMIN_USER: user, EMR_ADMIN_PASSWORD: password, PORT = '3070', HOST = '127.0.0.1' } = process.env;
@@ -25,6 +26,6 @@ async function main() {
       }
     }
   } finally { client.release(); }
-  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
+  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); allergyRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
