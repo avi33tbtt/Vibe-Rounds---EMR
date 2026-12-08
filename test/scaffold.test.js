@@ -41,9 +41,7 @@ test('DECISIONS.md lists E-01 to E-10 once each', () => {
 });
 
 test('CI runs npm test on Node 22', () => {
-  // The workflow waits in program/pending/ until it can be placed at .github/workflows/ci.yml
-  const live = path.join(root, '.github/workflows/ci.yml');
-  const y = fs.existsSync(live) ? read('.github/workflows/ci.yml') : read('.github/workflows/ci.yml');
+  const y = read('.github/workflows/ci.yml');
   assert.match(y, /node-version:\s*22/);
   assert.match(y, /npm test/);
 });
