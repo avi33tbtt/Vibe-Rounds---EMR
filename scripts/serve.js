@@ -15,6 +15,7 @@ const { encounterRoutes } = require('../src/server/encounters');
 const { vitalRoutes } = require('../src/server/vitals');
 const { labOrderRoutes } = require('../src/server/lab-orders');
 const { procedureRoutes } = require('../src/server/procedures');
+const { immunizationRoutes } = require('../src/server/immunizations');
 const { labResultRoutes } = require('../src/server/lab-results');
 const { listenHost } = require('../src/server/host');
 
@@ -47,6 +48,6 @@ async function main() {
       }
     }
   } finally { client.release(); }
-  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
+  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
