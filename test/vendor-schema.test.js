@@ -21,7 +21,7 @@ test('the verbatim block matches the pinned checksum', () => {
   const block = src.slice(a + src.match(BEGIN)[0].length, b);
   const sha = crypto.createHash('sha256').update(block).digest('hex');
   assert.strictEqual(sha, pin.files['case-schema.js'].blockSha256, 'vendored block changed: re-sync from the Case app and update the pin on purpose');
-  assert.strictEqual(pin.commit, '07b64c6');
+  assert.strictEqual(pin.commit, '0e569a3');
 });
 
 const COMMON = ['id', 'fhir_resource_id', 'fhir_resource_type', 'patient_id', 'json_content', 'imported_at', 'ingestion_batch_id'];

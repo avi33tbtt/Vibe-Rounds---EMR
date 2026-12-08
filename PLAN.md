@@ -87,7 +87,7 @@ Resources: Patient, Practitioner, Organization, Encounter, Condition, Observatio
 ### 4.2 Analytics feed: the existing schema, unchanged
 `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,medication,allergy,organization}_emr`, batch suffix `emr`.
 
-- DDL is vendored from the case app's `server.js` (`FHIR_TABLES`, `batchDdl`) and the row mapping from `mapResource`, at commit `07b64c6`. A test fails if a column differs.
+- DDL is vendored from the case app's `server.js` (`FHIR_TABLES`, `batchDdl`) and the row mapping from `mapResource`, at commit `0e569a3`. A test fails if a column differs.
 - Common columns: `fhir_resource_id` (unique), `fhir_resource_type`, `patient_id`, `json_content`, `imported_at`, `ingestion_batch_id`.
 - Upsert on `fhir_resource_id`. `entered-in-error` **deletes** the feed row (no status filter was found in the analytics apps). History stays in `emr.resource`.
 - Grant `SELECT` on each feed table to `vibe_readonly` explicitly (default privileges only cover the analytics owner role). The analytics app role also needs read access.

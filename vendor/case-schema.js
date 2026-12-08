@@ -2,7 +2,7 @@
 // VENDORED. Do not edit between the BEGIN and END lines; a test (test/vendor-schema.test.js) fails if the block changes.
 // Source:  https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App
 // Path:    server.js, lines 44 to 79 (FHIR_TABLES, ORG_TABLE, tableDdl, orgDdl, indexDdl, batchDdl)
-// Commit:  07b64c6 (the same lines are unchanged at Case main e6549d2)
+// Commit:  0e569a3 (the same lines are unchanged at Case main dfbe133)
 // Purpose: DDL for the analytics feed tables public.fhir_*_emr (EMR PLAN section 4.2). PROTOTYPE. Synthetic data only.
 // ---- BEGIN VERBATIM (sha256 of the lines between the markers is in vendor/vendor-pin.json) ----
 const FHIR_TABLES = [

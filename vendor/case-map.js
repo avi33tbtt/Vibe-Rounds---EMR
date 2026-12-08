@@ -2,7 +2,7 @@
 // VENDORED. Do not edit between the BEGIN and END lines; test/vendor-map.test.js fails if the block changes.
 // Source:  https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App
 // Path:    server.js, lines 225 to 287 (stripRef, cleanStr, safeDate, safeTs, safeNum, safeJson, DEFS, upsertSet, csvField, mapResource)
-// Commit:  07b64c6 (the same file is unchanged at Case main e6549d2)
+// Commit:  0e569a3 (the same file is unchanged at Case main dfbe133)
 // Purpose: the row mapping the analytics apps use, so the projector (E3.2) writes rows the apps read the same way. PROTOTYPE. Synthetic data only.
 // DEFS refers to ORG_TABLE, which comes from the vendored DDL (vendor/case-schema.js).
 const { ORG_TABLE } = require('./case-schema');

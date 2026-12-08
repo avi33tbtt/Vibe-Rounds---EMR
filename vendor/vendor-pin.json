@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-  "commit": "07b64c6",
+  "commit": "0e569a3",
   "files": {
     "case-schema.js": {
       "upstreamPath": "server.js",
@@ -17,7 +17,7 @@
     "ui-tokens.css": {
       "upstreamPath": "index.html",
       "upstreamLines": "8-9",
-      "upstreamCommit": "e6549d2",
+      "upstreamCommit": "dfbe133",
       "blockSha256": "11330c1f612bd6a99facc5184220fe2b6e874c5fa06c3fcb58fce1bc91a218b5",
       "localEdit": "none: the block between the markers is verbatim; only the header comment is added"
     }
