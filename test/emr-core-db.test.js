@@ -43,13 +43,13 @@ test.after(async () => {
 });
 
 test('migrate applies 0001 once, records its checksum, and does nothing the second time', { skip }, async () => {
-  assert.deepStrictEqual(await migrate(c), ['0001_emr_core.sql', '0002_users_sessions.sql']);
+  assert.deepStrictEqual(await migrate(c), ['0001_emr_core.sql', '0002_users_sessions.sql', '0003_audit_log.sql']);
   assert.deepStrictEqual(await migrate(c), []);
   const m = (await c.query('SELECT * FROM emr.schema_migrations')).rows;
-  assert.strictEqual(m.length, 2);
+  assert.strictEqual(m.length, 3);
   assert.match(m[0].sha256, /^[0-9a-f]{64}$/);
   const t = (await c.query("SELECT table_name FROM information_schema.tables WHERE table_schema='emr' ORDER BY 1")).rows.map(r => r.table_name);
-  assert.deepStrictEqual(t, ['current', 'resource', 'schema_migrations', 'sessions', 'users']);
+  assert.deepStrictEqual(t, ['audit_log', 'current', 'resource', 'schema_migrations', 'sessions', 'users']);
 });
 
 test('an applied migration that has changed is refused; a bad file name is refused', { skip }, async () => {
@@ -70,7 +70,7 @@ test('a failing migration rolls back and is not recorded', { skip }, async () =>
   fs.writeFileSync(path.join(dir, '0002_bad.sql'), 'CREATE TABLE emr.half (a int); SELECT 1/0;');
   await assert.rejects(migrate(c, dir), /division by zero/);
   assert.strictEqual(await count("SELECT count(*) n FROM information_schema.tables WHERE table_schema='emr' AND table_name='half'"), 0);
-  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 2);
+  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 3);
   fs.rmSync(dir, { recursive: true });
 });
 

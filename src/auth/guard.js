@@ -1,0 +1,53 @@
+'use strict';
+// S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+// Fail closed: the audit row is written BEFORE the answer is returned, and if it cannot be written the call is not allowed.
+// `user` is what checkSession returned ({ id, username, role }) or null/undefined when nobody is signed in.
+// Note for callers: write the check on the connection you use for the audit, but do not put it inside a transaction
+// you may roll back, or a refusal's row is rolled back with it (use a separate connection or call it before BEGIN).
+// PROTOTYPE. Synthetic data only. Not for clinical use.
+const { can, canAdmin } = require('./permissions');
+
+class ForbiddenError extends Error {
+  constructor(m) { super(m); this.name = 'ForbiddenError'; this.code = 'FORBIDDEN'; }
+}
+const str = (v) => (typeof v === 'string' && v.length <= 200 ? v : null);
+// pg returns a bigint id as a string, so accept a safe integer or a string of digits
+const id = (v) => (Number.isSafeInteger(v) && v > 0 ? String(v) : typeof v === 'string' && /^[1-9][0-9]{0,17}$/.test(v) ? v : null);
+
+async function write(client, user, action, type, ref, outcome, reason) {
+  await client.query(
+    `INSERT INTO emr.audit_log (user_id, username, role, action, resource_type, resource_id, patient_id, outcome, reason)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [id(user && user.id), str(user && user.username), str(user && user.role),
+      str(action) || 'invalid', str(type), str(ref.id), str(ref.patientId), outcome, reason]);
+}
+
+// Resolves true when allowed; throws ForbiddenError when refused. Both outcomes are written first.
+async function authorize(client, user, action, type, ref = {}) {
+  const signedIn = !!(user && typeof user.role === 'string');
+  const ok = signedIn && can(user.role, action, type);
+  await write(client, user, action, type, ref, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
+  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not ${action} ${type}` : 'not signed in');
+  return true;
+}
+
+// Same for administration permissions: users.manage, audit.read, feed.status.
+async function authorizeAdmin(client, user, permission) {
+  const signedIn = !!(user && typeof user.role === 'string');
+  const ok = signedIn && canAdmin(user.role, permission);
+  await write(client, user, permission, null, {}, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
+  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not ${permission}` : 'not signed in');
+  return true;
+}
+
+// The audit log is read through the same check, so reading it is itself audited. Newest first, at most 500 rows.
+async function readAudit(client, user, { limit = 100, patientId, userId } = {}) {
+  await authorizeAdmin(client, user, 'audit.read');
+  const n = Math.min(Math.max(parseInt(limit, 10) || 100, 1), 500);
+  const r = await client.query(
+    `SELECT * FROM emr.audit_log WHERE ($1::text IS NULL OR patient_id = $1) AND ($2::bigint IS NULL OR user_id = $2::bigint)
+     ORDER BY id DESC LIMIT $3`, [str(patientId), id(userId), n]);
+  return r.rows;
+}
+
+module.exports = { authorize, authorizeAdmin, readAudit, ForbiddenError };
