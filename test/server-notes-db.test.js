@@ -5,6 +5,8 @@ const assert = require('node:assert');
 const crypto = require('node:crypto');
 const { migrate } = require('../src/db/migrate');
 const A = require('../src/auth/accounts');
+const { ensureFeed, FEED_TABLES } = require('../src/feed/schema');
+const { projectPending } = require('../src/feed/project');
 
 const ADMIN = process.env.EMR_TEST_ADMIN_URL;
 const skip = ADMIN ? false : 'EMR_TEST_ADMIN_URL is not set: no PostgreSQL to test against';
@@ -20,7 +22,7 @@ test.before(async () => {
   await admin.query('CREATE DATABASE ' + dbName);
   const u = new URL(ADMIN); u.pathname = '/' + dbName;
   pool = new Pool({ connectionString: u.toString() });
-  const c = await pool.connect(); await migrate(c); c.release();
+  const c = await pool.connect(); await migrate(c); await ensureFeed(c); c.release();
   for (const role of ['doctor', 'nurse', 'viewer', 'admin', 'lab']) await A.createUser(pool, { username: role, password: PW, role });
   srv = createApp({ pool, routes: (api) => { for (const [m, f] of [['patients', 'patientRoutes'], ['encounters', 'encounterRoutes'], ['notes', 'noteRoutes']]) require('../src/server/' + m)[f](pool)(api); }, logger: { error() {} } }).listen(0, '127.0.0.1');
   await new Promise((r) => srv.once('listening', r));
@@ -92,4 +94,35 @@ test('replace: a new version with its own author and time; history kept; stale, 
   assert.strictEqual((await call('doctor', `${url}/no-such/replace`, { text: 'x', expectedVersion: 1 })).status, 404);
   for (const who of ['viewer', 'lab', 'admin']) assert.strictEqual((await call(who, one, { text: 'x', expectedVersion: 2 })).status, 403, who);
   assert.strictEqual(await count(), n);
+});
+
+test('entered in error: leaves the list; stale, second, foreign and refused retires change nothing', { skip }, async () => {
+  const pid = await patient(), other = await patient(), url = `/patients/${pid}/notes`;
+  const id = (await call('doctor', url, { text: 'wrong patient' })).body.id, one = `${url}/${id}/entered-in-error`;
+  for (const who of ['viewer', 'lab', 'admin']) assert.strictEqual((await call(who, one, { expectedVersion: 1 })).status, 403, who);
+  assert.strictEqual((await call('doctor', one, {})).status, 400);
+  assert.strictEqual((await call('doctor', one, { expectedVersion: 9 })).status, 409);
+  assert.strictEqual((await call('doctor', `/patients/${other}/notes/${id}/entered-in-error`, { expectedVersion: 1 })).status, 404);
+  assert.strictEqual((await call('doctor', url)).body.notes.length, 1);
+  assert.deepStrictEqual((await call('nurse', one, { expectedVersion: 1 })).body, { id, version: 2 });
+  assert.deepStrictEqual((await call('doctor', url)).body.notes, []);
+  assert.strictEqual((await call('doctor', one, { expectedVersion: 2 })).status, 409);
+});
+
+test('no note text reaches the feed: added, replaced and retired notes are never queued', { skip }, async () => {
+  const pid = await patient(), url = `/patients/${pid}/notes`, secrets = ['SECRET-ADDED', 'SECRET-REPLACED', 'SECRET-RETIRED'];
+  const a = (await call('doctor', url, { text: secrets[0] })).body.id;
+  assert.strictEqual((await call('doctor', `${url}/${a}/replace`, { text: secrets[1], expectedVersion: 1 })).status, 200);
+  const b = (await call('doctor', url, { text: secrets[2] })).body.id;
+  assert.strictEqual((await call('doctor', `${url}/${b}/entered-in-error`, { expectedVersion: 1 })).status, 200);
+  const c = await pool.connect();
+  try {
+    const done = await projectPending(c, { key: 'k'.repeat(32) });
+    assert.ok(done.processed > 0 && done.failed === 0, JSON.stringify(done));
+    assert.strictEqual(+(await c.query("SELECT count(*) n FROM emr.outbox WHERE type = 'DocumentReference'")).rows[0].n, 0);
+    let all = '';
+    for (const t of FEED_TABLES) all += JSON.stringify((await c.query('SELECT * FROM ' + t)).rows);
+    assert.ok(all.length > 100, 'the feed has rows to search');
+    for (const s of secrets) assert.ok(!all.includes(s) && !all.includes(Buffer.from(s).toString('base64')), s);
+  } finally { c.release(); }
 });

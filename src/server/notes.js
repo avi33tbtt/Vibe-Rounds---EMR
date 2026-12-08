@@ -1,9 +1,10 @@
 'use strict';
-// S4.06e1 and e2 (E4.6): clinical notes as DocumentReference: list, add, replace. PROTOTYPE. Synthetic data only. Not for clinical use.
+// S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   GET  /api/patients/:id/notes     current notes (not entered in error), newest first: text, author, time, encounter
 //   POST /api/patients/:id/notes     { text, encounter? }  the server writes status (current), subject, author, time and content type
 //   POST /api/patients/:id/notes/:noteId/replace   { text, expectedVersion }  a new version with its own author and time; the encounter is kept
-// Doctor and nurse add and replace (S2.02a matrix); viewer reads; lab and admin are refused. Plain text only: any other field is refused.
+//   POST /api/patients/:id/notes/:noteId/entered-in-error   { expectedVersion }
+// Doctor and nurse add, replace and retire (S2.02a matrix); viewer reads; lab and admin are refused. Plain text only: any other field is refused.
 // Notes are never sent to the analytics feed (PLAN section 3).
 const crypto = require('node:crypto');
 const { authorize } = require('../auth/guard');
@@ -73,6 +74,20 @@ function noteRoutes(pool) {
         if (!Number.isInteger(body.expectedVersion)) throw new S.ValidationError('expectedVersion is required');
         const rec = { ...row.json, date: new Date().toISOString(), author: [{ display: req.user.username }], content: contentOf(textOf(body.text)) };
         const saved = await S.amend(client, req.user, rec, { expectedVersion: body.expectedVersion });
+        res.json({ id: saved.id, version: saved.version });
+      } finally { client.release(); }
+    });
+
+    api.post('/patients/:id/notes/:noteId/entered-in-error', async (req, res) => {
+      const client = await pool.connect();
+      try {
+        const { id, noteId } = req.params;
+        await authorize(client, req.user, 'mark_error', 'DocumentReference', { id: noteId, patientId: id });
+        const row = await S.get(client, req.user, 'DocumentReference', noteId);
+        if (row.patient_id !== id) throw new S.NotFoundError('this patient has no such note');
+        const expectedVersion = req.body && req.body.expectedVersion;
+        if (!Number.isInteger(expectedVersion)) throw new S.ValidationError('expectedVersion is required');
+        const saved = await S.markEnteredInError(client, req.user, 'DocumentReference', noteId, { expectedVersion });
         res.json({ id: saved.id, version: saved.version });
       } finally { client.release(); }
     });
