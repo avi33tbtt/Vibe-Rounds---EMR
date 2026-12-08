@@ -10,8 +10,7 @@
 const crypto = require('node:crypto');
 const { authorize } = require('../auth/guard');
 const S = require('../store/resources');
-const demo = require('../terminology');
-const store = require('../terminology/store');
+const { catalog } = require('./catalog');
 
 const SYSTEMS = { rxnorm: 'http://www.nlm.nih.gov/research/umls/rxnorm', snomed: 'http://snomed.info/sct' };
 const NAME = Object.fromEntries(Object.entries(SYSTEMS).map(([k, v]) => [v, k]));
@@ -23,13 +22,6 @@ const NON_DRUG = ['food', 'environment', 'biologic'];
 const status = (kind, code) => ({ coding: [{ system: CS + kind, code }] });
 const bodyOf = (req) => (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {});
 const coding = (c) => (c && c.coding && c.coding[0]) || {};
-
-// Per system: a loaded release if there is one, else the unverified demo subset.
-async function catalog(db, uri) {
-  return (await store.releases(db)).some((r) => r.system === uri)
-    ? { search: (q, o) => store.search(db, q, { ...o, system: uri }), lookup: (c) => store.lookup(db, uri, c) }
-    : { search: (q, o) => demo.search(q, { ...o, system: uri }), lookup: (c) => demo.lookup(uri, c) };
-}
 
 const allergy = (row) => {
   const r = row.json, c = coding(r.code);
