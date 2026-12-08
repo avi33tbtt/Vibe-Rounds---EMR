@@ -199,6 +199,14 @@
           <button class="btn-primary" type="submit">Order test</button>
         </form>
       </details>
+      <h4>Lab results</h4>
+      <p id="labResultStatus" role="status"></p>
+      <div class="scroll">
+        <table id="labResults" hidden>
+          <thead><tr><th>Measured</th><th>Test</th><th>LOINC code</th><th>Value</th><th>Unit</th><th>Order status</th><th>Acknowledged</th></tr></thead>
+          <tbody id="labResultRows"></tbody>
+        </table>
+      </div>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -224,5 +232,6 @@
 <script src="/encounters.js"></script>
 <script src="/vitals.js"></script>
 <script src="/lab-orders.js"></script>
+<script src="/lab-results.js"></script>
 </body>
 </html>
