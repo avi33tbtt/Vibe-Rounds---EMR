@@ -46,3 +46,5 @@ td select { margin-right:var(--space-2); }
 td button { margin-right:var(--space-2); }
 #vitalForm { max-width:360px; }
 #vitalError { padding:0; }
+#labOrderForm { max-width:360px; }
+#labOrderError { padding:0; }

@@ -177,6 +177,28 @@
           <button class="btn-primary" type="submit">Record</button>
         </form>
       </details>
+      <h4>Lab orders</h4>
+      <p id="labOrderStatus" role="status"></p>
+      <div class="scroll">
+        <table id="labOrders" hidden>
+          <thead><tr><th>Ordered</th><th>Test</th><th>LOINC code</th><th>Status</th><th><span class="sr-only">Change</span></th></tr></thead>
+          <tbody id="labOrderRows"></tbody>
+        </table>
+      </div>
+      <p id="labOrderError" class="error" role="alert"></p>
+      <details id="addLabOrder" hidden>
+        <summary>Order a lab test</summary>
+        <form id="labSearchForm" class="row" role="search">
+          <label for="labQ">Search LOINC</label>
+          <input id="labQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="labSearchStatus" role="status"></p>
+        <form id="labOrderForm">
+          <label for="labTest">Test</label><select id="labTest" required></select>
+          <button class="btn-primary" type="submit">Order test</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -201,5 +223,6 @@
 <script src="/medications.js"></script>
 <script src="/encounters.js"></script>
 <script src="/vitals.js"></script>
+<script src="/lab-orders.js"></script>
 </body>
 </html>
