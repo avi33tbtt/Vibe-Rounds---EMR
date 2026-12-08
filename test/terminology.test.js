@@ -68,3 +68,9 @@ test('makeCatalog skips duplicates and a bad demo system is refused', () => {
   assert.strictEqual(c.size, 1);
   assert.strictEqual(c.lookup(SN, '1').display, 'A');
 });
+
+test('an exact term ranks above a prefix match, and a prefix above a substring', () => {
+  const rec = (code, display) => ({ system: SN, code, display, version: 'v', status: 'unverified' });
+  const c = T.makeCatalog([rec('1', 'Cold sore'), rec('2', 'Common cold'), rec('3', 'Cold')], 'rank');
+  assert.deepStrictEqual(c.search('cold').map(x => x.code), ['3', '1', '2']);
+});
