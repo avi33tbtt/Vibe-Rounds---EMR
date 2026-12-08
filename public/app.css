@@ -45,6 +45,10 @@ td select { margin-right:var(--space-2); }
 #procedureError { padding:0; }
 #immunizationForm { max-width:360px; }
 #immunizationError { padding:0; }
+.notes { list-style:none; margin:0; padding:0; }
+.notes li { padding:var(--space-2) 0; border-bottom:1px solid var(--line); }
+.note-meta { margin:0; font-size:.875em; }
+.note-text { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 #encounterForm { max-width:360px; }
 #encounterError { padding:0; }
 td button { margin-right:var(--space-2); }
