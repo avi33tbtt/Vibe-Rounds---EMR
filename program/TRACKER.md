@@ -7,7 +7,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
-| S0 Baseline: prove what exists, decide what is open | 6 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
+| S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 1 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
@@ -47,7 +47,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S0.06c** [Cohort] G1: `docs/CASE_COHORT_PARITY.md` written and linked from the README. Same codes (all 15 drug classes checked by script) and core numbers; seven differences listed; 18 unused cohort thresholds found
 - [x] **S0.07** [Cohort] `PLAN.md` checklist checked against the code: 6 of 7 lines ticked with evidence; "Final zip delivered" kept unticked (not applicable, owner decides). Two notes for the owner: `diseases.js` and `drop-disease-tables.sql` are still in the repo (unloaded, kept by rule R3); the optional "import old browser sessions" button was not built. `npm test` exit 0
 - [x] **S0.08** [Market] Run `scripts/check-market.js` and CI. Done: clean run, see log
-- [ ] **S0.09** [Owner] Confirm D-01 to D-07 in MASTER_PLAN section 4 (EMR E0.2)
+- [x] **S0.09** [Owner] Confirm D-01 to D-07 in MASTER_PLAN section 4 (EMR E0.2). Done: owner confirmed all seven on 2026-12-08; marked in MASTER_PLAN section 4 and `DECISIONS.md`
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
 
 ## S1. Shared contracts and scaffold
@@ -175,3 +175,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S1.01 | Passed: workflow moved to `.github/workflows/ci.yml` (token now has `workflow` scope); Actions runs on `700996f` and `cd5b718` both success; `test/scaffold.test.js` 6/6. `program/pending/` is now empty |
 | 2026-12-08 | S0.04b2g | Passed and pushed: owner said yes to both. Case `e6549d2`: 7 lab-range and lab-unit routes added to POLICY as `app`; `security.js` accepted in `vendor-pin.json`. `permissions` 3/3; `vendor` 0 fail; full Case `npm test` 1421 tests, 1374 pass, 0 fail, 47 skipped. This session has no PostgreSQL (install failed), so the skipped database tests are not proven. S0.04b2 stays `[~]` until a run on a throwaway PostgreSQL |
 | 2026-12-08 | S1.02a | Passed: S1.02 split into a, b, c (three tasks). a: Case feed DDL vendored verbatim (lines 44 to 79 at `07b64c6`, unchanged at Case main `e6549d2`) with sha256 pin; `test/vendor-schema.test.js` 5/5 locally (nine `fhir_*_emr` tables, exact columns, unique `fhir_resource_id`, indexes); a planted column change made it fail. Ran only this test, not the whole suite |
+| 2026-12-08 | S0.09 | Done: owner said "Confirm"; D-01 to D-07 marked Confirmed in MASTER_PLAN section 4; `DECISIONS.md` E-01, E-04, E-05, E-06, E-07, E-08 now Confirmed (E-02 and E-10 were not part of this row and stay Assumed). Repo tests 11/11 |

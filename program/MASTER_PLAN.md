@@ -28,16 +28,16 @@ The EMR records coded FHIR data, gets form suggestions from VCF and signals from
 ```
 Only the EMR writes clinical records. VCF and VCC suggest. If any service is down, the EMR still records.
 
-## 4. Decisions to confirm (row S0.09)
-| ID | Decision (assumed) | EMR PLAN id |
-|---|---|---|
-| D-01 | EMR is a new app, not a converted EMR Enhancer | E-01 |
-| D-02 | Vitals: LOINC first, SNOMED CT second | E-04 |
-| D-03 | Drug allergy RxNorm; other allergies SNOMED CT | E-05 |
-| D-04 | One database: private `emr` schema plus de-identified feed | E-07, E-08 |
-| D-05 | The EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none | Open question 5 |
-| D-06 | VCC order changes: signals (S6) before the visual explorer (S8). This reverses VCC V-017 | new |
-| D-07 | No ICD data entry; add a reviewed export crosswalk only if national reporting needs it | E-06 |
+## 4. Decisions (row S0.09: all seven Confirmed by the owner on 2026-12-08)
+| ID | Decision | EMR PLAN id | Status |
+|---|---|---|---|
+| D-01 | EMR is a new app, not a converted EMR Enhancer | E-01 | Confirmed |
+| D-02 | Vitals: LOINC first, SNOMED CT second | E-04 | Confirmed |
+| D-03 | Drug allergy RxNorm; other allergies SNOMED CT | E-05 | Confirmed |
+| D-04 | One database: private `emr` schema plus de-identified feed | E-07, E-08 | Confirmed |
+| D-05 | The EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none | Open question 5 | Confirmed |
+| D-06 | VCC order changes: signals (S6) before the visual explorer (S8). This reverses VCC V-017 | new | Confirmed |
+| D-07 | No ICD data entry; add a reviewed export crosswalk only if national reporting needs it | E-06 | Confirmed |
 
 Coding rule: SNOMED CT for everything except LOINC for labs and RxNorm for drugs.
 
