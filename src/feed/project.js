@@ -2,15 +2,18 @@
 // S3.02c (E3.1): the projector. Reads the waiting rows of emr.outbox, takes the LATEST stored version of each resource, maps it with the
 // VENDORED case-app mapResource and upserts it into its public.fhir_*_emr table (ingestion_batch_id 'emr'), then marks the outbox row processed.
 // PROTOTYPE. Synthetic data only. Not for clinical use.
-//   projectPending(client, { limit = 1000, maxAttempts = 5 }) -> { processed, failed, deleted }
+//   projectPending(client, { limit = 1000, maxAttempts = 5, key = process.env.EMR_FEED_KEY }) -> { processed, failed, deleted }
 // One transaction per outbox row: the feed write and the processed mark happen together. A row that fails is rolled back, its attempts and
 // last_error are recorded, and the others carry on; it is tried again on the next call, up to maxAttempts.
-// NOT DONE HERE, by design, so DO NOT USE WITH REAL DATA: the record goes into the feed as it is, with the real patient id and the whole resource
-// as json_content. De-identification is S3.03 and must be done before any real use. Blood pressure component rows, grants and rebuild are S3.04.
+// S3.03b: every record is de-identified (src/feed/deidentify.js) BEFORE it is mapped, so the feed holds pseudonymous ids, the allow-listed elements and
+// nothing else. The key comes from options `key` or the environment variable EMR_FEED_KEY; without a valid key nothing is read or written (fail closed).
+// Not certified de-identification (PLAN section 5): real data needs ethics, legal and security review first. Blood pressure component rows, grants
+// and rebuild are S3.04.
 // An entered-in-error latest version is never written to the feed: the feed row with that resource id, if an earlier version made one, is deleted
 // (PLAN 4.2). S3.04 adds the derived component rows of that case. Call on a connection that is not inside a transaction.
 const { mapResource, DEFS, upsertSet, safeJson } = require('../../vendor/case-map');
 const { FEED_SUFFIX, feedTable } = require('./schema');
+const { deidentify, pseudonym, FEED_KEY_MIN } = require('./deidentify');
 
 const BATCH_ID = FEED_SUFFIX;                                    // 'emr' (integration.md section 4)
 
@@ -21,16 +24,17 @@ function upsertSql(key) {
 }
 
 // The feed row for one stored version: { key, sql, values } to write, or { key, del } to delete.
-function plan(row) {
-  const r = row.json;
+function plan(row, feedKey) {
+  const r = deidentify(row.json, { key: feedKey });             // the feed never sees the stored record, only this
   const m = mapResource(r, r.id, safeJson(r), BATCH_ID);
   if (!m) throw new Error(`${r.resourceType} has no feed table`);
   const [key, values] = m;
-  if (row.status === 'entered-in-error') return { key, del: `DELETE FROM ${feedTable(DEFS[key].tbl)} WHERE fhir_resource_id = $1`, values: [r.id] };
+  if (row.status === 'entered-in-error') return { key, del: `DELETE FROM ${feedTable(DEFS[key].tbl)} WHERE fhir_resource_id = $1`, values: [r.id] };   // r.id is the pseudonymous id
   return { key, sql: upsertSql(key), values };
 }
 
-async function projectPending(client, { limit = 1000, maxAttempts = 5 } = {}) {
+async function projectPending(client, { limit = 1000, maxAttempts = 5, key = process.env.EMR_FEED_KEY } = {}) {
+  pseudonym(key, 'Patient', 'check');                            // refuses a missing or short key before anything is read (error code feed-key-missing)
   if (!Number.isInteger(limit) || limit < 1) throw new Error('limit must be a whole number, 1 or more');
   const waiting = (await client.query(
     `SELECT o.seq, r.json, r.status FROM emr.outbox o
@@ -40,7 +44,7 @@ async function projectPending(client, { limit = 1000, maxAttempts = 5 } = {}) {
   const out = { processed: 0, failed: 0, deleted: 0 };
   for (const row of waiting) {
     try {
-      const p = plan(row);
+      const p = plan(row, key);
       await client.query('BEGIN');
       const res = await client.query(p.sql || p.del, p.values);
       await client.query('UPDATE emr.outbox SET processed_at = now(), attempts = attempts + 1, last_error = NULL WHERE seq = $1', [row.seq]);
@@ -55,4 +59,4 @@ async function projectPending(client, { limit = 1000, maxAttempts = 5 } = {}) {
   return out;
 }
 
-module.exports = { projectPending, BATCH_ID };
+module.exports = { projectPending, BATCH_ID, FEED_KEY_MIN };

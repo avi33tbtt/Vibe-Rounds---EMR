@@ -1,6 +1,7 @@
 'use strict';
 // S3.02c (E3.1): the projector, proved on a real PostgreSQL. Needs EMR_TEST_ADMIN_URL (see emr-core-db.test.js).
-// Every feed row is compared with what the VENDORED mapResource gives for the stored resource, for all nine types. No de-identification yet (S3.03).
+// Every feed row is compared with what the VENDORED mapResource gives for the DE-IDENTIFIED stored resource (S3.03b), for all nine types, and the feed is
+// scanned for planted identifiers.
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -12,6 +13,11 @@ const { seedStore } = require('../src/seed/synthetic');
 const { ensureFeed, FEED_TABLES } = require('../src/feed/schema');
 const { projectPending } = require('../src/feed/project');
 const { mapResource, DEFS, safeJson } = require('../vendor/case-map');
+const { deidentify, pseudonym } = require('../src/feed/deidentify');
+
+const KEY = 'test-feed-key-0123456789';
+process.env.EMR_FEED_KEY = KEY;                                  // the projector reads the key from the environment
+const TYPE_OF = { patient: 'Patient', encounter: 'Encounter', diagnosis: 'Condition', observation: 'Observation', procedure: 'Procedure', immunization: 'Immunization', medication: 'MedicationStatement', allergy: 'AllergyIntolerance', organization: 'Organization' };
 
 const ADMIN = process.env.EMR_TEST_ADMIN_URL;
 const skip = ADMIN ? false : 'EMR_TEST_ADMIN_URL is not set: no PostgreSQL to test against';
@@ -35,11 +41,12 @@ test.before(async () => {
 });
 test.after(async () => { if (skip) return; await c.end(); await admin.query('DROP DATABASE ' + dbName); await admin.end(); });
 
-const feedRow = async (key, id) => (await c.query(`SELECT * FROM ${DEFS[key].tbl}_emr WHERE fhir_resource_id = $1`, [id])).rows[0];
+const feedRow = async (key, id) => (await c.query(`SELECT * FROM ${DEFS[key].tbl}_emr WHERE fhir_resource_id = $1`, [pseudonym(KEY, TYPE_OF[key], id)])).rows[0];   // id is the STORED id
 // what the feed row must hold: the vendored mapping of the stored resource, column by column
-async function expectRow(r) {
+async function expectRow(stored) {
+  const r = deidentify(stored, { key: KEY });
   const [key, values] = mapResource(r, r.id, safeJson(r), 'emr');
-  const got = await feedRow(key, r.id);
+  const got = await feedRow(key, stored.id);
   assert.ok(got, `${r.resourceType}/${r.id} has a feed row`);
   DEFS[key].cols.forEach((col, i) => {
     const want = values[i], have = got[col];
@@ -76,6 +83,60 @@ test('after seeding and four more types, every feed row equals the vendored mapR
   assert.deepStrictEqual([...keys].sort(), Object.keys(DEFS).sort(), 'all nine types were compared');
   let rows = 0; for (const t of FEED_TABLES) rows += await n(`SELECT count(*) n FROM ${t}`);
   assert.strictEqual(rows, total, 'one feed row per stored resource, no more');
+});
+
+test('planted names, MRN, phone, address, narrative and notes never appear in any column of any feed table; ids are pseudonyms', { skip }, async () => {
+  const P = 'ZZPLANT', ref = { reference: 'Patient/syn-31-006' };
+  const tag = { meta: { tag: [TAG] } };
+  await S.amend(c, doctor, { resourceType: 'Patient', id: 'syn-31-006', gender: 'female', birthDate: '1975-06-15', ...tag,
+    name: [{ family: P + 'FAMILY', given: [P + 'GIVEN'] }], identifier: [{ system: 'urn:mrn', value: P + 'MRN9' }], telecom: [{ value: P + '555' }],
+    address: [{ line: [P + ' Road 5'], city: P + 'Town' }], text: { status: 'generated', div: P + 'NARRATIVE' } });
+  await S.create(c, doctor, { resourceType: 'Condition', id: 'cond-plant', clinicalStatus: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'active' }] },
+    code: { coding: [{ system: 'http://snomed.info/sct', code: '38341003', display: 'Hypertensive disorder' }], text: P + 'CODETEXT' }, subject: ref, onsetDateTime: '2021-01-01', note: [{ text: P + 'NOTE' }], ...tag });
+  await S.create(c, doctor, { resourceType: 'MedicationStatement', id: 'med-plant', status: 'active', medicationCodeableConcept: { coding: [{ system: 'http://www.nlm.nih.gov/research/umls/rxnorm', code: '29046', display: 'lisinopril' }] },
+    subject: ref, effectiveDateTime: '2021-01-01', dosage: [{ text: P + 'DOSAGE' }], ...tag });
+  await S.create(c, doctor, { resourceType: 'Observation', id: 'obs-plant', status: 'final', category: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/observation-category', code: 'laboratory' }] }],
+    code: { coding: [{ system: 'http://loinc.org', code: '4548-4', display: 'Hemoglobin A1c/Hemoglobin.total in Blood' }] }, subject: ref, effectiveDateTime: '2026-01-01',
+    valueQuantity: { value: 7.7, unit: '%', system: 'http://unitsofmeasure.org', code: '%' }, performer: [{ display: P + 'LABTECH' }], note: [{ text: P + 'OBSNOTE' }], ...tag });
+  await projectPending(c);
+  let scanned = 0;
+  for (const t of FEED_TABLES) {
+    for (const row of (await c.query(`SELECT * FROM ${t}`)).rows) {
+      scanned++;
+      const text = JSON.stringify(row);
+      assert.ok(!text.includes(P), `${t} holds a planted value: ${text.slice(0, 200)}`);
+      assert.ok(!text.includes('syn-31-'), `${t} holds a real patient id: ${text.slice(0, 200)}`);
+      assert.ok(!text.includes('1975-06-15'), `${t} holds a full birth date`);
+    }
+  }
+  assert.ok(scanned > 40);
+  const pt = await feedRow('patient', 'syn-31-006');
+  assert.strictEqual(pt.fhir_resource_id, pt.patient_id);
+  assert.strictEqual(pt.patient_id, pseudonym(KEY, 'Patient', 'syn-31-006'));
+  assert.strictEqual(pt.birth_date.getFullYear(), 1975); assert.strictEqual(pt.birth_date.getMonth(), 0); assert.strictEqual(pt.birth_date.getDate(), 1);
+  assert.strictEqual(pt.address, null);
+  assert.strictEqual((await feedRow('observation', 'obs-plant')).patient_id, pt.patient_id, 'rows of one patient share the pseudonym');
+  assert.strictEqual(+(await feedRow('observation', 'obs-plant')).value, 7.7);
+  assert.ok(await n("SELECT count(*) n FROM emr.resource WHERE id = 'syn-31-006' AND json::text LIKE '%ZZPLANTFAMILY%'") >= 1, 'the real record keeps the name in emr.resource');
+});
+
+test('no key or a short key: nothing is read or written, and the outbox stays waiting', { skip }, async () => {
+  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-nokey', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-005' }, period: { start: '2026-09-01T08:00:00' } });
+  const waiting = () => n('SELECT count(*) n FROM emr.outbox WHERE processed_at IS NULL');
+  const w = await waiting(); assert.ok(w >= 1);
+  const saved = process.env.EMR_FEED_KEY;
+  try {
+    delete process.env.EMR_FEED_KEY;
+    await assert.rejects(projectPending(c), (e) => e.code === 'feed-key-missing');
+    await assert.rejects(projectPending(c, { key: 'short' }), (e) => e.code === 'feed-key-missing');
+    assert.strictEqual(await waiting(), w); assert.strictEqual(await n("SELECT count(*) n FROM emr.outbox WHERE attempts > 0 AND id = 'enc-nokey'"), 0, 'a missing key is not counted as a failed attempt');
+    assert.strictEqual(await feedRow('encounter', 'enc-nokey'), undefined);
+    assert.deepStrictEqual(await projectPending(c, { key: KEY + '-other' }), { processed: w, failed: 0, deleted: 0 }, 'an explicit key option is used');
+    const other = pseudonym(KEY + '-other', 'Encounter', 'enc-nokey');
+    assert.ok((await c.query('SELECT 1 FROM fhir_encounter_emr WHERE fhir_resource_id = $1', [other])).rows[0], 'row written under the other key');
+    assert.strictEqual(await feedRow('encounter', 'enc-nokey'), undefined, 'and not under the first key');
+    await c.query('DELETE FROM fhir_encounter_emr WHERE fhir_resource_id = $1', [other]);
+  } finally { process.env.EMR_FEED_KEY = saved; }
 });
 
 test('running again does nothing; an amendment updates the same feed row (no second row)', { skip }, async () => {
