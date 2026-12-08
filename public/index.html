@@ -156,6 +156,14 @@
           <button class="btn-primary" type="submit">Record procedure</button>
         </form>
       </details>
+      <h4>Immunizations</h4>
+      <p id="immunizationStatus" role="status"></p>
+      <div class="scroll">
+        <table id="immunizations" hidden>
+          <thead><tr><th>Date</th><th>Vaccine</th><th>SNOMED CT code</th><th>Lot</th></tr></thead>
+          <tbody id="immunizationRows"></tbody>
+        </table>
+      </div>
       <h4>Encounters</h4>
       <p id="encounterStatus" role="status"></p>
       <div class="scroll">
@@ -267,6 +275,7 @@
 <script src="/allergies.js"></script>
 <script src="/medications.js"></script>
 <script src="/procedures.js"></script>
+<script src="/immunizations.js"></script>
 <script src="/encounters.js"></script>
 <script src="/vitals.js"></script>
 <script src="/lab-orders.js"></script>
