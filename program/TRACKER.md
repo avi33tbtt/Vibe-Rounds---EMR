@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S1.06** [Market] (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02 and S0.10 wait for the owner)
+**Next row: S1.06b** [Market] (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -59,7 +59,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3. Done: `contracts/coding-rules.json` (16 rules, ICD forbidden) and `contracts/coding-rules.examples.json` (17 valid, 17 wrong-system); `test/coding-rules.test.js` 7/7; a planted wrong primary system made it fail
 - [x] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows. Done: request and response examples for each (VCF ones captured from VCF `5e44157`; `/signals` is proposed, not built); `test/integration-contract.test.js` 4/4
 - [x] **S1.05** [EMR] Synthetic DM2 + HTN + fever Bundles shared by all repos (`contracts/fixtures/`). Done: four `collection` Bundles (`pt-dm2-a`, `pt-htn-b`, `pt-dm2htn-c`, `pt-fever-d`) and `index.json`; `test/fixtures.test.js` 9/9 (S1.03 rules, `mapResource`, example in integration.md)
-- [ ] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7)
+- [~] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7). Split below; tick when a, b and c are done
+  - [x] **S1.06a** [Market] Chunk 0.1: audit note `docs/ENCYCLOPEDIA_AUDIT.md`. Done: committed (Market `f341ceb`); counts read from `index.json` and `fhir/manifest.json` by script; plan section 11 row 0.1 ticked
+  - [ ] **S1.06b** [Market] Chunk 0.2: conventions file (folder layout for new artifact types, ID format, semantic versioning rules, naming). Done when: conventions file committed
+  - [ ] **S1.06c** [Market] Chunk 0.3: record final choices for D5, D6, D7 in ENCYCLOPEDIA_PLAN section 2. Done when: recorded; D5 to D7 are owner decisions, so Claude prepares the wording and waits
 - [ ] **S1.07** [Market] Integration EMR-2 and EMR-3: confirm D2 wording and ICD-as-crosswalk
 
 ## S2. EMR core and terminology
@@ -181,3 +184,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S1.03 | Passed: coding rules from PLAN section 3 written as data with examples; 7/7 locally, repo tests 31/31. The test uses a small reference reader of the rules; the real validator is S2.05 and must agree with the examples file. Open for the owner: the local code system is a placeholder prefix `urn:vibe-rounds:local:` (PLAN says only "local"); allergy substance accepts RxNorm or SNOMED CT first but the drug-versus-other split (E-05) needs a substance class, left to S2.05; the example codes are illustrative and only the system is checked |
 | 2026-12-08 | S1.04 | Passed: integration contracts written; repo tests 35/35. Open: the `/signals` envelope and `ingestion_batch_id` = `emr` are proposals made in this row; VCC T-070 (S6.11) must follow or change the envelope. The EMR must always send `asOf`, because VCF defaults to the UTC date |
 | 2026-12-08 | S1.05 | Passed: four synthetic Bundles in `contracts/fixtures/` (DM2, HTN, DM2+HTN with a penicillin allergy, fever), 29 KB in all, fixed dates, every resource tagged `synthetic`. `test/fixtures.test.js` 9/9, repo tests 44/44. All 37 coded elements pass `coding-rules.json`; a planted ICD or wrong system is refused; each resource maps with `mapResource` to its own patient; `pt-dm2-a` equals the `/suggest` example in integration.md. Kept on purpose for the projector (S3.02): the blood pressure panels have components only (no value). Codes are real codes but only the system is checked (same note as S1.03); no clinician has reviewed them. VCF (S5.04), VCC (S6.04), Case and Cohort should read these files, not make their own |
+| 2026-12-08 | S1.06a | Passed and pushed: S1.06 split into a, b, c (three chunks). a: audit note in Market `docs/ENCYCLOPEDIA_AUDIT.md` (commit `f341ceb`). Facts: 28 entries, all `draft`, all validation passed; 5 pathways, 12 elements, 10 analytics packages, 1 element group; no `index.sig.json`; `fhir/` is 9 byte-copied files with a manifest and is not in `index.json`; no terminology package (M-002). Market tests 41 pass, 0 fail, 28 skipped (no CCIS checkout here), `build-catalog --check` passed. Not opened: the Studio, EMR Enhancer and CCIS repos, so how they consume is taken from Market's own docs. Small README mismatch noted for 0.2 (Status counts 22 ecosystem entries, then says 28) |
