@@ -7,10 +7,10 @@
 // last_error are recorded, and the others carry on; it is tried again on the next call, up to maxAttempts.
 // S3.03b: every record is de-identified (src/feed/deidentify.js) BEFORE it is mapped, so the feed holds pseudonymous ids, the allow-listed elements and
 // nothing else. The key comes from options `key` or the environment variable EMR_FEED_KEY; without a valid key nothing is read or written (fail closed).
-// Not certified de-identification (PLAN section 5): real data needs ethics, legal and security review first. Blood pressure component rows, grants
-// and rebuild are S3.04.
+// Not certified de-identification (PLAN section 5): real data needs ethics, legal and security review first. Blood pressure component rows are S3.04a (below); grants
+// and rebuild are S3.04b and c.
 // An entered-in-error latest version is never written to the feed: the feed row with that resource id, if an earlier version made one, is deleted
-// (PLAN 4.2). S3.04 adds the derived component rows of that case. Call on a connection that is not inside a transaction.
+// (PLAN 4.2); for an Observation its derived component rows go too (S3.04a). Call on a connection that is not inside a transaction.
 const { mapResource, DEFS, upsertSet, safeJson } = require('../../vendor/case-map');
 const { FEED_SUFFIX, feedTable } = require('./schema');
 const { deidentify, pseudonym, FEED_KEY_MIN } = require('./deidentify');
@@ -23,14 +23,43 @@ function upsertSql(key) {
     ON CONFLICT (fhir_resource_id) DO UPDATE SET ${upsertSet(d)}`;
 }
 
-// The feed row for one stored version: { key, sql, values } to write, or { key, del } to delete.
+// Blood pressure trap (PLAN 4.2): mapResource reads only the top-level value, so a panel with components has no value. Each component that has a
+// number also becomes its own Observation row, id `<parent id>-<component code>`, built from the already de-identified parent (S3.04a).
+function derivedComponents(d) {
+  const out = new Map();
+  for (const c of Array.isArray(d.component) ? d.component : []) {
+    const code = c && c.code && c.code.coding && c.code.coding[0] && c.code.coding[0].code;
+    if (!code || (c.valueQuantity === undefined && c.valueInteger === undefined)) continue;
+    const r = { resourceType: 'Observation', id: `${d.id}-${code}` };
+    for (const k of ['meta', 'status', 'category', 'subject', 'effectiveDateTime', 'issued']) if (d[k] !== undefined) r[k] = d[k];
+    r.code = c.code; if (c.valueQuantity !== undefined) r.valueQuantity = c.valueQuantity; if (c.valueInteger !== undefined) r.valueInteger = c.valueInteger;
+    out.set(code, r);                                           // two components with one code: the last one wins
+  }
+  return [...out.values()];
+}
+
+// What to run for one stored version: a list of { sql, values, counted }. `counted` statements are entered-in-error deletes, whose removed rows are
+// reported as `deleted`. An Observation also keeps its derived component rows in step: stale ones are removed, current ones written, and an
+// entered-in-error one removes all of them.
 function plan(row, feedKey) {
   const r = deidentify(row.json, { key: feedKey });             // the feed never sees the stored record, only this
   const m = mapResource(r, r.id, safeJson(r), BATCH_ID);
   if (!m) throw new Error(`${r.resourceType} has no feed table`);
   const [key, values] = m;
-  if (row.status === 'entered-in-error') return { key, del: `DELETE FROM ${feedTable(DEFS[key].tbl)} WHERE fhir_resource_id = $1`, values: [r.id] };   // r.id is the pseudonymous id
-  return { key, sql: upsertSql(key), values };
+  const tbl = feedTable(DEFS[key].tbl), isObs = r.resourceType === 'Observation';
+  const prefix = r.id + '-%';                                   // ids are `obs-<24 hex>`, so this cannot match another resource
+  if (row.status === 'entered-in-error') {                      // r.id is the pseudonymous id
+    const st = [{ sql: `DELETE FROM ${tbl} WHERE fhir_resource_id = $1`, values: [r.id], counted: true }];
+    if (isObs) st.push({ sql: `DELETE FROM ${tbl} WHERE fhir_resource_id LIKE $1`, values: [prefix], counted: true });
+    return st;
+  }
+  const st = [{ sql: upsertSql(key), values }];
+  if (isObs) {
+    const kids = derivedComponents(r);
+    st.push({ sql: `DELETE FROM ${tbl} WHERE fhir_resource_id LIKE $1 AND NOT (fhir_resource_id = ANY($2::text[]))`, values: [prefix, kids.map((k) => k.id)] });
+    for (const k of kids) st.push({ sql: upsertSql('observation'), values: mapResource(k, k.id, safeJson(k), BATCH_ID)[1] });
+  }
+  return st;
 }
 
 async function projectPending(client, { limit = 1000, maxAttempts = 5, key = process.env.EMR_FEED_KEY } = {}) {
@@ -46,10 +75,11 @@ async function projectPending(client, { limit = 1000, maxAttempts = 5, key = pro
     try {
       const p = plan(row, key);
       await client.query('BEGIN');
-      const res = await client.query(p.sql || p.del, p.values);
+      let removed = 0;
+      for (const st of p) { const res = await client.query(st.sql, st.values); if (st.counted) removed += res.rowCount; }
       await client.query('UPDATE emr.outbox SET processed_at = now(), attempts = attempts + 1, last_error = NULL WHERE seq = $1', [row.seq]);
       await client.query('COMMIT');
-      out.processed++; if (p.del) out.deleted += res.rowCount;      // rows really removed, not statements run
+      out.processed++; out.deleted += removed;                       // rows really removed, not statements run
     } catch (e) {
       await client.query('ROLLBACK').catch(() => {});
       await client.query('UPDATE emr.outbox SET attempts = attempts + 1, last_error = $2 WHERE seq = $1', [row.seq, String(e.message).slice(0, 500)]);

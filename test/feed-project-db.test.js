@@ -82,7 +82,9 @@ test('after seeding and four more types, every feed row equals the vendored mapR
   for (const row of await stored()) keys.add(await expectRow(row.json));
   assert.deepStrictEqual([...keys].sort(), Object.keys(DEFS).sort(), 'all nine types were compared');
   let rows = 0; for (const t of FEED_TABLES) rows += await n(`SELECT count(*) n FROM ${t}`);
-  assert.strictEqual(rows, total, 'one feed row per stored resource, no more');
+  const comps = (await stored()).reduce((k, x) => k + (x.json.resourceType === 'Observation' ? (x.json.component || []).filter((q) => q.valueQuantity).length : 0), 0);
+  assert.ok(comps > 0);
+  assert.strictEqual(rows, total + comps, 'one feed row per stored resource, plus one per blood pressure component (S3.04a), no more');
 });
 
 test('planted names, MRN, phone, address, narrative and notes never appear in any column of any feed table; ids are pseudonyms', { skip }, async () => {
