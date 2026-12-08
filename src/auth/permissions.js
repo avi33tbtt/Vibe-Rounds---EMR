@@ -1,0 +1,74 @@
+'use strict';
+// S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+// Deny by default: an unknown role, action or resource type is refused.
+// Roles come from PLAN section 6: admin, doctor, nurse, lab, viewer.
+// PROTOTYPE. Synthetic data only. Not for clinical use. Roles are a working proposal, not clinically reviewed.
+
+const ROLES = Object.freeze(['admin', 'doctor', 'nurse', 'lab', 'viewer']);
+const ACTIONS = Object.freeze(['read', 'create', 'amend', 'mark_error', 'acknowledge']);
+// amend = write a new version; mark_error = write a new version with status entered-in-error (S2.01).
+// acknowledge = sign off a result (E4.5).
+
+const DIRECTORY = ['Practitioner', 'Organization']; // not about one patient; kept by the admin
+const CLINICAL = [
+  'Patient', 'Condition', 'Observation', 'DiagnosticReport', 'ServiceRequest', 'MedicationRequest',
+  'MedicationStatement', 'AllergyIntolerance', 'Encounter', 'Procedure', 'Immunization',
+  'DocumentReference', 'QuestionnaireResponse', 'Provenance'];
+const TYPES = Object.freeze([...CLINICAL, ...DIRECTORY]);
+
+const ADMIN_PERMISSIONS = Object.freeze(['users.manage', 'audit.read', 'feed.status']);
+
+// Provenance is only ever added, never changed, so it has no amend or mark_error for anyone.
+const WRITABLE = (list) => list.filter(t => t !== 'Provenance');
+
+const RULES = {
+  // The admin runs accounts and reads the audit log; no access to clinical content (separation of duties).
+  admin: {
+    read: DIRECTORY, create: DIRECTORY, amend: DIRECTORY, mark_error: DIRECTORY, acknowledge: [],
+    admin: ADMIN_PERMISSIONS,
+  },
+  doctor: {
+    read: TYPES, create: CLINICAL, amend: WRITABLE(CLINICAL), mark_error: WRITABLE(CLINICAL),
+    acknowledge: ['Observation', 'DiagnosticReport'], admin: [],
+  },
+  // A nurse records care and vitals; does not diagnose, order or prescribe.
+  nurse: {
+    read: TYPES,
+    create: ['Patient', 'Observation', 'Encounter', 'AllergyIntolerance', 'Immunization', 'Procedure',
+      'DocumentReference', 'QuestionnaireResponse', 'Provenance'],
+    amend: ['Patient', 'Observation', 'Encounter', 'AllergyIntolerance', 'Immunization', 'Procedure',
+      'DocumentReference', 'QuestionnaireResponse'],
+    mark_error: ['Patient', 'Observation', 'Encounter', 'AllergyIntolerance', 'Immunization', 'Procedure',
+      'DocumentReference', 'QuestionnaireResponse'],
+    acknowledge: [], admin: [],
+  },
+  // Lab staff see what they need to report results, and write results only.
+  lab: {
+    read: ['Patient', 'Observation', 'DiagnosticReport', 'ServiceRequest', ...DIRECTORY],
+    create: ['Observation', 'DiagnosticReport', 'Provenance'],
+    amend: ['Observation', 'DiagnosticReport'],
+    mark_error: ['Observation', 'DiagnosticReport'],
+    acknowledge: [], admin: [],
+  },
+  viewer: { read: TYPES, create: [], amend: [], mark_error: [], acknowledge: [], admin: [] },
+};
+
+function deepFreeze(o) {
+  Object.values(o).forEach(v => { if (v && typeof v === 'object') deepFreeze(v); });
+  return Object.freeze(o);
+}
+deepFreeze(RULES);
+
+// Is `role` allowed to do `action` to a resource of `type`?
+function can(role, action, type) {
+  if (!Object.hasOwn(RULES, role) || !ACTIONS.includes(action) || !TYPES.includes(type)) return false;
+  return RULES[role][action].includes(type);
+}
+
+// Is `role` allowed an administration permission (users.manage, audit.read, feed.status)?
+function canAdmin(role, permission) {
+  if (!Object.hasOwn(RULES, role) || !ADMIN_PERMISSIONS.includes(permission)) return false;
+  return RULES[role].admin.includes(permission);
+}
+
+module.exports = { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, can, canAdmin };
