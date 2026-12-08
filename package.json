@@ -4,8 +4,13 @@
   "private": true,
   "description": "PROTOTYPE. VibeRounds EMR (FHIR edition). Synthetic data only. Not for clinical use.",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

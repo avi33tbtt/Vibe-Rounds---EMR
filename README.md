@@ -5,14 +5,23 @@
 A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It is planned to record coded data (SNOMED CT, LOINC, RxNorm), take form suggestions from VCF and signals from VCC-FHIR, and feed the Case and Cohort analytics apps with a de-identified copy.
 
 ## Status
-Scaffold only (row S1.01). There is no application code yet. Task order and status are in [`program/TRACKER.md`](program/TRACKER.md); the design is in [`PLAN.md`](PLAN.md).
+Scaffold, contracts and fixtures, and the first database migration (rows S1.01 to S1.05, S2.01). There is no application yet. Task order and status are in [`program/TRACKER.md`](program/TRACKER.md); the design is in [`PLAN.md`](PLAN.md).
 
 ## Run the checks
-Needs Node 22. There are no dependencies to install.
+Needs Node 22.
 
 ```
+npm ci
 npm test
 ```
+
+The database tests need a throwaway PostgreSQL 16 and a role that may create databases. Without the variable they are **skipped** (not proven):
+
+```
+EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5432/postgres npm test
+```
+
+Each run makes its own database and drops it at the end.
 
 ## Files
 | File | Purpose |
@@ -20,7 +29,8 @@ npm test
 | `PLAN.md` | EMR design and task list |
 | `program/` | Programme README, master plan, tracker and stage files |
 | `vendor/` | Code copied from the Case app, each file with its source commit and checksum in `vendor/vendor-pin.json` |
-| `contracts/` | Shared contracts: coding rules (`coding-rules.json`) and their examples |
+| `contracts/` | Shared contracts: coding rules, integration contracts and the synthetic fixture Bundles (`fixtures/`) |
+| `migrations/` | Numbered SQL files for schema `emr`; `src/db/migrate.js` applies them and refuses a changed one |
 | `DECISIONS.md` | Decisions and their status |
 | `NOTICE.md` | Terminology licence notice and data rules |
 | `.github/workflows/ci.yml` | CI: `npm test` on every push and pull request |

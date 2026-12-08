@@ -9,7 +9,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 |---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
-| S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
+| S2 EMR core and terminology | 1 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 0 / 7 | [stages/S5-vcf.md](stages/S5-vcf.md) |
@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S1.07** [Market] needs your confirmation of the D2 wording, like S1.06c (both wait for the owner; after them S2.01) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02 and S0.10 wait for the owner)
+**Next row: S2.02** (S1.06c and S1.07 wait for your confirmation; S2.02 is E1.2 auth, roles and audit, three tasks, so split it first) (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL, which can now be installed with `apt-get update && apt-get install -y postgresql`; S0.02 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -66,7 +66,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S1.07** [Market] Integration EMR-2 and EMR-3: confirm D2 wording and ICD-as-crosswalk
 
 ## S2. EMR core and terminology
-- [ ] **S2.01** [EMR] E1.1 schema `emr`, append-only triggers
+- [x] **S2.01** [EMR] E1.1 schema `emr`, append-only triggers. Done: UPDATE, DELETE and TRUNCATE refused on a real PostgreSQL 16 (9/9); see log
 - [ ] **S2.02** [EMR] E1.2 auth, roles, audit
 - [ ] **S2.03** [EMR] E1.3 resource store with versions and validation
 - [ ] **S2.04** [EMR] E2.1 terminology demo subset and search
@@ -187,3 +187,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S1.06a | Passed and pushed: S1.06 split into a, b, c (three chunks). a: audit note in Market `docs/ENCYCLOPEDIA_AUDIT.md` (commit `f341ceb`). Facts: 28 entries, all `draft`, all validation passed; 5 pathways, 12 elements, 10 analytics packages, 1 element group; no `index.sig.json`; `fhir/` is 9 byte-copied files with a manifest and is not in `index.json`; no terminology package (M-002). Market tests 41 pass, 0 fail, 28 skipped (no CCIS checkout here), `build-catalog --check` passed. Not opened: the Studio, EMR Enhancer and CCIS repos, so how they consume is taken from Market's own docs. Small README mismatch noted for 0.2 (Status counts 22 ecosystem entries, then says 28) |
 | 2026-12-08 | S1.06b | Passed and pushed: Market `docs/CONVENTIONS.md` and `test/conventions.test.js` (commit `e06532d`). Each rule is marked In force (true of all 28 entries, tested: id pattern, families listed in `catalog-config.json`, MAJOR.MINOR.PATCH, path layout, exact-version dependencies, checksum form; 6/6) or Proposed (new `encyclopedia/` folder with its own index so `ccis-market/1` is untouched; version bump table; no terminology code inside an id). Market suite 47 pass, 0 fail, 28 skipped (no CCIS checkout), catalog check passed. Four open questions are listed in section 6, the first (does the new element extend `contextual-element` or live apart) must be answered with D5 to D7 in S1.06c. README Status wording mismatch still not fixed |
 | 2026-12-08 | S1.06c | Prepared, waiting for the owner: Market `docs/DECISIONS_D5_D7.md` (options, recommendation and paste-ready wording for D5, D6, D7, plus the extend-or-own-type choice from CONVENTIONS section 6). Evidence from a script run: 12 element sets with 45 fields; the 24 coded ones use only `local` (19) and `ccis-demo` (5), no SNOMED CT, LOINC or RxNorm yet. Recommendation: confirm all three, new elements as their own type. Nothing marked Confirmed. Also corrected my S1.06b note: index `standard` is 0.1.0 for all entries, but 22 files say 0.2.0 (added as open item 5). Market suite 47 pass, 0 fail, 28 skipped (no CCIS checkout) |
+| 2026-12-08 | S2.01 | Passed on a real PostgreSQL 16.16 (installed in this session with `apt-get update` then `apt-get install postgresql`; earlier sessions' install failed because the package list was not updated). `migrations/0001_emr_core.sql` (schema `emr`, `emr.resource`, `emr.current`, version and append-only triggers), `src/db/migrate.js` (ordered, one transaction per file, sha256 recorded, a changed applied file refused), `test/emr-core-db.test.js` 9/9: UPDATE, DELETE and TRUNCATE CASCADE refused (SQLSTATE 23001; plain TRUNCATE is refused by the foreign key), versions with no gap or repeat, two writers race (one wins), entered-in-error as a new version, record checks, all 25 fixture resources stored. Two mutation checks: removing the append-only triggers fails test 4, removing the version trigger fails test 5. Full suite 53/53 with the database, 44 pass and 9 skipped without it. `pg` added (lock file committed); the test needs `EMR_TEST_ADMIN_URL`. CI changed to run `npm ci` and a `postgres:16` service; not yet seen green. Choices to review: record `status` is only `active` or `entered-in-error`; a Practitioner or Organization has no `patient_id`; `emr.current` holds the latest version's header fields, no search columns beyond patient, type and status (E1.3 and E2 may add by new migration). Not built here, by design: `users`, `sessions`, `audit_log` (S2.02), `outbox` (S3.02), `patient_identity` (S3.03), `form_capture` (S5.07). The table owner can still drop a trigger; roles and grants are S2.02, review S8.14 |
