@@ -8,7 +8,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Stage | Done / total | File |
 |---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
-| S1 Shared contracts and scaffold | 1 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
+| S1 Shared contracts and scaffold | 2 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 0 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 0 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 0 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S1.02c** (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02, S0.09 and S0.10 wait for the owner)
+**Next row: S1.03** (S0.04b2 and S0.04 wait for a run on a throwaway PostgreSQL; S0.02, S0.09 and S0.10 wait for the owner)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -52,10 +52,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S1. Shared contracts and scaffold
 - [x] **S1.01** [EMR] E0.1 repo scaffold, CI, README, DECISIONS, NOTICE, `.gitignore`. Done: GitHub Actions green on `700996f` and `cd5b718`
-- [~] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance. Split (three tasks); tick when a, b and c are done
+- [x] **S1.02** [EMR] E0.3 vendor case-app schema DDL, `mapResource`, UI tokens with provenance. Split into a, b, c; all done
   - [x] **S1.02a** [EMR] Vendor the feed DDL (`FHIR_TABLES`, `batchDdl` and helpers, Case `server.js` lines 44 to 79 at `07b64c6`) to `vendor/case-schema.js` with `vendor/vendor-pin.json`. Done: `test/vendor-schema.test.js` 5/5; a changed column (checked with `value NUMERIC` to `TEXT`) makes it fail
   - [x] **S1.02b** [EMR] Vendor `mapResource` and its helpers and `DEFS` (Case `server.js` lines 225 to 287 at `07b64c6`) to `vendor/case-map.js`, pinned. Done: `test/vendor-map.test.js` 8/8 (checksum, each resource type, the mapping traps, `DEFS` columns equal the vendored DDL); a planted change to the encounter class made 2 tests fail
-  - [ ] **S1.02c** [EMR] Vendor the UI tokens (Case `index.html` `:root` blocks) to `vendor/ui-tokens.css` with provenance. Done when its checksum test passes
+  - [x] **S1.02c** [EMR] Vendor the UI tokens (Case `index.html` lines 8 and 9, the light and dark `:root` blocks, at `e6549d2`) to `vendor/ui-tokens.css`, pinned. Done: `test/vendor-tokens.test.js` 5/5 (checksum, plan colours, dark mode, AA contrast, nothing loaded from outside); a changed accent made it fail
 - [ ] **S1.03** [EMR] `contracts/coding-rules.json` from EMR PLAN section 3
 - [ ] **S1.04** [EMR] `contracts/integration.md`: EMR to VCF (`/suggest`, `/prefill`, `/extract`), EMR to VCC (`/signals`), feed rows
 - [ ] **S1.05** [EMR] Synthetic DM2 + HTN + fever Bundles shared by all repos (`contracts/fixtures/`)
@@ -177,3 +177,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S1.02a | Passed: S1.02 split into a, b, c (three tasks). a: Case feed DDL vendored verbatim (lines 44 to 79 at `07b64c6`, unchanged at Case main `e6549d2`) with sha256 pin; `test/vendor-schema.test.js` 5/5 locally (nine `fhir_*_emr` tables, exact columns, unique `fhir_resource_id`, indexes); a planted column change made it fail. Ran only this test, not the whole suite |
 | 2026-12-08 | S0.09 | Done: owner said "Confirm"; D-01 to D-07 marked Confirmed in MASTER_PLAN section 4; `DECISIONS.md` E-01, E-04, E-05, E-06, E-07, E-08 now Confirmed (E-02 and E-10 were not part of this row and stay Assumed). Repo tests 11/11 |
 | 2026-12-08 | S1.02b | Passed: `mapResource` vendored verbatim with a sha256 pin; 8/8 locally, repo tests 19/19. Findings the projector (E3.2) must handle, confirmed by test: a component-only blood pressure has no value (derived component rows needed); `medicationReference` gives no code; an allergy with no display and no text loses its code; patient `patient_id` is the resource id. S1.02c (UI tokens) is next |
+| 2026-12-08 | S1.02c | Passed: UI tokens vendored verbatim (Case `index.html` lines 8 and 9 at `e6549d2`) with sha256 pin; 5/5 locally, repo tests 24/24. Light and dark pass WCAG AA for text, muted, button and accent on panel. The Case app has no manual light/dark switch (dark follows the system setting only). S1.02 done |

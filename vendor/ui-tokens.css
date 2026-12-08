@@ -1,0 +1,10 @@
+/* VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes.
+   Source:  https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App
+   Path:    index.html, lines 8 and 9 (the light :root block and the dark prefers-color-scheme block)
+   Commit:  e6549d2 (Case main when copied; EMR PLAN section 6 says to copy these tokens, accent #0d6b50)
+   Purpose: one set of colour, radius, spacing and shadow tokens for the EMR UI, same as the Case and Cohort apps.
+   PROTOTYPE. Synthetic data only. */
+/* ---- BEGIN VERBATIM (sha256 of the lines between the markers is in vendor/vendor-pin.json) ---- */
+:root { --bg:#f5f7f8; --panel:#fff; --text:#18232b; --muted:#5a6872; --line:#e1e6e9; --accent:#0d6b50; --accent-hover:#0a553f; --accent-tint:#e7f3ee; --on-accent:#fff; --radius-sm:6px; --radius-md:8px; --radius-pill:999px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --shadow-sm:0 1px 2px rgba(16,32,26,.06); --shadow-md:0 4px 14px rgba(16,32,26,.10); --warn:#9a6700; --warn-bg:#fff4d1; --ok:#1a7f37; --bad:#b42318; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101614; --panel:#18211e; --text:#e5ece9; --muted:#99aaa3; --line:#2b3934; --accent:#4cc29a; --accent-hover:#6fd3b0; --accent-tint:#16332a; --on-accent:#06231a; --warn:#e3b341; --warn-bg:#3a2f0b; --ok:#3fb950; --bad:#f85149; } }
+/* ---- END VERBATIM ---- */

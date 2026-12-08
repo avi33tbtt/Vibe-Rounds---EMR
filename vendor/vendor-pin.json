@@ -13,6 +13,13 @@
       "upstreamLines": "225-287",
       "blockSha256": "2669064f1ee33a7371e67d316b5127b87965a17c146fc27c568f8f9dfc4ace51",
       "localEdit": "none: the block between the markers is verbatim; only the header, the ORG_TABLE import and module.exports are added"
+    },
+    "ui-tokens.css": {
+      "upstreamPath": "index.html",
+      "upstreamLines": "8-9",
+      "upstreamCommit": "e6549d2",
+      "blockSha256": "11330c1f612bd6a99facc5184220fe2b6e874c5fa06c3fcb58fce1bc91a218b5",
+      "localEdit": "none: the block between the markers is verbatim; only the header comment is added"
     }
   }
 }
