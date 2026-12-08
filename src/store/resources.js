@@ -93,11 +93,12 @@ async function amend(client, user, resource, { expectedVersion } = {}) {
 }
 
 // A mistake is a new version with the record status entered-in-error. The resource content is kept as it was.
-async function markEnteredInError(client, user, type, id) {
+async function markEnteredInError(client, user, type, id, { expectedVersion } = {}) {
   const cur = typeof type === 'string' && typeof id === 'string' ? await current(client, type, id) : null;
   await authorize(client, user, 'mark_error', type, { id, patientId: cur ? cur.patient_id : undefined });
   if (!cur) throw new NotFoundError(`${type}/${id} does not exist`);
   if (cur.status === 'entered-in-error') throw new ConflictError(`${type}/${id} is already entered in error`);
+  if (expectedVersion !== undefined && expectedVersion !== cur.version) throw new ConflictError(`${type}/${id} is at version ${cur.version}, not ${expectedVersion}`);
   return insert(client, user, type, id, cur.version + 1, cur.patient_id, 'entered-in-error', stamp(cur.json, cur.version + 1));
 }
 
