@@ -79,6 +79,34 @@
           <button class="btn-primary" type="submit">Add problem</button>
         </form>
       </details>
+      <h4>Allergies</h4>
+      <p id="allergyStatus" role="status"></p>
+      <div class="scroll">
+        <table id="allergies" hidden>
+          <thead><tr><th>Substance</th><th>Code</th><th>Category</th><th>Criticality</th><th>Status</th><th>Onset</th><th><span class="sr-only">Correct</span></th></tr></thead>
+          <tbody id="allergyRows"></tbody>
+        </table>
+      </div>
+      <p id="allergyError" class="error" role="alert"></p>
+      <details id="addAllergy" hidden>
+        <summary>Add an allergy</summary>
+        <form id="substanceForm" class="row" role="search">
+          <label for="substanceQ">Search RxNorm and SNOMED CT</label>
+          <input id="substanceQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="substanceStatus" role="status"></p>
+        <form id="allergyForm">
+          <label for="substance">Substance</label><select id="substance" required></select>
+          <label for="allergyCategory" id="allergyCategoryLabel" hidden>Category</label>
+          <select id="allergyCategory" hidden><option value="">Choose</option><option>food</option><option>environment</option><option>biologic</option></select>
+          <label for="criticality">Criticality (optional)</label>
+          <select id="criticality"><option value="">not recorded</option><option>low</option><option>high</option><option>unable-to-assess</option></select>
+          <label for="allergyCertainty">Certainty</label><select id="allergyCertainty"><option>confirmed</option><option>unconfirmed</option></select>
+          <label for="allergyOnset">Onset (optional)</label><input id="allergyOnset" type="date">
+          <button class="btn-primary" type="submit">Add allergy</button>
+        </form>
+      </details>
       <button type="button" id="close">Close</button>
     </section>
     <details id="register" class="card">
@@ -99,5 +127,6 @@
 <script src="/app.js"></script>
 <script src="/patients.js"></script>
 <script src="/problems.js"></script>
+<script src="/allergies.js"></script>
 </body>
 </html>

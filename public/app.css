@@ -37,3 +37,5 @@ td select { margin-right:var(--space-2); }
 #opened > button { margin-top:var(--space-3); }
 #problemError { padding:0; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#allergyForm { max-width:360px; }
+#allergyError { padding:0; }
