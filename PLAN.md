@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use. No real patient data, ever.**
 > Written 2026-12-08 from a read of the eight repos. No code or tests were run.
-> Proposed repo: `avi33tbtt/VibeRounds-EMR-FHIR` (does not exist yet). Put this file at its root as `PLAN.md`.
+> Repo: https://github.com/avi33tbtt/Vibe-Rounds---EMR
 
 ## 0. Protocol ("do next")
 1. Clone this repo and only the repos the task names (`git clone --depth 1`). If a clone fails, stop.
@@ -155,7 +155,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 
 ## 9. Tasks
 **Phase 0: foundation**
-- [ ] **E0.1 (S)** Repo scaffold, CI, `npm test`, NOTICE, this plan. Done when: CI green.
+- [ ] **E0.1 (S)** Repo scaffold, CI, `npm test`, README, `DECISIONS.md`, `NOTICE.md`, `.gitignore` (`.env`, `terminology/licensed/`, `node_modules/`). Done when: CI green.
 - [ ] **E0.2 (S)** Confirm E-01, E-04, E-05, E-07, E-08. Done when: recorded in `DECISIONS.md`.
 - [ ] **E0.3 (S)** Vendor schema DDL, `mapResource`, UI tokens, with provenance. Done when: checksum test passes.
 
@@ -170,6 +170,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 - [ ] **E2.3 (S)** Coding-rule validator for section 3. Done when: an ICD or wrong-system coding is refused.
 
 **Phase 3: feed (before most UI, so integration is proven early)**
+- [ ] **E3.0 (S)** Seeded synthetic diabetes and hypertension patients written through the resource store (reuse the cohort app `synthetic.js`). Done when: same seed gives the same records.
 - [ ] **E3.1 (M)** Outbox and projector for the nine tables. Done when: rows equal `mapResource` output.
 - [ ] **E3.2 (M)** De-identifier allow-list. Done when: planted names, MRN and free text never appear in the feed.
 - [ ] **E3.3 (S)** Rebuild, grants, entered-in-error, BP component rows. Done when: real-PostgreSQL test passes.
