@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b** (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2** (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -25,7 +25,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S0.03** [VCC] Run `npm test` on the current main; record the baseline
 - [~] **S0.04** [Case] Run IMPROVE_PLAN SNAPSHOT test list (steps 1 to 4); then TASKS.md E5, F4. Split below; tick when a, b and c are done
   - [x] **S0.04a** [Case] SNAPSHOT steps 1 to 3 (smoke, drill-real-db, the 13 drill and report test files). Done: 72 smoke ok, 2/2, 112/112 after one code fix and four test fixes
-  - [ ] **S0.04b** [Case] SNAPSHOT step 4 `npm test`: fix the 16 failing tests in 14 files (list in Case IMPROVE_PLAN LOG, 2026-12-08). Do `git rm -r test/first-run-cases.test.js modules CHANGES.txt` first (pending deletion). Done when `npm test` has no failure on a throwaway database
+  - [x] **S0.04b1** [Case] First part of `npm test`: pending deletion of `test/first-run-cases.test.js` and `modules/`; fixed `case-changed`, `case-scope`; found the V4 range bug (new `ranges` view option). `CHANGES.txt` is kept because `test/lab-ranges-c12.test.js` reads it (decide in S0.05)
+  - [ ] **S0.04b2** [Case] Fix the 13 failing tests in 11 files (list in Case IMPROVE_PLAN LOG). Take the ones with no decision first: `output-ui`, `refranges-ui`, `case-compare-ui`, `connect-login`, `import-sources`, `llm-settings-ui`, then `llm-send`, `llm-settings-route`, `llm-stub`. [Owner] decides `permissions` (POLICY for `/api/lab-ranges*`, `/api/lab-units`) and `vendor` (accept the `security.js` change). Done when `npm test` has no failure on a throwaway database
   - [ ] **S0.04c** [Case] TASKS.md E5 and F4 tests (E5: edge cases for insight-prompt; F4: fake-DOM test of the Saved outputs card). Done when both tests exist and pass
 - [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
 - [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
@@ -135,3 +136,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.02 | Partly passed: three LLM selftests pass; Fill UI-CHECK 1-14 and AI settings (no key) pass in headless Chromium; real-key steps open for the owner |
 | 2026-12-08 | S0.03 | Passed: VCC `npm test` 9 selftests, 0 failed (also with a real Marketplace clone, commit 7c98b05); baseline in VCC `CHANGES.md` |
 | 2026-12-08 | S0.04a | Passed: smoke 72/0, drill-real-db 2/2, 13 test files 112/112 on PostgreSQL 16. Real bug found: V4 of chronic-control and what-changed read the source range without the text option (HTTP 500); fixed in `case-catalog.js`. Owner to confirm the fix. `npm test` still has 16 failures: S0.04b |
+| 2026-12-08 | S0.04b1 | Partly: `npm test` 1415 tests, 13 fail in 11 files (was 16 in 14). Better fix for the V4 range bug: view option `ranges` (range and flag only, no free text) instead of `text`. Rest is S0.04b2 |
