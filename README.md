@@ -21,7 +21,7 @@ npm test
 | `program/` | Programme README, master plan, tracker and stage files |
 | `DECISIONS.md` | Decisions and their status |
 | `NOTICE.md` | Terminology licence notice and data rules |
-| `program/pending/ci.yml` | CI workflow (`npm test` on push and pull request). Move it to `.github/workflows/ci.yml` to switch CI on |
+| `.github/workflows/ci.yml` | CI: `npm test` on every push and pull request |
 
 ## Rules
 - Never commit `.env` or anything under `terminology/licensed/` (both are in `.gitignore`).
