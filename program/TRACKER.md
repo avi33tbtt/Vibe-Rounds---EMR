@@ -17,7 +17,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S0.04b2g** (waits for the owner; S0.04 closes after it) (S0.02 waits for the owner's real-key run)
+**Next row: S0.04b2g** (waits for the owner; the next buildable row is S0.05b) (S0.02 waits for the owner's real-key run)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [x] **S0.01** [VCF] Run tests for the built-untested rows T-031, T-033, T-034, T-041, T-051, T-052a/b, T-074, T-091; fix failures
@@ -37,7 +37,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S0.04c** [Case] TASKS.md E5 and F4 tests. Both done (c1, c2)
     - [x] **S0.04c1** [Case] E5: edge cases for insight-prompt in new `test/insight-prompt-edge.test.js` (7 tests). Done: with `insight-prompt.test.js` 14/14 pass; E5 ticked in TASKS.md
     - [x] **S0.04c2** [Case] F4: fake-DOM test of the Saved outputs card in new `test/saved-outputs-ui.test.js` (5 tests). Done: 5/5 pass; a mutation check (delete without confirm, text changed) made 3 fail; F4 ticked in TASKS.md
-- [ ] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT
+- [~] **S0.05** [Case] IMPROVE_PLAN T16 (screenshots, docs) and the pending deletions in its SNAPSHOT. Split below; tick when a, b and c are done
+  - [x] **S0.05a** [Case] Pending deletions: `test/first-run-cases.test.js`, `modules/`, `CHANGES.txt` removed; `test/lab-ranges-c12.test.js` now checks `DECISIONS.md` (CD-12) instead of `CHANGES.txt`. Done: that test and `lab-ranges-d`, `scaffold` pass (14/14)
+  - [ ] **S0.05b** [Case] T16 docs: README import and drill-down sections and Architecture/Capabilities text updated. Done when README matches the code (grep the routes and ids it names)
+  - [ ] **S0.05c** [Case] T16 screenshots: header and Import tab at 1280px and 390px, light and dark, plus the source panel. Done when the images exist under `docs/` and are linked from the README
 - [ ] **S0.06** [Cohort] Run tests for disease rows E4, F5; then F4, G1 (DISEASE_MODULE tracker)
 - [ ] **S0.07** [Cohort] `PLAN.md` checklist is all unticked: check the code and tick or keep each line
 - [ ] **S0.08** [Market] Run `scripts/check-market.js` and CI
@@ -153,3 +156,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-08 | S0.04b2e/f | Found: the 4 LLM test files test server LLM code that A6 deleted on purpose; they are leftovers. Fix is deleting them (list delivered). Not run; `run tests` confirms |
 | 2026-12-08 | S0.04c1 | Passed: E5 edge-case test added, 14/14 with the existing insight-prompt tests; no code bug found. F4 is S0.04c2 |
 | 2026-12-08 | S0.04c2 | Passed: F4 UI test 5/5; fails when the page code is broken (checked). S0.04c done. S0.04 stays `[~]` until S0.04b2g (owner decisions) and a `run tests` confirm b2e/f |
+| 2026-12-08 | S0.05a | Passed and pushed: stray files deleted in Case (commit on main); C12 test fixed; 14/14. S0.05 split into a, b, c |
