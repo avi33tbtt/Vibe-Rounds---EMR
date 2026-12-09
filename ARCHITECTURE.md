@@ -114,12 +114,12 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `public/`
 - `app.css` (73 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
-- `index.html` (424 lines): VibeRounds EMR
+- `index.html` (429 lines): VibeRounds EMR
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `coding.js` (66 lines): S4.07g2: Coding screen shell: tab switching and terminology release status. $, api, show come from app.js.
 - `encounters.js` (91 lines): S4.04c: encounter list, start, finish, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
-- `forms.js` (102 lines): S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `forms.js` (192 lines): S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `formulary.js` (147 lines): S4.07h1: formulary list, read only (Coding tab). $, api, show come from app.js. Server text goes in with textContent only.
 - `immunizations.js` (106 lines): S4.06d1: immunization list. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `lab-orders.js` (104 lines): S4.05d: lab orders list, order, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
