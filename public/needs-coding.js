@@ -1,5 +1,5 @@
 'use strict';
-// S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, no code sent. $, api, show come from app.js. Server text goes in with textContent only.
+// S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, no code sent. S4.07i3: Apply on approved or edited elements. $, api, show come from app.js. Server text goes in with textContent only.
 // PROTOTYPE. Synthetic data only. Not for clinical use. Doctor and nurse read it (coding.queue.read); the server enforces it.
 // The admin has no clinical access (S4.07b option C), so the block stays hidden for the admin and sends no request.
 // A failure is never drawn as an empty list. The text is the clinician's own words and is shown as text, never as HTML.
@@ -52,7 +52,29 @@ function decideButton(x) {
   b.textContent = 'Decide';
   b.setAttribute('aria-label', `Decide code for ${x.type} ${x.path}`);
   b.addEventListener('click', () => openDecide(x));
-  return [b];
+  const d = x.decision, out = [b];
+  if (d && (d.state === 'approved' || d.state === 'edited')) {   // S4.07i3: only a decided code can be applied
+    const a = document.createElement('button');
+    a.type = 'button';
+    a.textContent = 'Apply';
+    a.setAttribute('aria-label', `Apply code ${d.code} to ${x.type} ${x.path}`);
+    a.addEventListener('click', () => applyCode(x, a));
+    out.push(a);
+  }
+  return out;
+}
+
+async function applyCode(x, button) {
+  if (!confirm(`Write code ${x.decision.code} (${x.decision.display}) into the record? This makes a new version of it.`)) return;
+  const sess = queueSession;
+  button.disabled = true;                                     // one click, one request
+  const r = await api('/coding/queue/apply', { type: x.type, id: x.id, path: x.path, resourceVersion: x.version, expectedVersion: x.decision.version });
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  if (sess !== queueSession) return;
+  if (r.status === 200 || r.status === 201) { await loadQueue(); $('queueStatus').textContent = 'Code applied. The element left the list.'; return; }
+  if (r.status === 409) { await loadQueue(); $('queueStatus').textContent = 'Someone else changed this element. The list was read again; check it before applying.'; return; }
+  button.disabled = false;
+  $('queueStatus').textContent = r.status === 0 ? 'No answer from the server. Check the list before trying again.' : 'Not applied: ' + r.body.error;
 }
 
 function clearDecideChoices() {
