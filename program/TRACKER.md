@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S7.02d** [Market]. Order: S7.02d, S7.04a, S6.13, S6.16, S7.04 rest, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S7.04a** [Market]. Order: S7.04a, S6.13, S6.16, S7.04 rest, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -121,11 +121,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`
-- [ ] **S7.02** [Market] Encyclopedia 1.1 to 1.5 element schema, bindings, validator. Split into a to d; tick when all are done
+- [x] **S7.02** [Market] Encyclopedia 1.1 to 1.5 element schema, bindings, validator. a to d done
   - [x] **S7.02a** [Market] 1.1 element schema validator, example, test. Market `dd28c55`
   - [x] **S7.02b** [Market] 1.2 and 1.3 bindings and crosswalks; ICD only as a crosswalk. Market `779fd9b`
   - [x] **S7.02c** [Market] 1.4 the 11 field sets as draft composite elements under `encyclopedia/`; all validate, `artefacts/` unchanged. Market `f7bdb36`
-  - [ ] **S7.02d** [Market] 1.5 `encyclopedia/index.json` with checksums, a `--check` mode and CI. Done when: a changed file fails the check
+  - [x] **S7.02d** [Market] 1.5 `encyclopedia/index.json`, `--check`, CI step. Market `e44bc8f`
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
 - [ ] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships. The one place relationships are written and reviewed. Tick when all are done
   - [ ] **S7.04a** [Market] 3.1 relation schema (before S6.13). Done when: valid and invalid examples are told apart by a test
@@ -175,3 +175,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S7.02b | Market `779fd9b`: bindings and crosswalks; `node --test` 52 pass, 28 skipped (need a CCIS checkout) |
 | 2026-12-10 | tests | Marketplace 80/80, catalog and market checks pass with CCIS at its head and at the CI pin `590dd54` (Studio copy check included); VCC 16/16 with the real Marketplace clone. S1.06 and S6.01 ticked |
 | 2026-12-10 | S7.02c | Market `f7bdb36`: 11 ecosystem field sets written as draft composite elements (local codes as internal bindings, no SNOMED CT, LOINC or RxNorm code invented); Market `node --test` 56 pass, 28 skipped (need a CCIS checkout); `artefacts/` byte-identical |
+| 2026-12-10 | S7.02d | Market `e44bc8f`: `scripts/build-encyclopedia-index.js` and `encyclopedia/index.json` (11 entries, sha256), `--check` mode, CI step; a changed file and an invalid file both fail it (tests); Market `node --test` 58 pass, 28 skipped (need a CCIS checkout). CI not yet seen running on GitHub. S7.02 done |
