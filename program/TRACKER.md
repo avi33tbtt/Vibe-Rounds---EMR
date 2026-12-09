@@ -12,12 +12,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Stage | Done / total | File |
 |---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
-| S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
+| S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 6 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 2 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 2 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 3 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
@@ -32,7 +32,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
 
 ## S1. Shared contracts and scaffold
-- [~] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7). Split below; tick when a, b and c are done
+- [x] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7). Split below; tick when a, b and c are done
   - (3 finished sub-row(s) of S1.06 are in TRACKER_ARCHIVE.md)
 
 ## S2. EMR core and terminology
@@ -100,7 +100,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S5.09** [VCF] Read relationships from connectome slices instead of its own files (owner decision 2026-12-10; after S6.14 and S6.16). Split before building. Done when: the same suggestions as before for the four S1.05 Bundles, and draft links still labelled
 
 ## S6. Signals from VCC-FHIR
-- [~] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
+- [x] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
 - [x] **S6.03** [VCC] T-023 `is-a` terminology edges (`src/connectome/terminology-edges.js`). VCC `f041e11`; demo hierarchy unverified (S0.10)
 - [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map. Split into a to c; tick when all are done
   - [x] **S6.04a** [VCC] T-030 FHIR R4 extraction (`src/fhir/extract.js`, `docs/FHIR-VERSIONS.md`). VCC `112fd82`
@@ -173,3 +173,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S6.04b | VCC `da34292`: four S1.05 Bundles copied, three made (missing HbA1c, stale HbA1c, empty); VCC selftests 16/16 (Marketplace real-clone checks skipped) |
 | 2026-12-10 | S7.02a | Market `dd28c55`: element validator; Market `node --test` 50 pass, 28 skipped (need a CCIS checkout). S7.02 split |
 | 2026-12-10 | S7.02b | Market `779fd9b`: bindings and crosswalks; `node --test` 52 pass, 28 skipped (need a CCIS checkout) |
+| 2026-12-10 | tests | Marketplace 80/80, catalog and market checks pass with CCIS at its head and at the CI pin `590dd54` (Studio copy check included); VCC 16/16 with the real Marketplace clone. S1.06 and S6.01 ticked |
