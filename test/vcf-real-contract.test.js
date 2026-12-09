@@ -109,3 +109,43 @@ test('S5.06d2a: the helper drops its database', { skip: dbSkip() || false }, asy
   const a = new Client({ connectionString: process.env.EMR_TEST_ADMIN_URL }); await a.connect();
   try { assert.strictEqual((await a.query('SELECT 1 FROM pg_database WHERE datname=$1', [name])).rowCount, 0); } finally { await a.end(); }
 });
+
+// ---- S5.06d2b: suppression by a recent result ----
+const noObs = (b) => ({ ...b, entry: b.entry.filter((e) => e.resource.resourceType !== 'Observation') });
+const sup = (r) => (r.suppressed || []).map((s) => s.formId);
+const recency = (s) => (s.trace || []).find((t) => t.op === 'recency');
+
+test('S5.06d2b: a recent result suppresses the suggestion, and the reason is VCF\'s own', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    const cases = [
+      { id: 'pt-dm2htn-c', form: 'hba1c', rel: 'dm2-hba1c', concept: 'http://loinc.org|4548-4', days: 64 },
+      { id: 'pt-fever-d', form: 'body-temperature', rel: 'fever-temperature', concept: 'http://loinc.org|8310-5', days: 1 },
+    ];
+    for (const c of cases) {
+      const b = await buildPatientBundle(db.client, db.users.doctor, c.id);
+      const r = await client.suggest(b, { patientId: c.id, asOf: ASOF });
+      assert.strictEqual(r.status, 'ok', c.id);
+      assert.deepStrictEqual(ids(r), [], c.id + ': nothing is suggested');
+      assert.deepStrictEqual(sup(r), [c.form], c.id + ': the form is suppressed');
+      const s = r.suppressed[0];
+      assert.strictEqual(s.relationshipId, c.rel);
+      assert.strictEqual(s.code, 'when-false');
+      const rc = recency(s);
+      assert.ok(rc && rc.result === true, 'the recent result is the reason');
+      assert.strictEqual(rc.concept, c.concept);
+      assert.match(rc.detail, new RegExp('latest record ' + c.days + ' day'));
+      assert.deepStrictEqual(r, (await direct(vcf.baseUrl, b, ASOF, c.id)).body, c.id + ': passed through unchanged');
+      // planted fault: the Observation dropped from the Bundle makes the suggestion appear again
+      const r2 = await client.suggest(noObs(b), { patientId: c.id, asOf: ASOF });
+      assert.deepStrictEqual(ids(r2), [c.form], c.id + ': without the result the form is suggested');
+      assert.deepStrictEqual(sup(r2), []);
+      // planted fault: a far later asOf makes the result old, so it is no longer suppressed
+      const r3 = await client.suggest(b, { patientId: c.id, asOf: '2027-12-08' });
+      assert.deepStrictEqual(ids(r3), [c.form], c.id + ': an old result does not suppress');
+    }
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
