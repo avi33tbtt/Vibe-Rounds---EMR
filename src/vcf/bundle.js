@@ -14,11 +14,17 @@ const { ValidationError, NotFoundError } = require('../store/resources');
 const TYPES = Object.freeze(['Patient', 'Condition', 'Observation', 'QuestionnaireResponse']);
 const ID = /^[A-Za-z0-9.-]{1,64}$/;                 // the same FHIR id shape the store enforces
 
-async function buildPatientBundle(client, user, patientId) {
+// S5.07b: the permission and patient check on its own (no records read), so a route that sends no Bundle (extract) has the same roles,
+// the same audit rows and the same 404 as suggest and prefill.
+async function assertPatientAccess(client, user, patientId) {
   if (typeof patientId !== 'string' || !ID.test(patientId)) throw new ValidationError('patient id must be 1 to 64 letters, digits, "-" or "."');
   for (const type of TYPES) await authorize(client, user, 'read', type, { patientId });
   const p = await client.query("SELECT status FROM emr.current WHERE type = 'Patient' AND id = $1", [patientId]);
   if (!p.rows.length || p.rows[0].status === 'entered-in-error') throw new NotFoundError(`Patient/${patientId} does not exist`);
+}
+
+async function buildPatientBundle(client, user, patientId) {
+  await assertPatientAccess(client, user, patientId);
   const r = await client.query(
     `SELECT r.type, r.id, r.json
        FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
@@ -28,4 +34,4 @@ async function buildPatientBundle(client, user, patientId) {
   return { resourceType: 'Bundle', type: 'collection', entry: r.rows.map((x) => ({ resource: x.json })) };
 }
 
-module.exports = { buildPatientBundle, TYPES };
+module.exports = { buildPatientBundle, assertPatientAccess, TYPES };
