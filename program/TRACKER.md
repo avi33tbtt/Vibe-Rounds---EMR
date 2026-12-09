@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.02** [VCC] (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.02c** [VCC] (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -90,7 +90,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S6. Signals from VCC-FHIR
 - [~] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
-- [ ] **S6.02** [VCC] T-021 SNOMED CT loader and demo subset; integration EMR-1 (ICD as crosswalk only)
+- [ ] **S6.02** [VCC] T-021 SNOMED CT loader and demo subset; integration EMR-1 (ICD as crosswalk only). Split into a to c; tick when all are done
+  - [x] **S6.02a** [VCC] SNOMED CT demo subset index with is-a queries. VCC `5bb6b7f`; demo content unverified (S0.10)
+  - [x] **S6.02b** [VCC] RF2 snapshot loader (`src/terminology/snomed-rf2.js`), clear error on a missing path. VCC `f658718`; tested on made-up RF2 files only, not a real release (S0.10)
+  - [ ] **S6.02c** [VCC] Integration EMR-1: record in `DECISIONS.md` that the stack coding rule replaces V-007 for new content (ICD-10 only as a read-side crosswalk from Marketplace modules; existing ICD10 nodes are not deleted). Done when: the decision is recorded and EMR-1 is ticked in VCC `FHIR_EMR_INTEGRATION.md`
 - [ ] **S6.03** [VCC] T-023 terminology edges
 - [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map
 - [ ] **S6.05** [VCC] T-044, T-045 Marketplace sync and diff
@@ -145,3 +148,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S5.08a | Case export route built: the Bundle `/suggest` sends, as `case-<id>.json`, doctor and nurse only, one `case.export` audit row per call (refusals too); viewer, lab and admin get 403 with no record, signed out 401, unknown patient 404. 4/4 on PostgreSQL 16; full suite not run |
 | 2026-12-10 | S5.08b | "Download case for VCF" built in the chart. Headless Chromium, real server, PostgreSQL 16: 24/24 (doctor and nurse download a Bundle file, viewer and lab have no button, no sideways scroll, page error or outside request) |
 | 2026-12-10 | S5.08c | Parallel-channel test: the exported file posted straight to a real VCF gives the EMR's own `/suggest` answer for all four fixtures (2/2 on PostgreSQL 16, real VCF `--demo`); S5.08 fully built |
+| 2026-12-10 | S6.02b | VCC `f658718`: RF2 snapshot loader added, VCC selftests 13/13 (Marketplace real-clone checks skipped); not tried on a real release. S6.02 split; S6.02a (`5bb6b7f`) was pushed earlier without a tracker entry |
