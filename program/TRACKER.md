@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.04b** [VCC] (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.04c** [VCC] (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -91,7 +91,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S6.03** [VCC] T-023 `is-a` terminology edges (`src/connectome/terminology-edges.js`). VCC `f041e11`; demo hierarchy unverified (S0.10)
 - [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map. Split into a to c; tick when all are done
   - [x] **S6.04a** [VCC] T-030 FHIR R4 extraction (`src/fhir/extract.js`, `docs/FHIR-VERSIONS.md`). VCC `112fd82`
-  - [ ] **S6.04b** [VCC] T-031 `fixtures/`: the four S1.05 Bundles copied from EMR `contracts/fixtures/` plus three made from them (DM2 missing HbA1c, DM2 stale HbA1c, empty). Done when: a selftest checks each is a Bundle with one patient at most and `extractBundle` reads it
+  - [x] **S6.04b** [VCC] T-031 seven synthetic Bundles in `fixtures/` and `src/fhir/fixtures-check.js`. VCC `da34292`
   - [ ] **S6.04c** [VCC] T-032 `mappings/fhir-concept-map.json`: for each demo concept, the FHIR resource and element that carries it. Done when: validator and selftest pass
 - [ ] **S6.05** [VCC] T-044, T-045 Marketplace sync and diff
 - [ ] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries
@@ -147,3 +147,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S6.02c | VCC `f180953`: V-024 recorded, EMR-1 ticked; S6.02 done. Documents only, no tests run |
 | 2026-12-10 | S6.03 | VCC `f041e11`: is-a edges for chosen codes and their ancestors, all validate; VCC selftests 14/14 (Marketplace real-clone checks skipped) |
 | 2026-12-10 | S6.04a | VCC `112fd82`: R4 extraction; VCC selftests 15/15 (Marketplace real-clone checks skipped); also read the four EMR fixtures, nothing uncoded. R5 notes are unchecked. S6.04 split |
+| 2026-12-10 | S6.04b | VCC `da34292`: four S1.05 Bundles copied, three made (missing HbA1c, stale HbA1c, empty); VCC selftests 16/16 (Marketplace real-clone checks skipped) |
