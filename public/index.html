@@ -353,6 +353,20 @@
       </div>
       <button type="button" id="formularyReload" hidden>Read again</button>
     </section>
+    <section class="card" id="needsCoding" aria-labelledby="queueHeading" hidden>
+      <!-- S4.07i1: Needs coding queue, read only. Decisions (S4.07i2) and apply (S4.07i3) come later. -->
+      <h3 id="queueHeading">Needs coding</h3>
+      <p>Coded elements that have text and no code. Nothing is guessed: a code is added only after a named reviewer decides.</p>
+      <p id="queueStatus" role="status"></p>
+      <p id="queueTruncated" class="warn" hidden></p>
+      <div class="scroll">
+        <table id="queue" hidden>
+          <thead><tr><th>Patient</th><th>Record</th><th>Element</th><th>Text</th><th>State</th><th>Code</th><th>Decided by</th><th>Version</th></tr></thead>
+          <tbody id="queueRows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="queueReload" hidden>Read again</button>
+    </section>
   </main>
 </div>
 <script src="/app.js"></script>
@@ -369,5 +383,6 @@
 <script src="/lab-results.js"></script>
 <script src="/coding.js"></script>
 <script src="/formulary.js"></script>
+<script src="/needs-coding.js"></script>
 </body>
 </html>
