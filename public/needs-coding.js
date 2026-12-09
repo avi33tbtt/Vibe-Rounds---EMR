@@ -1,5 +1,5 @@
 'use strict';
-// S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). $, api, show come from app.js. Server text goes in with textContent only.
+// S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, no code sent. $, api, show come from app.js. Server text goes in with textContent only.
 // PROTOTYPE. Synthetic data only. Not for clinical use. Doctor and nurse read it (coding.queue.read); the server enforces it.
 // The admin has no clinical access (S4.07b option C), so the block stays hidden for the admin and sends no request.
 // A failure is never drawn as an empty list. The text is the clinician's own words and is shown as text, never as HTML.
@@ -79,6 +79,7 @@ function openDecide(x) {
   $('decideCurrent').textContent = d && d.code ? `Now ${d.state}: ${d.code} (${d.display}).` : d ? `Now ${d.state}, no code.` : 'No decision yet.';
   $('decidePropose').hidden = hasLive;
   $('decideEdit').hidden = !hasLive || d.state === 'rejected';
+  $('decideApprove').hidden = !(d && d.state === 'proposed');   // S4.07i2c: only a proposed decision can be approved
   $('decideReject').hidden = !!d && d.state === 'rejected';
   $('decidePanel').hidden = false;
   $('decidePanel').focus();
@@ -93,7 +94,9 @@ function showCodes() {                                       // the code list fo
 async function sendDecide(action) {
   if (!deciding) return;
   const body = { action, type: deciding.type, id: deciding.id, path: deciding.path, resourceVersion: deciding.resourceVersion, expectedVersion: deciding.decisionVersion };
-  if (action !== 'reject') {
+  if (action === 'approve') {
+    // no code is sent: the server approves the code that was proposed
+  } else if (action !== 'reject') {
     const c = found[Number($('decideCode').value)];
     if ($('decideCode').value === '' || !c) return;            // nothing is chosen by default; an empty choice saves nothing
     body.code = c.code;
@@ -141,6 +144,7 @@ $('decideSearchForm').addEventListener('submit', async (e) => {
   showCodes();
   $('decideSearchStatus').textContent = !found.length ? 'Nothing found.' : el.systems.length > 1 ? `${found.length} found. Choose a system, then a code.` : `${found.length} found. Choose one below.`;
 });
+$('decideApprove').addEventListener('click', () => sendDecide('approve'));
 $('decidePropose').addEventListener('click', () => sendDecide('propose'));
 $('decideEdit').addEventListener('click', () => sendDecide('edit'));
 $('decideReject').addEventListener('click', () => sendDecide('reject'));
