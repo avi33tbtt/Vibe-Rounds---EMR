@@ -12,6 +12,7 @@
 const crypto = require('node:crypto');
 const { authorize } = require('../auth/guard');
 const S = require('../store/resources');
+const { withOffset } = require('./clock');
 const store = require('../terminology/store');
 const { catalog } = require('./catalog');
 
@@ -24,9 +25,10 @@ const versionOf = (body) => {
 };
 const ISO = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
 function timeOf(v) {
-  if (typeof v !== 'string' || !ISO.test(v) || Number.isNaN(Date.parse(v))) throw new S.ValidationError('occurrence must be a date or a date and time');
-  if (Date.parse(v) > Date.now() + 14 * 3600000) throw new S.ValidationError('occurrence cannot be in the future');   // same slack as a birth date
-  return /T\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})?$/.test(v) ? v.replace(/T(\d{2}:\d{2})/, 'T$1:00') : v;   // a browser date-time field sends no seconds; FHIR needs them
+  if (typeof v !== 'string' || !ISO.test(v) || Number.isNaN(Date.parse(withOffset(v)))) throw new S.ValidationError('occurrence must be a date or a date and time');
+  const w = withOffset(v);   // a browser date-time field sends no seconds and no zone; FHIR needs both: add :00 and the clinic offset
+  if (Date.parse(w) > Date.now() + 14 * 3600000) throw new S.ValidationError('occurrence cannot be in the future');   // same slack as a birth date
+  return w;
 }
 const lotOf = (v) => {
   if (v === undefined || v === null || v === '') return null;

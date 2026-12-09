@@ -54,9 +54,9 @@ test('search finds vaccines only; record, list, entered in error; the server wri
   assert.strictEqual(added.status, 201);
   const rec = await stored(added.body.id);
   assert.deepStrictEqual([rec.status, rec.vaccineCode.coding, rec.patient.reference, rec.occurrenceDateTime, rec.lotNumber, rec.id === 'mine'],
-    ['completed', [{ system: SNOMED, code: COVID, display: 'COVID-19 mRNA vaccine' }], 'Patient/' + pid, '2026-12-01T09:30:00', 'AB1234', false]);
+    ['completed', [{ system: SNOMED, code: COVID, display: 'COVID-19 mRNA vaccine' }], 'Patient/' + pid, '2026-12-01T09:30:00+05:45', 'AB1234', false]);
   const [i] = await list(pid, 'viewer');
-  assert.deepStrictEqual([i.code, i.display, i.status, i.version, i.id, i.occurrence, i.lot], [COVID, 'COVID-19 mRNA vaccine', 'completed', 1, added.body.id, '2026-12-01T09:30:00', 'AB1234']);
+  assert.deepStrictEqual([i.code, i.display, i.status, i.version, i.id, i.occurrence, i.lot], [COVID, 'COVID-19 mRNA vaccine', 'completed', 1, added.body.id, '2026-12-01T09:30:00+05:45', 'AB1234']);
   const one = `${url}/${added.body.id}`;
   assert.strictEqual((await call('doctor', one + '/entered-in-error', {})).status, 400);                              // no version
   assert.strictEqual((await call('doctor', one + '/entered-in-error', { expectedVersion: '1' })).status, 400);
@@ -80,7 +80,7 @@ test('only a vaccine the search knows, with a valid past date and a plain lot, i
   const older = (await call('doctor', url, { code: COVID, occurrence: '2026-11-01' })).body.id;
   const newer = (await call('doctor', url, { code: FLU, occurrence: '2026-12-02T08:00:00Z', lot: 'Z9' })).body.id;
   const noSeconds = (await call('doctor', url, { code: FLU, occurrence: '2026-10-05T07:15' })).body.id;   // a browser date-time field sends no seconds
-  assert.strictEqual((await stored(noSeconds)).occurrenceDateTime, '2026-10-05T07:15:00');
+  assert.strictEqual((await stored(noSeconds)).occurrenceDateTime, '2026-10-05T07:15:00+05:45');
   assert.deepStrictEqual((await list(pid)).map((i) => i.id), [newer, older, noSeconds]);
   assert.strictEqual((await list(pid))[1].lot, null);
   const feed = deidentify(await stored(newer), { key: 'k'.repeat(32) });   // the de-identifier allow-list drops the lot (S3.03a)

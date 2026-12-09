@@ -52,9 +52,9 @@ test('search finds procedures only; record, list, change status, entered in erro
   assert.strictEqual(added.status, 201);
   const rec = await stored(added.body.id);
   assert.deepStrictEqual([rec.status, rec.code.coding[0], rec.subject.reference, rec.performedDateTime, rec.id === 'mine'],
-    ['completed', { system: SNOMED, code: APPY, display: 'Appendectomy' }, 'Patient/' + pid, '2026-12-01T09:30:00', false]);
+    ['completed', { system: SNOMED, code: APPY, display: 'Appendectomy' }, 'Patient/' + pid, '2026-12-01T09:30:00+05:45', false]);
   const [p] = await list(pid, 'viewer');
-  assert.deepStrictEqual([p.code, p.display, p.status, p.version, p.id, p.performed], [APPY, 'Appendectomy', 'completed', 1, added.body.id, '2026-12-01T09:30:00']);
+  assert.deepStrictEqual([p.code, p.display, p.status, p.version, p.id, p.performed], [APPY, 'Appendectomy', 'completed', 1, added.body.id, '2026-12-01T09:30:00+05:45']);
   const one = `${url}/${added.body.id}`;
   assert.strictEqual((await call('doctor', one + '/status', { status: 'stopped' })).status, 400);                            // no version
   assert.strictEqual((await call('doctor', one + '/status', { status: 'entered-in-error', expectedVersion: 1 })).status, 400); // own route

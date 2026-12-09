@@ -11,6 +11,7 @@
 const crypto = require('node:crypto');
 const { authorize } = require('../auth/guard');
 const S = require('../store/resources');
+const { withOffset } = require('./clock');
 const store = require('../terminology/store');
 const { catalog } = require('./catalog');
 
@@ -24,9 +25,10 @@ const versionOf = (body) => {
 };
 const ISO = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
 function timeOf(v) {
-  if (typeof v !== 'string' || !ISO.test(v) || Number.isNaN(Date.parse(v))) throw new S.ValidationError('performed must be a date or a date and time');
-  if (Date.parse(v) > Date.now() + 60000) throw new S.ValidationError('performed cannot be in the future');
-  return v;
+  if (typeof v !== 'string' || !ISO.test(v) || Number.isNaN(Date.parse(withOffset(v)))) throw new S.ValidationError('performed must be a date or a date and time');
+  const w = withOffset(v);   // a browser date-time field sends no seconds and no zone; FHIR needs both: add :00 and the clinic offset
+  if (Date.parse(w) > Date.now() + 60000) throw new S.ValidationError('performed cannot be in the future');
+  return w;
 }
 const procedure = (row) => {
   const r = row.json, c = (r.code && r.code.coding && r.code.coding[0]) || {};
