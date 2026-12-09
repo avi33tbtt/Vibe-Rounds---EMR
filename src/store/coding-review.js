@@ -6,6 +6,11 @@
 //     approve  proposed -> approved                       no code sent; the proposed code is looked up again
 //     edit     proposed, approved or edited -> edited     needs a different code
 //     reject   no decision yet, proposed, approved or edited -> rejected   no code
+//   apply(client, user, { type, id, path, resourceVersion, expectedVersion }) -> { resource: { type, id, version }, decision }   (S4.07f)
+//     writes the approved or edited code into the resource as a NEW version (store amend, so permission, validation and the coding rules run
+//     again): the CodeableConcept keeps its text and gains coding [{ system, code, display, version }]; the old version stays in history.
+//     expectedVersion is the decision version you saw; resourceVersion the resource version you saw; either stale gives ConflictError. The code,
+//     display and release come from the stored decision, never from the caller. The element then has a code, so it leaves the queue.
 //   get(client, element) -> row | null (current)      history(client, element) -> [row] (oldest first)
 // expectedVersion is the decision version you saw (0 when there is none); resourceVersion is the resource version you saw. A mismatch is a conflict.
 // A code is only taken after a lookup in the catalog of an allowed system for that element (coding-rules.json): nothing is ever guessed, and
@@ -13,7 +18,7 @@
 // No permission check here (the route uses guard.authorizeCoding 'coding.review'). Call on a connection that is not inside a transaction.
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const rules = require('../../contracts/coding-rules.json');
-const { ValidationError, NotFoundError, ConflictError } = require('./resources');
+const { ValidationError, NotFoundError, ConflictError, amend } = require('./resources');
 const { validateResourceCodings, checkCodings, places, isForbidden } = require('./coding');
 
 const ACTIONS = ['propose', 'approve', 'edit', 'reject'];
@@ -63,6 +68,42 @@ function allowedSystems(resource, path) {
   return pl ? CATALOG_URIS.filter((uri) => checkCodings({ element: pl.element, category: pl.category, codings: [{ system: uri }] }).ok) : [];
 }
 const defaultCatalogFor = (client, uri) => require('../server/catalog').catalog(client, uri);
+
+const STEP = /^([A-Za-z][A-Za-z0-9]*)(?:\[(\d+)\])?$/;
+// A copy of the resource with `coding` set on the CodeableConcept at `path` (it must have text and no coding), or null.
+function withCoding(resource, path, coding) {
+  const out = structuredClone(resource);
+  let v = out;
+  for (const part of path.split('.')) {
+    const m = STEP.exec(part);
+    if (!m || !v || typeof v !== 'object' || !Object.hasOwn(v, m[1])) return null;
+    v = v[m[1]];
+    if (m[2] !== undefined) { if (!Array.isArray(v)) return null; v = v[Number(m[2])]; }
+  }
+  if (!v || typeof v !== 'object' || typeof v.text !== 'string' || (Array.isArray(v.coding) && v.coding.length)) return null;
+  v.coding = [coding];
+  return out;
+}
+
+async function apply(client, user, input) {
+  onlyKeys(input, ['type', 'id', 'path', 'resourceVersion', 'expectedVersion'], 'an apply request');
+  const e = element(input);
+  if (!Number.isSafeInteger(input.expectedVersion) || input.expectedVersion < 1) throw new ValidationError('expectedVersion is required (the decision version you saw)');
+  const r = await client.query(
+    `SELECT c.version, r.json FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
+      WHERE c.type = $1 AND c.id = $2 AND c.status = 'active'`, [e.type, e.id]);
+  if (!r.rows.length) throw new NotFoundError(`${e.type}/${e.id} not found`);
+  if (r.rows[0].version !== e.resourceVersion) throw new ConflictError(`${e.type}/${e.id} is at version ${r.rows[0].version}, not ${e.resourceVersion}; read the queue again`);
+  if (!validateResourceCodings(r.rows[0].json).unmapped.includes(e.path)) throw new NotFoundError(`${e.type}/${e.id} has no element ${e.path} waiting for a code`);
+  const d = await currentRow(client, e);
+  if (!d) throw new ConflictError('there is no decision to apply for this element');
+  if (d.version !== input.expectedVersion) throw new ConflictError(`${e.type}/${e.id}#${e.path} is at decision version ${d.version}, not ${input.expectedVersion}; read it again`);
+  if (!['approved', 'edited'].includes(d.state)) throw new ConflictError(`only an approved or edited code can be applied (this element is ${d.state})`);
+  const next = withCoding(r.rows[0].json, e.path, { system: d.system, code: d.code, display: d.display, version: d.terminology });
+  if (!next) throw new NotFoundError(`${e.type}/${e.id} has no element ${e.path} waiting for a code`);
+  const w = await amend(client, user, next, { expectedVersion: e.resourceVersion });
+  return { resource: { type: w.type, id: w.id, version: w.version }, decision: shape(d) };
+}
 
 async function decide(client, input, opts = {}) {
   onlyKeys(input, ['action', 'type', 'id', 'path', 'resourceVersion', 'expectedVersion', 'decidedBy', 'system', 'code'], 'a decision');
@@ -119,4 +160,4 @@ async function decide(client, input, opts = {}) {
   }
 }
 
-module.exports = { decide, get, history, allowedSystems, ACTIONS };
+module.exports = { decide, apply, get, history, allowedSystems, ACTIONS };

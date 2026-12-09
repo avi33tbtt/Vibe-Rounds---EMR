@@ -1,6 +1,7 @@
 'use strict';
 // S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   GET  /api/coding/queue            (coding.queue.read: doctor, nurse)
+//   POST /api/coding/queue/apply      { type, id, path, resourceVersion, expectedVersion }   (coding.review: doctor) writes an approved or edited code into the resource (S4.07f)
 //   POST /api/coding/queue/decision   { action: propose|approve|edit|reject, type, id, path, resourceVersion, expectedVersion, system?, code? }   (coding.review: doctor)
 // A coded element that has text and no code is never guessed (PLAN section 3); it is listed here. The queue is found from the current
 // version of each resource (not entered in error) with validateResourceCodings(...).unmapped, so a coded element is never listed and an
@@ -77,6 +78,11 @@ function codingQueueRoutes(pool, { limit = LIMIT } = {}) {
       const body = bodyOf(req);
       if ('decidedBy' in body || 'reviewer' in body) throw new ValidationError('the reviewer is the signed-in user; do not send a name');
       res.json({ decision: await CR.decide(pool, { ...body, decidedBy: req.user.username }) });
+    });
+
+    api.post('/coding/queue/apply', async (req, res) => {
+      await authorizeCoding(pool, req.user, 'coding.review');
+      res.json(await CR.apply(pool, req.user, bodyOf(req)));
     });
   };
 }
