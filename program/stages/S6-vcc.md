@@ -22,3 +22,6 @@ Status is ticked in `../TRACKER.md`, not here.
 | S6.10 | VCC | T-062, T-063, T-064 demo rules, wording, safety tests | tests pass |
 | S6.11 | VCC | T-070 read-only API; integration EMR-2 signals contract | contract test with S1.05 |
 | S6.12 | EMR | E6.1 signals panel | shows rule, version, matched, missing |
+| S6.13 | VCC | Connectome slice contract (`../CONNECTOME_SLICES.md`) | selftests |
+| S6.14 | VCC | Shared slice matcher | selftests |
+| S6.15 | VCC | Export slices from a built connectome | same checksum twice |

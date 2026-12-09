@@ -17,11 +17,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 6 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 2 / 8 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 2 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S6 Signals from VCC-FHIR | 2 / 15 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S3.08a** [Case] (then S3.08, S3.09, then back to S6.04c) (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.13** [VCC] (then S6.14, S3.08, S3.09, then back to S6.04c) (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -43,12 +43,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [!] **S3.06b3** [Cohort] Vaccination coverage must count SNOMED CT vaccine codes (CVX only today). Needs SNOMED codes verified against a SNOMED release. Done when: the second KNOWN GAP test is turned into a passing count. Blocked 2026-12-10 on S0.10 [Owner]: no SNOMED CT release to check the vaccine codes against, and nothing here may be marked verified on the owner's behalf
     - (2 finished sub-row(s) of S3.06b are in TRACKER_ARCHIVE.md)
   - (3 finished sub-row(s) of S3.06 are in TRACKER_ARCHIVE.md)
-- [ ] **S3.08** [Case] Check a case file: upload the EMR's downloaded Bundle and see which analytics suit it (added 2026-12-10 at the owner's request; for apps not connected to the EMR). Rules from codes only, no LLM; the check stores nothing from the file. Split into a to c; tick when all are done
-  - [ ] **S3.08a** [Case] Matcher module (pure): Bundle in; for each disease profile and template, whether it suits, the matched codes and the missing data. Done when: a selftest on the four S1.05 Bundles passes, and fever says no matching profile
+- [ ] **S3.08** [Case] Check a case file: upload the EMR's downloaded Bundle and see which analytics suit it (added 2026-12-10 at the owner's request; for apps not connected to the EMR). Relationships come from the connectome slices of installed modules (S6.13, S6.14), by code, no LLM; the check stores nothing from the file. Split into a to c; tick when all are done
+  - [ ] **S3.08a** [Case] After S6.14: copy the shared matcher and slices for the installed profiles and templates; Bundle in, suggestions out with matched and missing. Done when: a selftest on the four S1.05 Bundles passes, and fever says no matching profile
   - [ ] **S3.08b** [Case] Route for the matcher (signed in, one patient per file, size limit, nothing written to the database or logs from the file). Done when: a server test shows the answer, the refusals and that no table changes
   - [ ] **S3.08c** [Case] Screen: choose a file, see the suggestions, then optionally import it with the existing import (data-use confirmation unchanged, never batch `emr`) and open the analytic. Done when: browser check with a file downloaded from the EMR
 - [ ] **S3.09** [Cohort] The same for the cohort app's disease modules. One patient only shows which modules apply; cohort results need many patients. Split into a to c; tick when all are done
-  - [ ] **S3.09a** [Cohort] Matcher module over `disease-modules/*.json` (condition, lab and drug codes; missing monitoring items). Done when: a selftest on the four S1.05 Bundles passes
+  - [ ] **S3.09a** [Cohort] The same shared matcher over slices for the installed disease modules. Done when: a selftest on the four S1.05 Bundles passes
   - [ ] **S3.09b** [Cohort] Route, as S3.08b. Done when: a server test passes
   - [ ] **S3.09c** [Cohort] Screen, as S3.08c, also taking several files at once into one batch. Done when: browser check with files downloaded from the EMR
 
@@ -109,6 +109,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel
+- [ ] **S6.13** [VCC] Slice contract (`../program/CONNECTOME_SLICES.md`): `connectome-slice/1` schema and validator, how slices merge, and a draft fever example (fever, temperature, 6 hourly readings, fever chart). Done when: selftest passes
+- [ ] **S6.14** [VCC] Shared matcher: merged slices and patient codes with dates in; suggested, not enough data or no match out. Done when: selftest on the fixtures, draft edges labelled and hidden outside demo mode
+- [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`
@@ -121,6 +124,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
+- [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
 
 ## S8. Visual Connectome explorer, interoperability, hardening, release
 - [ ] **S8.01** [VCC] T-075 explorer API (read-only)

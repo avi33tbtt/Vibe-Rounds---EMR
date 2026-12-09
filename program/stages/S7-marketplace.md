@@ -20,3 +20,4 @@ Status is ticked in `../TRACKER.md`, not here.
 | S7.08 | Market | Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines | decision recorded; then built or dropped |
 | S7.09 | Market | Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side) | consumers read it |
 | S7.10 | Market | Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps | gap list |
+| S7.11 | Market | Fever pathway, fever chart and a slice per package | checksums verify |
