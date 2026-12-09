@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.13** [VCC]. Order: S6.13, S6.16, S7.04 rest, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.16** [Market]. Order: S6.16, S7.04 rest, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -114,7 +114,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel
-- [ ] **S6.13** [VCC] Slice contract (`../program/CONNECTOME_SLICES.md`), using the element ids and relation format of S7.02 and S7.04a, no second format: `connectome-slice/1` schema and validator, how slices merge, a draft fever example. After S7.04a. Done when: selftest passes
+- [x] **S6.13** [VCC] Slice contract `connectome-slice/1`: validator, merge, draft fever example, `docs/SLICES.md`; relations in the Market format. VCC `dd7e2cb`
 - [ ] **S6.14** [VCC] Shared matcher: merged slices and patient codes with dates in; suggested, not enough data or no match out. Done when: selftest on the fixtures, draft edges labelled and hidden outside demo mode
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
 - [ ] **S6.16** [Market] Move VCF's relationships into the encyclopedia as draft relations, review state unchanged (after S7.04a). Done when: each one is there with its source, and none became reviewed
@@ -177,3 +177,4 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S7.02c | Market `f7bdb36`: 11 ecosystem field sets written as draft composite elements (local codes as internal bindings, no SNOMED CT, LOINC or RxNorm code invented); Market `node --test` 56 pass, 28 skipped (need a CCIS checkout); `artefacts/` byte-identical |
 | 2026-12-10 | S7.02d | Market `e44bc8f`: `scripts/build-encyclopedia-index.js` and `encyclopedia/index.json` (11 entries, sha256), `--check` mode, CI step; a changed file and an invalid file both fail it (tests); Market `node --test` 58 pass, 28 skipped (need a CCIS checkout). CI not yet seen running on GitHub. S7.02 done |
 | 2026-12-10 | S7.04a | Market `dccbbe9`: relation-set schema (requires, signals, memberOf, measuredBy, involves; coOccursWith and derived refused per D6; reviewed needs reviewer and evidence), synthetic fever example; Market `node --test` 62 pass, 28 skipped (need a CCIS checkout) |
+| 2026-12-10 | S6.13 | VCC `dd7e2cb`: `src/connectome/slice.js` (shape, relations, codes, requirements, checksum; merge reports conflicts and leaves them out), selftest in `run-tests.js`; VCC selftests 17/17. Relation rules are restated from Market `relation-schema.js` and pinned by the selftest (no cross-repo import) |
