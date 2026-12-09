@@ -1,14 +1,20 @@
 'use strict';
 // S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   GET /api/coding/queue      (coding.queue.read: doctor, nurse)
+//   GET  /api/coding/queue            (coding.queue.read: doctor, nurse)
+//   POST /api/coding/queue/decision   { action: propose|approve|edit|reject, type, id, path, resourceVersion, expectedVersion, system?, code? }   (coding.review: doctor)
 // A coded element that has text and no code is never guessed (PLAN section 3); it is listed here. The queue is found from the current
 // version of each resource (not entered in error) with validateResourceCodings(...).unmapped, so a coded element is never listed and an
 // element that gets a code leaves the queue by itself. Each item: patientId, type, id, version, path, text, key, state.
 // `text` is the clinician's own words, returned as text (JSON); a screen must set it as text. The queue shows clinical text, so the admin,
-// who has no clinical access, is refused (S4.07b option C). Review state is always `proposed` until decisions exist (S4.07e).
+// who has no clinical access, is refused (S4.07b option C). S4.07e2: each item carries the current decision of that element for the resource version
+// shown (`state` is proposed when there is none; `decision` is null or { version, state, system, code, display, terminology, decidedBy, decidedAt }),
+// so a screen sends `decision.version` (0 if none) as expectedVersion. The decision store is src/store/coding-review.js. The reviewer is the
+// signed-in user, never taken from the caller. The resource itself is not changed by a decision (S4.07f applies it).
 // At most 500 items per call; `truncated` says there were more.
 const { authorizeCoding } = require('../auth/guard');
 const { validateResourceCodings } = require('../store/coding');
+const CR = require('../store/coding-review');
+const { ValidationError } = require('../store/resources');
 
 const LIMIT = 500;
 const STEP = /^([A-Za-z][A-Za-z0-9]*)(?:\[(\d+)\])?$/;
@@ -39,8 +45,24 @@ async function findQueue(db) {
       items.push({ key: `${row.type}/${row.id}#${path}`, patientId: row.patient_id, type: row.type, id: row.id, version: row.version, path, text, state: 'proposed' });
     }
   }
-  return items;
+  return withDecisions(db, items);
 }
+
+// Adds the current decision of each element (for the resource version shown) to the items.
+async function withDecisions(db, items) {
+  if (!items.length) return items;
+  const r = await db.query(
+    `SELECT DISTINCT ON (resource_type, resource_id, path, resource_version) resource_type, resource_id, path, resource_version, version, state, system, code, display, terminology, decided_by, decided_at
+       FROM emr.coding_review WHERE (resource_type, resource_id) IN (SELECT * FROM unnest($1::text[], $2::text[]))
+      ORDER BY resource_type, resource_id, path, resource_version, version DESC`, [items.map((i) => i.type), items.map((i) => i.id)]);
+  const by = new Map(r.rows.map((d) => [`${d.resource_type}/${d.resource_id}#${d.path}@${d.resource_version}`, d]));
+  return items.map((i) => {
+    const d = by.get(`${i.key}@${i.version}`);
+    return d ? { ...i, state: d.state, decision: { version: d.version, state: d.state, system: d.system, code: d.code, display: d.display, terminology: d.terminology, decidedBy: d.decided_by, decidedAt: d.decided_at } } : { ...i, decision: null };
+  });
+}
+
+const bodyOf = (req) => (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {});
 
 function codingQueueRoutes(pool, { limit = LIMIT } = {}) {
   return (api) => {
@@ -48,6 +70,13 @@ function codingQueueRoutes(pool, { limit = LIMIT } = {}) {
       await authorizeCoding(pool, req.user, 'coding.queue.read');
       const items = await findQueue(pool);
       res.json({ items: items.slice(0, limit), total: items.length, truncated: items.length > limit });
+    });
+
+    api.post('/coding/queue/decision', async (req, res) => {
+      await authorizeCoding(pool, req.user, 'coding.review');
+      const body = bodyOf(req);
+      if ('decidedBy' in body || 'reviewer' in body) throw new ValidationError('the reviewer is the signed-in user; do not send a name');
+      res.json({ decision: await CR.decide(pool, { ...body, decidedBy: req.user.username }) });
     });
   };
 }
