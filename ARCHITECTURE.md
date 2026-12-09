@@ -1,0 +1,205 @@
+# EMR architecture (read this instead of the repo)
+
+> **PROTOTYPE. Synthetic data only. Not for clinical use.** For the whole stack see `program/STACK_ARCHITECTURE.md`.
+> Rule for sessions: read this file, then open **only** the files the task row names (use the file map and "Where to look"). Never read whole folders, `test/` as a whole, or `PLAN.md` beyond the section a row cites (`grep -n '^## ' PLAN.md`).
+
+## What it is
+FHIR R4 EMR, Node >= 22, Express 5, PostgreSQL (`pg`). System of record. Records coded data (SNOMED CT; LOINC for labs/vitals; RxNorm for drugs), asks VCF for forms, will show VCC signals, and projects a de-identified copy to the analytics apps. If VCF/VCC/analytics are down, the EMR still records.
+
+## Layers (top to bottom)
+| Layer | Folder | Job |
+|---|---|---|
+| Browser screens | `public/` | One JS file per screen (`patients.js`, `vitals.js` ...), `app.js` shell, `index.html`, `app.css`. The browser never calls VCF/VCC |
+| HTTP routes | `src/server/` | `app.js` = express app, sign in, `/api` gate; one file per clinical area (routes `/api/patients/:id/<area>`), `host.js` wires them, `clock.js` adds the clinic UTC offset to browser times (`EMR_UTC_OFFSET`, default `+05:45`) |
+| Auth | `src/auth/` | `accounts.js`, `guard.js`, `permissions.js` (role -> resource), `password.js` |
+| Store | `src/store/` | `resources.js` append-only FHIR writes, `validate.js` (shape, dateTime must have offset), `coding*.js` coding rules and review, `formulary.js` |
+| Terminology | `src/terminology/` | Loaders and lookup for LOINC, RxNorm, SNOMED (RF2); demo subset in `terminology/demo-subset.json` |
+| VCF client | `src/vcf/` | `bundle.js` builds one patient's Bundle (permission-checked first), `client.js` loopback calls to VCF `/suggest /prefill /extract` |
+| Feed | `src/feed/` | `project.js` + `deidentify.js` + `schema.js` + `grants.js` + `rebuild.js`: `emr.outbox` -> `public.fhir_*_emr` |
+| DB | `migrations/`, `src/db/migrate.js` | Numbered SQL, applied in order, a changed applied file is refused |
+| Vendored | `vendor/` | Copied from Case app with commit + checksum in `vendor-pin.json` (`case-schema.js`, `case-map.js`, `ui-tokens.css`) |
+| Contracts | `contracts/` | `coding-rules.json`, `integration.md`, four synthetic patient fixture Bundles |
+
+## Data model (schema `emr`, private)
+`emr.resource` (append-only, PK type,id,version), `emr.current` (latest version), `emr.users/sessions/audit_log`, `emr.outbox`, `terminology.concept`, `emr.formulary`, `emr.coding_review`. Planned: `emr.form_capture` (S5.07c). No hard delete: mistakes become `entered-in-error`.
+Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,medication,allergy,organization}_emr`, batch suffix `emr`, rebuilt with `npm run feed:rebuild`.
+
+## Main flows
+1. **Record**: screen -> `/api/patients/:id/<area>` -> permission + validate -> `emr.resource` + audit + outbox.
+2. **Feed**: outbox -> `src/feed/project.js` (pseudonym id, allow-listed fields only, birth year only) -> `fhir_*_emr`.
+3. **Suggest / prefill / extract**: `src/server/vcf.js` -> `src/vcf/bundle.js` -> `src/vcf/client.js` -> VCF; VCF's answer returned unchanged; outage = HTTP 200 `{status:'unavailable'}`. Nothing is stored by these three routes.
+4. **Coding queue**: `src/server/coding-queue.js` + `src/store/coding-review.js`; doctor decides, then applies (`POST /api/coding/queue/apply`).
+
+## Where to look (task -> files)
+| Task about | Open |
+|---|---|
+| a clinical area (vitals, allergies, meds, notes, problems, procedures, immunizations, lab orders/results, encounters) | `src/server/<area>.js`, `public/<area>.js`, `test/server-<area>-db.test.js` |
+| VCF forms (S5.06, S5.07) | `src/server/vcf.js`, `src/vcf/*.js`, `test/vcf-*.test.js`, `test/helpers/*`, `docs/REVIEW_S5_02.md` |
+| coding queue / formulary (S4.07) | `src/server/coding-queue.js`, `src/server/formulary.js`, `src/store/coding*.js`, `public/needs-coding.js`, `public/coding.js`, `docs/DECISIONS_S4_07b.md` |
+| feed / analytics (S3) | `src/feed/*`, `test/feed-*.test.js`, `PLAN.md` section 4.2, 5 |
+| DB change | `migrations/` (add the next number), `src/db/migrate.js` |
+| auth / permissions | `src/auth/*`, `test/auth-db.test.js`, `test/server-auth-db.test.js` |
+| time / offsets | `src/server/clock.js`, `src/store/validate.js` |
+| new route | register in `src/server/host.js`; follow the nearest sibling route file |
+
+## Conventions
+- File header comment: row id, what it does, PROTOTYPE notice. Tests are `test/<name>.test.js`, `node --test`; DB tests need `EMR_TEST_ADMIN_URL`, VCF contract tests also `EMR_VCF_DIR`; run with `TZ=UTC`.
+- Errors: `{ error: { code, message } }`. 403 before any data leaves. No free text in the feed.
+- Task order: `program/TRACKER.md` (main). Finished work: `program/TRACKER_ARCHIVE.md` (do not read).
+- Design reference: `PLAN.md` (sections: 3 coding rules, 4 data model, 5 privacy, 7 contracts, 9 tasks).
+- After adding or moving files, refresh the map: `python3 program/tools/gen_filemap.py . ARCHITECTURE.md`.
+
+## File map (generated)
+
+<!-- FILEMAP:START (generated by program/tools/gen_filemap.py; do not hand-edit) -->
+
+### Root
+- `.gitignore` (6 lines)
+- `package.json` (19 lines)
+- `DECISIONS.md` (20 lines): Decisions
+- `NOTICE.md` (9 lines): Notice
+- `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
+- `README.md` (46 lines): VibeRounds EMR (FHIR edition)
+
+### `.github/workflows/`
+- `ci.yml` (35 lines)
+
+### `contracts/`
+- `coding-rules.examples.json` (41 lines)
+- `coding-rules.json` (40 lines)
+- `integration.md` (530 lines): Integration contracts
+
+### `contracts/fixtures/`
+- `index.json` (28 lines)
+- `pt-dm2-a.json` (228 lines)
+- `pt-dm2htn-c.json` (388 lines)
+- `pt-fever-d.json` (228 lines)
+- `pt-htn-b.json` (288 lines)
+
+### `docs/`
+- `DECISIONS_S4_07b.md` (31 lines): S4.07b: who may read and review the coding queue and the formulary
+- `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
+
+### `migrations/`
+- `0001_emr_core.sql` (79 lines): S2.01 (E1.1): schema emr, the resource store table and its append-only rule.
+- `0002_users_sessions.sql` (22 lines): S2.02b (E1.2): EMR accounts and sessions. Separate from the analytics apps' public.users (PLAN section 4.1).
+- `0003_audit_log.sql` (24 lines): S2.02c (E1.2): the audit log. One row for every allowed and every refused call that goes through the permission check.
+- `0004_terminology.sql` (20 lines): S2.06d (E2.2): a loaded terminology release, one table keyed by system, code and release version.
+- `0005_outbox.sql` (47 lines): S3.02a (E3.1): emr.outbox, the list of resource versions waiting to be written to the analytics feed.
+- `0006_formulary.sql` (28 lines): S4.07a (E4.7): emr.formulary, the local drug (Nepal brand) to RxNorm mapping, reviewed by a named person.
+- `0007_coding_review.sql` (28 lines): S4.07e1 (E4.7): emr.coding_review, decisions on the Needs coding queue (a coded element that has text and no code).
+
+### `program/`
+- `MASTER_PLAN.md` (69 lines): Master plan: VibeRounds FHIR stack
+- `README.md` (53 lines): Programme: VibeRounds FHIR stack
+- `TRACKER.md` (144 lines): Tracker MAIN (task list: only work still to do)
+
+### `program/stages/`
+- `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
+- `S1-contracts.md` (19 lines): Stage S1: Shared contracts and scaffold
+- `S2-emr-core.md` (18 lines): Stage S2: EMR core and terminology
+- `S3-feed-analytics.md` (19 lines): Stage S3: Feed to the two analytics apps
+- `S4-emr-screens.md` (19 lines): Stage S4: EMR clinical screens
+- `S5-vcf.md` (19 lines): Stage S5: Forms from VCF
+- `S6-vcc.md` (24 lines): Stage S6: Signals from VCC-FHIR
+- `S7-marketplace.md` (22 lines): Stage S7: Marketplace: pathways, encyclopedia, analytics modules
+- `S8-release.md` (27 lines): Stage S8: Visual Connectome explorer, interoperability, hardening, release
+
+### `public/`
+- `app.css` (73 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
+- `index.html` (413 lines): VibeRounds EMR
+- `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
+- `coding.js` (66 lines): S4.07g2: Coding screen shell: tab switching and terminology release status. $, api, show come from app.js.
+- `encounters.js` (91 lines): S4.04c: encounter list, start, finish, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
+- `formulary.js` (147 lines): S4.07h1: formulary list, read only (Coding tab). $, api, show come from app.js. Server text goes in with textContent only.
+- `immunizations.js` (106 lines): S4.06d1: immunization list. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `lab-orders.js` (104 lines): S4.05d: lab orders list, order, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
+- `lab-results.js` (119 lines): S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
+- `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `needs-coding.js` (184 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
+- `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
+- `patients.js` (102 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
+- `problems.js` (86 lines): S4.02d: add and correct problems. $, api, show come from app.js; charted and loadProblems from patients.js. PROTOTYPE. Synthetic data only.
+- `procedures.js` (111 lines): S4.06b: procedure list, record and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `vitals.js` (103 lines): S4.04d: vital signs list, record, entered in error. $, api, show, charted come from app.js and patients.js.
+
+### `scripts/`
+- `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
+- `serve.js` (59 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+
+### `src/auth/`
+- `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
+- `guard.js` (62 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
+- `permissions.js` (90 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+
+### `src/db/`
+- `migrate.js` (41 lines): Applies the numbered .sql files in migrations/ in order, each in one transaction, and records each file's sha256
+
+### `src/feed/`
+- `deidentify.js` (91 lines): S3.03a (E3.2, part a): the de-identifier. PURE: no database, no clock. A resource goes in, a new de-identified resource comes out.
+- `grants.js` (37 lines): S3.04b (E3.3, part b): read access to the nine feed tables. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `project.js` (92 lines): S3.02c (E3.1): the projector. Reads the waiting rows of emr.outbox, takes the LATEST stored version of each resource, maps it with the
+- `rebuild.js` (40 lines): S3.04c (E3.3, part c): rebuild the analytics feed from the private record. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `schema.js` (22 lines): S3.02b (E3.1): create the analytics feed tables public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,
+
+### `src/seed/`
+- `synthetic.js` (71 lines): S3.01 (E3.0): seeded SYNTHETIC diabetes and hypertension patients, written through the resource store.
+
+### `src/server/`
+- `allergies.js` (109 lines): S4.03a (E4.3): allergy list and writes, and the substance search. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `app.js` (84 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `catalog.js` (12 lines): One terminology source per code system, for the search and save routes. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
+- `coding-queue.js` (129 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `host.js` (6 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `lab-orders.js` (93 lines): S4.05a (E4.5): laboratory test search and lab orders (ServiceRequest). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `notes.js` (97 lines): S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `patients.js` (86 lines): S4.01b (E4.1): search and register patients. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `problems.js` (83 lines): S4.02b (E4.2): SNOMED CT search and problem list writes. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `procedures.js` (105 lines): S4.06a (E4.6): procedure search and Procedure routes. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `terminology-releases.js` (40 lines): S4.07g1 (E4.7): which terminology each code system answers from. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vcf.js` (64 lines): S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vitals.js` (136 lines): S4.04b (E4.4): vital signs (Observation, category vital-signs). PROTOTYPE. Synthetic data only. Not for clinical use.
+
+### `src/store/`
+- `coding-review.js` (163 lines): S4.07e1 (E4.7): decisions on the Needs coding queue. Table emr.coding_review (migration 0007) is append only: a decision is a new version.
+- `coding.js` (88 lines): S2.05a: coding-rule validator (E2.3). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `formulary.js` (106 lines): S4.07a (E4.7): the formulary store. A local product (for example a Nepal brand) is mapped to an RxNorm ingredient or clinical drug,
+- `resources.js` (119 lines): S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
+- `validate.js` (117 lines): S2.03b (E1.3): checks of a resource's own content before it is stored. Pure: no database, no network.
+
+### `src/terminology/`
+- `index.js` (93 lines): S2.04b: lookup and ranked text search over the terminology demo subset (terminology/demo-subset.json).
+- `loinc.js` (83 lines): S2.06b: loader for a LOINC release (Loinc.csv) (E2.2). PROTOTYPE. Not for clinical use.
+- `rf2.js` (72 lines): S2.06a: loader for a SNOMED CT RF2 Snapshot release (E2.2). PROTOTYPE. Not for clinical use.
+- `rxnorm.js` (63 lines): S2.06c: loader for an RxNorm release (rrf/RXNCONSO.RRF) (E2.2). PROTOTYPE. Not for clinical use.
+- `store.js` (111 lines): S2.06d: keep a loaded terminology release in PostgreSQL (schema terminology, migration 0004) and search it there.
+
+### `src/vcf/`
+- `bundle.js` (37 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
+- `client.js` (130 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
+
+### `terminology/`
+- `demo-subset.json` (28 lines)
+
+### `test/`
+- 61 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js`, `server-lab-ack-db.test.js`, `server-lab-orders-db.test.js`, `server-lab-results-db.test.js`, `server-medications-db.test.js`, `server-notes-db.test.js` ...
+
+### `test/helpers/`
+- `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
+- `real-vcf.js` (55 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
+
+### `vendor/`
+- `ui-tokens.css` (10 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes. Source: https://github.com/avi33tbtt/VibeRounds-Case-Based-C
+- `case-map.js` (75 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-map.test.js fails if the block changes.
+- `case-schema.js` (46 lines): VENDORED. Do not edit between the BEGIN and END lines; a test (test/vendor-schema.test.js) fails if the block changes.
+- `vendor-pin.json` (25 lines)
+
+<!-- FILEMAP:END -->
