@@ -1,10 +1,12 @@
 'use strict';
-// S5.06b (E5.1): the EMR's client for VCF's /suggest and /prefill (contracts/integration.md sections 1 and 2).
+// S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 //   - Loopback only: a base URL that is not plain http to 127.0.0.0/8, ::1 or localhost is refused when the client is made.
 //   - Always sends `asOf` (the clinic date from src/server/clock.js unless the caller names one) and `patientId`.
 //   - A body over 1,000,000 bytes is refused with VcfBodyTooLargeError before anything is sent. It is never cut.
 //   - A VCF failure (cannot connect, timeout, non-200, unreadable or unexpected answer) gives { status: 'unavailable', reason }.
 //     It never gives an empty result that looks normal. A 200 answer, including status 'insufficient-context', passes through unchanged.
+//   - /extract only (S5.07a): a refusal VCF means (400, 404, 413, 415, 422 with the contract's { error: { code, message } } body, for example
+//     422 not-final) is not an outage. It comes back as { status: 'refused', httpStatus, error } so the screen can say why. Any other failure is 'unavailable'.
 // Nothing is written to the record here. PROTOTYPE. Synthetic data only. Not for clinical use.
 const http = require('node:http');
 const { clinicDate } = require('../server/clock');
@@ -12,6 +14,7 @@ const { clinicDate } = require('../server/clock');
 const MAX_BODY_BYTES = 1000000;
 const MAX_ANSWER_BYTES = 5000000;
 const DEFAULT_TIMEOUT_MS = 10000;
+const REFUSALS = new Set([400, 404, 413, 415, 422]);
 
 class VcfConfigError extends Error { constructor(m) { super(m); this.name = 'VcfConfigError'; this.code = 'vcf-config'; } }
 class VcfRequestError extends Error { constructor(m) { super(m); this.name = 'VcfRequestError'; this.code = 'vcf-request'; } }
@@ -47,7 +50,7 @@ function createVcfClient(opts = {}) {
   const now = opts.now || (() => new Date());
   const env = opts.env || process.env;
 
-  function post(pathname, params, body) {
+  function post(pathname, params, body, passRefusals) {
     const text = JSON.stringify(body);
     const bytes = Buffer.byteLength(text);
     if (bytes > MAX_BODY_BYTES) throw new VcfBodyTooLargeError(bytes);
@@ -67,6 +70,13 @@ function createVcfClient(opts = {}) {
           chunks.push(c);
         });
         res.on('end', () => {
+          if (passRefusals && REFUSALS.has(res.statusCode)) {
+            let r;
+            try { r = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { r = null; }
+            const e = r && typeof r === 'object' && r.error;
+            if (e && typeof e === 'object' && typeof e.code === 'string' && typeof e.message === 'string') return finish({ status: 'refused', httpStatus: res.statusCode, error: e });
+            return finish(unavailable(`VCF answered HTTP ${res.statusCode}`));
+          }
           if (res.statusCode !== 200) return finish(unavailable(`VCF answered HTTP ${res.statusCode}`));
           let j;
           try { j = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return finish(unavailable('VCF answer is not valid JSON')); }
@@ -101,6 +111,18 @@ function createVcfClient(opts = {}) {
       if (typeof o.formId !== 'string' || !FORM_ID.test(o.formId)) throw new VcfRequestError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
       if (!Number.isInteger(o.version) || o.version < 1) throw new VcfRequestError('version must be a whole number from 1');
       return post('/prefill', { formId: o.formId, version: String(o.version), asOf, patientId }, bundle);
+    },
+    // S5.07a: send a COMPLETED QuestionnaireResponse for `patientId`; VCF answers with a collection Bundle to be reviewed (nothing is written here).
+    extract(response, o) {
+      if (!response || typeof response !== 'object' || Array.isArray(response) || response.resourceType !== 'QuestionnaireResponse') {
+        throw new VcfRequestError('the body must be a FHIR QuestionnaireResponse');
+      }
+      if (!o || typeof o.patientId !== 'string' || !ID.test(o.patientId)) throw new VcfRequestError('patientId must be 1 to 64 letters, digits, "-" or "."');
+      if (typeof o.formId !== 'string' || !FORM_ID.test(o.formId)) throw new VcfRequestError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
+      if (!Number.isInteger(o.version) || o.version < 1) throw new VcfRequestError('version must be a whole number from 1');
+      const subject = 'Patient/' + o.patientId;
+      if (!response.subject || response.subject.reference !== subject) throw new VcfRequestError('the response must be about ' + subject + ', the patient in the address');
+      return post('/extract', { formId: o.formId, version: String(o.version), subject }, response, true);
     },
   };
 }
