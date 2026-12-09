@@ -52,19 +52,28 @@ async function current(client, type, id) {
   return r.rows[0] || null;
 }
 
-// One insert in its own transaction. A lost race on the version (the trigger refuses it) becomes a ConflictError.
+async function insertRow(client, user, type, id, version, patientId, status, json) {
+  const r = await client.query(
+    `INSERT INTO emr.resource (type, id, version, patient_id, status, json, recorded_by) VALUES ($1,$2,$3,$4,$5,$6,$7)
+     RETURNING type, id, version, patient_id, status, json, recorded_at, recorded_by`,
+    [type, id, version, patientId, status, JSON.stringify(json), user.username]);
+  return r.rows[0];
+}
+
+// A lost race on the version (the trigger refuses it) becomes a ConflictError.
+const lostRace = (e) => (e.code === '23514' && /version must be/.test(e.message)
+  ? new ConflictError('a record was changed by someone else; read it again') : e);
+
+// One insert in its own transaction.
 async function insert(client, user, type, id, version, patientId, status, json) {
   try {
     await client.query('BEGIN');
-    const r = await client.query(
-      `INSERT INTO emr.resource (type, id, version, patient_id, status, json, recorded_by) VALUES ($1,$2,$3,$4,$5,$6,$7)
-       RETURNING type, id, version, patient_id, status, json, recorded_at, recorded_by`,
-      [type, id, version, patientId, status, JSON.stringify(json), user.username]);
+    const row = await insertRow(client, user, type, id, version, patientId, status, json);
     await client.query('COMMIT');
-    return r.rows[0];
+    return row;
   } catch (e) {
     await client.query('ROLLBACK').catch(() => {});
-    if (e.code === '23514' && /version must be/.test(e.message)) throw new ConflictError(`${type}/${id} was changed by someone else; read it again`);
+    if (lostRace(e) !== e) throw new ConflictError(`${type}/${id} was changed by someone else; read it again`);
     throw e;
   }
 }
@@ -77,6 +86,32 @@ async function create(client, user, resource) {
   await patientMustExist(client, type, pid);
   if (await current(client, type, resource.id)) throw new ConflictError(`${type}/${resource.id} already exists; amend it instead`);
   return insert(client, user, type, resource.id, 1, pid, 'active', stamp(resource, 1));
+}
+
+// S5.07d1: several new records, all or none, in one transaction. `also(client, rows)` runs inside it (for example form_capture.record).
+// Every permission is checked (and audited) before BEGIN, so a refusal's audit row is never rolled back. A Patient cannot be in the list.
+// An "allowed" audit row means the call was permitted; it stays even when the write is then refused or rolled back, as with create.
+async function createAll(client, user, resources, { also } = {}) {
+  if (!Array.isArray(resources) || !resources.length) throw new ValidationError('a list of resources is required');
+  resources.forEach(plain);
+  for (const r of resources) await authorize(client, user, 'create', r.resourceType, { id: typeof r.id === 'string' ? r.id : undefined, patientId: patientIdOf(r) });
+  if (resources.some((r) => r.resourceType === 'Patient')) throw new ValidationError('a Patient is created on its own');
+  const pids = resources.map(shape);
+  try {
+    await client.query('BEGIN');
+    const rows = [];
+    for (const [i, r] of resources.entries()) {
+      await patientMustExist(client, r.resourceType, pids[i]);
+      if (await current(client, r.resourceType, r.id)) throw new ConflictError(`${r.resourceType}/${r.id} already exists; amend it instead`);
+      rows.push(await insertRow(client, user, r.resourceType, r.id, 1, pids[i], 'active', stamp(r, 1)));
+    }
+    if (also) await also(client, rows);
+    await client.query('COMMIT');
+    return rows;
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw lostRace(e);
+  }
 }
 
 // A new version of an existing resource. `expectedVersion` (optional) guards against overwriting someone else's change.
@@ -116,4 +151,4 @@ async function history(client, user, type, id) {
     'SELECT type, id, version, patient_id, status, json, recorded_at, recorded_by FROM emr.resource WHERE type = $1 AND id = $2 ORDER BY version', [type, id])).rows;
 }
 
-module.exports = { create, amend, markEnteredInError, get, history, patientIdOf, ValidationError, NotFoundError, ConflictError };
+module.exports = { create, createAll, amend, markEnteredInError, get, history, patientIdOf, ValidationError, NotFoundError, ConflictError };

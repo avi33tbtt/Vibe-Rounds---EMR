@@ -56,7 +56,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (205 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (211 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -89,12 +89,13 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `0005_outbox.sql` (47 lines): S3.02a (E3.1): emr.outbox, the list of resource versions waiting to be written to the analytics feed.
 - `0006_formulary.sql` (28 lines): S4.07a (E4.7): emr.formulary, the local drug (Nepal brand) to RxNorm mapping, reviewed by a named person.
 - `0007_coding_review.sql` (28 lines): S4.07e1 (E4.7): emr.coding_review, decisions on the Needs coding queue (a coded element that has text and no code).
+- `0008_form_capture.sql` (21 lines): S5.07c (E5.2): emr.form_capture, which VCF form (id and version) a stored QuestionnaireResponse came from.
 
 ### `program/`
 - `MASTER_PLAN.md` (69 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (50 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (145 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (147 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (349 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -177,8 +178,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `src/store/`
 - `coding-review.js` (163 lines): S4.07e1 (E4.7): decisions on the Needs coding queue. Table emr.coding_review (migration 0007) is append only: a decision is a new version.
 - `coding.js` (88 lines): S2.05a: coding-rule validator (E2.3). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `form-capture.js` (58 lines): S5.07c (E5.2): which VCF form a stored QuestionnaireResponse came from (table emr.form_capture, migration 0008, append only).
 - `formulary.js` (106 lines): S4.07a (E4.7): the formulary store. A local product (for example a Nepal brand) is mapped to an RxNorm ingredient or clinical drug,
-- `resources.js` (119 lines): S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
+- `resources.js` (154 lines): S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
 - `validate.js` (117 lines): S2.03b (E1.3): checks of a resource's own content before it is stored. Pure: no database, no network.
 
 ### `src/terminology/`
@@ -196,7 +198,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (28 lines)
 
 ### `test/`
-- 61 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js`, `server-lab-ack-db.test.js`, `server-lab-orders-db.test.js`, `server-lab-results-db.test.js`, `server-medications-db.test.js`, `server-notes-db.test.js` ...
+- 62 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js`, `server-lab-ack-db.test.js`, `server-lab-orders-db.test.js`, `server-lab-results-db.test.js`, `server-medications-db.test.js` ...
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
