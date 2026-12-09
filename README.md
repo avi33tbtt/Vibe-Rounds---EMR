@@ -23,6 +23,12 @@ EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5432/postgres npm test
 
 Each run makes its own database and drops it at the end.
 
+To also run the contract tests against a real VCF (clone `avi33tbtt/VibeRounds-Context-Forms---VCF`; both variables are needed, otherwise those tests are skipped with the reason):
+
+```
+EMR_VCF_DIR=/path/to/VCF EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5432/postgres npm test
+```
+
 ## Files
 | File | Purpose |
 |---|---|

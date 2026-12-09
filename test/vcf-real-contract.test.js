@@ -202,3 +202,100 @@ test('S5.06d2c: all of d2 is skipped, with its reason, when either variable is u
   assert.match(reason({ EMR_TEST_ADMIN_URL: 'postgres://x' }), /EMR_VCF_DIR is not set/);
   assert.strictEqual(reason({ EMR_VCF_DIR: '/x', EMR_TEST_ADMIN_URL: 'postgres://x' }), null);
 });
+
+// ---- S5.06d3: prefill against the real VCF, compared with the examples in contracts/integration.md section 2.2 ----
+const contractDoc = fs.readFileSync(path.join(__dirname, '..', 'contracts', 'integration.md'), 'utf8');
+const example = (name) => JSON.parse(contractDoc.match(new RegExp('<!-- example: ' + name + ' -->\\n```json\\n([\\s\\S]*?)\\n```'))[1]);
+// `response.authored` is the time VCF made the answer, so it is the one field that cannot be compared.
+const noAuthored = (r) => { const c = JSON.parse(JSON.stringify(r)); if (c.response) c.response.authored = '<time>'; return c; };
+const directPrefill = (baseUrl, body, formId, asOf, patientId) => new Promise((resolve, reject) => {
+  const data = JSON.stringify(body);
+  const req = http.request(baseUrl + `/prefill?formId=${formId}&version=1&asOf=${asOf}&patientId=${patientId}`, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } }, (res) => {
+    let t = ''; res.on('data', (d) => { t += d; }); res.on('end', () => resolve({ code: res.statusCode, body: JSON.parse(t) }));
+  });
+  req.on('error', reject); req.end(data);
+});
+const PREFILL = [
+  { patient: 'pt-dm2-a', form: 'hba1c', example: 'prefill-response', values: { hba1c: 8.2 }, obs: 'obs-a1c-latest', date: '2026-08-20' },
+  { patient: 'pt-htn-b', form: 'blood-pressure', example: 'prefill-bp-response', values: { systolic: 148, diastolic: 92 }, obs: 'obs-bp-b-1', date: '2026-09-10T10:15:00+05:45' },
+  { patient: 'pt-fever-d', form: 'body-temperature', example: 'prefill-temp-response', values: { 'body-temperature': 38.6 }, obs: 'obs-temp-d-1', date: '2026-12-07T14:20:00+05:45' },
+];
+
+test('S5.06d3: prefill answers equal the contract examples, with their sources', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    for (const c of PREFILL) {
+      const b = await buildPatientBundle(db.client, db.users.doctor, c.patient);
+      const r = await client.prefill(b, { patientId: c.patient, formId: c.form, version: 1, asOf: ASOF });
+      assert.strictEqual(r.status, 'ok', c.patient + ': ' + (r.reason || ''));
+      assert.deepStrictEqual(Object.fromEntries(r.prefilled.map((p) => [p.linkId, p.value])), c.values, c.form + ': values');
+      for (const p of r.prefilled) {
+        assert.strictEqual(p.source.observationId, c.obs);
+        assert.strictEqual(p.source.date, c.date);
+        assert.ok(Number.isInteger(p.source.ageDays), 'ageDays is shown with every value');
+      }
+      assert.deepStrictEqual(r.leftEmpty, []);
+      assert.strictEqual(r.response.status, 'in-progress');
+      assert.deepStrictEqual(noAuthored(r), noAuthored(example(c.example)), c.form + ': the real answer differs from the contract example (fix the contract, name the VCF commit)');
+      const d = await directPrefill(vcf.baseUrl, b, c.form, ASOF, c.patient);
+      assert.strictEqual(d.code, 200);
+      assert.deepStrictEqual(noAuthored(r), noAuthored(d.body), c.form + ': the EMR client changed VCF\'s answer');
+    }
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
+
+test('S5.06d3: insufficient-context and left-empty pass through unchanged', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    const b = await buildPatientBundle(db.client, db.users.doctor, 'pt-dm2-a');
+    // the patientId does not match the Bundle's Patient: VCF cannot judge
+    const r = await client.prefill(b, { patientId: 'nobody', formId: 'hba1c', version: 1, asOf: ASOF });
+    assert.strictEqual(r.status, 'insufficient-context');
+    assert.ok(r.reason, 'VCF gives a reason');
+    assert.deepStrictEqual(r.prefilled, []);
+    assert.deepStrictEqual(r, (await directPrefill(vcf.baseUrl, b, 'hba1c', ASOF, 'nobody')).body);
+    // no usable Observation: status ok, nothing prefilled, the gap named, no response
+    const h = await buildPatientBundle(db.client, db.users.doctor, 'pt-htn-b');
+    const e = await client.prefill(h, { patientId: 'pt-htn-b', formId: 'hba1c', version: 1, asOf: ASOF });
+    assert.strictEqual(e.status, 'ok');
+    assert.deepStrictEqual(e.prefilled, []);
+    assert.deepStrictEqual(e.leftEmpty.map((x) => [x.linkId, x.reason]), [['hba1c', 'no-observation']]);
+    assert.strictEqual(e.response, null);
+    assert.deepStrictEqual(noAuthored(e), noAuthored((await directPrefill(vcf.baseUrl, h, 'hba1c', ASOF, 'pt-htn-b')).body));
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
+
+test('S5.06d3: a changed fixture value, amended through the store, changes the answer', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    const ask = async () => client.prefill(await buildPatientBundle(db.client, db.users.doctor, 'pt-dm2-a'), { patientId: 'pt-dm2-a', formId: 'hba1c', version: 1, asOf: ASOF });
+    const before = await ask();
+    assert.strictEqual(before.prefilled[0].value, 8.2);
+    const bundle = await buildPatientBundle(db.client, db.users.doctor, 'pt-dm2-a');
+    const obs = JSON.parse(JSON.stringify(bundle.entry.find((e) => e.resource.id === 'obs-a1c-latest').resource));
+    obs.valueQuantity.value = 9.1;
+    await S.amend(db.client, db.users.doctor, obs);
+    const after = await ask();
+    assert.strictEqual(after.prefilled[0].value, 9.1, 'the amended value is prefilled');
+    assert.strictEqual(after.response.item[0].answer[0].valueDecimal, 9.1);
+    assert.notDeepStrictEqual(noAuthored(after), noAuthored(example('prefill-response')), 'an amended value no longer equals the contract example');
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
+
+test('S5.06d3: the run instructions are in the contract and the README', () => {
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  for (const text of [contractDoc, readme]) {
+    assert.match(text, /EMR_VCF_DIR=\S+/);
+    assert.match(text, /EMR_TEST_ADMIN_URL=\S+/);
+  }
+  assert.match(contractDoc, /9778812/, 'the VCF commit is named');
+});

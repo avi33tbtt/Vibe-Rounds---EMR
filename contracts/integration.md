@@ -133,6 +133,161 @@ Request body: the same Bundle as 2.1. Response `200`:
 
 - Show each prefilled value with `source.date` and `source.ageDays`. `response` is `in-progress`; the person confirms or changes every value.
 
+**More prefill examples** (same request shape; real VCF answers at VCF commit `9778812`, checked by `test/vcf-real-contract.test.js`, which ignores `response.authored`, the time VCF made the answer). Blood pressure for `pt-htn-b` (`formId=blood-pressure`): one panel Observation gives both values, and `source.date` keeps the offset it was recorded with:
+
+<!-- example: prefill-bp-response -->
+```json
+{
+ "demo": true,
+ "form": {
+  "id": "blood-pressure",
+  "version": 1,
+  "status": "draft (demo)"
+ },
+ "asOf": "2026-12-08",
+ "patientId": "pt-htn-b",
+ "status": "ok",
+ "questionnaire": "urn:vcf:questionnaire:blood-pressure|1",
+ "prefilled": [
+  {
+   "linkId": "systolic",
+   "text": "Systolic blood pressure",
+   "concept": "http://loinc.org|8480-6",
+   "value": 148,
+   "unit": "mm[Hg]",
+   "source": {
+    "observationId": "obs-bp-b-1",
+    "date": "2026-09-10T10:15:00+05:45",
+    "ageDays": 88,
+    "viaPanel": "http://loinc.org|85354-9"
+   }
+  },
+  {
+   "linkId": "diastolic",
+   "text": "Diastolic blood pressure",
+   "concept": "http://loinc.org|8462-4",
+   "value": 92,
+   "unit": "mm[Hg]",
+   "source": {
+    "observationId": "obs-bp-b-1",
+    "date": "2026-09-10T10:15:00+05:45",
+    "ageDays": 88,
+    "viaPanel": "http://loinc.org|85354-9"
+   }
+  }
+ ],
+ "leftEmpty": [],
+ "raw": {
+  "systolic": "148",
+  "diastolic": "92"
+ },
+ "response": {
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "urn:vcf:questionnaire:blood-pressure|1",
+  "status": "in-progress",
+  "subject": {
+   "reference": "Patient/pt-htn-b"
+  },
+  "authored": "2026-12-08T06:40:26.807Z",
+  "item": [
+   {
+    "linkId": "blood-pressure",
+    "text": "Blood pressure",
+    "item": [
+     {
+      "linkId": "systolic",
+      "text": "Systolic blood pressure",
+      "answer": [
+       {
+        "valueInteger": 148
+       }
+      ]
+     },
+     {
+      "linkId": "diastolic",
+      "text": "Diastolic blood pressure",
+      "answer": [
+       {
+        "valueInteger": 92
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
+```
+
+Body temperature for `pt-fever-d` (`formId=body-temperature`):
+
+<!-- example: prefill-temp-response -->
+```json
+{
+ "demo": true,
+ "form": {
+  "id": "body-temperature",
+  "version": 1,
+  "status": "draft (demo)"
+ },
+ "asOf": "2026-12-08",
+ "patientId": "pt-fever-d",
+ "status": "ok",
+ "questionnaire": "urn:vcf:questionnaire:body-temperature|1",
+ "prefilled": [
+  {
+   "linkId": "body-temperature",
+   "text": "Body temperature",
+   "concept": "http://loinc.org|8310-5",
+   "value": 38.6,
+   "unit": "Cel",
+   "source": {
+    "observationId": "obs-temp-d-1",
+    "date": "2026-12-07T14:20:00+05:45",
+    "ageDays": 0,
+    "viaPanel": null
+   }
+  }
+ ],
+ "leftEmpty": [],
+ "raw": {
+  "body-temperature": "38.6"
+ },
+ "response": {
+  "resourceType": "QuestionnaireResponse",
+  "questionnaire": "urn:vcf:questionnaire:body-temperature|1",
+  "status": "in-progress",
+  "subject": {
+   "reference": "Patient/pt-fever-d"
+  },
+  "authored": "2026-12-08T06:40:26.807Z",
+  "item": [
+   {
+    "linkId": "body-temperature",
+    "text": "Body temperature",
+    "answer": [
+     {
+      "valueDecimal": 38.6
+     }
+    ]
+   }
+  ]
+ }
+}
+```
+
+- `ageDays` is VCF's own count against `asOf`; show it as returned. A value with no usable Observation is not prefilled: it comes back in `leftEmpty` with `reason: "no-observation"` and `response` is `null`.
+- If the `patientId` query does not match the Bundle's Patient, VCF answers `200` with `status: "insufficient-context"`, empty `prefilled` and no `response`. The EMR passes it on unchanged and does not show it as "nothing to fill".
+
+### Run the contract tests against a real VCF
+Clone VCF (`avi33tbtt/VibeRounds-Context-Forms---VCF`) and a throwaway PostgreSQL 16, then:
+
+```
+EMR_VCF_DIR=/path/to/VCF EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5432/postgres npm test
+```
+
+`test/vcf-real-contract.test.js` starts VCF with `--demo` on a free loopback port, sends Bundles built from the stored fixtures, compares every answer with a direct call to VCF, and stops VCF at the end. With either variable unset its VCF tests are skipped with the reason. The examples above were last checked against VCF `9778812`; the `/suggest` and `/prefill` examples needed no change.
+
 ### 2.3 `POST /extract?formId=hba1c&version=1&subject=Patient/pt-dm2-a`
 Request body: a **completed** `QuestionnaireResponse`.
 

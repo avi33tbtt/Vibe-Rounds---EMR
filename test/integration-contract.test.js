@@ -12,7 +12,7 @@ const examples = Object.fromEntries([...doc.matchAll(/<!-- example: ([\w-]+) -->
 
 test('every contract has its examples', () => {
   assert.deepStrictEqual(Object.keys(examples).sort(), ['extract-refused', 'extract-request', 'extract-response', 'feed-rows',
-    'prefill-response', 'signals-request', 'signals-response', 'suggest-request', 'suggest-response']);
+    'prefill-bp-response', 'prefill-response', 'prefill-temp-response', 'signals-request', 'signals-response', 'suggest-request', 'suggest-response']);
 });
 
 test('request and response shapes', () => {
