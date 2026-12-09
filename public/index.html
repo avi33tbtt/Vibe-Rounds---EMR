@@ -313,7 +313,7 @@
       <button type="button" id="releasesReload" hidden>Read again</button>
     </section>
     <section class="card" aria-labelledby="formularyHeading">
-      <!-- S4.07h1: formulary list. S4.07h2: add a product (doctor only). Review (h3) comes later. -->
+      <!-- S4.07h1: formulary list. S4.07h2: add a product (doctor only). S4.07h3: review a product (doctor only). -->
       <h3 id="formularyHeading">Formulary</h3>
       <p>Local drug names mapped to an RxNorm code by a named reviewer. Many may have no match.</p>
       <details id="addProduct" hidden>
@@ -328,9 +328,28 @@
       <p id="formularyStatus" role="status"></p>
       <div class="scroll">
         <table id="formulary" hidden>
-          <thead><tr><th>Product</th><th>State</th><th>RxNorm code</th><th>RxNorm name</th><th>Reviewed by</th><th>Reviewed</th><th>Version</th></tr></thead>
+          <thead><tr><th>Product</th><th>State</th><th>RxNorm code</th><th>RxNorm name</th><th>Reviewed by</th><th>Reviewed</th><th>Version</th><th><span class="sr-only">Action</span></th></tr></thead>
           <tbody id="formularyRows"></tbody>
         </table>
+      </div>
+      <div id="reviewPanel" class="card" role="group" aria-labelledby="reviewTitle" tabindex="-1" hidden>
+        <h4 id="reviewTitle"></h4>
+        <p id="reviewCurrent"></p>
+        <form id="reviewSearchForm" class="row" role="search">
+          <label for="reviewQ">Search RxNorm</label>
+          <input id="reviewQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="reviewSearchStatus" role="status"></p>
+        <label for="reviewCode">RxNorm code</label>
+        <select id="reviewCode"></select>
+        <div class="row">
+          <button type="button" class="btn-primary" id="reviewApprove" hidden>Approve</button>
+          <button type="button" class="btn-primary" id="reviewEdit" hidden>Save new code</button>
+          <button type="button" id="reviewReject">Reject (no match)</button>
+          <button type="button" id="reviewCancel">Cancel</button>
+        </div>
+        <p id="reviewError" class="error" role="alert"></p>
       </div>
       <button type="button" id="formularyReload" hidden>Read again</button>
     </section>

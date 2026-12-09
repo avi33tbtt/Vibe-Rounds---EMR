@@ -66,3 +66,4 @@ td button { margin-right:var(--space-2); }
 .warn { color:var(--bad); font-weight:600; }
 #releasesReload { margin-top:var(--space-2); }
 #formularyReload { margin-top:var(--space-2); }
+#reviewPanel { margin-top:var(--space-3); }
