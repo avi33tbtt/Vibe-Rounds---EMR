@@ -4,8 +4,9 @@
 // "unavailable" and "insufficient-context" are said in words; they must never look like "nothing to suggest".
 // S5.07e3: "Check form" sends the completed form to /extract and keeps the answer in `extracted` for S5.07f. Nothing is stored.
 // S5.07f: the doctor keeps or drops each extracted observation (none kept at first), then one click on Save sends /forms/save. Nobody else sees the Save button.
+// S5.08b: "Download case for VCF" saves GET /export (the Bundle /suggest sends) as a file. Same roles as the block it sits in.
 // S5.07e2b: "Open form" draws VCF's items with the prefilled values and where each came from. Nothing is sent or stored from here (S5.07e3).
-let canSeeForms = false, isDoctor = false, formsAsked = 0, openedForm = null, extracted = null;   // only the newest opened form may draw
+let chartedPatient = null, canSeeForms = false, isDoctor = false, formsAsked = 0, openedForm = null, extracted = null;   // only the newest opened form may draw
 const VALUE_KEYS = { decimal: 'valueDecimal', integer: 'valueInteger', string: 'valueString', text: 'valueString' };
 
 async function loadForms(patient, mine) {
@@ -182,8 +183,35 @@ async function openForm(patient, suggestion) {
 
 $('formExtract').addEventListener('click', () => { if (openedForm) sendForm(openedForm.patient, openedForm.suggestion); });
 $('formSave').addEventListener('click', () => { if (openedForm) saveForm(openedForm.patient); });
+$('caseExport').addEventListener('click', async () => {
+  const patient = chartedPatient, mine = charted, say = (t) => { $('caseExportStatus').textContent = t; };
+  if (!patient) return;
+  $('caseExport').disabled = true;
+  say('Preparing the file…');
+  try {
+    const r = await fetch(`/api/patients/${encodeURIComponent(patient.id)}/export`);
+    if (mine !== charted) return;
+    if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+    if (!r.ok) {
+      let text = '';
+      try { const b = await r.json(); text = (b.error && b.error.message) || b.error || ''; } catch { /* not JSON */ }
+      return say('The file was not made: ' + (text || 'HTTP ' + r.status) + '.');
+    }
+    const url = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+    a.href = url;
+    a.download = `case-${patient.id}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    say(`Saved case-${patient.id}.json.`);
+  } catch { if (mine === charted) say('The file was not made: the server could not be reached.'); }
+  finally { $('caseExport').disabled = false; }
+});
 document.addEventListener('session', ({ detail: user }) => { isDoctor = !!user && user.role === 'doctor'; canSeeForms = !!user && (user.role === 'doctor' || user.role === 'nurse'); });
 document.addEventListener('chart', ({ detail: patient }) => {
+  chartedPatient = patient || null;
+  $('caseExportStatus').textContent = '';
   closeForm();
   $('formRows').replaceChildren();
   $('forms').hidden = !(patient && canSeeForms);
