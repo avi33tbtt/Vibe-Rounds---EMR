@@ -69,3 +69,5 @@ td button { margin-right:var(--space-2); }
 #reviewPanel { margin-top:var(--space-3); }
 #queueReload { margin-top:var(--space-2); }
 #queue td:nth-child(4) { white-space:pre-wrap; overflow-wrap:anywhere; }
+#decidePanel { margin-top:var(--space-3); }
+#decidePanel select, #decidePanel input { max-width:100%; }

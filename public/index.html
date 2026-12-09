@@ -354,16 +354,40 @@
       <button type="button" id="formularyReload" hidden>Read again</button>
     </section>
     <section class="card" id="needsCoding" aria-labelledby="queueHeading" hidden>
-      <!-- S4.07i1: Needs coding queue, read only. Decisions (S4.07i2) and apply (S4.07i3) come later. -->
+      <!-- S4.07i1: Needs coding queue. S4.07i2b: Decide (doctor only): propose, save a new code, reject. Approve (S4.07i2c) and apply (S4.07i3) come later. -->
       <h3 id="queueHeading">Needs coding</h3>
       <p>Coded elements that have text and no code. Nothing is guessed: a code is added only after a named reviewer decides.</p>
       <p id="queueStatus" role="status"></p>
       <p id="queueTruncated" class="warn" hidden></p>
       <div class="scroll">
         <table id="queue" hidden>
-          <thead><tr><th>Patient</th><th>Record</th><th>Element</th><th>Text</th><th>State</th><th>Code</th><th>Decided by</th><th>Version</th></tr></thead>
+          <thead><tr><th>Patient</th><th>Record</th><th>Element</th><th>Text</th><th>State</th><th>Code</th><th>Decided by</th><th>Version</th><th><span class="sr-only">Action</span></th></tr></thead>
           <tbody id="queueRows"></tbody>
         </table>
+      </div>
+      <div id="decidePanel" class="card" role="group" aria-labelledby="decideTitle" tabindex="-1" hidden>
+        <h4 id="decideTitle"></h4>
+        <p id="decideText"></p>
+        <p id="decideCurrent"></p>
+        <form id="decideSearchForm" class="row" role="search">
+          <label for="decideQ">Search for a code</label>
+          <input id="decideQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="decideSearchStatus" role="status"></p>
+        <div id="decideSystemRow" hidden>
+          <label for="decideSystem">Code system</label>
+          <select id="decideSystem"></select>
+        </div>
+        <label for="decideCode">Code</label>
+        <select id="decideCode"></select>
+        <div class="row">
+          <button type="button" class="btn-primary" id="decidePropose" hidden>Propose</button>
+          <button type="button" class="btn-primary" id="decideEdit" hidden>Save new code</button>
+          <button type="button" id="decideReject">Reject (no match)</button>
+          <button type="button" id="decideCancel">Cancel</button>
+        </div>
+        <p id="decideError" class="error" role="alert"></p>
       </div>
       <button type="button" id="queueReload" hidden>Read again</button>
     </section>
