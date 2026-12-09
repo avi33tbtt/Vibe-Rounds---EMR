@@ -312,6 +312,19 @@
       <p id="releasesWarning" class="warn" hidden>Demo subset codes are not checked against a SNOMED CT, LOINC or RxNorm release. Do not rely on them.</p>
       <button type="button" id="releasesReload" hidden>Read again</button>
     </section>
+    <section class="card" aria-labelledby="formularyHeading">
+      <!-- S4.07h1: formulary list, read only. Add (h2) and review (h3) come later. -->
+      <h3 id="formularyHeading">Formulary</h3>
+      <p>Local drug names mapped to an RxNorm code by a named reviewer. Many may have no match.</p>
+      <p id="formularyStatus" role="status"></p>
+      <div class="scroll">
+        <table id="formulary" hidden>
+          <thead><tr><th>Product</th><th>State</th><th>RxNorm code</th><th>RxNorm name</th><th>Reviewed by</th><th>Reviewed</th><th>Version</th></tr></thead>
+          <tbody id="formularyRows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="formularyReload" hidden>Read again</button>
+    </section>
   </main>
 </div>
 <script src="/app.js"></script>
@@ -327,5 +340,6 @@
 <script src="/lab-orders.js"></script>
 <script src="/lab-results.js"></script>
 <script src="/coding.js"></script>
+<script src="/formulary.js"></script>
 </body>
 </html>
