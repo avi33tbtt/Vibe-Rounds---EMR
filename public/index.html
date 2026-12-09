@@ -313,9 +313,18 @@
       <button type="button" id="releasesReload" hidden>Read again</button>
     </section>
     <section class="card" aria-labelledby="formularyHeading">
-      <!-- S4.07h1: formulary list, read only. Add (h2) and review (h3) come later. -->
+      <!-- S4.07h1: formulary list. S4.07h2: add a product (doctor only). Review (h3) comes later. -->
       <h3 id="formularyHeading">Formulary</h3>
       <p>Local drug names mapped to an RxNorm code by a named reviewer. Many may have no match.</p>
+      <details id="addProduct" hidden>
+        <summary>Add a product</summary>
+        <form id="productForm" autocomplete="off">
+          <label for="productText">Product name (local brand and strength, up to 200 characters)</label>
+          <input id="productText" maxlength="200">
+          <button class="btn-primary" type="submit">Save</button>
+          <p id="productError" class="error" role="alert"></p>
+        </form>
+      </details>
       <p id="formularyStatus" role="status"></p>
       <div class="scroll">
         <table id="formulary" hidden>
