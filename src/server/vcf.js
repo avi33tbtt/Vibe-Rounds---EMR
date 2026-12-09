@@ -16,6 +16,8 @@
 // after review matches no reviewed id and is refused. QuestionnaireResponse, kept Observations (new EMR ids), one Provenance and the
 // form_capture row are written all or none. At least one observation must be kept. 201 { status: 'saved', ... }; unavailable and
 // nothing-to-extract are 200 as above with nothing stored.
+// questionnaire (S5.07e2a): GET /api/patients/:id/questionnaire?formId=&version= with the same roles and patient check; nothing about the
+// patient is sent to VCF. 200 { status: 'ok', formStatus, questionnaire } or unavailable; VCF's refusals keep their status.
 // VCF address: env EMR_VCF_URL, default http://127.0.0.1:8080 (loopback only; anything else stops start-up).
 const crypto = require('node:crypto');
 const { authorizeFormSave } = require('../auth/guard');
@@ -114,6 +116,15 @@ function vcfRoutes(pool, opts = {}) {
         });
       } finally { db.release(); }
       res.status(201).json({ status: 'saved', responseId: qr.id, observationIds: observations.map((o) => o.id), provenanceId: provenance.id });
+    });
+    api.get('/patients/:id/questionnaire', async (req, res) => {
+      const { formId, version } = req.query;
+      if (typeof formId !== 'string' || !FORM_ID.test(formId)) throw new S.ValidationError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
+      if (typeof version !== 'string' || !VERSION.test(version)) throw new S.ValidationError('version must be a whole number from 1');
+      await assertPatientAccess(pool, req.user, req.params.id);
+      const out = await client.questionnaire({ formId, version: Number(version) });
+      if (out.status === 'refused') return res.status(out.httpStatus).json({ error: out.error });
+      res.json(out);
     });
     api.post('/patients/:id/prefill', run((req) => {
       const { formId, version } = req.query;

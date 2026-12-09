@@ -7,6 +7,7 @@
 //     It never gives an empty result that looks normal. A 200 answer, including status 'insufficient-context', passes through unchanged.
 //   - /extract only (S5.07a): a refusal VCF means (400, 404, 413, 415, 422 with the contract's { error: { code, message } } body, for example
 //     422 not-final) is not an outage. It comes back as { status: 'refused', httpStatus, error } so the screen can say why. Any other failure is 'unavailable'.
+//   - questionnaire (S5.07e2a) is a GET with no body: { status: 'ok', formStatus, questionnaire }; refusals as for extract.
 // Nothing is written to the record here. PROTOTYPE. Synthetic data only. Not for clinical use.
 const http = require('node:http');
 const { clinicDate } = require('../server/clock');
@@ -51,7 +52,8 @@ function createVcfClient(opts = {}) {
   const env = opts.env || process.env;
 
   function post(pathname, params, body, passRefusals) {
-    const text = JSON.stringify(body);
+    const get = body === undefined;                              // a GET carries no patient data at all
+    const text = get ? '' : JSON.stringify(body);
     const bytes = Buffer.byteLength(text);
     if (bytes > MAX_BODY_BYTES) throw new VcfBodyTooLargeError(bytes);
     const qs = new URLSearchParams(params).toString();
@@ -60,8 +62,8 @@ function createVcfClient(opts = {}) {
       let done = false;
       const finish = (v) => { if (!done) { done = true; clearTimeout(timer); resolve(v); } };
       const req = http.request({
-        host: base.hostname.replace(/^\[|\]$/g, ''), port: base.port || 80, method: 'POST', path: pathname + '?' + qs,
-        headers: { 'Content-Type': 'application/json', 'Content-Length': bytes },
+        host: base.hostname.replace(/^\[|\]$/g, ''), port: base.port || 80, method: get ? 'GET' : 'POST', path: pathname + '?' + qs,
+        headers: get ? {} : { 'Content-Type': 'application/json', 'Content-Length': bytes },
       }, (res) => {
         const chunks = []; let n = 0;
         res.on('data', (c) => {
@@ -80,6 +82,10 @@ function createVcfClient(opts = {}) {
           if (res.statusCode !== 200) return finish(unavailable(`VCF answered HTTP ${res.statusCode}`));
           let j;
           try { j = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return finish(unavailable('VCF answer is not valid JSON')); }
+          if (get) {
+            if (!j || j.resourceType !== 'Questionnaire') return finish(unavailable('VCF answer is not a Questionnaire'));
+            return finish({ status: 'ok', formStatus: String(res.headers['x-vcf-status'] || 'not given'), questionnaire: j });
+          }
           if (!j || typeof j !== 'object' || Array.isArray(j) || typeof j.status !== 'string') return finish(unavailable('VCF answer has no status'));
           finish(j);
         });
@@ -111,6 +117,12 @@ function createVcfClient(opts = {}) {
       if (typeof o.formId !== 'string' || !FORM_ID.test(o.formId)) throw new VcfRequestError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
       if (!Number.isInteger(o.version) || o.version < 1) throw new VcfRequestError('version must be a whole number from 1');
       return post('/prefill', { formId: o.formId, version: String(o.version), asOf, patientId }, bundle);
+    },
+    // S5.07e2a: the form's own items.
+    questionnaire(o) {
+      if (!o || typeof o.formId !== 'string' || !FORM_ID.test(o.formId)) throw new VcfRequestError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
+      if (!Number.isInteger(o.version) || o.version < 1) throw new VcfRequestError('version must be a whole number from 1');
+      return post(`/forms/${encodeURIComponent(o.formId)}/questionnaire`, { version: String(o.version) }, undefined, true);
     },
     // S5.07a: send a COMPLETED QuestionnaireResponse for `patientId`; VCF answers with a collection Bundle to be reviewed (nothing is written here).
     extract(response, o) {
