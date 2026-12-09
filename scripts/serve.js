@@ -2,6 +2,7 @@
 // Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 // Environment: EMR_DATABASE_URL (required), PORT (default 3070), EMR_ADMIN_USER and EMR_ADMIN_PASSWORD (optional: creates that admin once),
 // EMR_DOCTOR_USER and EMR_DOCTOR_PASSWORD (optional: the same for a doctor, who can see patients; the admin cannot),
+// EMR_VCF_URL (default http://127.0.0.1:8080, loopback only; anything else stops start-up),
 // HOST (default 127.0.0.1, or 0.0.0.0 when RENDER is set, see src/server/host.js). On Render, or with EMR_SECURE_COOKIE=true, the cookie is HTTPS only.
 const { Pool } = require('pg');
 const { migrate } = require('../src/db/migrate');
@@ -21,6 +22,7 @@ const { terminologyReleaseRoutes } = require('../src/server/terminology-releases
 const { immunizationRoutes } = require('../src/server/immunizations');
 const { labResultRoutes } = require('../src/server/lab-results');
 const { noteRoutes } = require('../src/server/notes');
+const { vcfRoutes } = require('../src/server/vcf');
 const { listenHost } = require('../src/server/host');
 
 async function main() {
@@ -52,6 +54,6 @@ async function main() {
       }
     }
   } finally { client.release(); }
-  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
+  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); vcfRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
