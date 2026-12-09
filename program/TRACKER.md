@@ -16,8 +16,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 6 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 2 / 8 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 2 / 15 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S5 Forms from VCF | 2 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S6 Signals from VCC-FHIR | 2 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
@@ -93,6 +93,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S5.08b** [EMR] Button "Download case for VCF" in the chart (`public/forms.js`, doctor and nurse only), with a one-line note that the file holds identified synthetic records. Screen checks as in S4.06b. Done when: the file saves, its content equals the route's, other roles see no button. Built: button and note in the Forms block (`public/index.html`, `public/forms.js`), saves `/export` as `case-<id>.json`. Headless Chromium on the real `scripts/serve.js` and PostgreSQL 16, 24/24: doctor 1200 px and nurse 375 px see it, download a Bundle named `case-<id>.json` (Patient first) by click, status says saved, no sideways scroll, no page error or outside request; viewer and lab have no button. File content not compared byte for byte with the route (the route test covers that)
   - [~] **S5.08c** [EMR] Parallel-channel test against a real VCF (`EMR_VCF_DIR`, `EMR_TEST_ADMIN_URL`): the exported file posted straight to VCF `/suggest` gives the same answer as the EMR's own `/suggest` for all four fixtures. Done when: that test passes and is skipped with its reason when either variable is unset. Built: `test/case-export-real-vcf.test.js` on PostgreSQL 16 and a real VCF `--demo` (`TZ=UTC`): the exported file posted to VCF `/suggest` equals the EMR route's answer for all four fixtures, the fill page's plain call (no query) is accepted, a file with the temperature removed gives a different answer (planted fault); skipped with its reason when either variable is unset. Full suite not run
   - (9 finished sub-row(s) of S5.07 are in TRACKER_ARCHIVE.md)
+- [ ] **S5.09** [VCF] Read relationships from connectome slices instead of its own files (owner decision 2026-12-10; after S6.14 and S6.16). Split before building. Done when: the same suggestions as before for the four S1.05 Bundles, and draft links still labelled
 
 ## S6. Signals from VCC-FHIR
 - [~] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
@@ -112,6 +113,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.13** [VCC] Slice contract (`../program/CONNECTOME_SLICES.md`): `connectome-slice/1` schema and validator, how slices merge, and a draft fever example (fever, temperature, 6 hourly readings, fever chart). Done when: selftest passes
 - [ ] **S6.14** [VCC] Shared matcher: merged slices and patient codes with dates in; suggested, not enough data or no match out. Done when: selftest on the fixtures, draft edges labelled and hidden outside demo mode
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
+- [ ] **S6.16** [VCC] Import VCF's relationships as edges, review state unchanged (after S6.13). Done when: each one is in the connectome with its source, and none became reviewed
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`

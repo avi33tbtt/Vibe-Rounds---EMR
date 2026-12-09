@@ -25,3 +25,4 @@ Status is ticked in `../TRACKER.md`, not here.
 | S6.13 | VCC | Connectome slice contract (`../CONNECTOME_SLICES.md`) | selftests |
 | S6.14 | VCC | Shared slice matcher | selftests |
 | S6.15 | VCC | Export slices from a built connectome | same checksum twice |
+| S6.16 | VCC | Import VCF's relationships, review state unchanged | none became reviewed |

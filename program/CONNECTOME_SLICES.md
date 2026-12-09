@@ -17,5 +17,7 @@ The Marketplace holds pathways (fever -> temperature -> 6 hourly temperature cha
 - Co-occurrence never creates a relationship. Matching is by code, no LLM.
 - Edges keep their ids and versions across slices; two versions of one edge are reported, not merged silently.
 
-## Open for the owner
-- VCF holds its own relationships today. Proposed: the connectome becomes their one home and VCF reads slices. Until decided, VCF is unchanged.
+## Decided by the owner, 2026-12-10
+The connectome is the source of truth for relationships. VCF and all apps fetch them from it and use them.
+- VCF's own relationships move into the connectome with their review state unchanged (drafts stay drafts), then VCF reads slices (S6.16, S5.09). Until S5.09 is done VCF works as it does today.
+- Forms stay in VCF; only the relationships move.

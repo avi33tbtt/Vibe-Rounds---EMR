@@ -17,3 +17,4 @@ Status is ticked in `../TRACKER.md`, not here.
 | S5.05 | VCF | Integration EMR-1 shared UI | 1280px and 390px, light and dark |
 | S5.06 | EMR | E5.1 suggest and prefill proxy | contract test passes |
 | S5.07 | EMR | E5.2 fill, extract, review, save with Provenance | end-to-end passes |
+| S5.09 | VCF | Read relationships from connectome slices | same suggestions as before |
