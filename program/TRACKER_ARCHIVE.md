@@ -363,3 +363,16 @@
     - [x] **S5.07e2** [EMR] Open a suggestion as a prefilled form. Split into a (server) and b (screen); tick when both are done
       - [x] **S5.07e2a** [EMR] Client `questionnaire` and `GET /api/patients/:id/questionnaire?formId&version`; passed on PostgreSQL 16 and a real VCF
       - [x] **S5.07e2b** [EMR] Screen: "Open form" on a suggestion draws VCF's items (number and text) with prefilled values and their source date; other types are said so; browser check passed
+
+## Rows moved 2026-12-10 (S1.06c, S1.07, S6.02)
+- [x] **S1.06c** [Owner] Chunk 0.3: D5, D6, D7 confirmed by the owner 2026-12-08 and recorded in Market `ENCYCLOPEDIA_PLAN.md` section 2 (tracker row was out of date)
+- [x] **S1.07** [Market] Recorded in `ENCYCLOPEDIA_PLAN.md` section 2 (Market commit given in the log): D2 reconciled for the FHIR EMR (EMR-2) and D3 stands, ICD and local codes crosswalk only (EMR-3); both rest on the owner's 2026-12-08 confirmation of D-05 and D-07; Market suite 47/47
+- [x] **S6.02** [VCC] T-021 SNOMED CT loader and demo subset; integration EMR-1 (ICD as crosswalk only). Split into a to c; tick when all are done
+  - [x] **S6.02a** [VCC] SNOMED CT demo subset index with is-a queries. VCC `5bb6b7f`; demo content unverified (S0.10)
+  - [x] **S6.02b** [VCC] RF2 snapshot loader (`src/terminology/snomed-rf2.js`), clear error on a missing path. VCC `f658718`; tested on made-up RF2 files only, not a real release (S0.10)
+  - [x] **S6.02c** [VCC] Integration EMR-1: recorded as V-024 in VCC `DECISIONS.md`, EMR-1 ticked in `FHIR_EMR_INTEGRATION.md`. VCC `f180953`
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-10 | S6.01 | VCC `3bb5d02`: T-020 found built and passing; T-022 added (`lookup` with system and version, `pins.js` detects a changed version, a removed code and a missing index, never edits a node); ticked in VCC `PLAN.md`. Demo LOINC content still unverified (S0.10) |
+| 2026-12-10 | S5.08a | Case export route built: the Bundle `/suggest` sends, as `case-<id>.json`, doctor and nurse only, one `case.export` audit row per call (refusals too); viewer, lab and admin get 403 with no record, signed out 401, unknown patient 404. 4/4 on PostgreSQL 16; full suite not run |
