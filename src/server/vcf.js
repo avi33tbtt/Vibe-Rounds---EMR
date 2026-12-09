@@ -16,11 +16,13 @@
 // after review matches no reviewed id and is refused. QuestionnaireResponse, kept Observations (new EMR ids), one Provenance and the
 // form_capture row are written all or none. At least one observation must be kept. 201 { status: 'saved', ... }; unavailable and
 // nothing-to-extract are 200 as above with nothing stored.
+// export (S5.08a): GET /api/patients/:id/export, doctor and nurse (`case.export`, one audit row). The body is the very Bundle that /suggest sends, as a
+// file (application/fhir+json, attachment case-<id>.json), for uploading by hand in VCF's fill page. Nothing is sent to VCF and nothing is stored.
 // questionnaire (S5.07e2a): GET /api/patients/:id/questionnaire?formId=&version= with the same roles and patient check; nothing about the
 // patient is sent to VCF. 200 { status: 'ok', formStatus, questionnaire } or unavailable; VCF's refusals keep their status.
 // VCF address: env EMR_VCF_URL, default http://127.0.0.1:8080 (loopback only; anything else stops start-up).
 const crypto = require('node:crypto');
-const { authorizeFormSave } = require('../auth/guard');
+const { authorizeFormSave, authorizeCaseExport } = require('../auth/guard');
 const F = require('../store/form-capture');
 const { buildPatientBundle, assertPatientAccess } = require('../vcf/bundle');
 const { createVcfClient, VcfBodyTooLargeError, VcfRequestError } = require('../vcf/client');
@@ -116,6 +118,15 @@ function vcfRoutes(pool, opts = {}) {
         });
       } finally { db.release(); }
       res.status(201).json({ status: 'saved', responseId: qr.id, observationIds: observations.map((o) => o.id), provenanceId: provenance.id });
+    });
+    api.get('/patients/:id/export', async (req, res) => {
+      const patientId = req.params.id;
+      await authorizeCaseExport(pool, req.user, patientId);       // role first, so a refused role gets nothing and learns nothing
+      const bundle = await buildPatientBundle(pool, req.user, patientId);
+      res.set('Content-Type', 'application/fhir+json; charset=utf-8');
+      res.set('Content-Disposition', `attachment; filename="case-${patientId}.json"`);
+      res.set('Cache-Control', 'no-store');
+      res.send(JSON.stringify(bundle, null, 2));
     });
     api.get('/patients/:id/questionnaire', async (req, res) => {
       const { formId, version } = req.query;

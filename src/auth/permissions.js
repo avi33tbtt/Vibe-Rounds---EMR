@@ -90,4 +90,7 @@ function canCoding(role, permission) {
 // S5.07d2: only a doctor saves a reviewed form into the record. Deny by default.
 const canSaveForm = (role) => role === 'doctor';
 
-module.exports = { canSaveForm, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S5.08a: downloading one patient's case as a FHIR Bundle file. Same roles as asking VCF for suggestions. Deny by default.
+const canExportCase = (role) => role === 'doctor' || role === 'nurse';
+
+module.exports = { canSaveForm, canExportCase, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

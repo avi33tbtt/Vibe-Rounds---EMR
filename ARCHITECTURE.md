@@ -95,7 +95,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (69 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (50 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (143 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (147 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (365 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -138,9 +138,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
-- `guard.js` (71 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `guard.js` (80 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
 - `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
-- `permissions.js` (93 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+- `permissions.js` (96 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
 
 ### `src/db/`
 - `migrate.js` (41 lines): Applies the numbered .sql files in migrations/ in order, each in one transaction, and records each file's sha256
@@ -173,7 +173,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `problems.js` (83 lines): S4.02b (E4.2): SNOMED CT search and problem list writes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `procedures.js` (105 lines): S4.06a (E4.6): procedure search and Procedure routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `terminology-releases.js` (40 lines): S4.07g1 (E4.7): which terminology each code system answers from. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `vcf.js` (138 lines): S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vcf.js` (149 lines): S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `vitals.js` (136 lines): S4.04b (E4.4): vital signs (Observation, category vital-signs). PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/store/`
@@ -199,7 +199,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (28 lines)
 
 ### `test/`
-- 65 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js`, `server-lab-ack-db.test.js`, `server-lab-orders-db.test.js` ...
+- 66 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js`, `server-lab-ack-db.test.js` ...
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
