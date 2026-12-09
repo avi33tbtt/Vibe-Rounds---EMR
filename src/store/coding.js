@@ -85,4 +85,4 @@ function validateResourceCodings(resource, { onImport } = {}) {
   return { problems, unmapped };
 }
 
-module.exports = { checkCodings, validateResourceCodings, isForbidden, ruleFor };
+module.exports = { checkCodings, validateResourceCodings, isForbidden, ruleFor, places };
