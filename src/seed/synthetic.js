@@ -47,12 +47,12 @@ function generatePatients({ seed = 1, count = 10 } = {}) {
     for (let v = 0; v < visits; v++) {
       const at = daysBefore((visits - 1 - v) * pick(80, 110) + pick(5, 40)), d = day(at), n = v + 1;
       res.push(tagged({ resourceType: 'Encounter', id: `${pid}-enc-${n}`, status: 'finished', class: { system: CS + 'v3-ActCode', code: 'AMB', display: 'ambulatory' },
-        subject: ref, period: { start: `${d}T08:30:00`, end: `${d}T09:15:00` } }));
+        subject: ref, period: { start: `${d}T08:30:00+05:45`, end: `${d}T09:15:00+05:45` } }));
       if (dm) res.push(tagged({ resourceType: 'Observation', id: `${pid}-a1c-${n}`, status: 'final', category: [coding(CS + 'observation-category', 'laboratory')],
         code: coding(LOINC, '4548-4', 'Hemoglobin A1c/Hemoglobin.total in Blood'), subject: ref, effectiveDateTime: d, valueQuantity: quantity(Math.round((6.2 + r() * 4.3) * 10) / 10, '%') }));
       const sys = htn ? pick(132, 172) : pick(108, 134), dia = htn ? pick(80, 102) : pick(64, 84);
       res.push(tagged({ resourceType: 'Observation', id: `${pid}-bp-${n}`, status: 'final', category: [coding(CS + 'observation-category', 'vital-signs')],
-        code: coding(LOINC, '85354-9', 'Blood pressure panel'), subject: ref, effectiveDateTime: `${d}T08:40:00`, component: [
+        code: coding(LOINC, '85354-9', 'Blood pressure panel'), subject: ref, effectiveDateTime: `${d}T08:40:00+05:45`, component: [
           { code: coding(LOINC, '8480-6', 'Systolic blood pressure'), valueQuantity: quantity(sys, 'mm[Hg]') },
           { code: coding(LOINC, '8462-4', 'Diastolic blood pressure'), valueQuantity: quantity(dia, 'mm[Hg]') }] }));
     }

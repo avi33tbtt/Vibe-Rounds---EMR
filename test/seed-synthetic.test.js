@@ -17,6 +17,14 @@ const PW = 'correct horse battery';
 const sha = (x) => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const flat = (ps) => ps.flatMap(p => p.resources);
 
+test('every seeded date with a time carries a time zone offset (S5.04b1: VCF cannot read a time without one)', () => {
+  const found = [];
+  const walk = (v) => { if (typeof v === 'string') { if (/^\d{4}-\d\d-\d\dT/.test(v)) found.push(v); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+  walk(generatePatients({ seed: 7, count: 20 }));
+  assert.ok(found.length > 0, 'the seed writes some times');
+  for (const t of found) assert.match(t, /(Z|[+-]\d\d:\d\d)$/, t);
+});
+
 test('the same seed gives the same records, a different seed gives different ones', () => {
   const a = generatePatients({ seed: 7, count: 20 }), b = generatePatients({ seed: 7, count: 20 }), c = generatePatients({ seed: 8, count: 20 });
   assert.deepStrictEqual(a, b);
