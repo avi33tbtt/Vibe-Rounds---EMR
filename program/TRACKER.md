@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S1.07** [Market] (S0.10 is yours, [Owner]). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S3.06b3** [Cohort] (S0.10 is yours, [Owner]). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -33,9 +33,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S1. Shared contracts and scaffold
 - [~] **S1.06** [Market] Encyclopedia chunks 0.1, 0.2, 0.3 (audit, conventions, decisions D5 to D7). Split below; tick when a, b and c are done
-  - [!] **S1.06c** [Owner] Chunk 0.3: record final choices for D5, D6, D7 in ENCYCLOPEDIA_PLAN section 2. Blocked on your answer. Prepared: Market `docs/DECISIONS_D5_D7.md` (recommends confirming all three). Done when: recorded as Confirmed
+  - [x] **S1.06c** [Owner] Chunk 0.3: D5, D6, D7 confirmed by the owner 2026-12-08 and recorded in Market `ENCYCLOPEDIA_PLAN.md` section 2 (tracker row was out of date)
   - (2 finished sub-row(s) of S1.06 are in TRACKER_ARCHIVE.md)
-- [ ] **S1.07** [Market] Integration EMR-2 and EMR-3: confirm D2 wording and ICD-as-crosswalk
+- [x] **S1.07** [Market] Recorded in `ENCYCLOPEDIA_PLAN.md` section 2 (Market commit given in the log): D2 reconciled for the FHIR EMR (EMR-2) and D3 stands, ICD and local codes crosswalk only (EMR-3); both rest on the owner's 2026-12-08 confirmation of D-05 and D-07; Market suite 47/47
 
 ## S2. EMR core and terminology
 
@@ -138,6 +138,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S5.07e2b | Headless Chromium on a real VCF `--demo`: doctor 1200 px and nurse 375 px opened `hba1c` by keyboard, saw 8.2 with its source date and typed over it; refused, unavailable and an undrawable `choice` item (answers intercepted) show words and no input; no sideways scroll, page error or outside request |
-| 2026-12-10 | S5.07e3 | Built `Check form` (send to `/extract`, show extracted observations, keep the answer for S5.07f). Syntax check only; browser checks not run yet |
 | 2026-12-10 | S5.07f | Built review and save on the form panel (keep or drop each observation, one Save to `/forms/save`, doctor only). Syntax check only; browser checks not run |
 | 2026-12-10 | S5.07g | End-to-end test added; passes on PostgreSQL 16 with a real VCF `--demo`: fever to `body-temperature` and DM2 to `hba1c` are suggested, filled, extracted, reviewed, saved, then suppressed on the next `/suggest`; nothing stored by refusals. Full suite not run |
+| 2026-12-10 | S1.07 | Market `ENCYCLOPEDIA_PLAN.md` section 2: D2 reconciled for the FHIR EMR, D3 stands (ICD and local crosswalk only), citing the owner's D-05 and D-07 confirmation of 2026-12-08; `FHIR_EMR_INTEGRATION.md` EMR-2 and EMR-3 ticked; Market suite 47/47 |
