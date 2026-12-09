@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S5.07e** (E: fill screen `public/forms.js`). Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S5.07e2** (E: prefilled form on screen). Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -82,7 +82,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S5.07d** [EMR] Save a reviewed form. Split into d1 (store) and d2 (route); tick when both are done
     - [x] **S5.07d1** [EMR] `resources.createAll` writes several new records and an extra step in one transaction; passed on PostgreSQL 16
     - [x] **S5.07d2** [EMR] `POST /api/patients/:id/forms/save` (doctor only, extract re-run on the server, all or none); passed on PostgreSQL 16
-  - [ ] **S5.07e** [EMR] Fill screen (`public/forms.js`): a Forms block in the chart with the suggestions from `/suggest` (demo and review state shown as VCF sends them), a prefilled form from `/prefill` and a completed response sent to `/extract`. Screen checks as in S4.06b. Done when: doctor and nurse see suggestions and fill a form, viewer and lab have no block, an unavailable VCF is not drawn as an empty list
+  - [ ] **S5.07e** [EMR] Fill screen (`public/forms.js`). Split into e1 to e3; tick when all are done. Screen checks as in S4.06b
+    - [x] **S5.07e1** [EMR] Forms block in the chart with the `/suggest` answers (demo and review state shown); doctor and nurse only; unavailable said in words; browser check passed
+    - [ ] **S5.07e2** [EMR] Open a suggestion as a prefilled form. VCF's items come from `GET /forms/:id/questionnaire?version=N` (contract 2.1), which the EMR does not proxy yet: add that client call and route, with `/prefill` values filled in and their sources shown. Done when: doctor and nurse can open and type into the form, an unavailable VCF shows words and no empty form
+    - [ ] **S5.07e3** [EMR] Send the completed `QuestionnaireResponse` to `/extract` and keep the answer for S5.07f. Done when: doctor and nurse fill a form and get the extracted observations, a refusal is shown with the form kept, nothing is stored
   - [ ] **S5.07f** [EMR] Review and save screen: the extracted Observations listed with value, unit and code, each kept or dropped by the doctor, one Save button for `/forms/save`. Screen checks as in S4.06b. Done when: only kept observations are saved, nothing is saved without a click, a refusal is shown with the form kept. The Save button is disabled while saving: `/forms/save` does not refuse the same form sent twice
   - [ ] **S5.07g** [EMR] End to end against the real VCF (`EMR_VCF_DIR` and `EMR_TEST_ADMIN_URL`): fever suggests `body-temperature`, the form is filled, extracted, reviewed and saved, and the next `/suggest` no longer suggests it. Done when: that test passes, DM2 to HbA1c works the same way, and the full suite is green with both variables unset
   - (1 finished sub-row(s) of S5.07 are in TRACKER_ARCHIVE.md)
@@ -140,8 +143,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-09 | S5.07b | Passed on a real PostgreSQL 16 (`apt-get update`, `apt-get install postgresql`, `pg_ctlcluster 16 main start`; `TZ=UTC`). `POST /api/patients/:id/extract?formId&version` in `src/server/vcf.js`, body a completed `QuestionnaireResponse`. Order: query judged, then permission and patient, then the body ... (full detail: TRACKER_ARCHIVE.md)
 | 2026-12-10 | housekeeping | Tracker split into `TRACKER.md` (open rows, 240 KB to about 19 KB) and `TRACKER_ARCHIVE.md` (finished rows, full log). Added `STACK_ARCHITECTURE.md` and an `ARCHITECTURE.md` in each of the six repos, with `program/tools/gen_filemap.py` to refresh the file maps |
 | 2026-12-10 | S5.07c | Passed on PostgreSQL 16 (`TZ=UTC`): `test/form-capture-db.test.js` 4/4; three planted faults (patient check, checksum, update trigger) each failed it; full suite 0 fail with `EMR_VCF_DIR` unset. Migration lists updated in `auth-db`, `emr-core-db`, `outbox-db` tests |
 | 2026-12-10 | S5.07d1 | S5.07d split into d1 and d2. d1 passed on PostgreSQL 16 (`TZ=UTC`): `test/resource-create-all-db.test.js` 3/3, an early COMMIT planted as a fault failed it, full suite 0 fail with `EMR_VCF_DIR` unset |
 | 2026-12-10 | S5.07d2 | Passed on PostgreSQL 16 (`TZ=UTC`): `test/server-forms-save-db.test.js` 2/2 (fake VCF), saving every observation planted as a fault failed it, full suite 0 fail with `EMR_VCF_DIR` unset; a real VCF gave the same observation id on two extracts. New permission `forms.save`, doctor only |
+| 2026-12-10 | S5.07e1 | S5.07e split into e1 to e3. Headless Chromium on a real VCF `--demo` and the four fixtures: doctor 1200 px and nurse 375 px see the block (keyboard opened), viewer and lab have none and send no `/suggest`, a dead VCF shows `unavailable`; no sideways scroll, page error or outside request. `insufficient-context` text not exercised in the browser |
