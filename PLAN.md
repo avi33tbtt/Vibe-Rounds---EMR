@@ -181,7 +181,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 **Phase 4: clinical screens** (each M, done when its route and browser checks pass)
 - [x] **E4.1** Shell and Patients  - [x] **E4.2** Chart and problems  - [x] **E4.3** Allergies and medications
 - [x] **E4.4** Encounters and vitals  - [ ] **E4.5** Lab orders, results, acknowledgement
-- [ ] **E4.6** Procedures, immunizations, notes  - [ ] **E4.7** Coding queue and formulary
+- [x] **E4.6** Procedures, immunizations, notes  - [ ] **E4.7** Coding queue and formulary
 
 **Phase 5: VCF**
 - [ ] **E5.1 (M)** Suggest and prefill proxy. - [ ] **E5.2 (M)** Fill, extract, review, save.
