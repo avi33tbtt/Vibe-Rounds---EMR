@@ -17,11 +17,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 3 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 6 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.04c** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.05** [VCC] (size it first; likely split). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -80,10 +80,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## S6. Signals from VCC-FHIR
 - [x] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
 - [x] **S6.03** [VCC] T-023 `is-a` terminology edges (`src/connectome/terminology-edges.js`). VCC `f041e11`; demo hierarchy unverified (S0.10)
-- [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map. Split into a to c; tick when all are done
+- [x] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures, concept map. a to c done
   - [x] **S6.04a** [VCC] T-030 FHIR R4 extraction (`src/fhir/extract.js`, `docs/FHIR-VERSIONS.md`). VCC `112fd82`
   - [x] **S6.04b** [VCC] T-031 seven synthetic Bundles in `fixtures/` and `src/fhir/fixtures-check.js`. VCC `da34292`
-  - [ ] **S6.04c** [VCC] T-032 `mappings/fhir-concept-map.json`: for each demo concept, the FHIR resource and element that carries it. Done when: validator and selftest pass
+  - [x] **S6.04c** [VCC] T-032 `mappings/fhir-concept-map.json` (39 demo concepts) and `src/fhir/concept-map.js`. VCC `50452ee`; selftest passes (19/19 VCC selftests)
 - [ ] **S6.05** [VCC] T-044, T-045 Marketplace sync and diff
 - [ ] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries
 - [ ] **S6.07** [VCC] T-055, T-056 review state and update script
@@ -145,6 +145,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.04c | VCC `50452ee`: `mappings/fhir-concept-map.json` (one entry for each of the 26 LOINC and 13 SNOMED demo concepts: role, carrier element, value kind, UCUM unit, panel components; three grouping concepts have no carrier; status `unverified`, value set links from memory) and `src/fhir/concept-map.js` (`check` against the two demo indexes: unknown code, role, unit, version, carrier, component, missing concept; `carriers` lookup). Selftest: real map valid, 13 broken copies each caught, and the map agrees with what `extract.js` reads from the seven Bundles. VCC selftests 19/19. S6.04 ticked. Gaps found (listed in the selftest): body temperature `8310-5` (used by the fever fixture) is not in the LOINC demo subset, and there is no RxNorm demo subset for the three medicines in the fixtures; both need a decision before S6.09 |
 | 2026-12-10 | S3.09c | Cohort `6a7645c`: `case-file-ui.js` card in the Import data tab (several files, one check call each, per-file table, summary, hand-off to the existing import input so all files go into one batch; data-use box never ticked for the person), `case-file-ui.test.js`; browser 34/34 at 1200 and 375 px on S1.05 Bundles; real import not run in the browser. `npm test` pass, `test:slices` 11 pass |
 | 2026-12-10 | S3.09b | Cohort `2f862b6`: `case-file-routes.js` (`POST /api/case-file/check` returns `checkModules`; signed in through the existing gate, one Bundle, its own 2 MB body limit mounted before the 10 GB parser, fixed-text refusals NOT_A_BUNDLE, MANY_PATIENTS, BAD_JSON, TOO_LARGE 413, no database use), audit rule `case.file_check` (action only; `security.js` selftest asserts no capture), `case-file-routes.test.js` spawns the real server with no database: 401, answer, 4 refusals, no draft without `SLICES_DEMO`. `npm test` selftests pass. Audit content (that a planted name is not recorded) not checked against a database here. Several files at once is S3.09c (one call per file) |
 | 2026-12-10 | S3.09a | Cohort `4c7ef0b`: `slice-check.js` (`checkModules(bundle, {demo})`: which installed disease modules suit, fit, matched, missing, draft; `withoutSlice` lists installed modules with no slice, today `ckd`), `connectome/` byte copies of the VCC matcher, slice code, extractor and 4 slices with `PROVENANCE.json` (sha256 checked by a test), 4 Bundles in `fixtures/emr-bundles/`, `npm run test:slices` 5 pass; `disease-module.js` selftest still 159. VCC `8a1ab71`: three `cohort-module-*` slices (same elements as the Case profiles, ids `cohort.module.<key>`, package type `disease-module`) and a matcher selftest section; VCC selftests 18/18. Gap to decide: a CKD element and code in the Marketplace so `ckd` can match. Case copy done in S3.08a; route is S3.09b |
