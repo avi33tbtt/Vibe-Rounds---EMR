@@ -93,6 +93,6 @@ test('progress can be recorded; the version a row names cannot change; a waiting
   await assert.rejects(c.query("INSERT INTO emr.outbox (type, id, version) SELECT type, id, version FROM emr.outbox LIMIT 1"), e => e.code === '23505' || e.code === '23503');
 });
 
-test('the migration list now has five files', { skip }, async () => {
-  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 5);
+test('the migration list now has six files', { skip }, async () => {
+  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 6);
 });
