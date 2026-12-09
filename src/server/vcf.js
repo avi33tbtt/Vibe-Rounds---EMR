@@ -11,7 +11,15 @@
 // `nothing-to-extract` come back as 200 exactly as VCF wrote them, a refusal VCF means (400, 404, 413, 415, 422) comes back with the same
 // HTTP status and VCF's { error: { code, message } } body, and an outage is 200 { status: 'unavailable', reason }. Nothing is stored here.
 // A Bundle over 1,000,000 bytes gives 413 VCF_BODY_TOO_LARGE; nothing is sent and nothing is cut.
+// save (S5.07d2): doctor only. Body { formId, version, response, reviewed: [extracted observation ids kept] }. The server runs extract again on
+// the response, so values and codes come from VCF and never from the browser; VCF's ids are a hash of the response, so a response changed
+// after review matches no reviewed id and is refused. QuestionnaireResponse, kept Observations (new EMR ids), one Provenance and the
+// form_capture row are written all or none. At least one observation must be kept. 201 { status: 'saved', ... }; unavailable and
+// nothing-to-extract are 200 as above with nothing stored.
 // VCF address: env EMR_VCF_URL, default http://127.0.0.1:8080 (loopback only; anything else stops start-up).
+const crypto = require('node:crypto');
+const { authorizeFormSave } = require('../auth/guard');
+const F = require('../store/form-capture');
 const { buildPatientBundle, assertPatientAccess } = require('../vcf/bundle');
 const { createVcfClient, VcfBodyTooLargeError, VcfRequestError } = require('../vcf/client');
 const S = require('../store/resources');
@@ -19,6 +27,37 @@ const S = require('../store/resources');
 const DEFAULT_URL = 'http://127.0.0.1:8080';
 const FORM_ID = /^[A-Za-z0-9._-]{1,64}$/;
 const VERSION = /^[1-9]\d{0,5}$/;
+const SAVE_KEYS = ['formId', 'version', 'response', 'reviewed'];
+
+function saveBody(b) {
+  const bad = (m) => { throw new S.ValidationError(m); };
+  if (!b || typeof b !== 'object' || Array.isArray(b) || Object.keys(b).some((k) => !SAVE_KEYS.includes(k))) bad('the body must be { formId, version, response, reviewed }');
+  if (typeof b.formId !== 'string' || !FORM_ID.test(b.formId)) bad('formId must be 1 to 64 letters, digits, ".", "_" or "-"');
+  if (!Number.isInteger(b.version) || b.version < 1 || b.version > 999999) bad('version must be a whole number from 1');
+  if (!Array.isArray(b.reviewed) || !b.reviewed.length || b.reviewed.some((x) => typeof x !== 'string') || new Set(b.reviewed).size !== b.reviewed.length) {
+    bad('reviewed must list the observations kept (at least one, each once)');
+  }
+  return b;
+}
+
+// The records to write: the response, the kept observations under EMR ids, and one Provenance naming them (patient first, as the store reads it).
+function records(patientId, user, response, extracted, reviewed) {
+  const subject = 'Patient/' + patientId;
+  const found = new Map(((extracted.bundle && extracted.bundle.entry) || []).map((e) => [e.resource.id, e.resource]));
+  const kept = reviewed.map((id) => {
+    const o = found.get(id);
+    if (!o) throw new S.ConflictError('a reviewed observation is not in this form\'s extract; review the form again');
+    if (o.resourceType !== 'Observation' || !o.subject || o.subject.reference !== subject) throw new S.ValidationError('the extract holds something other than an observation of this patient');
+    return o;
+  });
+  const qr = { ...response, id: crypto.randomUUID() };
+  const source = 'QuestionnaireResponse/' + qr.id;
+  const observations = kept.map((o) => ({ ...o, id: crypto.randomUUID(), derivedFrom: [{ reference: source }] }));
+  const provenance = { resourceType: 'Provenance', id: crypto.randomUUID(), recorded: new Date().toISOString(),
+    target: [{ reference: subject }, ...observations.map((o) => ({ reference: 'Observation/' + o.id }))],
+    agent: [{ who: { display: user.username } }], entity: [{ role: 'source', what: { reference: source } }] };
+  return { qr, observations, provenance };
+}
 
 function vcfRoutes(pool, opts = {}) {
   const client = opts.client || createVcfClient({ baseUrl: opts.baseUrl || process.env.EMR_VCF_URL || DEFAULT_URL, timeoutMs: opts.timeoutMs });
@@ -51,6 +90,30 @@ function vcfRoutes(pool, opts = {}) {
         if (e instanceof VcfRequestError) throw new S.ValidationError(e.message);
         throw e;
       }
+    });
+    api.post('/patients/:id/forms/save', async (req, res) => {
+      const patientId = req.params.id;
+      await assertPatientAccess(pool, req.user, patientId);
+      await authorizeFormSave(pool, req.user, patientId);
+      const { formId, version, response, reviewed } = saveBody(req.body);
+      let out;
+      try {
+        out = await client.extract(response, { patientId, formId, version });
+      } catch (e) {
+        if (e instanceof VcfBodyTooLargeError) return res.status(413).json({ code: 'VCF_BODY_TOO_LARGE', error: e.message });
+        if (e instanceof VcfRequestError) throw new S.ValidationError(e.message);
+        throw e;
+      }
+      if (out && out.status === 'refused') return res.status(out.httpStatus).json({ error: out.error });
+      if (!out || out.status !== 'ok') return res.json(out);        // unavailable or nothing-to-extract: nothing is stored
+      const { qr, observations, provenance } = records(patientId, req.user, response, out, reviewed);
+      const db = await pool.connect();                              // one connection: the write is one transaction
+      try {
+        await S.createAll(db, req.user, [qr, ...observations, provenance], {
+          also: (tx) => F.record(tx, { patientId, responseId: qr.id, formId, formVersion: version, savedBy: req.user.username }),
+        });
+      } finally { db.release(); }
+      res.status(201).json({ status: 'saved', responseId: qr.id, observationIds: observations.map((o) => o.id), provenanceId: provenance.id });
     });
     api.post('/patients/:id/prefill', run((req) => {
       const { formId, version } = req.query;

@@ -87,4 +87,7 @@ function canCoding(role, permission) {
   return CODING_RULES[permission].includes(role);
 }
 
-module.exports = { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S5.07d2: only a doctor saves a reviewed form into the record. Deny by default.
+const canSaveForm = (role) => role === 'doctor';
+
+module.exports = { canSaveForm, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
