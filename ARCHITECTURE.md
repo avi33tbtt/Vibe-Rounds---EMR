@@ -21,7 +21,7 @@ FHIR R4 EMR, Node >= 22, Express 5, PostgreSQL (`pg`). System of record. Records
 | Contracts | `contracts/` | `coding-rules.json`, `integration.md`, four synthetic patient fixture Bundles |
 
 ## Data model (schema `emr`, private)
-`emr.resource` (append-only, PK type,id,version), `emr.current` (latest version), `emr.users/sessions/audit_log`, `emr.outbox`, `terminology.concept`, `emr.formulary`, `emr.coding_review`. Planned: `emr.form_capture` (S5.07c). No hard delete: mistakes become `entered-in-error`.
+`emr.resource` (append-only, PK type,id,version), `emr.current` (latest version), `emr.users/sessions/audit_log`, `emr.outbox`, `terminology.concept`, `emr.formulary`, `emr.coding_review`. `emr.form_capture` (which form a stored QuestionnaireResponse came from). No hard delete: mistakes become `entered-in-error`.
 Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,medication,allergy,organization}_emr`, batch suffix `emr`, rebuilt with `npm run feed:rebuild`.
 
 ## Main flows
@@ -56,6 +56,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
+- `ARCHITECTURE.md` (205 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -92,7 +93,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `program/`
 - `MASTER_PLAN.md` (69 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
-- `TRACKER.md` (144 lines): Tracker MAIN (task list: only work still to do)
+- `STACK_ARCHITECTURE.md` (50 lines): Stack architecture (read first, every session)
+- `TRACKER.md` (145 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (349 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -104,6 +107,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S6-vcc.md` (24 lines): Stage S6: Signals from VCC-FHIR
 - `S7-marketplace.md` (22 lines): Stage S7: Marketplace: pathways, encyclopedia, analytics modules
 - `S8-release.md` (27 lines): Stage S8: Visual Connectome explorer, interoperability, hardening, release
+
+### `program/tools/`
+- `gen_filemap.py` (63 lines)
 
 ### `public/`
 - `app.css` (73 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
