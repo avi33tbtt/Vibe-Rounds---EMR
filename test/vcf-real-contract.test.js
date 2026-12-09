@@ -48,3 +48,64 @@ test('a real VCF --demo starts on loopback, answers the EMR client, and is gone 
   const after = await createVcfClient({ baseUrl: vcf.baseUrl, timeoutMs: 2000 }).suggest(bundle('pt-dm2-a'), { patientId: 'pt-dm2-a', asOf: '2026-12-08' });
   assert.strictEqual(after.status, 'unavailable');
 });
+
+// ---- S5.06d2a: suggest against the real VCF, Bundles built from the store (needs EMR_VCF_DIR and EMR_TEST_ADMIN_URL) ----
+const http = require('node:http');
+const { makeFixtureStore, skipReason: dbSkip } = require('./helpers/fixture-store');
+const { buildPatientBundle } = require('../src/vcf/bundle');
+const skip2 = skipReason() || dbSkip() || false;
+const ASOF = '2026-12-08';
+const PATIENTS = ['pt-dm2-a', 'pt-htn-b', 'pt-dm2htn-c', 'pt-fever-d'];
+
+// A direct call to VCF, not through the EMR client: what VCF itself wrote.
+const direct = (baseUrl, body, asOf, patientId) => new Promise((resolve, reject) => {
+  const data = JSON.stringify(body);
+  const req = http.request(baseUrl + `/suggest?asOf=${asOf}&patientId=${patientId}`, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } }, (res) => {
+    let t = ''; res.on('data', (d) => { t += d; }); res.on('end', () => resolve({ code: res.statusCode, body: JSON.parse(t) }));
+  });
+  req.on('error', reject); req.end(data);
+});
+const ids = (r) => (r.suggestions || []).map((s) => s.formId);
+
+test('S5.06d2a: DM2 suggests hba1c, HTN nothing, demo and reviewState as VCF wrote them', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    const answers = {};
+    for (const id of PATIENTS) {
+      const b = await buildPatientBundle(db.client, db.users.doctor, id);
+      const r = await client.suggest(b, { patientId: id, asOf: ASOF });
+      assert.strictEqual(r.status, 'ok', id + ': ' + (r.reason || ''));
+      assert.strictEqual(r.asOf, ASOF);
+      const d = await direct(vcf.baseUrl, b, ASOF, id);
+      assert.strictEqual(d.code, 200);
+      assert.deepStrictEqual(r, d.body, id + ': the EMR client changed VCF\'s answer');   // pass-through, including demo and reviewState
+      answers[id] = r;
+    }
+    assert.deepStrictEqual(ids(answers['pt-dm2-a']), ['hba1c']);
+    const s = answers['pt-dm2-a'].suggestions[0];
+    assert.strictEqual(s.relationshipId, 'dm2-hba1c');
+    assert.strictEqual(answers['pt-dm2-a'].demo, true);
+    assert.strictEqual(s.demo, true);
+    assert.strictEqual(typeof s.reviewState, 'string');
+    assert.notStrictEqual(s.reviewState, 'reviewed', 'a demo relationship must not look reviewed');
+    assert.deepStrictEqual(ids(answers['pt-htn-b']), [], 'no HTN to blood pressure draft exists (S5.02)');
+    assert.strictEqual(answers['pt-htn-b'].status, 'ok');
+
+    // planted fault: a different asOf changes the DM2 answer (the 2026-08-20 result is "recent" at a close date)
+    const b = await buildPatientBundle(db.client, db.users.doctor, 'pt-dm2-a');
+    const near = await client.suggest(b, { patientId: 'pt-dm2-a', asOf: '2026-08-25' });
+    assert.notDeepStrictEqual(ids(near), ids(answers['pt-dm2-a']), 'a different asOf must change the answer');
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
+
+test('S5.06d2a: the helper drops its database', { skip: dbSkip() || false }, async () => {
+  const { Client } = require('pg');
+  const db = await makeFixtureStore();
+  const name = db.dbName;
+  await db.close();
+  const a = new Client({ connectionString: process.env.EMR_TEST_ADMIN_URL }); await a.connect();
+  try { assert.strictEqual((await a.query('SELECT 1 FROM pg_database WHERE datname=$1', [name])).rowCount, 0); } finally { await a.end(); }
+});
