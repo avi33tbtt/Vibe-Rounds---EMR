@@ -3,8 +3,9 @@
 // PROTOTYPE. Synthetic data only. Not for clinical use. Doctor and nurse only: other roles have no block and nothing is asked.
 // "unavailable" and "insufficient-context" are said in words; they must never look like "nothing to suggest".
 // S5.07e3: "Check form" sends the completed form to /extract and keeps the answer in `extracted` for S5.07f. Nothing is stored.
+// S5.07f: the doctor keeps or drops each extracted observation (none kept at first), then one click on Save sends /forms/save. Nobody else sees the Save button.
 // S5.07e2b: "Open form" draws VCF's items with the prefilled values and where each came from. Nothing is sent or stored from here (S5.07e3).
-let canSeeForms = false, formsAsked = 0, openedForm = null, extracted = null;   // only the newest opened form may draw
+let canSeeForms = false, isDoctor = false, formsAsked = 0, openedForm = null, extracted = null;   // only the newest opened form may draw
 const VALUE_KEYS = { decimal: 'valueDecimal', integer: 'valueInteger', string: 'valueString', text: 'valueString' };
 
 async function loadForms(patient, mine) {
@@ -43,6 +44,8 @@ function closeForm() {
   $('formExtract').hidden = true;
   $('formExtractStatus').textContent = '';
   $('formExtracted').replaceChildren();
+  $('formSave').hidden = true;
+  $('formSaveStatus').textContent = '';
 }
 
 // The answers typed on screen, as a completed QuestionnaireResponse. Empty boxes are left out.
@@ -65,6 +68,8 @@ async function sendForm(patient, suggestion) {
   const say = (t) => { $('formExtractStatus').textContent = t; };
   extracted = null;
   $('formExtracted').replaceChildren();
+  $('formSave').hidden = true;
+  $('formSaveStatus').textContent = '';
   let response;
   try { response = buildResponse(patient, suggestion); } catch (e) { return say(e.message); }
   btn.disabled = true;
@@ -79,12 +84,44 @@ async function sendForm(patient, suggestion) {
   if (r.body.status !== 'ok' || !Array.isArray(r.body.observations)) return say('The answer was not understood. The form is kept; nothing was saved.');
   extracted = { formId: suggestion.formId, version: suggestion.formVersion, response, result: r.body };
   $('formExtracted').replaceChildren(...r.body.observations.map((o) => {
-    const li = document.createElement('li');
+    const li = document.createElement('li'), box = document.createElement('input'), name = document.createElement('label');
+    box.type = 'checkbox';
+    box.id = 'formKeep-' + o.id;
+    box.dataset.obsId = o.id;
+    box.disabled = !isDoctor;
+    name.htmlFor = box.id;
+    name.textContent = ` ${o.concept}: ${o.value}${o.unit ? ' ' + o.unit : ''}`;
     li.className = 'note-text';
-    li.textContent = `${o.concept}: ${o.value}${o.unit ? ' ' + o.unit : ''}`;
+    li.append(box, name);
     return li;
   }));
-  say(`${r.body.observations.length} observation(s) read from the form. Nothing is saved yet.`);
+  $('formSave').hidden = !isDoctor;
+  $('formSave').disabled = false;
+  say(`${r.body.observations.length} observation(s) read from the form. Nothing is saved yet.${isDoctor ? ' Tick the ones to keep, then save.' : ' Only a doctor can save.'}`);
+}
+
+async function saveForm(patient) {
+  const mine = formsAsked, chart = charted, btn = $('formSave');
+  const say = (t) => { $('formSaveStatus').textContent = t; };
+  if (!extracted) return;
+  const reviewed = [...$('formExtracted').querySelectorAll('input[type=checkbox]')].filter((b) => b.checked).map((b) => b.dataset.obsId);
+  if (!reviewed.length) return say('Tick at least one observation to keep.');
+  btn.disabled = true;                      // /forms/save does not refuse the same form twice
+  say('Saving…');
+  const { formId, version, response } = extracted;
+  const r = await api(`/patients/${encodeURIComponent(patient.id)}/forms/save`, { formId, version: Number(version), response, reviewed });
+  if (mine !== formsAsked || chart !== charted) return;
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  if (r.status === 201 && r.body.status === 'saved') {
+    extracted = null;
+    $('formExtracted').replaceChildren();
+    btn.hidden = true;
+    return say(`Saved ${r.body.observationIds.length} observation(s) with their source. Filled values are kept on screen only until the form is closed.`);
+  }
+  btn.disabled = false;
+  if (r.body.status === 'unavailable') return say('Not saved: the forms service is unavailable: ' + r.body.reason);
+  if (r.body.status === 'nothing-to-extract') return say('Not saved: nothing could be read from this form.');
+  say('Not saved: ' + ((r.body.error && r.body.error.message) || r.body.error || 'the answer was not understood') + ' The form is kept.');
 }
 
 const line = (tag, className, text) => { const e = document.createElement(tag); e.className = className; e.textContent = text; return e; };
@@ -144,7 +181,8 @@ async function openForm(patient, suggestion) {
 }
 
 $('formExtract').addEventListener('click', () => { if (openedForm) sendForm(openedForm.patient, openedForm.suggestion); });
-document.addEventListener('session', ({ detail: user }) => { canSeeForms = !!user && (user.role === 'doctor' || user.role === 'nurse'); });
+$('formSave').addEventListener('click', () => { if (openedForm) saveForm(openedForm.patient); });
+document.addEventListener('session', ({ detail: user }) => { isDoctor = !!user && user.role === 'doctor'; canSeeForms = !!user && (user.role === 'doctor' || user.role === 'nurse'); });
 document.addEventListener('chart', ({ detail: patient }) => {
   closeForm();
   $('formRows').replaceChildren();
