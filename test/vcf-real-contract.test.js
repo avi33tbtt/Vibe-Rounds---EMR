@@ -149,3 +149,56 @@ test('S5.06d2b: a recent result suppresses the suggestion, and the reason is VCF
     }
   } finally { if (vcf) await vcf.stop(); await db.close(); }
 });
+
+// ---- S5.06d2c: removal brings the suggestion back, through the store ----
+const S = require('../src/store/resources');
+
+test('S5.06d2c: marking the fever temperature entered in error brings body-temperature back', { skip: skip2 }, async () => {
+  const db = await makeFixtureStore();
+  let vcf = null;
+  try {
+    vcf = await startRealVcf(process.env.EMR_VCF_DIR);
+    const client = createVcfClient({ baseUrl: vcf.baseUrl });
+    const ask = async (id) => client.suggest(await buildPatientBundle(db.client, db.users.doctor, id), { patientId: id, asOf: ASOF });
+    const others = PATIENTS.filter((p) => p !== 'pt-fever-d');
+
+    // before: the recent temperature suppresses the suggestion
+    const beforeFever = await ask('pt-fever-d');
+    assert.strictEqual(beforeFever.status, 'ok');
+    assert.deepStrictEqual(ids(beforeFever), []);
+    assert.deepStrictEqual(sup(beforeFever), ['body-temperature']);
+    const beforeOthers = {};
+    for (const id of others) beforeOthers[id] = await ask(id);
+    const staleBundle = await buildPatientBundle(db.client, db.users.doctor, 'pt-fever-d');   // still holds the temperature
+
+    // the removal goes through the store, with its own audit row
+    await S.markEnteredInError(db.client, db.users.doctor, 'Observation', 'obs-temp-d-1');
+
+    // after: a new Bundle leaves the record out, so VCF suggests the form again
+    const fresh = await buildPatientBundle(db.client, db.users.doctor, 'pt-fever-d');
+    assert.ok(!fresh.entry.some((e) => e.resource.id === 'obs-temp-d-1'), 'the entered-in-error record is not in the Bundle');
+    assert.ok(fresh.entry.some((e) => e.resource.id === 'obs-hr-d-1'), 'the other Observation stays');
+    const after = await client.suggest(fresh, { patientId: 'pt-fever-d', asOf: ASOF });
+    assert.strictEqual(after.status, 'ok');
+    assert.deepStrictEqual(ids(after), ['body-temperature']);
+    assert.deepStrictEqual(sup(after), []);
+    assert.deepStrictEqual(after, (await direct(vcf.baseUrl, fresh, ASOF, 'pt-fever-d')).body, 'passed through unchanged');
+    assert.strictEqual(after.suggestions[0].relationshipId, 'fever-temperature');
+
+    // the other patients' answers do not change
+    for (const id of others) assert.deepStrictEqual(await ask(id), beforeOthers[id], id + ': answer changed by an unrelated removal');
+
+    // planted fault: a Bundle that kept the entered-in-error record would still suppress the form (so the test above would fail)
+    const kept = await client.suggest(staleBundle, { patientId: 'pt-fever-d', asOf: ASOF });
+    assert.deepStrictEqual(ids(kept), [], 'a Bundle that kept the record must not suggest the form');
+    assert.deepStrictEqual(sup(kept), ['body-temperature']);
+  } finally { if (vcf) await vcf.stop(); await db.close(); }
+});
+
+test('S5.06d2c: all of d2 is skipped, with its reason, when either variable is unset', () => {
+  const reason = (env) => skipReason(env) || dbSkip(env);
+  assert.match(reason({}), /EMR_VCF_DIR is not set/);
+  assert.match(reason({ EMR_VCF_DIR: '/x' }), /EMR_TEST_ADMIN_URL is not set/);
+  assert.match(reason({ EMR_TEST_ADMIN_URL: 'postgres://x' }), /EMR_VCF_DIR is not set/);
+  assert.strictEqual(reason({ EMR_VCF_DIR: '/x', EMR_TEST_ADMIN_URL: 'postgres://x' }), null);
+});
