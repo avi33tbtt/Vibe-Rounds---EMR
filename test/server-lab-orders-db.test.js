@@ -87,7 +87,7 @@ test('lab orders only: a vital sign or a lab result of the patient is not reacha
   const doc = (await pool.query("SELECT id, username, role FROM emr.users WHERE username = 'doctor'")).rows[0];
   const S = require('../src/store/resources');
   const sr = { resourceType: 'ServiceRequest', id: crypto.randomUUID(), status: 'active', intent: 'order', code: { coding: [{ system: 'http://snomed.info/sct', code: '386661006', display: 'Fever' }] },
-    subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00' };                                // an imaging-style order with no lab category
+    subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00+05:45' };                                // an imaging-style order with no lab category
   await S.create(pool, doc, sr);
   assert.deepStrictEqual(await list(a), []);                                                                  // not listed
   assert.strictEqual((await call('doctor', `/patients/${a}/lab-orders/${sr.id}/entered-in-error`, { expectedVersion: 1 })).status, 404);

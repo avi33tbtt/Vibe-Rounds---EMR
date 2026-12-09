@@ -58,6 +58,12 @@ test('ids and the patient reference become keyed pseudonyms; the same input give
   assert.notStrictEqual(deidentify(p, { key: KEY }).id, deidentify(p, { key: KEY + 'x' }).id);   // a different key gives a different pseudonym
 });
 
+test('a time with Z or an offset is kept (it was dropped before S5.04b3), a time that is not a time is still dropped', () => {
+  const obs = (t) => ({ resourceType: 'Observation', id: 'o1', status: 'final', code: { coding: [{ system: 'http://loinc.org', code: '8310-5' }] }, subject: { reference: 'Patient/p1' }, effectiveDateTime: t, valueQuantity: { value: 38.6, unit: 'Cel' } });
+  for (const t of ['2026-12-07T14:20:00+05:45', '2026-12-07T14:20:00Z', '2026-12-07T14:20:00.123-08:00', '2026-12-07T14:20:00', '2026-12-07']) assert.strictEqual(deidentify(obs(t), { key: KEY }).effectiveDateTime, t, t);
+  for (const t of ['2026-12-07T14:20:00+5:45', '2026-12-07T14:20:00 Z', 'ZZPLANTED', '2026-12-07T14:20:00+05:45 Dr Rai']) assert.strictEqual(deidentify(obs(t), { key: KEY }).effectiveDateTime, undefined, t);
+});
+
 test('birth date is cut to the year; gender stays; a bad date is dropped', () => {
   const p = fixtures.find((r) => r.resourceType === 'Patient');
   const o = deidentify(p, { key: KEY });

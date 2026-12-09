@@ -22,7 +22,7 @@ function pseudonym(key, type, id) {
 }
 
 // ---- value kinds: each returns the cleaned value, or undefined to drop it ----
-const DATE = /^\d{4}(-\d{2}(-\d{2}(T\d{2}:\d{2}(:\d{2})?)?)?)?$/;
+const DATE = /^\d{4}(-\d{2}(-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?)?)?$/;   // a time may carry Z or an offset (S5.04b3: it was dropped before)
 const ENUM = /^[A-Za-z][A-Za-z0-9_-]{0,39}$/;
 const CODE = /^[^\s]{1,100}$/;
 const URI = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s]{1,200}$/;

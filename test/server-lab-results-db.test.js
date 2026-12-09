@@ -71,10 +71,10 @@ test('refused: another patient\'s, cancelled, completed, entered-in-error, vital
   const completed = crypto.randomUUID();
   await require('../src/store/resources').create(pool, doc, { resourceType: 'ServiceRequest', id: completed, status: 'completed', intent: 'order',
     category: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/observation-category', code: 'laboratory' }] }],
-    code: { coding: [{ system: LOINC, code: A1C, display: 'x' }] }, subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00' });
+    code: { coding: [{ system: LOINC, code: A1C, display: 'x' }] }, subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00+05:45' });
   const imaging = crypto.randomUUID();
   await require('../src/store/resources').create(pool, doc, { resourceType: 'ServiceRequest', id: imaging, status: 'active', intent: 'order',
-    code: { coding: [{ system: 'http://snomed.info/sct', code: '386661006', display: 'Fever' }] }, subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00' });   // no lab category
+    code: { coding: [{ system: 'http://snomed.info/sct', code: '386661006', display: 'Fever' }] }, subject: { reference: 'Patient/' + a }, authoredOn: '2026-12-01T09:00:00+05:45' });   // no lab category
   const ok = { orderId: oid, value: 5, unit: '%' };
   assert.strictEqual((await call('lab', `/patients/${b}/lab-results`, ok)).status, 400);            // another patient's order
   assert.strictEqual((await call('lab', url, { ...ok, orderId: cancelled })).status, 409);           // cancelled

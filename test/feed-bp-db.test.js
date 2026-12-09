@@ -22,7 +22,7 @@ const obsRows = async () => (await c.query('SELECT * FROM fhir_observation_emr O
 const QTY = (v) => ({ value: v, unit: 'mm[Hg]', system: 'http://unitsofmeasure.org', code: 'mm[Hg]' });
 const comp = (code, name, v) => ({ code: { coding: [{ system: 'http://loinc.org', code, display: name }] }, valueQuantity: QTY(v) });
 const bp = (sys, dia, extra = {}) => ({ resourceType: 'Observation', id: 'bp-1', status: 'final', category: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/observation-category', code: 'vital-signs' }] }],
-  code: { coding: [{ system: 'http://loinc.org', code: '85354-9', display: 'Blood pressure panel' }] }, subject: { reference: 'Patient/pt-bp' }, effectiveDateTime: '2026-09-10T10:15:00',
+  code: { coding: [{ system: 'http://loinc.org', code: '85354-9', display: 'Blood pressure panel' }] }, subject: { reference: 'Patient/pt-bp' }, effectiveDateTime: '2026-09-10T10:15:00+05:45',
   component: [comp('8480-6', 'Systolic blood pressure', sys), comp('8462-4', 'Diastolic blood pressure', dia)], meta: { tag: [TAG] }, ...extra });
 const pid = pseudonym(KEY, 'Observation', 'bp-1');
 

@@ -15,8 +15,8 @@ const codedCoding = (c) => obj(c) && text(c.system) && text(c.code);          //
 const hasValue = (r) => Object.keys(r).some(k => /^value[A-Z]/.test(k) && r[k] !== undefined && r[k] !== null);
 const hasKey = (r, re) => Object.keys(r).some(k => re.test(k) && r[k] !== undefined && r[k] !== null);
 
-// FHIR date, dateTime or instant. Time zone optional here (the fixtures have none). A full date must exist on the calendar.
-const DATE = /^(\d{4})(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01])(?:T([01]\d|2[0-3]):[0-5]\d:(?:[0-5]\d|60)(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?)?)?$/;
+// FHIR date, dateTime or instant. A time needs a zone (Z or +hh:mm): FHIR requires it and VCF cannot read a time without one (S5.04b3). A full date must exist on the calendar.
+const DATE = /^(\d{4})(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01])(?:T([01]\d|2[0-3]):[0-5]\d:(?:[0-5]\d|60)(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d))?)?)?$/;
 function validDate(s) {
   const m = typeof s === 'string' && DATE.exec(s);
   if (!m) return false;

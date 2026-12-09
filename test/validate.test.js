@@ -87,12 +87,12 @@ test('a code must be a coding with a system and a code', () => {
 test('numbers, dates and periods', () => {
   for (const v of ['7.1', null, NaN, Infinity, undefined]) assert.ok(validate({ ...MIN.Observation, valueQuantity: { value: v } }).length > 0, String(v));
   assert.deepStrictEqual(validate({ ...MIN.Observation, valueQuantity: { value: 0 } }), []);
-  for (const d of ['2026-13-01', '2026-02-30', '2026-00-10', '26-01-01', '2026-1-1', 'yesterday', '2026-01-01T25:00:00', '2026-01-01 10:00', '', 20260101, null])
+  for (const d of ['2026-13-01', '2026-02-30', '2026-00-10', '26-01-01', '2026-1-1', 'yesterday', '2026-01-01T25:00:00', '2026-01-01 10:00', '2026-09-10T10:15:00', '2026-09-10T10:15', '2026-09-10T10:15:00+5:45', '2026-09-10T10:15:00+24:00', '', 20260101, null])
     assert.strictEqual(validDate(d), false, String(d));
-  for (const d of ['2026', '2026-02', '2024-02-29', '2026-09-10T10:15:00', '2026-09-10T10:15:00Z', '2026-09-10T10:15:00+05:45', '2026-09-10T10:15:00.123Z']) assert.strictEqual(validDate(d), true, d);
+  for (const d of ['2026', '2026-02', '2024-02-29', '2026-09-10T10:15:00Z', '2026-09-10T10:15:00+05:45', '2026-09-10T10:15:00.123Z']) assert.strictEqual(validDate(d), true, d);
   assert.strictEqual(validDate('2025-02-29'), false);
   assert.match(validate({ ...MIN.Patient, birthDate: '1980-02-30' })[0], /birthDate is not a valid date/);
-  assert.match(validate({ ...MIN.Encounter, period: { start: '2026-08-20T10:00:00', end: '2026-08-20T09:00:00' } })[0], /period.end is before period.start/);
+  assert.match(validate({ ...MIN.Encounter, period: { start: '2026-08-20T10:00:00+05:45', end: '2026-08-20T09:00:00+05:45' } })[0], /period.end is before period.start/);
   assert.match(validate({ ...MIN.Encounter, period: { start: '2026-08-20', end: 'later' } })[0], /period.end is not a valid date/);
   assert.match(validate({ ...MIN.Provenance, recorded: '2026-09-01' })[0], /recorded must be a date and time/);
 });

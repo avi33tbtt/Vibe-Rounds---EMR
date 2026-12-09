@@ -42,10 +42,10 @@ const LOINC = 'http://loinc.org', UCUM = 'http://unitsofmeasure.org';
 
 test('record bp, heart rate and temperature; the server writes codes, units, category and status; list newest first', { skip }, async () => {
   const pid = await patient(), url = `/patients/${pid}/vitals`;
-  const bp = await call('nurse', url, { kind: 'bp', systolic: 142, diastolic: 88, effective: '2026-12-01T09:00:00', status: 'preliminary', code: 'made up' });
-  const hr = await call('doctor', url, { kind: 'hr', value: 76, effective: '2026-12-02T09:00:00' });
-  const t = await call('nurse', url, { kind: 'temp', value: 38.6, effective: '2026-12-03T09:00:00' });
-  const f = await call('nurse', url, { kind: 'temp', value: 101.3, unit: '[degF]', effective: '2026-12-04T09:00:00' });
+  const bp = await call('nurse', url, { kind: 'bp', systolic: 142, diastolic: 88, effective: '2026-12-01T09:00:00+05:45', status: 'preliminary', code: 'made up' });
+  const hr = await call('doctor', url, { kind: 'hr', value: 76, effective: '2026-12-02T09:00:00+05:45' });
+  const t = await call('nurse', url, { kind: 'temp', value: 38.6, effective: '2026-12-03T09:00:00+05:45' });
+  const f = await call('nurse', url, { kind: 'temp', value: 101.3, unit: '[degF]', effective: '2026-12-04T09:00:00+05:45' });
   for (const r of [bp, hr, t, f]) assert.strictEqual(r.status, 201);
   const rec = await stored(bp.body.id);
   assert.deepStrictEqual([rec.status, rec.category[0].coding[0].code, rec.code.coding[0].system, rec.code.coding[0].code, rec.valueQuantity, rec.subject.reference],
@@ -110,7 +110,7 @@ test('encounter link: same patient only; entered in error: version needed, vital
   assert.deepStrictEqual(await list(a), []);
   // a lab result of the same patient is not reachable through the vitals module
   const labObs = { resourceType: 'Observation', id: crypto.randomUUID(), status: 'final', category: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/observation-category', code: 'laboratory' }] }],
-    code: { coding: [{ system: LOINC, code: '4548-4', display: 'Hemoglobin A1c' }] }, subject: { reference: 'Patient/' + a }, effectiveDateTime: '2026-12-01T09:00:00', valueQuantity: { value: 7.1, unit: '%', system: UCUM, code: '%' } };
+    code: { coding: [{ system: LOINC, code: '4548-4', display: 'Hemoglobin A1c' }] }, subject: { reference: 'Patient/' + a }, effectiveDateTime: '2026-12-01T09:00:00+05:45', valueQuantity: { value: 7.1, unit: '%', system: UCUM, code: '%' } };
   const S = require('../src/store/resources');
   const doc = (await pool.query("SELECT id, username, role FROM emr.users WHERE username = 'doctor'")).rows[0];
   await S.create(pool, doc, labObs);

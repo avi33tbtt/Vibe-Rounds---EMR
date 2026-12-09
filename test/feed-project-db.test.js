@@ -68,7 +68,7 @@ test('after seeding and four more types, every feed row equals the vendored mapR
   const seeded = await seedStore(c, doctor, { seed: 31, count: 8 });
   const pid = 'syn-31-001', ref = { reference: `Patient/${pid}` };
   const extra = [
-    { resourceType: 'Procedure', id: 'proc-1', status: 'completed', code: { coding: [{ system: 'http://snomed.info/sct', code: '399208008', display: 'Plain chest X-ray' }] }, subject: ref, performedDateTime: '2026-03-04T10:00:00' },
+    { resourceType: 'Procedure', id: 'proc-1', status: 'completed', code: { coding: [{ system: 'http://snomed.info/sct', code: '399208008', display: 'Plain chest X-ray' }] }, subject: ref, performedDateTime: '2026-03-04T10:00:00+05:45' },
     { resourceType: 'Immunization', id: 'imm-1', status: 'completed', vaccineCode: { coding: [{ system: 'http://snomed.info/sct', code: '1119349007', display: 'COVID-19 mRNA vaccine' }] }, patient: ref, occurrenceDateTime: '2026-02-01' },
     { resourceType: 'AllergyIntolerance', id: 'alg-1', clinicalStatus: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical', code: 'active' }] }, code: { coding: [{ system: 'http://www.nlm.nih.gov/research/umls/rxnorm', code: '7980', display: 'Penicillin G' }] }, patient: ref, recordedDate: '2018-04-02', reaction: [{ manifestation: [{ coding: [{ system: 'http://snomed.info/sct', code: '271807003', display: 'Skin rash' }] }], severity: 'mild' }] },
   ];
@@ -123,7 +123,7 @@ test('planted names, MRN, phone, address, narrative and notes never appear in an
 });
 
 test('no key or a short key: nothing is read or written, and the outbox stays waiting', { skip }, async () => {
-  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-nokey', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-005' }, period: { start: '2026-09-01T08:00:00' } });
+  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-nokey', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-005' }, period: { start: '2026-09-01T08:00:00+05:45' } });
   const waiting = () => n('SELECT count(*) n FROM emr.outbox WHERE processed_at IS NULL');
   const w = await waiting(); assert.ok(w >= 1);
   const saved = process.env.EMR_FEED_KEY;
@@ -176,7 +176,7 @@ test('an entered-in-error resource is not written to the feed: its earlier feed 
 
 test('a failure is recorded and does not stop the others; it is retried up to maxAttempts', { skip }, async () => {
   await S.create(c, doctor, { resourceType: 'Condition', id: 'cond-ok', clinicalStatus: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/condition-clinical', code: 'active' }] }, code: { coding: [{ system: 'http://snomed.info/sct', code: '44054006' }] }, subject: { reference: 'Patient/syn-31-002' }, onsetDateTime: '2020-01-01' });
-  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-after', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-002' }, period: { start: '2026-06-01T08:00:00', end: '2026-06-01T08:30:00' } });
+  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-after', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-002' }, period: { start: '2026-06-01T08:00:00+05:45', end: '2026-06-01T08:30:00+05:45' } });
   await c.query('ALTER TABLE fhir_diagnosis_emr RENAME TO fhir_diagnosis_emr_away');          // the feed table is gone, as if the feed were being rebuilt
   try {
     assert.deepStrictEqual(await projectPending(c), { processed: 1, failed: 1, deleted: 0 }, 'the encounter after the failed row still went through');
@@ -194,14 +194,14 @@ test('a failure is recorded and does not stop the others; it is retried up to ma
 });
 
 test('limit caps one call; bad options are refused', { skip }, async () => {
-  for (const id of ['enc-l1', 'enc-l2', 'enc-l3']) await S.create(c, doctor, { resourceType: 'Encounter', id, status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-003' }, period: { start: '2026-07-01T08:00:00', end: '2026-07-01T08:30:00' } });
+  for (const id of ['enc-l1', 'enc-l2', 'enc-l3']) await S.create(c, doctor, { resourceType: 'Encounter', id, status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-003' }, period: { start: '2026-07-01T08:00:00+05:45', end: '2026-07-01T08:30:00+05:45' } });
   assert.strictEqual((await projectPending(c, { limit: 2 })).processed, 2);
   assert.strictEqual((await projectPending(c, { limit: 2 })).processed, 1);
   for (const bad of [0, -1, 1.5, '5']) await assert.rejects(projectPending(c, { limit: bad }), /limit must be/);
 });
 
 test('the feed write and the processed mark are one transaction: if the mark fails, the feed row is not kept', { skip }, async () => {
-  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-tx', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-004' }, period: { start: '2026-08-01T08:00:00', end: '2026-08-01T08:30:00' } });
+  await S.create(c, doctor, { resourceType: 'Encounter', id: 'enc-tx', status: 'finished', class: { system: 'http://terminology.hl7.org/CodeSystem/v3-ActCode', code: 'AMB' }, subject: { reference: 'Patient/syn-31-004' }, period: { start: '2026-08-01T08:00:00+05:45', end: '2026-08-01T08:30:00+05:45' } });
   await c.query(`CREATE FUNCTION emr.test_fail_mark() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
     IF NEW.id = 'enc-tx' AND NEW.processed_at IS NOT NULL THEN RAISE EXCEPTION 'mark failed on purpose'; END IF; RETURN NEW; END $$`);
   await c.query('CREATE TRIGGER zz_fail BEFORE UPDATE ON emr.outbox FOR EACH ROW EXECUTE FUNCTION emr.test_fail_mark()');

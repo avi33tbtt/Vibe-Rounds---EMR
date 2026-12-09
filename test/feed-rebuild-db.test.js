@@ -38,7 +38,7 @@ test.before(async () => {
   await A.createUser(c, { username: 'u-doctor', password: PW, role: 'doctor' });
   doctor = (await A.login(c, 'u-doctor', PW)).user;
   await seedStore(c, doctor, { seed: 51, count: 4 });
-  await S.create(c, doctor, { resourceType: 'Procedure', id: 'proc-x', status: 'completed', code: { coding: [{ system: 'http://snomed.info/sct', code: '399208008', display: 'Plain chest X-ray' }] }, subject: { reference: 'Patient/syn-51-001' }, performedDateTime: '2026-03-04T10:00:00', meta: { tag: [TAG] } });
+  await S.create(c, doctor, { resourceType: 'Procedure', id: 'proc-x', status: 'completed', code: { coding: [{ system: 'http://snomed.info/sct', code: '399208008', display: 'Plain chest X-ray' }] }, subject: { reference: 'Patient/syn-51-001' }, performedDateTime: '2026-03-04T10:00:00+05:45', meta: { tag: [TAG] } });
   await projectPending(c, { key: K1 });
 });
 test.after(async () => { if (skip) return; if (ro) await ro.end().catch(() => {}); await c.end(); await admin.query('DROP DATABASE ' + dbName); await admin.query(`DROP ROLE IF EXISTS ${ROLE}`); await admin.end(); });
