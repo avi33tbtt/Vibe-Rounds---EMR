@@ -17,3 +17,4 @@ Status is ticked in `../TRACKER.md`, not here.
 | S4.05 | EMR | E4.5 lab orders, results, acknowledgement | same |
 | S4.06 | EMR | E4.6 procedures, immunizations, notes | same |
 | S4.07 | EMR | E4.7 coding queue and formulary | same |
+| S4.08 | EMR | Complaints section before Problems, distinct from diagnoses | browser check and tests |

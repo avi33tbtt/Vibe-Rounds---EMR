@@ -15,13 +15,13 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 6 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
-| S4 EMR clinical screens | 6 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
+| S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 2 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 2 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.13** [VCC] (then S6.14, S3.08, S3.09, then back to S6.04c) (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S7.02** [Market]. Order: S7.02, S7.04a, S6.13, S6.16, S7.04 rest, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -62,6 +62,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [~] **S4.07i3** [EMR] Apply (doctor only): a button on approved and edited elements for `POST /api/coding/queue/apply`, sending `version` and `decision.version`; the list is read again so the element leaves the queue ... (full detail: TRACKER_ARCHIVE.md)
     - (1 finished sub-row(s) of S4.07i are in TRACKER_ARCHIVE.md)
   - (8 finished sub-row(s) of S4.07 are in TRACKER_ARCHIVE.md)
+- [ ] **S4.08** [EMR] Complaints section in the chart, placed before Problems (owner request 2026-12-10). A complaint is what the patient reports and must stay distinct from a diagnosis, in the chart, the Bundle and the analytics feed. Split into a to c; tick when all are done
+  - [ ] **S4.08a** [EMR] Decide and record the FHIR shape and codes (SNOMED CT finding, plus onset or duration), then store and API with the same permission and audit rules as problems. Done when: server tests on PostgreSQL pass and a complaint is not counted as a problem
+  - [ ] **S4.08b** [EMR] Screen: Complaints above Problems, add and correct. Done when: browser check at 1200 px and 375 px
+  - [ ] **S4.08c** [EMR] Complaints in the case Bundle (export and `/suggest`) and the de-identified feed, with no free text in the feed. Done when: tests show they arrive as complaints, not diagnoses
 
 ## S5. Forms from VCF
 - [!] **S5.02** [Owner] Review the three demo relationships and forms (named reviewer, evidence). Prepared 2026-12-09: `docs/REVIEW_S5_02.md`. Blocked on your answers. Found: only two relationship drafts exist (fever, DM2); HTN to Blood pressure has none
@@ -105,21 +109,22 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.05** [VCC] T-044, T-045 Marketplace sync and diff
 - [ ] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries
 - [ ] **S6.07** [VCC] T-055, T-056 review state and update script
-- [ ] **S6.08** [VCC] T-052, T-054 reviewed edges and publisher
+- [ ] **S6.08** [VCC] T-054 publisher only. T-052 (editing and review of clinical edges in VCC) is dropped: relationships are written and reviewed only in the Marketplace (owner decision 2026-12-10)
 - [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel
-- [ ] **S6.13** [VCC] Slice contract (`../program/CONNECTOME_SLICES.md`): `connectome-slice/1` schema and validator, how slices merge, and a draft fever example (fever, temperature, 6 hourly readings, fever chart). Done when: selftest passes
+- [ ] **S6.13** [VCC] Slice contract (`../program/CONNECTOME_SLICES.md`), using the element ids and relation format of S7.02 and S7.04a, no second format: `connectome-slice/1` schema and validator, how slices merge, a draft fever example. After S7.04a. Done when: selftest passes
 - [ ] **S6.14** [VCC] Shared matcher: merged slices and patient codes with dates in; suggested, not enough data or no match out. Done when: selftest on the fixtures, draft edges labelled and hidden outside demo mode
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
-- [ ] **S6.16** [VCC] Import VCF's relationships as edges, review state unchanged (after S6.13). Done when: each one is in the connectome with its source, and none became reviewed
+- [ ] **S6.16** [Market] Move VCF's relationships into the encyclopedia as draft relations, review state unchanged (after S7.04a). Done when: each one is there with its source, and none became reviewed
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`
 - [ ] **S7.02** [Market] Encyclopedia 1.1 to 1.5 element schema, bindings, validator
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
-- [ ] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships
+- [ ] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships. The one place relationships are written and reviewed. Tick when all are done
+  - [ ] **S7.04a** [Market] 3.1 relation schema (before S6.13). Done when: valid and invalid examples are told apart by a test
 - [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`)
