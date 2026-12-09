@@ -19,3 +19,5 @@ Status is ticked in `../TRACKER.md`, not here.
 | S3.07 | EMR | E3.4 open scope `batch:emr` in the case app and run a cohort | seen in a browser |
 | S3.08 | Case | Upload an EMR case file and suggest suitable analytics (nothing stored by the check) | browser check with a downloaded file |
 | S3.09 | Cohort | The same for disease modules | browser check with downloaded files |
+| S3.10 | Case | Install pathways, profiles and analytics from the Marketplace (verified, pinned, admin only) | browser check; tampered file refused |
+| S3.11 | Cohort | Install disease modules and cohort analytics from the Marketplace | browser check; tampered file refused |

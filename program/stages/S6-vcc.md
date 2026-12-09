@@ -21,8 +21,12 @@ Status is ticked in `../TRACKER.md`, not here.
 | S6.09 | VCC | T-060, T-061 context resolver and signal engine | selftests |
 | S6.10 | VCC | T-062, T-063, T-064 demo rules, wording, safety tests | tests pass |
 | S6.11 | VCC | T-070 read-only API; integration EMR-2 signals contract | contract test with S1.05 |
-| S6.12 | EMR | E6.1 signals panel | shows rule, version, matched, missing |
+| S6.12 | EMR | E6.1 signals panel, only what the installation's setup has switched on | shows rule, version, matched, missing |
 | S6.13 | VCC | Connectome slice contract (`../CONNECTOME_SLICES.md`) | selftests |
 | S6.14 | VCC | Shared slice matcher | selftests |
 | S6.15 | VCC | Export slices from a built connectome | same checksum twice |
 | S6.16 | Market | Move VCF's relationships into the encyclopedia, review state unchanged | none became reviewed |
+| S6.17 | Owner | Decide the installation's setup: choice not authoring, where stored, who changes it, separate from Case and Cohort install lists | recorded as D-09 |
+| S6.18 | VCC | Setup store per installation; matcher and signal engine read only what is on | same Bundle, two setups, two answers |
+| S6.19 | VCC | Setup screen (admin only) with plain-words preview | browser check |
+| S6.20 | VCC | Setup stays current after an Update (newer versions reported, not applied) | selftest |

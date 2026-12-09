@@ -20,6 +20,17 @@
 | Market | Vibe-Rounds---Marketplace | Checksum-pinned shared content (`fhir/`) | JSON + scripts | `ARCHITECTURE.md` |
 All under https://github.com/avi33tbtt/.
 
+## Who uses what (owner, 2026-12-10, D-08)
+| Part | What the user does with it |
+|---|---|
+| EMR | Records care; shows forms and, from the installation's setup, signals |
+| Case app | Analyses one case at a time; can install extra pathways and analytics from the Marketplace (S3.10) |
+| Cohort app | Analyses groups; can install extra disease modules from the Marketplace (S3.11) |
+| Connectome explorer (VCC) | Browses the connectome built from the Marketplace (S8) |
+| VCC setup | Chooses which relations and connectome portions drive this installation's EMR signals; choosing only, relations are written and reviewed in the Marketplace (S6.17 to S6.20) |
+| CCIS | Builds new analytics (CCIS side, outside this programme) |
+| Marketplace | Publishes analytics and the relations between contextual elements |
+
 ## Data flow
 ```
           Marketplace fhir/ (checksum-verified)

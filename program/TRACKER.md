@@ -14,11 +14,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
-| S3 Feed to the two analytics apps | 8 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
+| S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 7 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S6 Signals from VCC-FHIR | 7 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
 **Next row: S6.06b** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
@@ -47,6 +47,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S3.09a** [Cohort] Shared matcher over slices for the installed disease modules, `slice-check.js`. Cohort `4c7ef0b` (copies from VCC `8a1ab71`, which adds `cohort-module-*` slices); selftest 5/5 on the four S1.05 Bundles; `ckd` has no slice (no CKD element in the encyclopedia), listed as `withoutSlice`
   - [x] **S3.09b** [Cohort] Route `POST /api/case-file/check` (`case-file-routes.js`). Cohort `2f862b6`; server test 4/4 on the real server: 401 when anonymous, answers, 4 refusals, no draft without `SLICES_DEMO`
   - [~] **S3.09c** [Cohort] Screen, as S3.08c, also taking several files at once into one batch. Done when: browser check with files downloaded from the EMR. Built: Cohort `6a7645c`: card "Check case files" at the top of the Import data tab (`case-file-ui.js`, `index.html`, static route in `server.js`): several files, one `/api/case-file/check` call each, a table of the disease modules that apply per file (fit, draft label), a summary across files, "not covered" note for `ckd`, plain-words per-file refusals; "Use these files in the import below" puts the files into the existing file input so they go into one batch, never ticks the data-use box (the server still refuses batch `emr`). Headless Chromium on the real server (no database, `SLICES_DEMO`), 34/34 at 1200 px and 375 px: card, 4 EMR Bundles + a bad file + a many-patient file, hand-off of 6 files, data-use box untouched, keyboard, no sideways scroll, no new page error, no outside request beyond the page's existing font stylesheet. Used the S1.05 EMR Bundles, not files downloaded from a running EMR; the real import was not run (no PostgreSQL). Cohort `npm test` selftests pass, `npm run test:slices` 11 pass
+- [ ] **S3.10** [Case] Install from the Marketplace (owner 2026-12-10): an admin lists the case pathways, profiles and analytics the Marketplace offers, installs one, switches it off or removes it. The install is checksum-verified with a copy of VCC's verified read (`sync.js`, with provenance), shows draft or reviewed, brings the item's slice (S7.11), pins the version and records who and when. Nothing installs by itself: an Update (S6.05) only reports newer versions. Size M, split before building (a: verified fetch and install record, b: routes, c: screen). Done when: browser check; a tampered file is refused and the installed list does not change
+- [ ] **S3.11** [Cohort] The same for disease modules and cohort analytics (owner 2026-12-10). A module with no slice (today `ckd`) installs but says it cannot be matched to a case file. Split as S3.10. Done when: browser check; a tampered file is refused and the installed list does not change
 
 ## S4. EMR clinical screens
 - [ ] **S4.07** [EMR] E4.7 coding queue and formulary. Split into a to i; tick when all are done. Model (PLAN section 3): a coded element with text and no code is never guessed; it is listed in the Needs coding queue (found with `validateResourceCodings`, `unmapped`), with review states proposed, approved, edited, rejected. A local drug (Nepal brand) is mapped in a formulary table to an RxNorm ingredient or clinical drug, reviewed by a named person; many may have no match. Terminology release status is shown. Demo codes stay marked unverified (S0.10). Done: a to i
@@ -97,11 +99,15 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
-- [ ] **S6.12** [EMR] E6.1 signals panel
+- [ ] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup (S6.18) has switched on
 - [x] **S6.13** [VCC] Slice contract `connectome-slice/1`: validator, merge, draft fever example, `docs/SLICES.md`; relations in the Market format. VCC `dd7e2cb`
 - [x] **S6.14** [VCC] Shared matcher `src/connectome/matcher.js`. VCC `c1679e9`; selftest on the seven fixtures passes (18/18 VCC selftests), draft hidden outside demo and labelled in demo.
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
 - [x] **S6.16** [Market] VCF's two relationships (fever-temperature, dm2-hba1c) are draft relation sets in the encyclopedia with source and checksum; none reviewed. Market `d132a07`
+- [ ] **S6.17** [Owner] Decide the installation's setup (owner described the roles 2026-12-10, see `STACK_ARCHITECTURE.md`). Confirm: (1) VCC setup is a choice among published relations and slices, never authoring (T-052 stays dropped; relations are written and reviewed only in the Marketplace); (2) where it is stored (proposal: VCC, one record per installation; the EMR asks VCC for signals under it); (3) who may change it (proposal: admin only, audited); (4) the Case and Cohort install lists (S3.10, S3.11) stay separate from the VCC setup, because they decide what those apps analyse, not what the EMR signals (proposal); (5) nothing is switched on until chosen. Done when: answers are recorded as D-09 in `MASTER_PLAN.md` section 4
+- [ ] **S6.18** [VCC] Setup store, one per installation: which relation sets and slices are switched on, `reviewed only` or `show draft` (draft only in demo mode), the version pinned per item, who changed it and when. Default: nothing on. The matcher (S6.14) and the signal engine (S6.09) read only what is on. Waits for S6.17. Done when: selftest: the same Bundle under two setups gives two answers; an empty setup gives no signals; a draft item stays hidden outside demo even if switched on
+- [ ] **S6.19** [VCC] Setup screen (admin only): browse what the Marketplace offers by disease or pathway, switch items on or off, see in plain words what each would signal and what data it needs (previewed on a fixture, never a patient), draft and unreviewed items labelled. Split before building. After S6.18. Done when: browser check at 1200 px and 375 px, no sideways scroll
+- [ ] **S6.20** [VCC] Setup stays current after an Update: after S6.07, say which switched-on items have a newer version or changed (from the S6.05c diff), keep the pinned version until the admin accepts the new one, and only count changes to items that are off. Done when: selftest: a changed item that is on is reported and not applied; one that is off is only counted
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`
@@ -123,6 +129,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
+- [ ] **S7.12** [Market] Install list (owner 2026-12-10): a machine-readable list of what the Case and Cohort apps can install (id, kind, version, status, checksum, slice path, which app it fits, data needs), built from the manifest and checked in CI, so the apps do not parse folders. Done when: the install screens S3.10 and S3.11 can list from it alone, and CI fails on a missing slice or checksum
 
 ## S8. Visual Connectome explorer, interoperability, hardening, release
 - [ ] **S8.01** [VCC] T-075 explorer API (read-only)
@@ -145,6 +152,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
 - EMR E7.2 CCIS FHIR Mode mapping.
 - Case app IR10b, IR10c.
+- CCIS Studio building analytics and publishing them, with their relations, to the Marketplace is the CCIS side; S7.04 and S7.12 only receive and check what arrives.
 - The `CCIS_TASK_TRACKER.md` files belong to the CCIS side and are not part of this programme.
 
 
