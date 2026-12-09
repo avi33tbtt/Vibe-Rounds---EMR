@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.01** [VCC] (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.02** [VCC] (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -85,7 +85,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - (9 finished sub-row(s) of S5.07 are in TRACKER_ARCHIVE.md)
 
 ## S6. Signals from VCC-FHIR
-- [ ] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning
+- [~] **S6.01** [VCC] T-020, T-022 LOINC subset and versioning. Built (VCC `3bb5d02`): T-020 was already in place (26 demo concepts, status `unverified`, not checked against a LOINC release); added `index.lookup(code)` giving `{system, version, entry}` and `src/terminology/pins.js` (`checkPins`: ok, version-changed, unknown-code, no-index; reports only). Selftests pass, 11/11 in VCC
 - [ ] **S6.02** [VCC] T-021 SNOMED CT loader and demo subset; integration EMR-1 (ICD as crosswalk only)
 - [ ] **S6.03** [VCC] T-023 terminology edges
 - [ ] **S6.04** [VCC] T-030, T-031, T-032 FHIR extraction, fixtures (use S1.05), concept map
@@ -138,6 +138,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S5.07e2b | Headless Chromium on a real VCF `--demo`: doctor 1200 px and nurse 375 px opened `hba1c` by keyboard, saw 8.2 with its source date and typed over it; refused, unavailable and an undrawable `choice` item (answers intercepted) show words and no input; no sideways scroll, page error or outside request |
-| 2026-12-10 | S5.07f | Built review and save on the form panel (keep or drop each observation, one Save to `/forms/save`, doctor only). Syntax check only; browser checks not run |
 | 2026-12-10 | S5.07g | End-to-end test added; passes on PostgreSQL 16 with a real VCF `--demo`: fever to `body-temperature` and DM2 to `hba1c` are suggested, filled, extracted, reviewed, saved, then suppressed on the next `/suggest`; nothing stored by refusals. Full suite not run |
 | 2026-12-10 | S1.07 | Market `ENCYCLOPEDIA_PLAN.md` section 2: D2 reconciled for the FHIR EMR, D3 stands (ICD and local crosswalk only), citing the owner's D-05 and D-07 confirmation of 2026-12-08; `FHIR_EMR_INTEGRATION.md` EMR-2 and EMR-3 ticked; Market suite 47/47 |
+| 2026-12-10 | S6.01 | VCC `3bb5d02`: T-020 found built and passing; T-022 added (`lookup` with system and version, `pins.js` detects a changed version, a removed code and a missing index, never edits a node); ticked in VCC `PLAN.md`. Demo LOINC content still unverified (S0.10) |
