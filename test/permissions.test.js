@@ -7,7 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, can, canAdmin } = require('../src/auth/permissions');
+const { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding } = require('../src/auth/permissions');
 
 const LETTER = { read: 'r', create: 'c', amend: 'a', mark_error: 'e', acknowledge: 'k' };
 //                      admin  doctor   nurse   lab     viewer
@@ -92,4 +92,27 @@ test('every resource type in the shared fixtures has a row in the matrix', () =>
   }
   assert.ok(seen.size >= 6);
   for (const t of seen) assert.ok(TYPES.includes(t), t + ' is not in the matrix');
+});
+
+// S4.07b: coding permissions, owner's option C (docs/DECISIONS_S4_07b.md). Hand-written, one row per permission.
+const EXPECTED_CODING = {
+  'coding.formulary.read': ['admin', 'doctor', 'nurse'],
+  'coding.queue.read': ['doctor', 'nurse'],
+  'coding.review': ['doctor'],
+};
+test('coding permissions equal the owner\'s table (option C); lab and viewer have none; only a doctor reviews', () => {
+  assert.deepStrictEqual([...CODING_PERMISSIONS].sort(), Object.keys(EXPECTED_CODING).sort());
+  const wrong = [];
+  for (const perm of CODING_PERMISSIONS) for (const role of ROLES)
+    if (canCoding(role, perm) !== EXPECTED_CODING[perm].includes(role)) wrong.push(`${role} ${perm}`);
+  assert.deepStrictEqual(wrong, []);
+  for (const role of ['lab', 'viewer']) for (const perm of CODING_PERMISSIONS) assert.strictEqual(canCoding(role, perm), false);
+  assert.strictEqual(canCoding('admin', 'coding.queue.read'), false, 'the admin sees no clinical text');
+});
+test('coding permissions: deny by default, and they are not admin permissions', () => {
+  for (const bad of [['janitor', 'coding.review'], ['doctor', 'coding.delete'], ['doctor', undefined], [undefined, 'coding.review'], ['doctor', '__proto__'], ['__proto__', 'coding.review']])
+    assert.strictEqual(canCoding(...bad), false, String(bad));
+  for (const perm of CODING_PERMISSIONS) { assert.ok(!ADMIN_PERMISSIONS.includes(perm)); for (const role of ROLES) assert.strictEqual(canAdmin(role, perm), false); }
+  for (const perm of ADMIN_PERMISSIONS) for (const role of ROLES) assert.strictEqual(canCoding(role, perm), false);
+  assert.ok(Object.isFrozen(CODING_PERMISSIONS));
 });

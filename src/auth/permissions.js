@@ -71,4 +71,20 @@ function canAdmin(role, permission) {
   return RULES[role].admin.includes(permission);
 }
 
-module.exports = { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, can, canAdmin };
+// S4.07b (owner chose option C, 2026-12-09): coding permissions. They are not about a resource type, so they are named permissions.
+// The formulary holds product names only (the admin may read it); the Needs coding queue shows clinical text, so the admin may not.
+// Only a doctor reviews: formulary review and queue decisions.
+const CODING_PERMISSIONS = Object.freeze(['coding.formulary.read', 'coding.queue.read', 'coding.review']);
+const CODING_RULES = deepFreeze({
+  'coding.formulary.read': ['admin', 'doctor', 'nurse'],
+  'coding.queue.read': ['doctor', 'nurse'],
+  'coding.review': ['doctor'],
+});
+
+// Is `role` allowed a coding permission? Deny by default.
+function canCoding(role, permission) {
+  if (!ROLES.includes(role) || !CODING_PERMISSIONS.includes(permission)) return false;
+  return CODING_RULES[permission].includes(role);
+}
+
+module.exports = { ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

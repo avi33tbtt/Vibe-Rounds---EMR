@@ -25,5 +25,7 @@ In `src/auth/permissions.js`, new named permissions next to the admin ones (a ty
 
 Plus `canCoding(role, permission)` (deny by default, frozen like the rest), `guard.authorizeCoding` writing the audit row, and a test that compares every cell with a hand-written table, as `permissions.test.js` does. Routes S4.07c, d, e would call it.
 
-## Answer needed
+## Answer (2026-12-09): option C chosen by the owner, built
+
+## Answer was needed
 Reply **A**, **B** or **C** (or your own table). Then S4.07b is ticked, the change above is built, and S4.07c follows.
