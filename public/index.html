@@ -34,6 +34,7 @@
   </header>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="tab-patients" aria-controls="panel-patients" aria-selected="true">Patients</button>
+    <button type="button" role="tab" id="tab-coding" aria-controls="panel-coding" aria-selected="false" tabindex="-1" hidden>Coding</button>
   </nav>
   <p id="shellError" class="error" role="alert"></p>
   <main id="panel-patients" role="tabpanel" aria-labelledby="tab-patients">
@@ -296,6 +297,22 @@
       </form>
     </details>
   </main>
+  <main id="panel-coding" role="tabpanel" aria-labelledby="tab-coding" hidden>
+    <!-- S4.07g2: Coding screen shell. Terminology release status only; the formulary (S4.07h) and Needs coding (S4.07i) come later. -->
+    <section class="card" aria-labelledby="releasesHeading">
+      <h2 id="releasesHeading">Coding</h2>
+      <h3>Terminology in use</h3>
+      <p id="releasesStatus" role="status"></p>
+      <div class="scroll">
+        <table id="releases" hidden>
+          <thead><tr><th>System</th><th>Source</th><th>Release</th><th>Concepts</th><th>Loaded</th></tr></thead>
+          <tbody id="releaseRows"></tbody>
+        </table>
+      </div>
+      <p id="releasesWarning" class="warn" hidden>Demo subset codes are not checked against a SNOMED CT, LOINC or RxNorm release. Do not rely on them.</p>
+      <button type="button" id="releasesReload" hidden>Read again</button>
+    </section>
+  </main>
 </div>
 <script src="/app.js"></script>
 <script src="/patients.js"></script>
@@ -309,5 +326,6 @@
 <script src="/vitals.js"></script>
 <script src="/lab-orders.js"></script>
 <script src="/lab-results.js"></script>
+<script src="/coding.js"></script>
 </body>
 </html>
