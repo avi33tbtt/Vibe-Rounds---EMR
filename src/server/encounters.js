@@ -10,6 +10,7 @@
 const crypto = require('node:crypto');
 const { authorize } = require('../auth/guard');
 const S = require('../store/resources');
+const { withOffset } = require('./clock');
 
 const ACTCODE = 'http://terminology.hl7.org/CodeSystem/v3-ActCode';
 const CLASSES = { AMB: 'ambulatory', EMER: 'emergency', IMP: 'inpatient encounter' };
@@ -31,10 +32,10 @@ const versionOf = (body) => {
 // A time the caller sent: a date or a date-time that exists and is not in the future. Absent means now.
 function timeOf(value, what) {
   if (value === undefined || value === null || value === '') return new Date().toISOString();
-  if (typeof value !== 'string' || !DATE.test(value) || Number.isNaN(Date.parse(value))) throw new S.ValidationError(`${what} must be a date or a date and time`);
-  if (Date.parse(value) > LATE()) throw new S.ValidationError(`${what} cannot be in the future`);
-  // a browser date-time field sends HH:MM; the store (FHIR) needs seconds, so fill in :00
-  return value.replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?=Z|[+-]\d{2}:\d{2}|$)/, '$1:00');
+  if (typeof value !== 'string' || !DATE.test(value) || Number.isNaN(Date.parse(withOffset(value)))) throw new S.ValidationError(`${what} must be a date or a date and time`);
+  const v = withOffset(value);   // a browser date-time field sends HH:MM with no zone: fill in :00 (FHIR needs seconds) and the clinic offset
+  if (Date.parse(v) > LATE()) throw new S.ValidationError(`${what} cannot be in the future`);
+  return v;
 }
 
 // Permission first, then the record, which must belong to the patient in the address.

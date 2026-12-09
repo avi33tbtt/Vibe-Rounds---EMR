@@ -49,7 +49,7 @@ test('lab enters a result for an active order: code from the order, server write
   const rec = await stored(added.body.id);
   assert.deepStrictEqual([rec.status, rec.category[0].coding[0].code, rec.code.coding[0], rec.subject.reference, rec.basedOn, rec.valueQuantity, rec.effectiveDateTime],
     ['final', 'laboratory', { system: LOINC, code: A1C, display: 'Hemoglobin A1c/Hemoglobin.total in Blood' }, 'Patient/' + pid, [{ reference: 'ServiceRequest/' + oid }],
-      { value: 7.4, unit: '%', system: UCUM, code: '%' }, '2026-12-01T09:30:00']);
+      { value: 7.4, unit: '%', system: UCUM, code: '%' }, '2026-12-01T09:30:00+05:45']);
   const [r] = await results(pid);
   assert.deepStrictEqual([r.id, r.version, r.code, r.value, r.unit, r.orderId, r.orderStatus], [added.body.id, 1, A1C, 7.4, '%', oid, 'active']);
   const noTime = await call('lab', url, { orderId: await order(pid), value: 0, unit: 'mg/dL' });   // zero is a number; time defaults to now

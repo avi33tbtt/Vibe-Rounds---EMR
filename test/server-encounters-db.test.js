@@ -45,18 +45,18 @@ test('start, list, finish, entered in error; class display and status come from 
   assert.strictEqual(added.status, 201);
   const one = `${url}/${added.body.id}`;
   const rec = await stored(added.body.id);
-  assert.deepStrictEqual([rec.class, rec.status, rec.subject.reference, rec.period], [{ system: CLASS, code: 'AMB', display: 'ambulatory' }, 'in-progress', 'Patient/' + pid, { start: '2026-12-01T09:00:00' }]);
+  assert.deepStrictEqual([rec.class, rec.status, rec.subject.reference, rec.period], [{ system: CLASS, code: 'AMB', display: 'ambulatory' }, 'in-progress', 'Patient/' + pid, { start: '2026-12-01T09:00:00+05:45' }]);
   let [e] = await list(pid);
-  assert.deepStrictEqual([e.class, e.status, e.start, e.end, e.version], ['AMB', 'in-progress', '2026-12-01T09:00:00', null, 1]);
+  assert.deepStrictEqual([e.class, e.status, e.start, e.end, e.version], ['AMB', 'in-progress', '2026-12-01T09:00:00+05:45', null, 1]);
   assert.strictEqual((await call('doctor', one + '/status', { status: 'finished', expectedVersion: 5 })).status, 409);          // stale version
   assert.strictEqual((await call('doctor', one + '/status', { status: 'finished' })).status, 400);                              // no version
   assert.strictEqual((await call('doctor', one + '/status', { status: 'in-progress', expectedVersion: 1 })).status, 400);      // not an ending
   assert.strictEqual((await call('doctor', one + '/status', { status: 'finished', end: '2026-11-30T10:00:00', expectedVersion: 1 })).status, 400);   // ends before it starts
   assert.strictEqual((await call('doctor', one + '/status', { status: 'finished', end: '2099-01-01', expectedVersion: 1 })).status, 400);              // future
   assert.strictEqual((await call('doctor', one + '/status', { status: 'cancelled', end: '2026-12-01T10:00:00', expectedVersion: 1 })).status, 400);   // cancelled has no end
-  assert.deepStrictEqual((await call('doctor', one + '/status', { status: 'finished', end: '2026-12-01T09:30:00', expectedVersion: 1 })).body, { id: added.body.id, version: 2 });
+  assert.deepStrictEqual((await call('doctor', one + '/status', { status: 'finished', end: '2026-12-01T09:30:00+05:45', expectedVersion: 1 })).body, { id: added.body.id, version: 2 });
   [e] = await list(pid);
-  assert.deepStrictEqual([e.status, e.start, e.end, e.version], ['finished', '2026-12-01T09:00:00', '2026-12-01T09:30:00', 2]);
+  assert.deepStrictEqual([e.status, e.start, e.end, e.version], ['finished', '2026-12-01T09:00:00+05:45', '2026-12-01T09:30:00+05:45', 2]);
   assert.strictEqual((await call('doctor', one + '/status', { status: 'cancelled', expectedVersion: 2 })).status, 409);        // only an in-progress one can end
   assert.strictEqual((await call('nurse', one + '/entered-in-error', { expectedVersion: 1 })).status, 409);
   assert.strictEqual((await call('nurse', one + '/entered-in-error', { expectedVersion: 2 })).status, 200);
@@ -67,12 +67,12 @@ test('a date-time without seconds (what a browser sends) is stored with :00 seco
   const pid = await patient(), url = `/patients/${pid}/encounters`;
   const a = await call('nurse', url, { class: 'AMB', start: '2026-12-01T09:00' });
   assert.strictEqual(a.status, 201);
-  assert.strictEqual((await stored(a.body.id)).period.start, '2026-12-01T09:00:00');
+  assert.strictEqual((await stored(a.body.id)).period.start, '2026-12-01T09:00:00+05:45');
   const z = await call('nurse', url, { class: 'AMB', start: '2026-12-01T09:00Z' });
   assert.strictEqual((await stored(z.body.id)).period.start, '2026-12-01T09:00:00Z');
   const done = await call('nurse', `${url}/${a.body.id}/status`, { status: 'finished', end: '2026-12-01T09:45', expectedVersion: 1 });
   assert.strictEqual(done.status, 200);
-  assert.strictEqual((await stored(a.body.id)).period.end, '2026-12-01T09:45:00');
+  assert.strictEqual((await stored(a.body.id)).period.end, '2026-12-01T09:45:00+05:45');
 });
 
 test('finish with no time uses now; cancel; newest first; the three classes', { skip }, async () => {
