@@ -17,3 +17,5 @@ Status is ticked in `../TRACKER.md`, not here.
 | S3.05 | Case | Integration EMR-1, EMR-2, EMR-3 (reserve `emr`, EMR-shaped rows, read-only role) | tests pass |
 | S3.06 | Cohort | Integration EMR-1, EMR-2, EMR-3 | tests pass |
 | S3.07 | EMR | E3.4 open scope `batch:emr` in the case app and run a cohort | seen in a browser |
+| S3.08 | Case | Upload an EMR case file and suggest suitable analytics (nothing stored by the check) | browser check with a downloaded file |
+| S3.09 | Cohort | The same for disease modules | browser check with downloaded files |

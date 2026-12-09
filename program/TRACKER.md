@@ -14,14 +14,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S0 Baseline: prove what exists, decide what is open | 7 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 5 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
-| S3 Feed to the two analytics apps | 6 / 7 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
+| S3 Feed to the two analytics apps | 6 / 9 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 7 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 2 / 8 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 2 / 12 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.04c** [VCC] (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S3.08a** [Case] (then S3.08, S3.09, then back to S6.04c) (S5.08 is fully built and waits for `run tests`) (S3.06b3 and S0.10 wait for your SNOMED CT release and licence). S5.07 is fully built; its rows wait for `run tests` and the browser checks. Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -43,6 +43,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [!] **S3.06b3** [Cohort] Vaccination coverage must count SNOMED CT vaccine codes (CVX only today). Needs SNOMED codes verified against a SNOMED release. Done when: the second KNOWN GAP test is turned into a passing count. Blocked 2026-12-10 on S0.10 [Owner]: no SNOMED CT release to check the vaccine codes against, and nothing here may be marked verified on the owner's behalf
     - (2 finished sub-row(s) of S3.06b are in TRACKER_ARCHIVE.md)
   - (3 finished sub-row(s) of S3.06 are in TRACKER_ARCHIVE.md)
+- [ ] **S3.08** [Case] Check a case file: upload the EMR's downloaded Bundle and see which analytics suit it (added 2026-12-10 at the owner's request; for apps not connected to the EMR). Rules from codes only, no LLM; the check stores nothing from the file. Split into a to c; tick when all are done
+  - [ ] **S3.08a** [Case] Matcher module (pure): Bundle in; for each disease profile and template, whether it suits, the matched codes and the missing data. Done when: a selftest on the four S1.05 Bundles passes, and fever says no matching profile
+  - [ ] **S3.08b** [Case] Route for the matcher (signed in, one patient per file, size limit, nothing written to the database or logs from the file). Done when: a server test shows the answer, the refusals and that no table changes
+  - [ ] **S3.08c** [Case] Screen: choose a file, see the suggestions, then optionally import it with the existing import (data-use confirmation unchanged, never batch `emr`) and open the analytic. Done when: browser check with a file downloaded from the EMR
+- [ ] **S3.09** [Cohort] The same for the cohort app's disease modules. One patient only shows which modules apply; cohort results need many patients. Split into a to c; tick when all are done
+  - [ ] **S3.09a** [Cohort] Matcher module over `disease-modules/*.json` (condition, lab and drug codes; missing monitoring items). Done when: a selftest on the four S1.05 Bundles passes
+  - [ ] **S3.09b** [Cohort] Route, as S3.08b. Done when: a server test passes
+  - [ ] **S3.09c** [Cohort] Screen, as S3.08c, also taking several files at once into one batch. Done when: browser check with files downloaded from the EMR
 
 ## S4. EMR clinical screens
 - [ ] **S4.07** [EMR] E4.7 coding queue and formulary. Split into a to i; tick when all are done. Model (PLAN section 3): a coded element with text and no code is never guessed; it is listed in the Needs coding queue (found with `validateResourceCodings`, `unmapped`), with review states proposed, approved, edited, rejected. A local drug (Nepal brand) is mapped in a formulary table to an RxNorm ingredient or clinical drug, reviewed by a named person; many may have no match. Terminology release status is shown. Demo codes stay marked unverified (S0.10). Done: a to i
