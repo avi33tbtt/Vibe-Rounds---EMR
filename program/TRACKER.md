@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 10 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S5.07e3** (E: send the filled form to `/extract`). Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S5.07f** (review and save screen). Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -78,8 +78,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - (3 finished sub-row(s) of S5.06 are in TRACKER_ARCHIVE.md)
 - [ ] **S5.07** [EMR] E5.2 fill, extract, review, save with Provenance. Seven parts (the plan sizes it M), so split below; tick when a to g are done. Done when: fever to temperature works end to end and is not suggested twice (stage S5 exit gate)
   - [~] **S5.07a** [EMR] Client `extract(response, {patientId, formId, version})` in `src/vcf/client.js`: POST `/extract` (contract 2.3) with `subject=Patient/<id>`; a 200 passes through unchanged ... (full detail: TRACKER_ARCHIVE.md)
-  - [ ] **S5.07e** [EMR] Fill screen (`public/forms.js`). Split into e1 to e3; tick when all are done. Screen checks as in S4.06b
-    - [ ] **S5.07e3** [EMR] Send the completed `QuestionnaireResponse` to `/extract` and keep the answer for S5.07f. Done when: doctor and nurse fill a form and get the extracted observations, a refusal is shown with the form kept, nothing is stored
+  - [~] **S5.07e** [EMR] Fill screen (`public/forms.js`). Split into e1 to e3; tick when all are done. Screen checks as in S4.06b
+    - [~] **S5.07e3** [EMR] "Check form" in `public/forms.js` and `index.html`: builds a completed `QuestionnaireResponse` from the typed answers, POSTs `/extract`, lists the extracted observations (concept, value, unit), keeps the answer in `extracted` for S5.07f; refusal, unavailable and nothing-to-extract are said in words with the form kept; nothing is stored. Built: `node --check` only. Waiting for the browser checks as in S4.06b (real VCF `--demo`): doctor 1200 px, nurse 375 px, a refusal, no sideways scroll, no outside request
   - [ ] **S5.07f** [EMR] Review and save screen: the extracted Observations listed with value, unit and code, each kept or dropped by the doctor, one Save button for `/forms/save`. Screen checks as in S4.06b. Done when: only kept observations are saved, nothing is saved without a click, a refusal is shown with the form kept. The Save button is disabled while saving: `/forms/save` does not refuse the same form sent twice
   - [ ] **S5.07g** [EMR] End to end against the real VCF (`EMR_VCF_DIR` and `EMR_TEST_ADMIN_URL`): fever suggests `body-temperature`, the form is filled, extracted, reviewed and saved, and the next `/suggest` no longer suggests it. Done when: that test passes, DM2 to HbA1c works the same way, and the full suite is green with both variables unset
   - (9 finished sub-row(s) of S5.07 are in TRACKER_ARCHIVE.md)
@@ -137,7 +137,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-10 | S5.07d2 | Passed on PostgreSQL 16 (`TZ=UTC`): `test/server-forms-save-db.test.js` 2/2 (fake VCF), saving every observation planted as a fault failed it, full suite 0 fail with `EMR_VCF_DIR` unset; a real VCF gave the same observation id on two extracts. New permission `forms.save`, doctor only |
 | 2026-12-10 | S5.07e1 | S5.07e split into e1 to e3. Headless Chromium on a real VCF `--demo` and the four fixtures: doctor 1200 px and nurse 375 px see the block (keyboard opened), viewer and lab have none and send no `/suggest`, a dead VCF shows `unavailable`; no sideways scroll, page error or outside request. `insufficient-context` text not exercised in the browser |
 | 2026-12-10 | S5.07e2a | S5.07e2 split into a and b. Passed on PostgreSQL 16 (`TZ=UTC`): `test/server-questionnaire-db.test.js` 3/3, accepting any answer planted as a fault failed it; real VCF gave the `hba1c` form and a 404 refusal; full suite with `EMR_VCF_DIR` set 376/376, none skipped |
 | 2026-12-10 | S5.07e2b | Headless Chromium on a real VCF `--demo`: doctor 1200 px and nurse 375 px opened `hba1c` by keyboard, saw 8.2 with its source date and typed over it; refused, unavailable and an undrawable `choice` item (answers intercepted) show words and no input; no sideways scroll, page error or outside request |
+| 2026-12-10 | S5.07e3 | Built `Check form` (send to `/extract`, show extracted observations, keep the answer for S5.07f). Syntax check only; browser checks not run yet |

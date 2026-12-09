@@ -2,8 +2,9 @@
 // S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 // PROTOTYPE. Synthetic data only. Not for clinical use. Doctor and nurse only: other roles have no block and nothing is asked.
 // "unavailable" and "insufficient-context" are said in words; they must never look like "nothing to suggest".
+// S5.07e3: "Check form" sends the completed form to /extract and keeps the answer in `extracted` for S5.07f. Nothing is stored.
 // S5.07e2b: "Open form" draws VCF's items with the prefilled values and where each came from. Nothing is sent or stored from here (S5.07e3).
-let canSeeForms = false, formsAsked = 0;   // only the newest opened form may draw
+let canSeeForms = false, formsAsked = 0, openedForm = null, extracted = null;   // only the newest opened form may draw
 const VALUE_KEYS = { decimal: 'valueDecimal', integer: 'valueInteger', string: 'valueString', text: 'valueString' };
 
 async function loadForms(patient, mine) {
@@ -38,6 +39,52 @@ function closeForm() {
   $('formFields').replaceChildren();
   $('formOpen').hidden = true;
   $('formTitle').textContent = $('formOpenStatus').textContent = '';
+  openedForm = extracted = null;
+  $('formExtract').hidden = true;
+  $('formExtractStatus').textContent = '';
+  $('formExtracted').replaceChildren();
+}
+
+// The answers typed on screen, as a completed QuestionnaireResponse. Empty boxes are left out.
+function buildResponse(patient, suggestion) {
+  const item = [];
+  for (const input of $('formFields').querySelectorAll('input[data-link-id]')) {
+    if (input.value.trim() === '') continue;
+    const key = input.dataset.valueKey, n = Number(input.value);
+    if (key !== 'valueString' && !Number.isFinite(n)) throw new Error(`${input.labels[0].textContent}: not a number.`);
+    if (key === 'valueInteger' && !Number.isInteger(n)) throw new Error(`${input.labels[0].textContent}: a whole number is needed.`);
+    item.push({ linkId: input.dataset.linkId, answer: [{ [key]: key === 'valueString' ? input.value : n }] });
+  }
+  if (!item.length) throw new Error('Nothing is filled in.');
+  return { resourceType: 'QuestionnaireResponse', questionnaire: `urn:vcf:questionnaire:${suggestion.formId}|${suggestion.formVersion}`,
+    status: 'completed', subject: { reference: `Patient/${patient.id}` }, authored: new Date().toISOString(), item };
+}
+
+async function sendForm(patient, suggestion) {
+  const mine = formsAsked, chart = charted, btn = $('formExtract');
+  const say = (t) => { $('formExtractStatus').textContent = t; };
+  extracted = null;
+  $('formExtracted').replaceChildren();
+  let response;
+  try { response = buildResponse(patient, suggestion); } catch (e) { return say(e.message); }
+  btn.disabled = true;
+  say('Checking…');
+  const r = await api(`/patients/${encodeURIComponent(patient.id)}/extract?formId=${encodeURIComponent(suggestion.formId)}&version=${encodeURIComponent(suggestion.formVersion)}`, response);
+  if (mine !== formsAsked || chart !== charted) return;
+  btn.disabled = false;
+  if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+  if (r.body.status === 'unavailable') return say('The forms service is unavailable: ' + r.body.reason + ' The form is kept; nothing was saved.');
+  if (r.status !== 200) return say('The form was refused: ' + ((r.body.error && r.body.error.message) || r.body.error) + ' The form is kept; nothing was saved.');
+  if (r.body.status === 'nothing-to-extract') return say('Nothing could be read from this form. It is kept; nothing was saved.');
+  if (r.body.status !== 'ok' || !Array.isArray(r.body.observations)) return say('The answer was not understood. The form is kept; nothing was saved.');
+  extracted = { formId: suggestion.formId, version: suggestion.formVersion, response, result: r.body };
+  $('formExtracted').replaceChildren(...r.body.observations.map((o) => {
+    const li = document.createElement('li');
+    li.className = 'note-text';
+    li.textContent = `${o.concept}: ${o.value}${o.unit ? ' ' + o.unit : ''}`;
+    return li;
+  }));
+  say(`${r.body.observations.length} observation(s) read from the form. Nothing is saved yet.`);
 }
 
 const line = (tag, className, text) => { const e = document.createElement(tag); e.className = className; e.textContent = text; return e; };
@@ -55,6 +102,7 @@ function drawItems(items, answers, sources) {
     const unit = (source && source.unit) || (item.extension || []).map((e) => e.valueCoding && e.valueCoding.code).find(Boolean);
     input.id = 'formItem-' + item.linkId;
     input.dataset.linkId = item.linkId;
+    input.dataset.valueKey = key;
     input.type = key === 'valueString' ? 'text' : 'number';
     if (input.type === 'number') input.step = item.type === 'integer' ? '1' : 'any';
     const given = answers.get(item.linkId);
@@ -89,9 +137,13 @@ async function openForm(patient, suggestion) {
   $('formFields').replaceChildren(...drawItems(q.body.questionnaire.item, answers, new Map((p.body.prefilled || []).map((x) => [x.linkId, x]))));
   $('formTitle').textContent = `${q.body.questionnaire.title || suggestion.formId} (version ${suggestion.formVersion}, ${q.body.formStatus})`;
   say('Filled values are not saved.');
+  openedForm = { patient, suggestion };
+  $('formExtract').hidden = false;
+  $('formExtract').disabled = false;
   $('formTitle').focus();
 }
 
+$('formExtract').addEventListener('click', () => { if (openedForm) sendForm(openedForm.patient, openedForm.suggestion); });
 document.addEventListener('session', ({ detail: user }) => { canSeeForms = !!user && (user.role === 'doctor' || user.role === 'nurse'); });
 document.addEventListener('chart', ({ detail: patient }) => {
   closeForm();
