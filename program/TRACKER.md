@@ -21,7 +21,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.14** [VCC]. Order: S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S3.08a** [Case]. Order: S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -93,7 +93,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel
 - [x] **S6.13** [VCC] Slice contract `connectome-slice/1`: validator, merge, draft fever example, `docs/SLICES.md`; relations in the Market format. VCC `dd7e2cb`
-- [ ] **S6.14** [VCC] Shared matcher: merged slices and patient codes with dates in; suggested, not enough data or no match out. Done when: selftest on the fixtures, draft edges labelled and hidden outside demo mode
+- [x] **S6.14** [VCC] Shared matcher `src/connectome/matcher.js`. VCC `c1679e9`; selftest on the seven fixtures passes (18/18 VCC selftests), draft hidden outside demo and labelled in demo.
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
 - [x] **S6.16** [Market] VCF's two relationships (fever-temperature, dm2-hba1c) are draft relation sets in the encyclopedia with source and checksum; none reviewed. Market `d132a07`
 
@@ -145,6 +145,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.14 | VCC `c1679e9`: `src/connectome/matcher.js` (`match(merged, items, {demo})`: suggested, not-enough-data with what is missing, or no-match; by code, no clock, nothing from the patient kept), two fixture slices (`fever-profile`, `dm2-htn`, from the S7.04c relations), docs in `docs/SLICES.md`; selftest on the seven S1.05-style Bundles: nothing shown outside demo, fever gives not-enough-data (1 of 2 temperatures), dm2 missing HbA1c gives suggestions plus a missing HbA1c; VCC selftests 18/18. Not judged: recency (90 days), crosswalk codes |
 | 2026-12-10 | S7.04d | Market `c869a36`: `scripts/graph-queries.js` (`fromElement`, `fromDisease`, `fromAvailable`; id and code only, no LLM; draft relations left out unless `includeDraft`, every line carries its reviewStatus); 5 tests on the S7.04c relations; Market `node --test` 79 pass, 28 skipped. S7.04 ticked (a to d done). Not done: matching by crosswalk codes (anchor codes only), `requires` as not-enough-data (that is S6.14) |
 | 2026-12-10 | S7.04c | Market `431dc69`: 7 draft elements (the four S6.16 points at, plus `htn.hypertension`, `core.blood-pressure`, `core.body-mass-index`) and relation set `core.metabolic-risk-relations` (5 draft signals, none reviewed, codes `demo-1` and unchecked, S0.10). `check-relations.js --strict`: 0 errors, 0 warnings, 2 notes (forms held in VCF). Index 21 entries; Market `node --test` 74 pass, 28 skipped. Two count tests widened (11 migrated elements, 13 index entries) |
 | 2026-12-10 | S6.13 | VCC `dd7e2cb`: `src/connectome/slice.js` (shape, relations, codes, requirements, checksum; merge reports conflicts and leaves them out), selftest in `run-tests.js`; VCC selftests 17/17. Relation rules are restated from Market `relation-schema.js` and pinned by the selftest (no cross-repo import) |
