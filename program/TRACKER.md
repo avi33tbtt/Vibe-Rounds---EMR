@@ -18,10 +18,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 3 / 16 | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 0 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 11 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S7.04d** [Market]. Order: S7.04d, S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.14** [VCC]. Order: S6.14, S3.08, S3.09, then S6.04c. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -105,11 +105,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S7.02c** [Market] 1.4 the 11 field sets as draft composite elements under `encyclopedia/`; all validate, `artefacts/` unchanged. Market `f7bdb36`
   - [x] **S7.02d** [Market] 1.5 `encyclopedia/index.json`, `--check`, CI step. Market `e44bc8f`
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
-- [ ] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships. The one place relationships are written and reviewed. Split into a to d (split 2026-12-10); tick when all are done
+- [x] **S7.04** [Market] Encyclopedia 3.1 to 3.4 relationships. The one place relationships are written and reviewed. Split into a to d (split 2026-12-10); tick when all are done
   - [x] **S7.04a** [Market] 3.1 relation schema (`scripts/relation-schema.js`, type `relation-set`). Market `dccbbe9`
   - [x] **S7.04b** [Market] 3.3 relation checks across sets (`scripts/check-relations.js`: dangling ends, cycles, duplicates; draft warns, reviewed fails), CI step. Market `117ac16`
   - [x] **S7.04c** [Market] 3.2 draft relations and the elements they name. Market `431dc69`; `check-relations.js --strict` 0 warnings, Market 74 pass
-  - [ ] **S7.04d** [Market] 3.4 graph queries: from an element, from a disease, from a patient's available elements (by code, no LLM). Done when: a test on the S7.04c relations passes
+  - [x] **S7.04d** [Market] 3.4 graph queries (`scripts/graph-queries.js`). Market `c869a36`; test on the S7.04c relations passes, Market 79 pass
 - [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`)
@@ -145,6 +145,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.04d | Market `c869a36`: `scripts/graph-queries.js` (`fromElement`, `fromDisease`, `fromAvailable`; id and code only, no LLM; draft relations left out unless `includeDraft`, every line carries its reviewStatus); 5 tests on the S7.04c relations; Market `node --test` 79 pass, 28 skipped. S7.04 ticked (a to d done). Not done: matching by crosswalk codes (anchor codes only), `requires` as not-enough-data (that is S6.14) |
 | 2026-12-10 | S7.04c | Market `431dc69`: 7 draft elements (the four S6.16 points at, plus `htn.hypertension`, `core.blood-pressure`, `core.body-mass-index`) and relation set `core.metabolic-risk-relations` (5 draft signals, none reviewed, codes `demo-1` and unchecked, S0.10). `check-relations.js --strict`: 0 errors, 0 warnings, 2 notes (forms held in VCF). Index 21 entries; Market `node --test` 74 pass, 28 skipped. Two count tests widened (11 migrated elements, 13 index entries) |
 | 2026-12-10 | S6.13 | VCC `dd7e2cb`: `src/connectome/slice.js` (shape, relations, codes, requirements, checksum; merge reports conflicts and leaves them out), selftest in `run-tests.js`; VCC selftests 17/17. Relation rules are restated from Market `relation-schema.js` and pinned by the selftest (no cross-repo import) |
 | 2026-12-10 | S6.16 | Market `d132a07`: both VCF drafts (status proposed, no reviewer, no evidence) written as draft relation sets `core.fever-relations` and `dm.hba1c-relations` (signals plus measuredBy to the VCF form), source and VCF checksum in provenance; index builder now takes `relation-set` (13 entries); Market `node --test` 64 pass, 28 skipped. Gaps: trigger codes and the recency checks stay in VCF until S5.09 (the relation format has no place for them); the four elements are not written yet (3.3 will report them dangling) |
