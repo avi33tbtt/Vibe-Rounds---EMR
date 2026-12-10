@@ -16,15 +16,15 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 5 / 10 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 20 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 4 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.08b [Owner], then S7.09 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.10 [VCF], then S7.09 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -55,6 +55,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
 - [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
   - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
+- [ ] **S5.10** [VCF] Admin regulates what VCF takes from the Marketplace (owner 2026-12-10). Today only `slices/installed.json`. Admin sees what is available, switches it on or off; nothing off is used by `/suggest`. Split before building. Done when: a switched-off relation is never suggested, a switched-on one is
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
@@ -78,8 +79,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S7.07** [Market] Publish released VCF forms under `fhir/` (owner 2026-12-10: released only; nothing from VCC). Tick when b and c are done
   - [!] **S7.07b** [Market] Released VCF forms only into `fhir/vcf/`: import script separate from `import-fhir.js`, byte-for-byte, manifest with source commit and sha256, `--check`. Blocked on S5.02, then S5.03. Done when: a package imports, checksums verify
   - [!] **S7.07c** [Market] Catalog and `check-market.js` read the new `fhir/vcf/` section (no unlisted or changed file). Blocked on S7.07b. Done when: tests with planted faults pass
-- [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestions. Split; tick when b is answered and what it keeps is built
-  - [ ] **S7.08b** [Owner] Decide. Proposed: Market makes no patient-time suggestions. Drop 6.2 (VCF and VCC cover it). Keep 6.3 as a patient-free list of related elements and pathways. Move 6.4 and 6.5 (response log, feedback) to Later, since Market runs no service. Done when: answered
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
@@ -119,6 +118,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Later, not scheduled
 - Draft codes (owner 2026-12-10): all codes today are draft placeholders; Claude may add draft codes where a row needs them (S3.06b3 vaccine codes; body temperature and the three fixture medicines before S6.09), marked unverified, never verified. Replacing them with real terminology is S10.
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
+- Encyclopedia 6.4, 6.5 (suggestion response log, feedback to authors).
 - EMR E7.2 CCIS FHIR Mode mapping.
 - Case app IR10b, IR10c.
 - CCIS Studio building analytics and publishing them, with their relations, to the Marketplace is the CCIS side; S7.04 and S7.12 only receive and check what arrives.

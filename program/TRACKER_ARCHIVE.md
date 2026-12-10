@@ -743,3 +743,6 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S7.07a, S7.08a | Owner: released VCF only, nothing from VCC. Author suggestions built, Market `b65fff9`, 163 pass |
+
+## Finished 2026-12-10 (S7.08)
+- [x] **S7.08** [Market] Owner 2026-12-10: Marketplace keeps the data; VCF takes it to suggest to the EMR, and an admin regulates what is taken; the connectome takes it from the Marketplace and shows all of it to analysts and system builders. So: no suggestion engine in Market; 6.2 is VCF; 6.3 is viewing in the connectome (S8); 6.4, 6.5 postponed (Claude proposal, not objected); 6.1 built (S7.08a).
