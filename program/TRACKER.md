@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.07a [Owner] (two decisions), then S7.08 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.08b [Owner], then S7.09 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -75,12 +75,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S7.06c** [Market] FHIR package: PlanDefinition `36f11a6`
   - [~] **S7.06d** [Market] FHIR package: Library, Measure `ac1ffb9`; CQL not compiled
   - [~] **S7.06e** [Market] Structure check only, `83be649`; full HL7 validator NOT run. Done when: it passes where packages.fhir.org is reachable (or owner approves another check)
-- [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`, route 2). Since S5.09d4b5 VCF publishes forms only; its relations come from the Market slices (S5.09b). Sized 2026-12-10: bigger than one task and nothing real to publish yet (VCF `released/forms` is empty, only drafts exist; VCC relations already reach Market as slices, S6.15c), so split into a to d; tick when all are done. Facts: `scripts/import-fhir.js` rebuilds all of `fhir/` and `fhir/manifest.json` from the two analytics apps and removes everything first; the catalog fails on any manifest file no entry uses (`CAT-FHIR-FILE-UNLISTED`), so new sections need catalog support too
-  - [ ] **S7.07a** [Owner] Two decisions. (1) VCF: publish only a released package (needs a named reviewer, so S5.02 and S5.03 first), or also allow VCF's draft forms (`forms/drafts/`: body-temperature, hba1c, blood-pressure) copied under `fhir/vcf/` clearly labelled draft and unreviewed? VCF's own rule today refuses to release a draft. (2) VCC: its connectome releases are replaced by slices in Market (S6.15c); confirm nothing from VCC needs `fhir/`, or say what should be published. Done when: both answered
-  - [!] **S7.07b** [Market] VCF forms into `fhir/vcf/`: an import script (separate from `import-fhir.js`, which wipes `fhir/`), byte-for-byte copy, manifest section with source commit and sha256, `--check`. Blocked on S7.07a (and S5.03 for a real release). Done when: a package imports, checksums verify
-  - [!] **S7.07c** [Market] Catalog and `check-market.js` read the new `fhir/vcf/` section (draft labelled; no unlisted or changed file). Blocked on S7.07b. Done when: tests with planted faults pass
-  - [!] **S7.07d** [Market] VCC part, only if S7.07a(2) names something to publish. Blocked on S7.07a
-- [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines
+- [ ] **S7.07** [Market] Publish released VCF forms under `fhir/` (owner 2026-12-10: released only; nothing from VCC). Tick when b and c are done
+  - [!] **S7.07b** [Market] Released VCF forms only into `fhir/vcf/`: import script separate from `import-fhir.js`, byte-for-byte, manifest with source commit and sha256, `--check`. Blocked on S5.02, then S5.03. Done when: a package imports, checksums verify
+  - [!] **S7.07c** [Market] Catalog and `check-market.js` read the new `fhir/vcf/` section (no unlisted or changed file). Blocked on S7.07b. Done when: tests with planted faults pass
+- [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestions. Split; tick when b is answered and what it keeps is built
+  - [ ] **S7.08b** [Owner] Decide. Proposed: Market makes no patient-time suggestions. Drop 6.2 (VCF and VCC cover it). Keep 6.3 as a patient-free list of related elements and pathways. Move 6.4 and 6.5 (response log, feedback) to Later, since Market runs no service. Done when: answered
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side)
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
@@ -129,7 +128,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.07a, S7.08a | Owner: released VCF only, nothing from VCC. Author suggestions built, Market `b65fff9`, 163 pass |
 | 2026-12-10 | Tracker | Long text of `[~]` rows moved to the archive; no status changed; S7.07a waiting on owner |
 | 2026-12-10 | S7.07 | Split into a to d, nothing built: no released VCF package exists, VCC relations already reach Market as slices; two owner decisions asked (S7.07a) |
 | 2026-12-10 | S7.06e | Market `83be649`: R4 structure check (found and fixed 2 errors), CQL marked optional; full HL7 validator NOT run (packages.fhir.org blocked); `node --test` 161 pass |
-| 2026-12-10 | S7.06d | Market `ac1ffb9`: Library and Measure in the FHIR package (CQL carried, not compiled); `node --test` 157 pass |

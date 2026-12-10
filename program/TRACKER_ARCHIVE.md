@@ -734,3 +734,12 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | Tracker | Long text of `[~]` rows moved to the archive; no status changed; S7.07a waiting on owner |
+
+## Finished 2026-12-10 (S7.07a, S7.07d, S7.08a)
+  - [x] **S7.07a** [Owner] Two decisions. (1) VCF: publish only a released package (needs a named reviewer, so S5.02 and S5.03 first), or also allow VCF's draft forms (`forms/drafts/`: body-temperature, hba1c, blood-pressure) copied under `fhir/vcf/` clearly labelled draft and unreviewed? VCF's own rule today refuses to release a draft. (2) VCC: its connectome releases are replaced by slices in Market (S6.15c); confirm nothing from VCC needs `fhir/`, or say what should be published. Done when: both answered ANSWERED 2026-12-10: (1) released VCF packages only, no drafts; (2) nothing from VCC under `fhir/`.
+  - [x] **S7.07d** [Market] VCC part, only if S7.07a(2) names something to publish. Blocked on S7.07a Closed, nothing to build (S7.07a: nothing from VCC).
+  - [x] **S7.08a** [Market] 6.1 author suggestions: `scripts/author-suggestions.js`, Market `b65fff9`; `node --test` 163 pass, 0 fail, 29 skipped; 11 `unused` suggestions on real content. Related knowledge and usage feedback not covered.
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-10 | S7.07a, S7.08a | Owner: released VCF only, nothing from VCC. Author suggestions built, Market `b65fff9`, 163 pass |
