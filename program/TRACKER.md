@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.09** [VCC] (two tasks, split first). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.09b** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -101,7 +101,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S6.07a** [VCC] T-055 review state and `reviewed`/`all` filter (`src/connectome/review-state.js`, `queries.js`). VCC `bb7a00d`; selftest and 25/25 VCC selftests pass
   - [x] **S6.07b** [VCC] T-056 `scripts/update-connectome.js` (`npm run update`). VCC `b69becc`; selftest and 26/26 VCC selftests pass
 - [x] **S6.08** [VCC] T-054 publisher `scripts/publish-connectome.js` (T-052 stays dropped). VCC `281cb95`; same version refused, new version succeeds; 27/27 VCC selftests pass
-- [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
+- [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine. Split 2026-12-10 into a to d; tick when all are done
+  - [x] **S6.09a** [VCC] T-060 part: `src/context/resolver.js`, patient state from a Bundle (conditions, latest observations, medications and classes, encounter recency). VCC `3339779`; selftest on the seven fixtures, 28/28 VCC selftests pass
+  - [ ] **S6.09b** [VCC] T-060 rest: missing expected data from connectome structural edges, for the patient's active conditions. Done when: selftest: DM2 without HbA1c reports it missing; with it, not
+  - [ ] **S6.09c** [VCC] Draft codes, marked unverified: body temperature `8310-5` in the LOINC demo subset and concept map; drug classes for the three fixture medicines (the Marketplace modules name other RxNorm codes, so today no fixture medicine gets a class). Done when: selftests show the temperature mapped and the classes found
+  - [ ] **S6.09d** [VCC] T-061 `src/signals/engine.js`: reviewed rules only, returns `signal/1` with matched and missing inputs, evidence, rule version. Done when: selftest: reviewed rule fires, proposed never fires, "DM2 missing HbA1c" fires
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup (S6.18) has switched on
@@ -179,6 +183,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.09a | VCC `3339779`: S6.09 split into a to d. `resolveContext(bundle, {connectome, asOf})`; no clock, later-dated records left out. On the real working connectome the fixture conditions map, but no fixture medicine gets a drug class (S6.09c). VCC 28/28 |
 | 2026-12-10 | tracker | Owner added S9 (EMR ease of use and FHIR profiles, details after S0 to S8), S10 (real terminology everywhere) and S11 (user guide). S3.06b3 unblocked with draft unverified codes. No code changed |
 | 2026-12-10 | S6.08 | VCC `281cb95`: `npm run publish-connectome -- --version x.y.z` writes `connectome/released/<id>/<version>.json`, a status sidecar and `index.json`; refuses an existing version or an altered earlier release; leaves out proposed edges. "released" means frozen, not reviewed (index counts reviewed packages). Trial publish of the real working connectome to a temp folder: 0 of 67 reviewed; no release committed (owner's call). VCC 27/27. T-054 ticked. V-025 is in VCC `PLAN.md`, not `DECISIONS.md` (corrects the S6.06b note) |
 | 2026-12-10 | S6.07b | VCC `b69becc`: `npm run update` syncs a Marketplace clone, diffs from the last built snapshot and writes `cache/working/` (connectome and meta with `packageStatus`). A web address needs `--commit` (never guessed), so there is no one-command update from Pages yet. A clone with local changes is refused. Unchanged content keeps the earlier commit and checksum. Real clone: 123 nodes, 182 edges, second run "Nothing new". VCC 26/26. T-056 and S6.07 ticked |
