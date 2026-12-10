@@ -691,3 +691,7 @@ No `[x]` rows in main; one log line moved.
 ## Batch 2026-12-10 (archive batch 8, owner request)
 No `[x]` rows in main; one log line moved.
 | 2026-12-10 | S7.05f | Market `f5560f5`: governance check across all 8 artifact types (provenance, license, reviewer, status), CI step; `node --test` 140 pass |
+
+## Batch 2026-12-10 (archive batch 9, owner request)
+No `[x]` rows in main; one log line moved.
+| 2026-12-10 | S7.06a | Market `feaee7e`: native package projection (30 artifacts, repeatable, `--check`), CI step; S7.06 split into a to e; `node --test` 144 pass |
