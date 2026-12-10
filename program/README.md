@@ -1,7 +1,7 @@
 # Programme: VibeRounds FHIR stack
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08.
 
-Read in this order, every session: `STACK_ARCHITECTURE.md`, then `TRACKER.md` (main, open rows only, about 19 KB). Then **only** the named repo's `ARCHITECTURE.md` and the files its "Where to look" table points to. `MASTER_PLAN.md` only when a decision is in question. **Never read `TRACKER_ARCHIVE.md`** (finished rows and the full log, about 230 KB) unless the owner asks.
+Read in this order, every session: `STACK_ARCHITECTURE.md`, then `TRACKER.md` (main, open rows only, about 16 KB). Then **only** the named repo's `ARCHITECTURE.md` and the files its "Where to look" table points to. `MASTER_PLAN.md` only when a decision is in question. **Never read `TRACKER_ARCHIVE.md`** (finished rows and the full log, about 340 KB) unless the owner asks.
 
 ## Tracker files
 - `TRACKER.md` (main): progress table, next row, rows still to do or waiting for tests, recent log (4 lines).

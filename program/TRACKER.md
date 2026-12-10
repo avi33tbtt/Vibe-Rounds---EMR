@@ -24,72 +24,57 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.05a, S7.05b, S7.05c1, S7.05c2, S7.05d, S7.06a, S7.06b, S7.06c, S7.06d, S7.06e, S7.05e, S7.05f, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.07a [Owner] (two decisions); after it S7.08 [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
+**Next row: S7.07a [Owner] (two decisions), then S7.08 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
-- [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
+- [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
 - [ ] **S0.10** [Owner] Send SNOMED CT licence enquiry; get LOINC and RxNorm accounts
-
-## S1. Shared contracts and scaffold
-
-## S2. EMR core and terminology
 
 ## S3. Feed to the two analytics apps
 - [ ] **S3.08** [Case] Check a case file: upload the EMR's downloaded Bundle and see which analytics suit it (added 2026-12-10 at the owner's request; for apps not connected to the EMR). Relationships come from the connectome slices of installed modules (S6.13, S6.14), by code, no LLM; the check stores nothing from the file. Split into a to c; tick when all are done
-  - [~] **S3.08c** [Case] Screen: choose a file, see suggestions, optionally import it. Built: Case `a0a2080`, browser 40/40; real import not run (no PostgreSQL); not tested with a file from a running EMR. Case tests 1392 pass; 1 fail already in main: `vendor.test.js` (`security.js` changed since `vendor-pin.json`; needs `--accept-local` with your reason). Done when: browser check with a file downloaded from the EMR (full detail: TRACKER_ARCHIVE.md)
-  - (2 finished sub-row(s) of S3.08 are in TRACKER_ARCHIVE.md)
+  - [~] **S3.08c** [Case] Built `a0a2080`; `vendor.test.js` fails in main (needs `--accept-local` with your reason). Done when: browser check with a file downloaded from the EMR
 - [ ] **S3.09** [Cohort] The same for the cohort app's disease modules. One patient only shows which modules apply; cohort results need many patients. Split into a to c; tick when all are done
-  - [~] **S3.09c** [Cohort] Screen, as S3.08c, several files into one batch. Built: Cohort `6a7645c`, browser 34/34; real import not run (no PostgreSQL); S1.05 Bundles used. Done when: browser check with files downloaded from the EMR (full detail: TRACKER_ARCHIVE.md)
-  - (2 finished sub-row(s) of S3.09 are in TRACKER_ARCHIVE.md)
+  - [~] **S3.09c** [Cohort] Built `6a7645c`. Done when: browser check with files downloaded from the EMR
 
 ## S4. EMR clinical screens
 - [ ] **S4.07** [EMR] E4.7 coding queue and formulary. Split into a to i; tick when all are done. Model (PLAN section 3): a coded element with text and no code is never guessed; it is listed in the Needs coding queue (found with `validateResourceCodings`, `unmapped`), with review states proposed, approved, edited, rejected. A local drug (Nepal brand) is mapped in a formulary table to an RxNorm ingredient or clinical drug, reviewed by a named person; many may have no match. Terminology release status is shown. Demo codes stay marked unverified (S0.10). Done: a to i
   - [ ] **S4.07i** [EMR] Needs coding on screen (`public/needs-coding.js`). Split into i1 to i3; tick when all are done. Screen checks for each: headless Chromium, keyboard, 1200 px and 375 px, no sideways scroll, no outside request, no page errors.
     - [ ] **S4.07i2** [EMR] Decide (doctor only). Split into a to c; tick when all are done. The reviewer is the signed-in user and is never typed; every decision sends `version` as `resourceVersion` and `decision.version` (0 if none) as `expectedVersion`. Done: a to c
-      - [~] **S4.07i2b** [EMR] Screen: a Decide button on each row of the Needs coding list (doctor only) opens a panel with code search (system choice only when the element allows two, nothing chosen by default) and Propose or Save new code, and Reject (asks first) ... (full detail: TRACKER_ARCHIVE.md)
-      - [~] **S4.07i2c** [EMR] Screen: Approve on a proposed element (doctor only), sending no code. Done when: doctor approves and the row shows approved, other states have no Approve, a stale version shows a message and the list is read again, browser checks as in S4.07i1
-      - (1 finished sub-row(s) of S4.07i2 are in TRACKER_ARCHIVE.md)
-    - [~] **S4.07i3** [EMR] Apply (doctor only): a button on approved and edited elements for `POST /api/coding/queue/apply`, sending `version` and `decision.version`; the list is read again so the element leaves the queue ... (full detail: TRACKER_ARCHIVE.md)
-    - (1 finished sub-row(s) of S4.07i are in TRACKER_ARCHIVE.md)
-  - (8 finished sub-row(s) of S4.07 are in TRACKER_ARCHIVE.md)
+      - [~] **S4.07i2b** [EMR] Decide panel (code search, propose, reject). Waits for tests
+      - [~] **S4.07i2c** [EMR] Approve (doctor only). Done when: approve shows approved, no Approve in other states, stale version handled, S4.07i1 browser checks
+    - [~] **S4.07i3** [EMR] Apply button (doctor only). Waits for tests
 
 ## S5. Forms from VCF
 - [!] **S5.02** [Owner] Review the three demo relationships and forms (named reviewer, evidence). Prepared 2026-12-09: `docs/REVIEW_S5_02.md`. Blocked on your answers. Found: only two relationship drafts exist (fever, DM2); HTN to Blood pressure has none Since S5.09 (2026-12-10) VCF serves these links from slices, so review them in the Marketplace relation sets (`core.fever-relations`, `dm.hba1c-relations`), not in VCF's old files
 - [!] **S5.03** [VCF] T-111 tag and first released package; integration EMR-4. Blocked on S5.02: `releasePackage` refuses proposed or draft relationships and a form needs a named reviewer, and nothing here may be marked reviewed on the owner's behalf. D-11 (2026-12-10): VCF no longer releases relationships; rescope this row to forms only in S5.09d4b5 Rescoped 2026-12-10 (S5.09d4b5): forms only, since VCF packages and exports hold no relationships.
-- [~] **S5.07** [EMR] E5.2 fill, extract, review, save with Provenance. Seven parts (the plan sizes it M), so split below; tick when a to g are done. Done when: fever to temperature works end to end and is not suggested twice (stage S5 exit gate)
-  - [~] **S5.07e** [EMR] Fill screen (`public/forms.js`). Split into e1 to e3; tick when all are done. Screen checks as in S4.06b
-    - [~] **S5.07e3** [EMR] "Check form" in `public/forms.js`: POSTs `/extract`, lists extracted observations, stores nothing. Built: `node --check` only. Waiting for browser checks as in S4.06b (real VCF `--demo`) (full detail: TRACKER_ARCHIVE.md)
-  - [~] **S5.07f** [EMR] Review and save screen: kept or dropped per observation, one Save for `/forms/save`. Built: `public/forms.js`, `index.html`; `node --check` only, browser checks not run. Done when: only kept observations are saved, nothing saved without a click, refusal shown with form kept (full detail: TRACKER_ARCHIVE.md)
-  - (11 finished sub-row(s) of S5.07 are in TRACKER_ARCHIVE.md)
-- [~] **S5.08** [EMR] Case export as a FHIR Bundle: a parallel test channel to the VCF app (added 2026-12-10 at the owner's request). A doctor or nurse downloads one patient's case as a Bundle file and uploads it by hand in VCF's fill page (`ui/fill.html` already takes a Bundle `.json` file), so VCF's suggestions can be checked without the EMR in the loop. The file is the same Bundle the EMR sends to `/suggest` (`buildPatientBundle`), so both channels judge the same input. Three parts; tick when a to c are done. Synthetic data only: the file holds identified EMR records
-  - [~] **S5.08b** [EMR] Button "Download case for VCF" (doctor and nurse only). Built: `public/index.html`, `public/forms.js`; headless Chromium 24/24 on real server and PostgreSQL 16; file not compared byte for byte with the route (route test covers that) (full detail: TRACKER_ARCHIVE.md)
-  - (2 finished sub-row(s) of S5.08 are in TRACKER_ARCHIVE.md)
-- [~] **S5.09** [VCF] Read relationships from connectome slices instead of its own files (owner decision 2026-12-10; after S6.14 and S6.16, both done). Sized 2026-12-10: bigger than one task. VCF's two relationships carry what the slice relation format cannot hold: trigger codes (`anyOf`) and `when` conditions (`recency`, `form-completed`); the shared matcher (VCC `src/connectome/matcher.js`) judges neither. So split into a to d; tick when all are done. Done when: the same suggestions as before for the four S1.05 Bundles, and draft links still labelled
-  - [~] **S5.09b** [Market] Optional `when` on `signals` relations; VCF conditions copied into `core.fever-relations` and `dm.hba1c-relations` (still draft). Built: Market `e40db76`; `node --test` 88 pass. Not covered: VCF leaves present, absent, value, age (full detail: TRACKER_ARCHIVE.md)
-  - (3 finished sub-row(s) of S5.09 are in TRACKER_ARCHIVE.md)
-
-## S6. Signals from VCC-FHIR
+- [~] **S5.07** [EMR] Fill, extract, review, save. Done when: fever to temperature works end to end and is not suggested twice
+  - [~] **S5.07e** [EMR] Fill screen (`public/forms.js`)
+    - [~] **S5.07e3** [EMR] "Check form" built, `node --check` only. Needs browser checks (real VCF `--demo`)
+  - [~] **S5.07f** [EMR] Review and save screen. Done when: only kept observations saved, only on click, refusal keeps the form
+- [~] **S5.08** [EMR] Case export as FHIR Bundle for VCF (synthetic data only)
+  - [~] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
+- [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
+  - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
-  - [~] **S7.03a** [Market] 2.1 Terminology reference records. Built: Market `2371acf`, 4 draft records, no real release claimed (S0.10). Licence notes written by Claude: owner to check (full detail: TRACKER_ARCHIVE.md)
-  - [~] **S7.03e** [Market] 2.5 Mapping coverage report. Built: Market `45bf7fb` (18 elements, 7 mapped, 0 unmapped, 11 composite). Waits for `run tests` (then S7.03 ticks) (full detail: TRACKER_ARCHIVE.md)
-  - (3 finished sub-row(s) of S7.03 are in TRACKER_ARCHIVE.md)
+  - [~] **S7.03a** [Market] Terminology records `2371acf`; owner to check licence notes
+  - [~] **S7.03e** [Market] Mapping coverage report `45bf7fb`
 - [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging. Six chunks, so split into a to f (the plan's chunk numbers; sized 2026-12-10); tick when all are done
-  - [~] **S7.05a** [Market] 4.1 Internal forms. Built: Market `7898371`, type `form`, draft `core.vitals-form` (full detail: TRACKER_ARCHIVE.md)
-  - [~] **S7.05b** [Market] 4.2 Trajectories and pathways. Built: Market `9e0b6fa`; existing `ccis-market/1` pathways not converted (later row) (full detail: TRACKER_ARCHIVE.md)
+  - [~] **S7.05a** [Market] Internal forms `7898371`
+  - [~] **S7.05b** [Market] Trajectories and pathways `9e0b6fa`; old pathways not converted
   - [ ] **S7.05c** [Market] 4.3 CQL libraries and decision-support packages. Sized 2026-12-10: two artifact types, so split into c1 and c2; tick when both are done
-    - [~] **S7.05c1** [Market] Decision-support packages as data. Built: Market `9347c3a`, draft `core.fever-support` (full detail: TRACKER_ARCHIVE.md)
-    - [~] **S7.05c2** [Market] CQL libraries. Built: Market `1d49781`; NOT verified that the CQL compiles (needs Java CQL translator; owner to decide if that waits for a machine with Java) (full detail: TRACKER_ARCHIVE.md)
-  - [~] **S7.05d** [Market] 4.4 Analytics specs for case and cohort. Built: Market `098e748`, draft `dm.hba1c-recency`; apps do not read specs yet (S7.09, S7.12) (full detail: TRACKER_ARCHIVE.md)
-  - [~] **S7.05e** [Market] 4.5 Dependency and compatibility metadata. Built: Market `f2ef720` (found already pushed, tracker was behind; re-run: `check-dependencies` 0 errors, its test 4/4)
-  - [~] **S7.05f** [Market] 4.6 Review status, provenance and license across all artifact types. Built: Market `f5560f5`, `scripts/check-governance.js` over all 8 types, CI step; real content 30 artifacts, 0 errors; `node --test` 140 pass, 0 fail, 28 skipped. Done when: packages validate (S7.05 parent ticks after `run tests`)
+    - [~] **S7.05c1** [Market] Decision-support packages `9347c3a`
+    - [~] **S7.05c2** [Market] CQL libraries `1d49781`; compile NOT verified (needs Java translator)
+  - [~] **S7.05d** [Market] Analytics specs `098e748`; apps do not read them yet
+  - [~] **S7.05e** [Market] Dependency metadata `f2ef720`
+  - [~] **S7.05f** [Market] Governance check `f5560f5`. Done when: packages validate
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections. Sized 2026-12-10: more than one module, so split into a to e; tick when all are done. Done when: FHIR output validates
-  - [~] **S7.06a** [Market] 5.1 Native package. Built: Market `feaee7e`, `scripts/build-native-package.js`, generated `encyclopedia/projections/native/package.json` (30 artifacts), `--check`, CI step; `node --test` 144 pass, 0 fail, 28 skipped
-  - [~] **S7.06b** [Market] 5.2 FHIR package, part 1: elements to ObservationDefinition, ValueSet, code system references. Built: Market `6f708cf`, `scripts/build-fhir-package.js`, generated `encyclopedia/projections/fhir/package.json` (4 ObservationDefinition, 7 ValueSet, 2 code systems, 11 composites skipped), anchor codes only, draft stays draft and experimental, `--check`, CI step; `node --test` 151 pass, 0 fail, 28 skipped. Not validated against a FHIR validator (S7.06e)
-  - [~] **S7.06c** [Market] 5.2 part 2: trajectories to PlanDefinition. Built: Market `36f11a6`, added to `build-fhir-package.js`: entry action keeps its label, steps in order, element inputs bound to ValueSets, forms as urn references (no Questionnaire), due time as relatedAction offsetRange; fever trajectory gives 1 PlanDefinition; `node --test` 154 pass, 0 fail, 28 skipped. Not validated by a FHIR validator (S7.06e)
-  - [~] **S7.06d** [Market] 5.2 part 3: CQL libraries to Library, analytics specs to Measure. Built: Market `ac1ffb9`, in `build-fhir-package.js`: Library carries the CQL text unchanged (base64 text/cql), NOT compiled or checked; Measure has kind, inputs as references, scoring only for proportion-in-range, no population criteria and no CQL invented; 1 Library, 1 Measure; `node --test` 157 pass, 0 fail, 28 skipped. Not validated by a FHIR validator (S7.06e)
-  - [~] **S7.06e** [Market] 5.3 Projection validation. PARTLY done, Market `83be649`: `scripts/check-fhir-structure.js` reads all 14 generated resources with the R4 model from the HL7 validator jar (Java 21 here) and flags anything R4 does not allow; it found and I fixed two errors (`status` on ObservationDefinition, `relatedArtifact` on a PlanDefinition action); now 0 errors; `node --test` 161 pass, 0 fail, 29 skipped (the jar test skips without `VALIDATOR_JAR`). **The full HL7 validator (profiles, invariants, terminology) was NOT run**: it needs the R4 core package from packages.fhir.org, unreachable here (blocked; the npm package of that name is a placeholder). Done when: run the full validator where that package is reachable, e.g. `java -jar validator_cli.jar package.json-resources -version 4.0.1 -tx n/a`, and it passes with no manual edits. Owner can run it on a normal machine or approve a different check. CQL is now marked an optional export (owner 2026-12-10): plan 4.3 and 5.2, `ARCHITECTURE.md`, Library description
+  - [~] **S7.06a** [Market] Native package `feaee7e`
+  - [~] **S7.06b** [Market] FHIR package: definitions `6f708cf`
+  - [~] **S7.06c** [Market] FHIR package: PlanDefinition `36f11a6`
+  - [~] **S7.06d** [Market] FHIR package: Library, Measure `ac1ffb9`; CQL not compiled
+  - [~] **S7.06e** [Market] Structure check only, `83be649`; full HL7 validator NOT run. Done when: it passes where packages.fhir.org is reachable (or owner approves another check)
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`, route 2). Since S5.09d4b5 VCF publishes forms only; its relations come from the Market slices (S5.09b). Sized 2026-12-10: bigger than one task and nothing real to publish yet (VCF `released/forms` is empty, only drafts exist; VCC relations already reach Market as slices, S6.15c), so split into a to d; tick when all are done. Facts: `scripts/import-fhir.js` rebuilds all of `fhir/` and `fhir/manifest.json` from the two analytics apps and removes everything first; the catalog fails on any manifest file no entry uses (`CAT-FHIR-FILE-UNLISTED`), so new sections need catalog support too
   - [ ] **S7.07a** [Owner] Two decisions. (1) VCF: publish only a released package (needs a named reviewer, so S5.02 and S5.03 first), or also allow VCF's draft forms (`forms/drafts/`: body-temperature, hba1c, blood-pressure) copied under `fhir/vcf/` clearly labelled draft and unreviewed? VCF's own rule today refuses to release a draft. (2) VCC: its connectome releases are replaced by slices in Market (S6.15c); confirm nothing from VCC needs `fhir/`, or say what should be published. Done when: both answered
   - [!] **S7.07b** [Market] VCF forms into `fhir/vcf/`: an import script (separate from `import-fhir.js`, which wipes `fhir/`), byte-for-byte copy, manifest section with source commit and sha256, `--check`. Blocked on S7.07a (and S5.03 for a real release). Done when: a package imports, checksums verify
@@ -144,7 +129,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | Tracker | Long text of `[~]` rows moved to the archive; no status changed; S7.07a waiting on owner |
 | 2026-12-10 | S7.07 | Split into a to d, nothing built: no released VCF package exists, VCC relations already reach Market as slices; two owner decisions asked (S7.07a) |
 | 2026-12-10 | S7.06e | Market `83be649`: R4 structure check (found and fixed 2 errors), CQL marked optional; full HL7 validator NOT run (packages.fhir.org blocked); `node --test` 161 pass |
 | 2026-12-10 | S7.06d | Market `ac1ffb9`: Library and Measure in the FHIR package (CQL carried, not compiled); `node --test` 157 pass |
-| 2026-12-10 | S7.06c | Market `36f11a6`: trajectories to PlanDefinition in the FHIR package; `node --test` 154 pass |
