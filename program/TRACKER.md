@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.05a, S7.05b, S7.05c1, S7.05c2, S7.05d, S7.06a, S7.06b, S7.06c, S7.05e, S7.05f, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.06d [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
+**Next row: S7.05a, S7.05b, S7.05c1, S7.05c2, S7.05d, S7.06a, S7.06b, S7.06c, S7.06d, S7.05e, S7.05f, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.06e [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -88,7 +88,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S7.06a** [Market] 5.1 Native package. Built: Market `feaee7e`, `scripts/build-native-package.js`, generated `encyclopedia/projections/native/package.json` (30 artifacts), `--check`, CI step; `node --test` 144 pass, 0 fail, 28 skipped
   - [~] **S7.06b** [Market] 5.2 FHIR package, part 1: elements to ObservationDefinition, ValueSet, code system references. Built: Market `6f708cf`, `scripts/build-fhir-package.js`, generated `encyclopedia/projections/fhir/package.json` (4 ObservationDefinition, 7 ValueSet, 2 code systems, 11 composites skipped), anchor codes only, draft stays draft and experimental, `--check`, CI step; `node --test` 151 pass, 0 fail, 28 skipped. Not validated against a FHIR validator (S7.06e)
   - [~] **S7.06c** [Market] 5.2 part 2: trajectories to PlanDefinition. Built: Market `36f11a6`, added to `build-fhir-package.js`: entry action keeps its label, steps in order, element inputs bound to ValueSets, forms as urn references (no Questionnaire), due time as relatedAction offsetRange; fever trajectory gives 1 PlanDefinition; `node --test` 154 pass, 0 fail, 28 skipped. Not validated by a FHIR validator (S7.06e)
-  - [ ] **S7.06d** [Market] 5.2 part 3: CQL libraries to Library, analytics specs to Measure. Done when: as S7.06b
+  - [~] **S7.06d** [Market] 5.2 part 3: CQL libraries to Library, analytics specs to Measure. Built: Market `ac1ffb9`, in `build-fhir-package.js`: Library carries the CQL text unchanged (base64 text/cql), NOT compiled or checked; Measure has kind, inputs as references, scoring only for proportion-in-range, no population criteria and no CQL invented; 1 Library, 1 Measure; `node --test` 157 pass, 0 fail, 28 skipped. Not validated by a FHIR validator (S7.06e)
   - [ ] **S7.06e** [Market] 5.3 Projection validation against FHIR validators. Done when: generated output validates with no manual edits. Needs the HL7 validator (Java); if Java or the download is not available here, say so and do only the structural checks, never claim it validated
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`) Since S5.09d4b5 VCF publishes forms only; its relations come from the Market slices (S5.09b).
 - [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines
@@ -140,7 +140,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.06d | Market `ac1ffb9`: Library and Measure in the FHIR package (CQL carried, not compiled); `node --test` 157 pass |
 | 2026-12-10 | S7.06c | Market `36f11a6`: trajectories to PlanDefinition in the FHIR package; `node --test` 154 pass |
 | 2026-12-10 | S7.06b | Market `6f708cf`: FHIR package part 1 (elements to ObservationDefinition, ValueSet, code system references), generated, `--check`; `node --test` 151 pass |
 | 2026-12-10 | S7.06a | Market `feaee7e`: native package projection (30 artifacts, repeatable, `--check`), CI step; S7.06 split into a to e; `node --test` 144 pass |
-| 2026-12-10 | S7.05f | Market `f5560f5`: governance check across all 8 artifact types (provenance, license, reviewer, status), CI step; `node --test` 140 pass |

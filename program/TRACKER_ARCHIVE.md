@@ -687,3 +687,7 @@ No `[x]` rows in main (built rows are `[~]`, waiting for `run tests`); one log l
 ## Batch 2026-12-10 (archive batch 7, owner request)
 No `[x]` rows in main; one log line moved.
 | 2026-12-10 | S7.05e | Market `f2ef720` (found pushed, tracker behind): dependency check across types; verified `check-dependencies` 0 errors, test 4/4 |
+
+## Batch 2026-12-10 (archive batch 8, owner request)
+No `[x]` rows in main; one log line moved.
+| 2026-12-10 | S7.05f | Market `f5560f5`: governance check across all 8 artifact types (provenance, license, reviewer, status), CI step; `node --test` 140 pass |
