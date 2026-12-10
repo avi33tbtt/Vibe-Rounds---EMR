@@ -768,3 +768,10 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S5.10c | VCF `2ef1a28`: admin screen, browser checked; S5.10 done |
+
+## Finished 2026-12-10 (S6.21)
+- [x] **S6.21** [EMR] Signals panel, route and VCC client removed, EMR `ad502ae`; 390 tests pass, 0 fail (PostgreSQL 16, real VCF); browser 1200 and 375 px 10/10, fever problem still gets the temperature form.
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-10 | S6.21 | EMR `ad502ae`: connectome signals removed; 390 pass; complaint gap raised (S6.23) |

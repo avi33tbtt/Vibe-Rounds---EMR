@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 6 / 10 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 20 / 22 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 21 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.21 [EMR], then S6.22 [VCC].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S6.22 [VCC], then S7.09 [Market]; S6.23 [Owner] waits for you.** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -58,8 +58,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
-- [ ] **S6.21** [EMR] Remove the connectome signals panel and the EMR calls to VCC (built in S6.12). Split if over size S. Done when: the EMR makes no VCC call and VCF suggestions still work
 - [ ] **S6.22** [VCC] Retire the setup that chooses what drives EMR signals (S6.17 to S6.20) and the EMR signals contract; keep browsing. Size and split first. Done when: VCC offers nothing to the EMR
+- [ ] **S6.23** [Owner] A fever recorded as a complaint gets no form: complaints are Observations and VCF reacts only to active problems. Should complaints trigger suggestions too? Proposed: yes, handled in VCF, complaints staying non-diagnoses. Done when: answered
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
@@ -132,7 +132,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.21 | EMR `ad502ae`: connectome signals removed; 390 pass; complaint gap raised (S6.23) |
 | 2026-12-10 | S5.10c | VCF `2ef1a28`: admin screen, browser checked; S5.10 done |
 | 2026-12-10 | S5.10b | VCF `fbc58a5`: admin routes (`--allow-admin`, loopback); selftests pass |
 | 2026-12-10 | S5.10a | VCF `39b5689`: admin can switch single relations off; selftests pass |
-| 2026-12-10 | S7.07a, S7.08a | Owner: released VCF only, nothing from VCC. Author suggestions built, Market `b65fff9`, 163 pass |
