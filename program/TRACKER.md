@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.17d [Market], then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.16 [VCF] (split first).** S5.17 parent stays open until its sub-rows are tested. Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -66,7 +66,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
   - [~] **S5.17b** [Market] 3 relation sets (`core.fever`, `core.metabolic-risk`, `dm.hba1c`) listed with checksums, `cd768c8`; 181 Market tests pass. No module-link files exist, so none listed (none invented). Waits for tests
   - [~] **S5.17c** [Market] Nothing listed for VCF, on purpose: no released forms (`fhir/vcf/` absent, S7.07b blocked), no VCF-readable pathway (S5.12, S7.11). A test pins it; `8fe5d04`. Owner: confirm this reading of "list what exists"
-  - [ ] **S5.17d** [Market] CI check in `check-market.js`: fails on a missing file or wrong checksum. Done when: tests with planted faults pass; VCF can list from it alone (S5.16 uses it)
+  - [~] **S5.17d** [Market] `7538214`: `check-market.js` checks the install list: 7 rule codes (missing, invalid, stale, source, file, checksum, slice), plain-words text, docs; planted-fault tests pass (192 pass, 0 fail, 29 skipped). Full `check-market.js --ccis` not run here (needs the CCIS checkout, CI has it); GitHub CI not checked
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
@@ -147,7 +147,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.17d | Market `7538214`: `check-market.js` checks the install list; planted-fault tests pass |
 | 2026-12-10 | S5.17c | Market `8fe5d04`: no VCF form or pathway entries yet; pinned by test |
 | 2026-12-10 | S5.17b | Market `cd768c8`: relation sets in the install list (27 entries); 181 tests pass |
 | 2026-12-10 | S5.17a | Market `b68494f`: VCF entries in the install-list format; selftest passes |
-| 2026-12-10 | S7.12d | Market `d9e42ac`: CI checks the install list; 179 tests pass locally |
