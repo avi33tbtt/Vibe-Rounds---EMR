@@ -753,3 +753,10 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S5.10a | VCF `39b5689`: admin can switch single relations off; selftests pass |
+
+## Finished 2026-12-10 (S5.10b)
+  - [x] **S5.10b** [VCF] `GET`/`PUT /admin/relations`, only with `--allow-admin` on loopback, no login; `src/slices/admin.js`; VCF `fbc58a5`; selftests pass (saved choice changes `/suggest`, 404 without flag).
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-10 | S5.10b | VCF `fbc58a5`: admin routes (`--allow-admin`, loopback); selftests pass |
