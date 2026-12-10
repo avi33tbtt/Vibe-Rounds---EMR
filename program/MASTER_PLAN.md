@@ -38,7 +38,8 @@ Only the EMR writes clinical records. VCF and VCC suggest. If any service is dow
 | D-05 | The EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none | Open question 5 | Confirmed |
 | D-06 | VCC order changes: signals (S6) before the visual explorer (S8). This reverses VCC V-017 | new | Confirmed |
 | D-07 | No ICD data entry; add a reviewed export crosswalk only if national reporting needs it | E-06 | Confirmed |
-| D-08 | Roles of the parts (owner, 2026-12-10): EMR records; Case and Cohort analyse and can install extra items from the Marketplace; the connectome explorer browses the Marketplace; CCIS builds analytics; the Marketplace publishes analytics and relations; VCC lets each installation choose which relations and slices drive its EMR signals (choosing, not authoring). Details of where the choice is stored and who changes it are open | new | Roles confirmed; open points in S6.17 |
+| D-08 | Roles of the parts (owner, 2026-12-10): EMR records; Case and Cohort analyse and can install extra items from the Marketplace; the connectome explorer browses the Marketplace; CCIS builds analytics; the Marketplace publishes analytics and relations; VCC lets each installation choose which relations and slices drive its EMR signals (choosing, not authoring). Details of where the choice is stored and who changes it are settled in D-09 | new | Confirmed |
+| D-09 | Installation setup (owner, 2026-12-10): it only chooses among published relations and slices, never authoring; stored in VCC, one record per installation, and the EMR asks VCC for signals under it; only an admin changes it, audited; the Case and Cohort install lists stay separate; nothing is on until chosen | new | Confirmed |
 
 Coding rule: SNOMED CT for everything except LOINC for labs and RxNorm for drugs.
 
