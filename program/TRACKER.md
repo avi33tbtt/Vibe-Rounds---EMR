@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.12d [Market], then S5.17a to d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.17a [Market], then S5.17b to d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -101,7 +101,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S7.12a** [Market] Format, schema, selftest (`scripts/install-list-schema.js`, `docs/INSTALL_LIST.md`), `6a16052`. Selftest and its test pass
   - [~] **S7.12b** [Market] `scripts/build-install-list.js` and `install-list.json` (9 entries: 3 pathways, 3 profiles, 3 modules), `d8b98d7`. Own tests pass. Case and Cohort analytics not listed (no file of their own); profiles have no status or version, so listed `draft` and `unversioned`
   - [x] **S7.12c** [Market] 5 pathways and 10 analytics packages from `index.json` listed once each (24 entries), `60303b7`. Marked `fits: case`, but no app reads this format yet; no slices exist; encyclopedia specs not listed
-  - [ ] **S7.12d** [Market] CI: `--check` in `ci.yml`; fails on a missing file, wrong checksum or missing slice. Done when: tests with planted faults pass; S3.10 and S3.11 can list from it alone
+  - [~] **S7.12d** [Market] `--check` in CI, also verifies the committed list's files, checksums and slices, `d9e42ac`. Planted-fault tests pass (179 total); GitHub CI run not checked. Open: S3.10 and S3.11 screens not tried against the list
 
 ## S8. Visual Connectome explorer, interoperability, hardening, release
 - [ ] **S8.01** [VCC] T-075 explorer API (read-only)
@@ -147,8 +147,8 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.12d | Market `d9e42ac`: CI checks the install list; 179 tests pass locally |
 | 2026-12-10 | S7.12c | Market `60303b7`: CCIS pathways and analytics listed; 174 tests pass |
 | 2026-12-10 | S7.12b | Market `d8b98d7`: install list built from the manifest; own tests pass |
-| 2026-12-10 | S7.12 | Split a to d; Market `6a16052` S7.12a: install-list schema, selftest pass |
 | 2026-12-10 | S5.17 | Sized and split into a to d; nothing built |
 | 2026-12-10 | S5.11 | VCF `2b643a8`: nothing suggested until admin activates; selftests pass |
