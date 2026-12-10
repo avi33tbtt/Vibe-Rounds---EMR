@@ -57,7 +57,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (224 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (226 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -99,7 +99,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (61 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (133 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (601 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (602 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -124,6 +124,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `coding.js` (66 lines): S4.07g2: Coding screen shell: tab switching and terminology release status. $, api, show come from app.js.
+- `complaints.js` (105 lines): S4.08b: complaints in the chart, above Problems: list, add, correct. $, api, show come from app.js; charted from patients.js.
 - `encounters.js` (91 lines): S4.04c: encounter list, start, finish, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
 - `forms.js` (220 lines): S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `formulary.js` (147 lines): S4.07h1: formulary list, read only (Coding tab). $, api, show come from app.js. Server text goes in with textContent only.
@@ -153,7 +154,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `migrate.js` (41 lines): Applies the numbered .sql files in migrations/ in order, each in one transaction, and records each file's sha256
 
 ### `src/feed/`
-- `deidentify.js` (91 lines): S3.03a (E3.2, part a): the de-identifier. PURE: no database, no clock. A resource goes in, a new de-identified resource comes out.
+- `deidentify.js` (97 lines): S3.03a (E3.2, part a): the de-identifier. PURE: no database, no clock. A resource goes in, a new de-identified resource comes out.
 - `grants.js` (37 lines): S3.04b (E3.3, part b): read access to the nine feed tables. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `project.js` (92 lines): S3.02c (E3.1): the projector. Reads the waiting rows of emr.outbox, takes the LATEST stored version of each resource, maps it with the
 - `rebuild.js` (40 lines): S3.04c (E3.3, part c): rebuild the analytics feed from the private record. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -212,6 +213,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `test/`
 - 71 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-complaints-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js` ...
+
+### `test/browser/`
+- `complaints.check.py` (79 lines)
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.

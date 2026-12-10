@@ -76,6 +76,12 @@ function deidentify(resource, { key } = {}) {
   const meta = clean(TAG, resource.meta); if (meta) out.meta = meta;
   const body = clean(SHAPE[type], resource) || {};
   Object.assign(out, body);
+  // S4.08c: a complaint with an onset has effectivePeriod.start and no effectiveDateTime; the feed has one date column, so the onset is that date
+  // (else the row would show the time it was recorded). Same date shape check as every date.
+  if (type === 'Observation' && out.effectiveDateTime === undefined) {
+    const start = resource.effectivePeriod && kind.date(resource.effectivePeriod.start);
+    if (start) out.effectiveDateTime = start;
+  }
   if (type === 'Patient') {
     const y = typeof resource.birthDate === 'string' && resource.birthDate.match(/^(\d{4})/);
     if (y) out.birthDate = y[1] + '-01-01';

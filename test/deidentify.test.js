@@ -121,3 +121,23 @@ test('the allow-list never names a free-text or identifying field', () => {
   const walk = (s, p) => { if (typeof s === 'string') return; if (Array.isArray(s)) return walk(s[0], p); for (const k of Object.keys(s)) { assert.ok(!banned.has(k), p + '.' + k + ' is on the allow-list'); walk(s[k], p + '.' + k); } };
   for (const t of Object.keys(SHAPE)) walk(SHAPE[t], t);
 });
+
+// S4.08c: a complaint (Observation, category complaint) keeps its category and shows its onset as the one feed date; nothing free is kept.
+test('a complaint keeps its category, uses the onset as its date, and is never a Condition', () => {
+  const complaint = { resourceType: 'Observation', id: 'c1', status: 'final', subject: { reference: 'Patient/p1' }, issued: '2026-12-10T09:00:00Z', valueBoolean: true,
+    category: [{ coding: [{ system: 'urn:vibe-rounds:local:observation-category', code: 'complaint' }], text: PLANT + 'CATTEXT' }],
+    code: { coding: [{ system: 'http://snomed.info/sct', code: '49727002', display: 'Cough' }], text: PLANT + 'CODETEXT' },
+    effectivePeriod: { start: '2026-12-07' }, note: [{ text: PLANT + 'NOTE' }] };
+  const out = deidentify(complaint, { key: KEY });
+  assert.strictEqual(out.resourceType, 'Observation');
+  assert.strictEqual(out.category[0].coding[0].code, 'complaint');
+  assert.strictEqual(out.effectiveDateTime, '2026-12-07');
+  assert.strictEqual(out.effectivePeriod, undefined);
+  assert.ok(!JSON.stringify(out).includes(PLANT));
+  assert.strictEqual(mapResource(out, out.id, safeJson(out), 'emr')[0], 'observation');           // the observation table, not diagnosis
+  assert.strictEqual(mapResource(out, out.id, safeJson(out), 'emr')[1][7], '2026-12-07');           // effective_date is the onset
+  // without an onset: the reported time stays; a bad onset is dropped, not copied
+  const reported = deidentify({ ...complaint, effectivePeriod: undefined, effectiveDateTime: '2026-12-09T08:00:00Z' }, { key: KEY });
+  assert.strictEqual(reported.effectiveDateTime, '2026-12-09T08:00:00Z');
+  assert.strictEqual(deidentify({ ...complaint, effectivePeriod: { start: PLANT + 'NAME' } }, { key: KEY }).effectiveDateTime, undefined);
+});

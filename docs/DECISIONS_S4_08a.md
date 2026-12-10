@@ -6,4 +6,4 @@ Chosen by Claude on 2026-12-10; the owner may correct.
 - Permissions follow the problem list: doctor records and corrects; nurse and viewer read; lab and admin have no access. **Open question: should a nurse record complaints?**
 - Correction: mark entered in error, then add again.
 - Not yet limited to SNOMED findings (the demo subset has no hierarchy).
-- Until S4.08c, complaints already travel with other Observations in the case Bundle and the feed (never as diagnoses); the feed drops `effectivePeriod`, so one with an onset has no date there.
+- S4.08c: complaints travel as Observations in the case Bundle and the feed (never as diagnoses). The feed has one date column, so an onset (`effectivePeriod.start`) becomes the feed's `effectiveDateTime`; no free text is kept.
