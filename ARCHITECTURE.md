@@ -15,7 +15,7 @@ FHIR R4 EMR, Node >= 22, Express 5, PostgreSQL (`pg`). System of record. Records
 | Store | `src/store/` | `resources.js` append-only FHIR writes, `validate.js` (shape, dateTime must have offset), `coding*.js` coding rules and review, `formulary.js` |
 | Terminology | `src/terminology/` | Loaders and lookup for LOINC, RxNorm, SNOMED (RF2); demo subset in `terminology/demo-subset.json` |
 | VCF client | `src/vcf/` | `bundle.js` builds one patient's Bundle (permission-checked first), `client.js` loopback calls to VCF `/suggest /prefill /extract` |
-| VCC client | `src/vcc/` | `client.js` loopback call to VCC `/signals` (route and panel: S6.12b, c) |
+| VCC client | `src/vcc/` | `client.js` loopback call to VCC `/signals` (route `src/server/vcc.js`; panel: S6.12c) |
 | Feed | `src/feed/` | `project.js` + `deidentify.js` + `schema.js` + `grants.js` + `rebuild.js`: `emr.outbox` -> `public.fhir_*_emr` |
 | DB | `migrations/`, `src/db/migrate.js` | Numbered SQL, applied in order, a changed applied file is refused |
 | Vendored | `vendor/` | Copied from Case app with commit + checksum in `vendor-pin.json` (`case-schema.js`, `case-map.js`, `ui-tokens.css`) |
@@ -57,7 +57,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (214 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (219 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -97,7 +97,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (71 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (61 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (231 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (235 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (424 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -139,7 +139,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `scripts/`
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
-- `serve.js` (59 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (61 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
@@ -196,15 +196,18 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `rxnorm.js` (63 lines): S2.06c: loader for an RxNorm release (rrf/RXNCONSO.RRF) (E2.2). PROTOTYPE. Not for clinical use.
 - `store.js` (111 lines): S2.06d: keep a loaded terminology release in PostgreSQL (schema terminology, migration 0004) and search it there.
 
+### `src/vcc/`
+- `client.js` (74 lines): S6.12a (E6.1): the EMR's client for VCC's POST /signals (VCC docs/SIGNALS-API.md). PROTOTYPE. Synthetic data only. Not for clinical use.
+
 ### `src/vcf/`
-- `bundle.js` (37 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
+- `bundle.js` (38 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
 - `client.js` (142 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 
 ### `terminology/`
 - `demo-subset.json` (28 lines)
 
 ### `test/`
-- 68 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js` ...
+- 69 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js` ...
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
