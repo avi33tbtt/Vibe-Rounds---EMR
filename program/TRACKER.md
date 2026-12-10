@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.16c [VCF].** S5.17 parent stays open until its sub-rows are tested. Then S5.16d, S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.16c2 [VCF].** S5.17 parent stays open until its sub-rows are tested. Then S5.16c3, S5.16d, S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -64,7 +64,10 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split 2026-12-10 into a to d (reuses how S3.10 and S3.11 install); tick when all are done. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
   - [~] **S5.16a** [VCF] Offered list from the Marketplace `install-list.json` and checksum-verified install (`src/market/install.js`), `b1caac9`. 35/35 selftests pass; the real Marketplace's 3 relation sets install; altered file refused. Done when: those checks pass in `run tests`
   - [~] **S5.16b** [VCF] Admin routes `GET /admin/market`, `POST /admin/market/install` (`--allow-admin`, `--market DIR`, `--installed DIR`), `db12617`. Server selftest passes; real Marketplace's 3 relation sets install; altered file gets 422 and the record is unchanged. Waits for tests
-  - [ ] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. Note: they are `vibe-encyclopedia-relation-set/1`, but VCF reads slices only, so a converter or reader is needed. Done when: nothing is suggested before activation, fever suggests temperature after
+  - [ ] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. VCF reads slices only, so a relation set needs converting. Sized 2026-12-10: split into c1 to c3; tick when all are done. Done when: nothing is suggested before activation, fever suggests temperature after
+    - [~] **S5.16c1** [VCF] Converter `src/market/to-slice.js`, `24ba3a6`: relation set plus encyclopedia elements to a sealed draft slice; codes only from element anchors, nothing invented; `measuredBy` form relations reported as left out; the real 3 sets convert (1, 5, 1 relations kept). Selftest passes, VCF 36/36 modules. Waits for tests
+    - [ ] **S5.16c2** [VCF] Install also pins the needed `encyclopedia-element` files (checksums from the Marketplace `encyclopedia/index.json`, not on the install list), converts, writes the slice into the slices folder and lists it in that folder's `installed.json`, not activated. Done when: an altered element file is refused and nothing is written
+    - [ ] **S5.16c3** [VCF] Activate through the existing admin route, end to end over HTTP. Done when: nothing suggested before activation, fever suggests temperature after; `docs/API.md`, `docs/UI-CHECK.md` and `docs/KNOWN-LIMITS.md` say so
   - [ ] **S5.16d** [VCF] Admin screen: browse (draft or reviewed, version), install, activate. Done when: browser check at 1200 and 375 px
 - [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Sized 2026-12-10: needs the S7.12 list format, and its four kinds come from different places, so split into a to d; tick when all are done. Done when: VCF can list from it alone and CI fails on a missing file or checksum
   - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
@@ -151,7 +154,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.16c1 | VCF `24ba3a6`: S5.16c split into c1 to c3; converter relation set to slice; real sets convert |
 | 2026-12-10 | S5.16b | VCF `db12617`: admin routes browse and install; altered file refused, record unchanged |
 | 2026-12-10 | S5.16a | VCF `b1caac9`: S5.16 split into a to d; offered list and verified install; 35/35 selftests pass |
 | 2026-12-10 | S5.17d | Market `7538214`: `check-market.js` checks the install list; planted-fault tests pass |
-| 2026-12-10 | S5.17c | Market `8fe5d04`: no VCF form or pathway entries yet; pinned by test |
