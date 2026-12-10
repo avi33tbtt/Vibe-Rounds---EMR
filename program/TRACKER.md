@@ -30,7 +30,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d4b5b [VCF] (S5.09a decided, b built, c, d1 to d3, d4a, d4b1 to d4b4 and d4b5a done; d4b5 split into a to e).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d4b5d [VCF] (S5.09a decided, b built, c, d1 to d3, d4a, d4b1 to d4b4 and d4b5a to c done; d4b5 split into a to e).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -96,8 +96,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
         - [x] **S5.09d4b4** [VCF] No fallback to VCF's own relationships, VCF `a4ffbe6`: `/suggest`, `/relationships`, `/health` and CDS Hooks read installed slices only; no install list gives empty answers and `/health` says `no-install-list`; server, CDS Hooks and UI selftests use temp slice folders; docs updated. `npm test` 36 of 36; nothing in `src/server` or `src/runtime/suggest.js` reads `relationships/`. EMR `vcf-real-contract.test.js` against it: 5 pass, 0 fail, 7 skipped (need PostgreSQL, so not run here: do them in `run tests`)
         - [ ] **S5.09d4b5** [VCF] Take relationships out of release and export, then remove the unused store and queries; say what this changes for S5.02, S5.03 and S7.07. Sized 2026-12-10: bigger than one task (package, export, llm-gate and store all call each other). Split into a to e; tick when all are done. Done when: `npm test` passes and nothing in `src/release/` reads `relationships/`
           - [x] **S5.09d4b5a** [VCF] LLM gate test keeps the form half only (llm form needs a different named reviewer, blocks a package until released), VCF `6271060`: `npm test` 36 of 36
-          - [ ] **S5.09d4b5b** [VCF] `src/release/package.js`: forms only (spec, blockers `relationship-*` and `form-not-in-package`, `checkPackageObject`, selftest); `relationships` field out of `vcf/package/1` in `src/forms/schema.js` and `docs/schemas/package.schema.json` (`node scripts/gen-schemas.js`). Old released packages must still verify or be said to be dropped
-          - [ ] **S5.09d4b5c** [VCF] `src/release/export.js` forms only (no `form-relationship` entries); selftest
+          - [x] **S5.09d4b5b** [VCF] Package release forms only; `relationships` out of `vcf/package/1` (schema, JSON schema, example), VCF `df42dd4`: a spec naming relationships is refused (`invalid-package`); no released packages existed, so none to migrate; `npm test` 36 of 36
+          - [x] **S5.09d4b5c** [VCF] Export forms only (no `form-relationship` entries), VCF `df42dd4` (done in the same commit: the old export selftest released a package with a relationship)
           - [ ] **S5.09d4b5d** [VCF] Remove `src/relationships/store.js` and `queries.js`, `relationships/audit.jsonl`; fix `src/audit.js`, `src/bridge/roundtrip.js`, `scripts/run-tests.js`. Keep `schema.js` and `when.js` (the runtime and slice code still use them)
           - [ ] **S5.09d4b5e** [VCF] Docs: `ARCHITECTURE.md` (run `gen_filemap.py`), `KNOWN-LIMITS.md`, `DECISIONS.md`; write what this changes for S5.02 (review moves to the Marketplace relation sets), S5.03 (forms only) and S7.07 (VCF publishes forms only; relations come from Market slices)
 
@@ -164,8 +164,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.09d4b5b, c | VCF `df42dd4`: package release and export forms only; relationships field out of `vcf/package/1`; `npm test` 36 of 36 |
 | 2026-12-10 | S5.09d4b5a | VCF `6271060`: LLM gate test forms only; row S5.09d4b5 split into a to e; `npm test` 36 of 36 |
 | 2026-12-10 | S5.09d4b4 | VCF `a4ffbe6`: no fallback to own relationship files; server, CDS Hooks, UI selftests on slices; `npm test` 36 of 36 |
-| 2026-12-10 | S5.09d4b4 | Not built: split into a to c (server code and its selftest; CDS Hooks and UI selftests; whole-suite check and docs). Nothing changed in VCF |
 | 2026-12-10 | S5.09d4b3 | VCF `231cbe2`: review command removed; `npm test` 36 of 36 |
 | 2026-12-10 | S5.09d4b2 | VCF `66d52b5`: AI page stops proposing relationships; `POST /authoring/relationships` removed (404); `npm test` 37 of 37 |
