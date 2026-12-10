@@ -15,6 +15,7 @@ FHIR R4 EMR, Node >= 22, Express 5, PostgreSQL (`pg`). System of record. Records
 | Store | `src/store/` | `resources.js` append-only FHIR writes, `validate.js` (shape, dateTime must have offset), `coding*.js` coding rules and review, `formulary.js` |
 | Terminology | `src/terminology/` | Loaders and lookup for LOINC, RxNorm, SNOMED (RF2); demo subset in `terminology/demo-subset.json` |
 | VCF client | `src/vcf/` | `bundle.js` builds one patient's Bundle (permission-checked first), `client.js` loopback calls to VCF `/suggest /prefill /extract` |
+| VCC client | `src/vcc/` | `client.js` loopback call to VCC `/signals` (route and panel: S6.12b, c) |
 | Feed | `src/feed/` | `project.js` + `deidentify.js` + `schema.js` + `grants.js` + `rebuild.js`: `emr.outbox` -> `public.fhir_*_emr` |
 | DB | `migrations/`, `src/db/migrate.js` | Numbered SQL, applied in order, a changed applied file is refused |
 | Vendored | `vendor/` | Copied from Case app with commit + checksum in `vendor-pin.json` (`case-schema.js`, `case-map.js`, `ui-tokens.css`) |
@@ -92,22 +93,26 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `0008_form_capture.sql` (21 lines): S5.07c (E5.2): emr.form_capture, which VCF form (id and version) a stored QuestionnaireResponse came from.
 
 ### `program/`
-- `MASTER_PLAN.md` (69 lines): Master plan: VibeRounds FHIR stack
+- `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
+- `MASTER_PLAN.md` (71 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
-- `STACK_ARCHITECTURE.md` (50 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (147 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (365 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `STACK_ARCHITECTURE.md` (61 lines): Stack architecture (read first, every session)
+- `TRACKER.md` (231 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (424 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
 - `S1-contracts.md` (19 lines): Stage S1: Shared contracts and scaffold
+- `S10-real-terminology.md` (15 lines): Stage S10: Real terminology across the whole ecosystem
+- `S11-user-guide.md` (13 lines): Stage S11: User guide
 - `S2-emr-core.md` (18 lines): Stage S2: EMR core and terminology
-- `S3-feed-analytics.md` (19 lines): Stage S3: Feed to the two analytics apps
-- `S4-emr-screens.md` (19 lines): Stage S4: EMR clinical screens
-- `S5-vcf.md` (19 lines): Stage S5: Forms from VCF
-- `S6-vcc.md` (24 lines): Stage S6: Signals from VCC-FHIR
-- `S7-marketplace.md` (22 lines): Stage S7: Marketplace: pathways, encyclopedia, analytics modules
+- `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
+- `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
+- `S5-vcf.md` (20 lines): Stage S5: Forms from VCF
+- `S6-vcc.md` (32 lines): Stage S6: Signals from VCC-FHIR
+- `S7-marketplace.md` (24 lines): Stage S7: Marketplace: pathways, encyclopedia, analytics modules
 - `S8-release.md` (27 lines): Stage S8: Visual Connectome explorer, interoperability, hardening, release
+- `S9-emr-ease-profiles.md` (14 lines): Stage S9: EMR ease of use and FHIR profiles
 
 ### `program/tools/`
 - `gen_filemap.py` (63 lines)
@@ -199,7 +204,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (28 lines)
 
 ### `test/`
-- 67 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js`, `server-immunizations-db.test.js` ...
+- 68 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js` ...
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.

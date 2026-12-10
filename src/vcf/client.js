@@ -27,14 +27,14 @@ const ID = /^[A-Za-z0-9.-]{1,64}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const FORM_ID = /^[A-Za-z0-9._-]{1,64}$/;
 
-function loopbackUrl(baseUrl) {
+function loopbackUrl(baseUrl, label = 'VCF', ConfigError = VcfConfigError) {
   let u;
-  try { u = new URL(baseUrl); } catch { throw new VcfConfigError('VCF address is not a valid URL'); }
-  if (u.protocol !== 'http:') throw new VcfConfigError('VCF address must be plain http on this computer (loopback only)');
-  if (u.username || u.password) throw new VcfConfigError('VCF address must not carry a user name or password');
+  try { u = new URL(baseUrl); } catch { throw new ConfigError(`${label} address is not a valid URL`); }
+  if (u.protocol !== 'http:') throw new ConfigError(`${label} address must be plain http on this computer (loopback only)`);
+  if (u.username || u.password) throw new ConfigError(`${label} address must not carry a user name or password`);
   const h = u.hostname.replace(/^\[|\]$/g, '');
   const ok = h === 'localhost' || h === '::1' || /^127(\.\d{1,3}){3}$/.test(h);
-  if (!ok) throw new VcfConfigError('VCF address must be a loopback address (127.x.x.x, ::1 or localhost), not ' + h);
+  if (!ok) throw new ConfigError(`${label} address must be a loopback address (127.x.x.x, ::1 or localhost), not ${h}`);
   return u;
 }
 
@@ -139,4 +139,4 @@ function createVcfClient(opts = {}) {
   };
 }
 
-module.exports = { createVcfClient, VcfConfigError, VcfRequestError, VcfBodyTooLargeError, MAX_BODY_BYTES };
+module.exports = { createVcfClient, loopbackUrl, VcfConfigError, VcfRequestError, VcfBodyTooLargeError, MAX_BODY_BYTES };
