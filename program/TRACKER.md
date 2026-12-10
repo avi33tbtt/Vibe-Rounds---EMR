@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.17a [Market], then S5.17b to d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.17b [Market], then S5.17c, d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -63,7 +63,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.15** [VCF] A complaint (for example fever) also triggers recommendations; it stays a non-diagnosis. Done when: a fever complaint gets the temperature form
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split first; reuse how S3.10 and S3.11 install. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
 - [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Sized 2026-12-10: needs the S7.12 list format, and its four kinds come from different places, so split into a to d; tick when all are done. Done when: VCF can list from it alone and CI fails on a missing file or checksum
-  - [ ] **S5.17a** [Market] Install-list format for VCF: one doc plus schema and selftest, same entry shape as S7.12 (id, kind forms/relations/pathways/module-links, version, status, checksum, path, data needs). Do after S7.12 settles the shape. Done when: schema selftest passes
+  - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
   - [ ] **S5.17b** [Market] Entries for relations and module links, built from the manifest and installed-slice files. Done when: every `core.*` and `dm.*` relation set is listed with its checksum
   - [ ] **S5.17c** [Market] Entries for pathways and forms. Pathways wait for S7.11, forms for S7.07b (blocked on S5.02, S5.03); list what exists and leave the rest out. Done when: existing entries listed, none invented
   - [ ] **S5.17d** [Market] CI check in `check-market.js`: fails on a missing file or wrong checksum. Done when: tests with planted faults pass; VCF can list from it alone (S5.16 uses it)
@@ -147,8 +147,8 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.17a | Market `b68494f`: VCF entries in the install-list format; selftest passes |
 | 2026-12-10 | S7.12d | Market `d9e42ac`: CI checks the install list; 179 tests pass locally |
 | 2026-12-10 | S7.12c | Market `60303b7`: CCIS pathways and analytics listed; 174 tests pass |
-| 2026-12-10 | S7.12b | Market `d8b98d7`: install list built from the manifest; own tests pass |
 | 2026-12-10 | S5.17 | Sized and split into a to d; nothing built |
 | 2026-12-10 | S5.11 | VCF `2b643a8`: nothing suggested until admin activates; selftests pass |
