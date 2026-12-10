@@ -167,4 +167,3 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S5.09d4b5e, S5.09 | VCF `cd4781d`: docs for forms-only release; S5.09d4b5 and S5.09 a to d all built; S5.09 `[~]` waits for `run tests` (EMR contract test needs PostgreSQL); `npm test` 34 of 34 |
 | 2026-12-10 | S5.09d4b5d | VCF `b196271`: relationship store, queries and folder removed; `npm test` 34 of 34 |
 | 2026-12-10 | S5.09d4b5b, c | VCF `df42dd4`: package release and export forms only; relationships field out of `vcf/package/1`; `npm test` 36 of 36 |
-| 2026-12-10 | S5.09d4b3 | VCF `231cbe2`: review command removed; `npm test` 36 of 36 |
