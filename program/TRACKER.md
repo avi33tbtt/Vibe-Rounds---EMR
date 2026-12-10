@@ -17,11 +17,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 9 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 10 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.08** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.09** [VCC] (two tasks, split first). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -97,7 +97,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S6.07** [VCC] T-055, T-056 review state and update script. Split 2026-12-10 into a and b; both done
   - [x] **S6.07a** [VCC] T-055 review state and `reviewed`/`all` filter (`src/connectome/review-state.js`, `queries.js`). VCC `bb7a00d`; selftest and 25/25 VCC selftests pass
   - [x] **S6.07b** [VCC] T-056 `scripts/update-connectome.js` (`npm run update`). VCC `b69becc`; selftest and 26/26 VCC selftests pass
-- [ ] **S6.08** [VCC] T-054 publisher only. T-052 (editing and review of clinical edges in VCC) is dropped: relationships are written and reviewed only in the Marketplace (owner decision 2026-12-10)
+- [x] **S6.08** [VCC] T-054 publisher `scripts/publish-connectome.js` (T-052 stays dropped). VCC `281cb95`; same version refused, new version succeeds; 27/27 VCC selftests pass
 - [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
@@ -151,6 +151,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
 
 ## Later, not scheduled
+- Real terminology (owner 2026-12-10): all codes in the project today are draft placeholders. After this tracker is complete the owner will add ways to load real terminology files (the Cohort app already can for SNOMED), which take over from the demo codes in each app, so the demo codes are not used then. Until that, nothing is marked verified. Licensed files are never committed.
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
 - EMR E7.2 CCIS FHIR Mode mapping.
 - Case app IR10b, IR10c.
@@ -161,6 +162,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.08 | VCC `281cb95`: `npm run publish-connectome -- --version x.y.z` writes `connectome/released/<id>/<version>.json`, a status sidecar and `index.json`; refuses an existing version or an altered earlier release; leaves out proposed edges. "released" means frozen, not reviewed (index counts reviewed packages). Trial publish of the real working connectome to a temp folder: 0 of 67 reviewed; no release committed (owner's call). VCC 27/27. T-054 ticked. V-025 is in VCC `PLAN.md`, not `DECISIONS.md` (corrects the S6.06b note) |
 | 2026-12-10 | S6.07b | VCC `b69becc`: `npm run update` syncs a Marketplace clone, diffs from the last built snapshot and writes `cache/working/` (connectome and meta with `packageStatus`). A web address needs `--commit` (never guessed), so there is no one-command update from Pages yet. A clone with local changes is refused. Unchanged content keeps the earlier commit and checksum. Real clone: 123 nodes, 182 edges, second run "Nothing new". VCC 26/26. T-056 and S6.07 ticked |
 | 2026-12-10 | S6.07a | VCC `bb7a00d`: S6.07 split. `review-state.js`, `mappings/review-state-map.json`; every query now returns `{items, hiddenCount}` and takes `reviewState`; `buildConnectome` also returns `packageStatus`. V-027. Real Marketplace: 0 of 67 packages reviewed (26 draft, 3 demo, 3 starter, 35 with no status, all treated as draft). VCC 25/25. T-055 ticked |
 | 2026-12-10 | S6.06c | VCC `0301a27`: `queries.js` (`createGraph`: `neighbours`, `path`, `packagesForConcept`, `conceptsOfPackage`; direct and indirect results marked, with `via`). A path or indirect result is a metadata or terminology link, not a clinical relationship; one shortest path is returned, ties by id. No review-state filter (S6.07, T-055). VCC 24/24. T-053 and S6.06 ticked |
