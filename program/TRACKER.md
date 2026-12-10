@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.12b [Market], then S7.12c, S7.12d, then S5.17a to d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.12c [Market], then S7.12d, then S5.17a to d, then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -99,7 +99,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
 - [ ] **S7.12** [Market] Install list (owner 2026-12-10): a machine-readable list of what the Case and Cohort apps can install (id, kind, version, status, checksum, slice path, which app it fits, data needs), built from the manifest and checked in CI, so the apps do not parse folders. Sized 2026-12-10: split into a to d; tick when all are done. Done when: the install screens S3.10 and S3.11 can list from it alone, and CI fails on a missing slice or checksum
   - [~] **S7.12a** [Market] Format, schema, selftest (`scripts/install-list-schema.js`, `docs/INSTALL_LIST.md`), `6a16052`. Selftest and its test pass
-  - [ ] **S7.12b** [Market] Build script `build-install-list.js` (with `--check`): entries for Case pathways, profiles and analytics and Cohort modules from `fhir/manifest.json`. Done when: every manifest file is listed with its checksum
+  - [~] **S7.12b** [Market] `scripts/build-install-list.js` and `install-list.json` (9 entries: 3 pathways, 3 profiles, 3 modules), `d8b98d7`. Own tests pass. Case and Cohort analytics not listed (no file of their own); profiles have no status or version, so listed `draft` and `unversioned`
   - [ ] **S7.12c** [Market] Add `ccis-market` artefacts (analytics packages, pathways, specs) from `index.json`, with slice path and data needs where they exist. Done when: each released artefact is listed once
   - [ ] **S7.12d** [Market] CI: `--check` in `ci.yml`; fails on a missing file, wrong checksum or missing slice. Done when: tests with planted faults pass; S3.10 and S3.11 can list from it alone
 
@@ -147,7 +147,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.12b | Market `d8b98d7`: install list built from the manifest; own tests pass |
 | 2026-12-10 | S7.12 | Split a to d; Market `6a16052` S7.12a: install-list schema, selftest pass |
 | 2026-12-10 | S5.17 | Sized and split into a to d; nothing built |
 | 2026-12-10 | S5.11 | VCF `2b643a8`: nothing suggested until admin activates; selftests pass |
-| 2026-12-10 | S6.21 | EMR `ad502ae`: connectome signals removed; 390 pass; complaint gap raised (S6.23) |
