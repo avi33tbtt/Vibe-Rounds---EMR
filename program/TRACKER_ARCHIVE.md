@@ -695,3 +695,7 @@ No `[x]` rows in main; one log line moved.
 ## Batch 2026-12-10 (archive batch 9, owner request)
 No `[x]` rows in main; one log line moved.
 | 2026-12-10 | S7.06a | Market `feaee7e`: native package projection (30 artifacts, repeatable, `--check`), CI step; S7.06 split into a to e; `node --test` 144 pass |
+
+## Batch 2026-12-10 (archive batch 10, owner request)
+No `[x]` rows in main; one log line moved.
+| 2026-12-10 | S7.06b | Market `6f708cf`: FHIR package part 1 (elements to ObservationDefinition, ValueSet, code system references), generated, `--check`; `node --test` 151 pass |
