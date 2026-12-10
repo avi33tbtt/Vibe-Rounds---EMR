@@ -760,3 +760,11 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S5.10b | VCF `fbc58a5`: admin routes (`--allow-admin`, loopback); selftests pass |
+
+## Finished 2026-12-10 (S5.10)
+- [x] **S5.10** [VCF] Admin regulates what VCF takes from the Marketplace. a to c done.
+  - [x] **S5.10c** [VCF] `ui/admin.html`; VCF `2ef1a28`; headless Chromium at 1200 and 375 px: keyboard toggle and save, no sideways scroll, no page errors, no outside request.
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-10 | S5.10c | VCF `2ef1a28`: admin screen, browser checked; S5.10 done |
