@@ -57,7 +57,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (222 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (223 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -97,7 +97,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (71 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (61 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (236 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (241 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (424 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -135,6 +135,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `patients.js` (102 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
 - `problems.js` (86 lines): S4.02d: add and correct problems. $, api, show come from app.js; charted and loadProblems from patients.js. PROTOTYPE. Synthetic data only.
 - `procedures.js` (111 lines): S4.06b: procedure list, record and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
+- `signals.js` (47 lines): S6.12c: VCC's signals in the chart, read-only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `vitals.js` (103 lines): S4.04d: vital signs list, record, entered in error. $, api, show, charted come from app.js and patients.js.
 
 ### `scripts/`
