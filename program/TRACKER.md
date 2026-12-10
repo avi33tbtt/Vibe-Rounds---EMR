@@ -16,7 +16,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 6 / 15 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 6 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 22 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.11 [VCF], then S6.22 [VCC], S5.15.** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.11 [VCF], then S5.17 [Market], S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -61,6 +61,8 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.13** [VCF] Recommend pathways, case analytics and cohort analytics, and list them in the admin screen. Split first; after S5.11, S5.12
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
 - [ ] **S5.15** [VCF] A complaint (for example fever) also triggers recommendations; it stays a non-diagnosis. Done when: a fever complaint gets the temperature form
+- [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split first; reuse how S3.10 and S3.11 install. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
+- [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Done when: VCF can list from it alone and CI fails on a missing file or checksum
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
