@@ -11,6 +11,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
+| 2026-12-10 | S7.03a | Market `2371acf`: Encyclopedia 2.1 terminology reference records (4, draft, no content, no release claimed); validator and tests; index 25 entries; Market `node --test` 85 pass. S7.03 split into a to e |
 | 2026-12-10 | S7.01 | Market: `scripts/coding-coverage.js` and `test/coding-coverage.test.js` (4). `fhir/`: 9 packages, 0 violations (cohort dm2 and htn hold SNOMED, ICD-10 as crosswalk, LOINC, RxNorm; 3 pathways match by words only; 3 case profiles LOINC only). Market `node --test` 83 pass, 28 skipped. Market `721a599` |
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
@@ -79,7 +80,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [~] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`. Built: `scripts/coding-coverage.js` (violations: condition list without SNOMED, package with only ICD-10 or local codes; notes: ICD crosswalk, words only, no codes; exit 1 on a violation) and `test/coding-coverage.test.js` (4, includes planted faults). Real `fhir/`: 9 packages, 0 violations; the 3 pathways match by words only and the 3 case profiles hold LOINC only (notes). Market `node --test` 83 pass, 0 fail, 28 skipped. Market `721a599`
-- [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
+- [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
+  - [~] **S7.03a** [Market] 2.1 Terminology reference records. Built, Market `2371acf`: type `terminology-reference` (`scripts/terminology-schema.js`), four draft records (SNOMED CT, LOINC, RxNorm as anchors; ICD-10 crosswalk-only), no real release claimed (`release` null, S0.10), `license.redistributed` must be false so no content is held; index 25 entries; `test/terminology-schema.test.js` (2, planted faults). Market `node --test` 85 pass, 0 fail, 28 skipped. Licence notes are plain summaries written by Claude: owner to check
+  - [ ] **S7.03b** [Market] 2.2 Crosswalk records for the vertical-slice elements (ICD, local codes), draft, with mapType and source version
+  - [ ] **S7.03c** [Market] 2.3 Inbound resolver: a code from any system to an element
+  - [ ] **S7.03d** [Market] 2.4 Outbound resolver: an element to its codes and FHIR representation
+  - [ ] **S7.03e** [Market] 2.5 Mapping coverage report (mapped and unmapped, by element and system)
 - [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`)
