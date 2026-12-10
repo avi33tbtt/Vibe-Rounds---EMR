@@ -28,7 +28,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d [VCF] (S5.09a decided, b built, c done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d2 [VCF] (S5.09a decided, b built, c and d1 done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -79,7 +79,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
     - [x] **S5.09c1** [VCC] Slice validator accepts `when` on `signals` relations, VCC `98385f1`; full selftests 42 of 42
     - [x] **S5.09c2** [VCC] Evaluator `evaluateWhen(when, ctx)` in `src/connectome/when.js`, VCC `166becf`: selftest 40 evaluation cases (VCF's recency and form-completed tables and Kleene logic) pass; same answers as VCF's evaluator on 20000 random cases
     - [x] **S5.09c3** [VCC] Matcher judges `when` (`suppressed`, `gaps`), VCC `d9bc11c`: same suggested, suppressed and gap outcomes as VCF `suggest` on the four S1.05 Bundles over 200 dates each (800 of 800)
-  - [ ] **S5.09d** [VCF] Slice source: read slices (checksum verified, installed modules only), use the matcher copied with provenance into `vendor/`, serve `/suggest` and `/relationships` from it; remove the two files under `relationships/drafts/` from the run-time path. Done when: the same suggestions as before for the four S1.05 Bundles, draft links labelled, VCF `npm test` passes. Note from c3: the matcher ignores condition status, VCF triggers on active conditions only, so VCF must pass it only active conditions; pass `asOf` and the filled forms
+  - [ ] **S5.09d** [VCF] Slice source. Split into d1 to d4; tick when all are done. Done when: the same suggestions as before for the four S1.05 Bundles, draft links labelled, VCF `npm test` passes
+    - [x] **S5.09d1** [VCF] VCC `slice.js`, `when.js`, `matcher.js` copied into `vendor/vcc/` with provenance, VCF `f1cde5e`; `verify-vendor.js` checks them; `npm test` 36 of 36
+    - [ ] **S5.09d2** [VCF] Slice reader module: read a slice folder, verify checksums, use only the slices named as installed (VCF has no install list yet: add one setting); find each target element's form by the form's bound concept code. Done when: selftest with a draft slice holding the two `when` relations; an altered or unlisted slice is left out and said
+    - [ ] **S5.09d3** [VCF] `/suggest` and `/relationships` answer from the reader through the matcher (pass only active conditions, `asOf` and the filled forms; the matcher ignores condition status). Done when: the same suggestions as before for the four S1.05 Bundles, draft links labelled
+    - [ ] **S5.09d4** [VCF] Take `relationships/drafts/` out of the run-time path; say in docs what the authoring and review routes for VCF's own relationships still do (owner to decide if they stay). Done when: `npm test` passes and no run-time read of the two files
 
 ## S6. Signals from VCC-FHIR
 
@@ -144,7 +148,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.09d1 | VCF `f1cde5e`: matcher, slice and when vendored from VCC; `npm test` 36 of 36. S5.09d split into d1 to d4 |
 | 2026-12-10 | S5.09c3 | VCC `d9bc11c`: matcher judges `when`; all 42 selftests pass; matches VCF on the four S1.05 Bundles (800 of 800). S5.09c ticked |
 | 2026-12-10 | S5.09c2 | VCC `166becf`: `evaluateWhen` (true, false, unknown; no clock) in `when.js`; selftests of `when.js` and `slice.js` pass (full suite not run); matches VCF on 20000 random cases |
 | 2026-12-10 | S4.08c | EMR: complaints in the case Bundle and the feed as Observations with category `complaint`, never diagnoses; the feed now uses the onset as its date (`deidentify.js`). `complaints-bundle-feed-db.test.js` (2) and a `deidentify.test.js` case; full `npm test` 387 pass on PostgreSQL 16 with `TZ=UTC`. Note: `feed-project-db.test.js` already fails outside UTC (a date compared in local time); not changed here. S4.08 done |
-| 2026-12-10 | S4.08b | EMR: Complaints section above Problems (`public/complaints.js`, `index.html`): list, add by SNOMED CT search with optional onset, correct by entered in error (asks first). `test/browser/complaints.check.py` 30/30 on the real `scripts/serve.js` and PostgreSQL 16: keyboard, not counted as a problem, stale version said in words, nurse and viewer read only, lab sees none, no sideways scroll, page error or outside request. Full `npm test` passes. Recording stays doctor-only (nurse question still open) |
