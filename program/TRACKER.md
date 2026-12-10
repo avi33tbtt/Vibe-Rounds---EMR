@@ -28,7 +28,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d3b [VCF] (S5.09a decided, b built, c, d1, d2 and d3a done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d4 [VCF] (S5.09a decided, b built, c and d1 to d3 done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -82,10 +82,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [ ] **S5.09d** [VCF] Slice source. Split into d1 to d4; tick when all are done. Done when: the same suggestions as before for the four S1.05 Bundles, draft links labelled, VCF `npm test` passes
     - [x] **S5.09d1** [VCF] VCC `slice.js`, `when.js`, `matcher.js` copied into `vendor/vcc/` with provenance, VCF `f1cde5e`; `verify-vendor.js` checks them; `npm test` 36 of 36
     - [x] **S5.09d2** [VCF] Slice reader `src/slices/source.js` (installed list `installed.json`, form by concept code), VCF `a2cf756`: selftest passes (altered, unlisted, doubled and missing slices left out and said); `npm test` 37 of 37
-    - [ ] **S5.09d3** [VCF] Serve from slices. Split into a and b; tick when both are done
+    - [x] **S5.09d3** [VCF] Serve from slices (a and b done)
       - [x] **S5.09d3a** [VCF] `src/slices/suggest.js`: VCF's suggestion result from the slices through the matcher (active conditions only), VCF `9ece02b`: same as before on the four S1.05 Bundles over 200 dates each; draft labelled; `npm test` 38 of 38. Relationship ids are now the slice relation ids, and version 0.1.0 is given as 100
-      - [ ] **S5.09d3b** [VCF] `/suggest`, `/relationships` and CDS Hooks in `src/server/app.js` answer from the slices (a slices folder option; report the reader's left-out list in `/health`). Done when: server selftest on the four S1.05 Bundles gives the same suggestions, draft labelled, `npm test` passes
-    - [ ] **S5.09d4** [VCF] Take `relationships/drafts/` out of the run-time path; say in docs what the authoring and review routes for VCF's own relationships still do (owner to decide if they stay). Done when: `npm test` passes and no run-time read of the two files
+      - [x] **S5.09d3b** [VCF] `/suggest`, `/relationships` and CDS Hooks answer from `slices/` when it has `installed.json`, VCF `6fbb9bc`: `npm test` 38 of 38; EMR `vcf-real-contract.test.js` 12 of 12 against it (ids updated). Draft links now say `draft`, not `proposed`. VCF's own authored relationships are not served while slices are installed ([Owner] to decide if those screens stay)
+    - [ ] **S5.09d4** [VCF] Take `relationships/drafts/` out of the run-time path; say in docs what the authoring and review routes for VCF's own relationships still do (owner to decide if they stay). Done when: `npm test` passes and no run-time read of the two files. Also remove the fallback to VCF's own files for a folder without `installed.json` (server selftest builds on it)
 
 ## S6. Signals from VCC-FHIR
 
@@ -150,7 +150,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.09d3b | VCF `6fbb9bc` serves from slices; `npm test` 38 of 38; EMR real-VCF contract test 12 of 12 |
 | 2026-12-10 | S5.09d3a | VCF `9ece02b`: suggestions from slices match the old ones (800 results), not served yet; `npm test` 38 of 38. S5.09d3 split into a and b |
 | 2026-12-10 | S5.09d2 | VCF `a2cf756`: slice reader, not served yet; `npm test` 37 of 37 |
 | 2026-12-10 | S5.09d1 | VCF `f1cde5e`: matcher, slice and when vendored from VCC; `npm test` 36 of 36. S5.09d split into d1 to d4 |
-| 2026-12-10 | S5.09c3 | VCC `d9bc11c`: matcher judges `when`; all 42 selftests pass; matches VCF on the four S1.05 Bundles (800 of 800). S5.09c ticked |

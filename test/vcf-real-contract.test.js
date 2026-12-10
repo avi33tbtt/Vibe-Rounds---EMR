@@ -86,7 +86,7 @@ test('S5.06d2a: DM2 suggests hba1c, HTN nothing, demo and reviewState as VCF wro
     }
     assert.deepStrictEqual(ids(answers['pt-dm2-a']), ['hba1c']);
     const s = answers['pt-dm2-a'].suggestions[0];
-    assert.strictEqual(s.relationshipId, 'dm2-hba1c');
+    assert.strictEqual(s.relationshipId, 'type-2-diabetes-signals-hba1c');
     assert.strictEqual(answers['pt-dm2-a'].demo, true);
     assert.strictEqual(s.demo, true);
     assert.strictEqual(typeof s.reviewState, 'string');
@@ -122,8 +122,8 @@ test('S5.06d2b: a recent result suppresses the suggestion, and the reason is VCF
     vcf = await startRealVcf(process.env.EMR_VCF_DIR);
     const client = createVcfClient({ baseUrl: vcf.baseUrl });
     const cases = [
-      { id: 'pt-dm2htn-c', form: 'hba1c', rel: 'dm2-hba1c', concept: 'http://loinc.org|4548-4', days: 64 },
-      { id: 'pt-fever-d', form: 'body-temperature', rel: 'fever-temperature', concept: 'http://loinc.org|8310-5', days: 1 },
+      { id: 'pt-dm2htn-c', form: 'hba1c', rel: 'type-2-diabetes-signals-hba1c', concept: 'http://loinc.org|4548-4', days: 64 },
+      { id: 'pt-fever-d', form: 'body-temperature', rel: 'fever-signals-body-temperature', concept: 'http://loinc.org|8310-5', days: 1 },
     ];
     for (const c of cases) {
       const b = await buildPatientBundle(db.client, db.users.doctor, c.id);
@@ -183,7 +183,7 @@ test('S5.06d2c: marking the fever temperature entered in error brings body-tempe
     assert.deepStrictEqual(ids(after), ['body-temperature']);
     assert.deepStrictEqual(sup(after), []);
     assert.deepStrictEqual(after, (await direct(vcf.baseUrl, fresh, ASOF, 'pt-fever-d')).body, 'passed through unchanged');
-    assert.strictEqual(after.suggestions[0].relationshipId, 'fever-temperature');
+    assert.strictEqual(after.suggestions[0].relationshipId, 'fever-signals-body-temperature');
 
     // the other patients' answers do not change
     for (const id of others) assert.deepStrictEqual(await ask(id), beforeOthers[id], id + ': answer changed by an unrelated removal');
