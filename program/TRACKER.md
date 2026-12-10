@@ -12,7 +12,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | Stage | Done / total | File |
 |---|---|---|
 | 2026-12-10 | S5.09d4b4 | VCF `a4ffbe6`: no fallback to VCF's own relationships (a, b, c done in one session); `npm test` 36 of 36; EMR real-VCF contract 5 pass, 7 skipped (no PostgreSQL) |
-| 2026-12-10 | S5.09d4b3 | VCF `231cbe2`: review command `src/relationships/review.js` removed (and from `run-tests.js`); VCF `npm test` 36 of 36. The store's `promoteToReviewed`, `retireRelationship`, `reviseRelationship` stay until b4 and b5 (old file source, release code and their tests still call them) |
 | 2026-12-10 | S5.09c1 | VCC `98385f1`: `src/connectome/when.js` and `slice.js` accept `when` on signals relations (grammar pinned to Market by selftest); VCC selftests 42 of 42. S5.09c split into c1 to c3 (evaluator, then matcher) |
 | 2026-12-10 | S5.09a, S5.09b, S7.01 | Owner chose option 1 (D-10). Market `e40db76`: optional `when` on signals relations, VCF conditions moved into the two draft sets, 3 tests; CI runs the coding coverage report; Market `node --test` 88 pass. S7.01 ticked. New row S7.13 (pathway SNOMED codes); htn check added to S10.01 |
 | 2026-12-10 | S7.03a | Market `2371acf`: Encyclopedia 2.1 terminology reference records (4, draft, no content, no release claimed); validator and tests; index 25 entries; Market `node --test` 85 pass. S7.03 split into a to e |
@@ -30,7 +29,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09 [VCF] parent: all of a to d are done, so tick it after `run tests` (EMR contract test with PostgreSQL); after that S7.03b [Market].** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.03b [Market] (S5.09 is `[~]`, waiting for `run tests`).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -105,7 +104,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [x] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`. Market `721a599`; 9 packages, 0 violations; CI now runs it (Market `e40db76`)
-- [ ] **S7.13** [Market] Give each Case pathway a SNOMED CT condition code in `appliesWhen` beside the words (from the S7.01 report: the 3 pathways match by words only). Needs the code to be a real, checked one (S0.10), so draft codes only until S10. Done when: `coding-coverage.js` no longer notes `terms-only` for the pathways
+- [x] **S7.13** [Market] Case pathway SNOMED CT draft codes, Market `36f82f7`: dm2 44054006, htn 38341003 (dm2-htn both), status draft, unverified (S0.10); kept in `scripts/import-fhir.js` and `fhir/manifest.json` (`case.pathways[].appliesWhen.codes`), not in the copied template files (they stay byte for byte; a re-import would erase edits); `coding-coverage.js` reads them from the manifest: 9 packages, 0 violations, no `terms-only`; Market `node --test` 89 pass, 28 skipped. Case app reading these codes is not part of this row
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
   - [~] **S7.03a** [Market] 2.1 Terminology reference records. Built, Market `2371acf`: type `terminology-reference` (`scripts/terminology-schema.js`), four draft records (SNOMED CT, LOINC, RxNorm as anchors; ICD-10 crosswalk-only), no real release claimed (`release` null, S0.10), `license.redistributed` must be false so no content is held; index 25 entries; `test/terminology-schema.test.js` (2, planted faults). Market `node --test` 85 pass, 0 fail, 28 skipped. Licence notes are plain summaries written by Claude: owner to check
   - [ ] **S7.03b** [Market] 2.2 Crosswalk records for the vertical-slice elements (ICD, local codes), draft, with mapType and source version
@@ -164,6 +163,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.13 | Market `36f82f7`: draft SNOMED CT code for each Case pathway (manifest and importer); coverage 0 violations, no terms-only; `node --test` 89 pass |
 | 2026-12-10 | S5.09d4b5e, S5.09 | VCF `cd4781d`: docs for forms-only release; S5.09d4b5 and S5.09 a to d all built; S5.09 `[~]` waits for `run tests` (EMR contract test needs PostgreSQL); `npm test` 34 of 34 |
 | 2026-12-10 | S5.09d4b5d | VCF `b196271`: relationship store, queries and folder removed; `npm test` 34 of 34 |
 | 2026-12-10 | S5.09d4b5b, c | VCF `df42dd4`: package release and export forms only; relationships field out of `vcf/package/1`; `npm test` 36 of 36 |
