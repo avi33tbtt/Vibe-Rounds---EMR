@@ -683,3 +683,7 @@ No `[x]` rows were left in main (all remaining built rows are `[~]`, waiting for
 ## Batch 2026-12-10 (archive batch 6, owner request)
 No `[x]` rows in main (built rows are `[~]`, waiting for `run tests`); one log line moved.
 | 2026-12-10 | S7.05d | Market `098e748`: analytics spec type (measure on elements for case and cohort), draft HbA1c recency spec; `node --test` 129 pass |
+
+## Batch 2026-12-10 (archive batch 7, owner request)
+No `[x]` rows in main; one log line moved.
+| 2026-12-10 | S7.05e | Market `f2ef720` (found pushed, tracker behind): dependency check across types; verified `check-dependencies` 0 errors, test 4/4 |
