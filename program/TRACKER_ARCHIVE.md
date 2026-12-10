@@ -652,3 +652,4 @@ Text unchanged. Rows moved because the main tracker had grown; the main tracker 
 | 2026-12-10 | S7.13 | Market `36f82f7`: draft SNOMED CT code for each Case pathway (manifest and importer); coverage 0 violations, no terms-only; `node --test` 89 pass |
 | 2026-12-10 | S7.03b | Market `c29b87f`: draft ICD-10 crosswalks on three condition elements; `node --test` 92 pass |
 | 2026-12-10 | S7.03c | Market `bfa57ec`: inbound resolver (code from any system to an element); `node --test` 98 pass |
+| 2026-12-10 | S7.03d | Market `9c89c13`: outbound resolver (element to codes and FHIR definition); `node --test` 105 pass |
