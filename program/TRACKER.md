@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.15b** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.15c** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -122,7 +122,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S6.14** [VCC] Shared matcher `src/connectome/matcher.js`. VCC `c1679e9`; selftest on the seven fixtures passes (18/18 VCC selftests), draft hidden outside demo and labelled in demo.
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum. Split into a to c; tick when all are done
   - [x] **S6.15a** [VCC] Encyclopedia reader `src/marketplace/encyclopedia.js` (checksums verified). VCC `ec0427c`; selftest on the real clone (18 elements, 3 relation sets, 9 relations), 34/34 VCC selftests
-  - [ ] **S6.15b** [VCC] `src/connectome/export-slices.js`, pure: for one connectome package, the elements whose anchor codes it names, the encyclopedia relations touching them (with the other ends and their codes), sealed as `connectome-slice/1`; review state unchanged; `requirements` empty until packages declare data needs (S7.11). Done when: selftest: same input gives the same checksum, the slice validates, a package that touches no element gives no slice
+  - [x] **S6.15b** [VCC] `src/connectome/export-slices.js`. VCC `2f753dd`; selftest (same checksum, validates, no element gives no slice), 35/35 VCC selftests
   - [ ] **S6.15c** [VCC] `npm run export-slices`: the working connectome plus a Marketplace clone, one file per package that has a slice, nothing published. Done when: selftest: two runs write identical files; the report counts packages with no slice
 - [x] **S6.16** [Market] VCF's two relationships (fever-temperature, dm2-hba1c) are draft relation sets in the encyclopedia with source and checksum; none reviewed. Market `d132a07`
 - [x] **S6.17** [Owner] Setup decision: the owner accepted all five proposals on 2026-12-10, recorded as D-09 (`MASTER_PLAN.md` section 4)
@@ -198,6 +198,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.15b | VCC `2f753dd`: `exportSlice(connectome, encyclopedia, packageId)`. Real clone: 4 slices of 67 packages (dm2, htn, case-dm2-hba1c-control, case-dm2-htn-bundle); 47 name no code, 3 name no anchored element, 13 are types a slice cannot belong to; no fever package yet (S7.11). Choices: whole-number versions written x.0.0; form and pathway nodes take the relation's version and their id as name; only `anchor.codes` bind a package to an element. VCC 35/35 |
 | 2026-12-10 | S6.15a | VCC `ec0427c`: S6.15 split into a to c. The built connectome holds packages, codes and structural and is-a edges but no clinical relations, so slices need the encyclopedia as a second input. Choice for S6.15b, owner may correct: a slice belongs to a connectome package and takes the relations that touch the elements its codes bind to. The reader takes a local clone only. VCC 34/34 |
 | 2026-12-10 | S6.12c | EMR `d9f7da4`: Signals block above Forms for doctor, nurse and viewer; lab has none. Separate words for unavailable, no rules running, and no signals. Browser: empty setup, all four demo rules on the four contract patients, VCC stopped, opening a chart by keyboard, no sideways scroll, no page error, no outside request. The explanation text repeats the rule id and the draft notice already in the heading; trim it in S9 if wanted. Full EMR suite not run |
 | 2026-12-10 | S6.12b | EMR `6ac66f0`: `src/server/vcc.js`. The Bundle is VCF's four types plus MedicationStatement (what the EMR records; the row had named only MedicationRequest) and MedicationRequest, all permission checked; `buildPatientBundle` takes the type list. Doctor, nurse and viewer may ask. End to end (client to the real VCC server, all demo rules on, the four contract fixtures): dm2-a and htn-b analytics, dm2htn-c analytics and pathway, fever none. Full EMR suite not run |
