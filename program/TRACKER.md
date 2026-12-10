@@ -28,7 +28,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d4b [VCF] (S5.09a decided, b built, c, d1 to d3 and d4a done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S5.09d4b2 [VCF] (S5.09a decided, b built, c, d1 to d3, d4a and d4b1 done).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -63,7 +63,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 
 ## S5. Forms from VCF
 - [!] **S5.02** [Owner] Review the three demo relationships and forms (named reviewer, evidence). Prepared 2026-12-09: `docs/REVIEW_S5_02.md`. Blocked on your answers. Found: only two relationship drafts exist (fever, DM2); HTN to Blood pressure has none Since S5.09 (2026-12-10) VCF serves these links from slices, so review them in the Marketplace relation sets (`core.fever-relations`, `dm.hba1c-relations`), not in VCF's old files
-- [!] **S5.03** [VCF] T-111 tag and first released package; integration EMR-4. Blocked on S5.02: `releasePackage` refuses proposed or draft relationships and a form needs a named reviewer, and nothing here may be marked reviewed on the owner's behalf
+- [!] **S5.03** [VCF] T-111 tag and first released package; integration EMR-4. Blocked on S5.02: `releasePackage` refuses proposed or draft relationships and a form needs a named reviewer, and nothing here may be marked reviewed on the owner's behalf. D-11 (2026-12-10): VCF no longer releases relationships; rescope this row to forms only in S5.09d4b5
 - [~] **S5.07** [EMR] E5.2 fill, extract, review, save with Provenance. Seven parts (the plan sizes it M), so split below; tick when a to g are done. Done when: fever to temperature works end to end and is not suggested twice (stage S5 exit gate)
   - [~] **S5.07e** [EMR] Fill screen (`public/forms.js`). Split into e1 to e3; tick when all are done. Screen checks as in S4.06b
     - [~] **S5.07e3** [EMR] "Check form" in `public/forms.js` and `index.html`: builds a completed `QuestionnaireResponse` from the typed answers, POSTs `/extract`, lists the extracted observations (concept, value, unit), keeps the answer in `extracted` for S5.07f; refusal, unavailable and nothing-to-extract are said in words with the form kept; nothing is stored. Built: `node --check` only. Waiting for the browser checks as in S4.06b (real VCF `--demo`): doctor 1200 px, nurse 375 px, a refusal, no sideways scroll, no outside request
@@ -87,7 +87,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
       - [x] **S5.09d3b** [VCF] `/suggest`, `/relationships` and CDS Hooks answer from `slices/` when it has `installed.json`, VCF `6fbb9bc`: `npm test` 38 of 38; EMR `vcf-real-contract.test.js` 12 of 12 against it (ids updated). Draft links now say `draft`, not `proposed`. VCF's own authored relationships are not served while slices are installed ([Owner] to decide if those screens stay)
     - [ ] **S5.09d4** [VCF] Retire VCF's own relationship files. Split into a and b; tick when both are done
       - [x] **S5.09d4a** [VCF] The two demo files moved to `fixtures/relationships/` (tests only), VCF `2a209ff`: no run-time read of them; `npm test` 38 of 38
-      - [ ] **S5.09d4b** [VCF] Remove the fallback to VCF's own relationships when `slices/installed.json` is absent; move the server, CDS Hooks and UI selftests that build on it to slices. Needs the [Owner] answer on the authoring screens. Done when: `npm test` passes and `/suggest` never reads `relationships/`
+      - [ ] **S5.09d4b** [VCF] Owner chose 2026-12-10 (D-11): remove VCF's writing and review of relationships. Split into b1 to b5; tick when all are done
+        - [x] **S5.09d4b1** [VCF] Relationship mapper page and its check removed, VCF `d0b8c11`; `npm test` 37 of 37
+        - [ ] **S5.09d4b2** [VCF] AI page stops proposing and saving relationships; remove `POST /authoring/relationships` and their tests. Done when: `npm test` passes and the route gives 404
+        - [ ] **S5.09d4b3** [VCF] Remove the review command (`src/relationships/review.js`) and promotion. Done when: `npm test` passes
+        - [ ] **S5.09d4b4** [VCF] Remove the fallback to VCF's own relationships; server, CDS Hooks and UI selftests use slices. Done when: `npm test` passes and `/suggest` never reads `relationships/`
+        - [ ] **S5.09d4b5** [VCF] Take relationships out of release and export (`src/release/`), then remove the unused store and queries; say what this changes for S5.02, S5.03 and S7.07. Done when: `npm test` passes
 
 ## S6. Signals from VCC-FHIR
 
@@ -152,7 +157,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.09d4b1 | Owner decision D-11. VCF `d0b8c11`: relationship mapper page removed; `npm test` 37 of 37. d4b split into b1 to b5 |
 | 2026-12-10 | S5.09d4a | VCF `2a209ff`: old demo relationship files are test fixtures only; `npm test` 38 of 38. S5.09d4 split into a and b |
 | 2026-12-10 | S5.09d3b | VCF `6fbb9bc` serves from slices; `npm test` 38 of 38; EMR real-VCF contract test 12 of 12 |
 | 2026-12-10 | S5.09d3a | VCF `9ece02b`: suggestions from slices match the old ones (800 results), not served yet; `npm test` 38 of 38. S5.09d3 split into a and b |
-| 2026-12-10 | S5.09d2 | VCF `a2cf756`: slice reader, not served yet; `npm test` 37 of 37 |
