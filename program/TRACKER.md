@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.10 [VCF], then S6.21 [EMR].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.10b [VCF], then S6.21 [EMR].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -55,7 +55,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
 - [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
   - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
-- [ ] **S5.10** [VCF] Admin regulates what VCF takes from the Marketplace (owner 2026-12-10). Today only `slices/installed.json`. Admin sees what is available, switches it on or off; nothing off is used by `/suggest`. Split before building. Done when: a switched-off relation is never suggested, a switched-on one is
+- [ ] **S5.10** [VCF] Admin regulates what VCF takes from the Marketplace. Split; tick when b and c are done (a is archived)
+  - [ ] **S5.10b** [VCF] Admin routes, only with `--allow-admin` on loopback, same origin (as authoring): list installed slices and relations with on or off; save the choice to `installed.json`. Done when: a saved choice changes `/suggest`; without the flag the routes are 404
+  - [ ] **S5.10c** [VCF] Admin screen on those routes. Done when: browser check, keyboard, 375 px
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
@@ -133,7 +135,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.10a | VCF `39b5689`: admin can switch single relations off; selftests pass |
 | 2026-12-10 | S7.07a, S7.08a | Owner: released VCF only, nothing from VCC. Author suggestions built, Market `b65fff9`, 163 pass |
 | 2026-12-10 | Tracker | Long text of `[~]` rows moved to the archive; no status changed; S7.07a waiting on owner |
 | 2026-12-10 | S7.07 | Split into a to d, nothing built: no released VCF package exists, VCC relations already reach Market as slices; two owner decisions asked (S7.07a) |
-| 2026-12-10 | S7.06e | Market `83be649`: R4 structure check (found and fixed 2 errors), CQL marked optional; full HL7 validator NOT run (packages.fhir.org blocked); `node --test` 161 pass |
