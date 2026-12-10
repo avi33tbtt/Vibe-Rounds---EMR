@@ -651,3 +651,4 @@ Text unchanged. Rows moved because the main tracker had grown; the main tracker 
 | 2026-12-10 | S7.01 | Market: `scripts/coding-coverage.js` and `test/coding-coverage.test.js` (4). `fhir/`: 9 packages, 0 violations (cohort dm2 and htn hold SNOMED, ICD-10 as crosswalk, LOINC, RxNorm; 3 pathways match by words only; 3 case profiles LOINC only). Market `node --test` 83 pass, 28 skipped. Market `721a599` |
 | 2026-12-10 | S7.13 | Market `36f82f7`: draft SNOMED CT code for each Case pathway (manifest and importer); coverage 0 violations, no terms-only; `node --test` 89 pass |
 | 2026-12-10 | S7.03b | Market `c29b87f`: draft ICD-10 crosswalks on three condition elements; `node --test` 92 pass |
+| 2026-12-10 | S7.03c | Market `bfa57ec`: inbound resolver (code from any system to an element); `node --test` 98 pass |
