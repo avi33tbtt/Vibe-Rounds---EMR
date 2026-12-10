@@ -31,7 +31,7 @@ All under https://github.com/avi33tbtt/.
 | CCIS | Builds new analytics (CCIS side, outside this programme) |
 | Marketplace | Publishes analytics and the relations between contextual elements |
 
-> Owner 2026-12-10: only VCF suggests to the EMR. VCC signals to the EMR are to be removed (S6.21, S6.22).
+> Owner 2026-12-10: only VCF suggests to the EMR. The EMR no longer calls VCC (S6.21); VCC side still to retire (S6.22).
 
 ## Data flow
 ```

@@ -188,7 +188,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
   Done when: Fever to temperature form works end to end and is not re-suggested.
 
 **Phase 6: VCC**
-- [ ] **E6.1 (M)** Signals panel (blocked on VCC T-070). Done when: a draft rule never shows outside demo mode.
+- [x] **E6.1** Signals panel: built, then removed (owner 2026-12-10: only VCF suggests to the EMR).
 
 **Phase 7: later**
 - [ ] **E7.1** FHIR export and staged import  - [ ] **E7.2** CCIS FHIR Mode mapping (one direction, explicit, versioned)

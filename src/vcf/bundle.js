@@ -23,7 +23,7 @@ async function assertPatientAccess(client, user, patientId, types = TYPES) {
   if (!p.rows.length || p.rows[0].status === 'entered-in-error') throw new NotFoundError(`Patient/${patientId} does not exist`);
 }
 
-// S6.12b: a caller that needs more record types (VCC also reads medicines) names them; every one of them is permission checked.
+// A caller that needs more record types names them; every one of them is permission checked.
 async function buildPatientBundle(client, user, patientId, types = TYPES) {
   await assertPatientAccess(client, user, patientId, types);
   const r = await client.query(

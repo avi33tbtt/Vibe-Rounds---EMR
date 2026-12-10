@@ -7,7 +7,6 @@ Source of the rules: `PLAN.md` sections 4, 5 and 7. `test/integration-contract.t
 | Contract | Status | Examples from |
 |---|---|---|
 | EMR to VCF | Built in VCF | Captured from VCF `5e44157`, run with `--demo` |
-| EMR to VCC | **Proposed.** The API is not built (VCC T-070, row S6.11) | The signal object is VCC `docs/examples/signal.json` (`b522cfc`); the envelope is new |
 | Feed rows | Mapping vendored; projector built (S3.02c) but writes records as they are, with no de-identification until S3.03 | Computed with `vendor/case-map.js` |
 
 ## 1. Rules for every call
@@ -363,65 +362,8 @@ A refusal, here for a response that is still `in-progress`, is `422`:
 
 Other errors use the same `{ "error": { "code", "message" } }` shape: `400` bad JSON or option, `404` unknown form or version, `413` too large, `415` wrong content type.
 
-## 3. EMR to VCC (proposed)
-### `POST /signals?asOf=2026-12-08&patientId=pt-dm2-a`
-Request body: as for VCF. Here the patient has diabetes and no HbA1c:
-
-<!-- example: signals-request -->
-```json
-{
- "resourceType": "Bundle",
- "type": "collection",
- "entry": [
-  {
-   "resource": { "resourceType": "Patient", "id": "pt-dm2-a", "gender": "male", "birthDate": "1968-03-21" } },
-  {
-   "resource": {
-    "resourceType": "Condition",
-    "id": "cond-dm2-a",
-    "clinicalStatus": {
-     "coding": [
-      { "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" } ] },
-    "verificationStatus": {
-     "coding": [
-      { "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "confirmed" } ] },
-    "code": {
-     "coding": [
-      { "system": "http://snomed.info/sct", "code": "44054006", "display": "Diabetes mellitus type 2" } ] },
-    "subject": { "reference": "Patient/pt-dm2-a" }, "onsetDateTime": "2019-03-12" } } ]
-}
-```
-
-Response `200`:
-
-<!-- example: signals-response -->
-```json
-{
- "status": "ok",
- "asOf": "2026-12-08",
- "demo": true,
- "signals": [
-  {
-   "format": "vcc-fhir/signal/1",
-   "ruleId": "dm2-hba1c-missing",
-   "ruleVersion": 1,
-   "ruleStatus": "draft",
-   "category": "missing-data",
-   "severity": "info",
-   "title": "HbA1c result not found",
-   "message": "No HbA1c result was found in the record. A diabetes monitoring pathway is available for review.",
-   "matched": [
-    { "concept": "http://snomed.info/sct|44054006", "date": "2026-01-15" } ],
-   "missing": [ "http://loinc.org|4548-4" ],
-   "links": [ "package|disease-module|dm2" ],
-   "evidence": [], "asOf": "2026-12-08", "readOnly": true, "notice": "Prototype. Synthetic data. Not for clinical use. Read-only information, not an order." } ]
-}
-```
-
-- Each signal is `vcc-fhir/signal/1` (VCC `docs/CONTRACTS.md` section 6).
-- `status` is `ok` or `insufficient-context` (with `reason` and no signals). Errors and size limit as for VCF.
-- Display only: no order, diagnosis or record is created. Outside demo mode only `reviewed` rules fire.
-- The panel stays hidden until the API exists.
+## 3. EMR to VCC (removed)
+Owner 2026-12-10: only VCF suggests to the EMR. The EMR does not call VCC (row S6.21).
 
 ## 4. Feed rows
 Tables `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,medication,allergy,organization}_emr`. Columns: `vendor/case-schema.js`.

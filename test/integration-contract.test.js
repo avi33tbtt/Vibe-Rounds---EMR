@@ -1,6 +1,6 @@
 'use strict';
 // S1.04: contracts/integration.md has a parsable request and response example for each contract, and its feed rows
-// are what the vendored mapResource produces. It does not call VCF or VCC (VCF's own contract test is row S5.04).
+// are what the vendored mapResource produces. It does not call VCF (VCF's own contract test is row S5.04).
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -12,7 +12,7 @@ const examples = Object.fromEntries([...doc.matchAll(/<!-- example: ([\w-]+) -->
 
 test('every contract has its examples', () => {
   assert.deepStrictEqual(Object.keys(examples).sort(), ['extract-refused', 'extract-request', 'extract-response', 'feed-rows',
-    'prefill-bp-response', 'prefill-response', 'prefill-temp-response', 'signals-request', 'signals-response', 'suggest-request', 'suggest-response']);
+    'prefill-bp-response', 'prefill-response', 'prefill-temp-response', 'suggest-request', 'suggest-response']);
 });
 
 test('request and response shapes', () => {
@@ -23,7 +23,6 @@ test('request and response shapes', () => {
   assert.strictEqual(examples['extract-request'].status, 'completed');
   assert.strictEqual(examples['extract-response'].bundle.type, 'collection');
   assert.strictEqual(examples['extract-refused'].error.code, 'not-final');
-  assert.ok(examples['signals-response'].signals.every(s => s.format === 'vcc-fhir/signal/1' && s.readOnly === true && s.ruleId && s.ruleVersion));
 });
 
 test('feed rows equal mapResource output', () => {

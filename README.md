@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use. No real patient data, ever.**
 
-A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It is planned to record coded data (SNOMED CT, LOINC, RxNorm), take form suggestions from VCF and signals from VCC-FHIR, and feed the Case and Cohort analytics apps with a de-identified copy.
+A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It is planned to record coded data (SNOMED CT, LOINC, RxNorm), take form suggestions from VCF, and feed the Case and Cohort analytics apps with a de-identified copy.
 
 ## Status
 Scaffold, contracts and fixtures, and the first database migration (rows S1.01 to S1.05, S2.01). There is no application yet. Task order is in [`program/TRACKER.md`](program/TRACKER.md) (finished rows: `program/TRACKER_ARCHIVE.md`); the layout is in [`ARCHITECTURE.md`](ARCHITECTURE.md); the design is in [`PLAN.md`](PLAN.md).
