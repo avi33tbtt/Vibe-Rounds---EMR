@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.11 [VCF], then S5.17 [Market], S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.17 [Market], then S5.16 [VCF].** Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -56,7 +56,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
   - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
 Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature), (2) pathways (fever -> 6 hourly fever charting), (3) case app analytics and (4) cohort app analytics (diabetes or hypertension -> that module). Only what an admin has activated in VCF is recommended. The connectome shows the whole encyclopedia; VCF shows only what is implemented.
-- [ ] **S5.11** [VCF] Nothing is recommended until an admin activates it (today everything installed is on unless switched off, S5.10). Done when: a newly installed relation is not recommended until activated
+- [~] **S5.11** [VCF] Nothing recommended until an admin activates it. VCF `2b643a8`; admin and suggest selftests pass. Waits for tests
 - [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
 - [ ] **S5.13** [VCF] Recommend pathways, case analytics and cohort analytics, and list them in the admin screen. Split first; after S5.11, S5.12
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
@@ -139,7 +139,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S5.11 | VCF `2b643a8`: nothing suggested until admin activates; selftests pass |
 | 2026-12-10 | S6.21 | EMR `ad502ae`: connectome signals removed; 390 pass; complaint gap raised (S6.23) |
 | 2026-12-10 | S5.10c | VCF `2ef1a28`: admin screen, browser checked; S5.10 done |
 | 2026-12-10 | S5.10b | VCF `fbc58a5`: admin routes (`--allow-admin`, loopback); selftests pass |
-| 2026-12-10 | S5.10a | VCF `39b5689`: admin can switch single relations off; selftests pass |
