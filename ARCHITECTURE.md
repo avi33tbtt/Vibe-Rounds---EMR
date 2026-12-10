@@ -34,7 +34,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ## Where to look (task -> files)
 | Task about | Open |
 |---|---|
-| a clinical area (vitals, allergies, meds, notes, problems, procedures, immunizations, lab orders/results, encounters) | `src/server/<area>.js`, `public/<area>.js`, `test/server-<area>-db.test.js` |
+| a clinical area (vitals, allergies, meds, notes, problems, complaints, procedures, immunizations, lab orders/results, encounters) | `src/server/<area>.js`, `public/<area>.js`, `test/server-<area>-db.test.js` |
 | VCF forms (S5.06, S5.07) | `src/server/vcf.js`, `src/vcf/*.js`, `test/vcf-*.test.js`, `test/helpers/*`, `docs/REVIEW_S5_02.md` |
 | coding queue / formulary (S4.07) | `src/server/coding-queue.js`, `src/server/formulary.js`, `src/store/coding*.js`, `public/needs-coding.js`, `public/coding.js`, `docs/DECISIONS_S4_07b.md` |
 | feed / analytics (S3) | `src/feed/*`, `test/feed-*.test.js`, `PLAN.md` section 4.2, 5 |
@@ -57,7 +57,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (223 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (224 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (20 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -97,8 +97,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (71 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (61 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (241 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (424 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (133 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (600 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -140,7 +140,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `scripts/`
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
-- `serve.js` (61 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (62 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
@@ -189,7 +189,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `form-capture.js` (58 lines): S5.07c (E5.2): which VCF form a stored QuestionnaireResponse came from (table emr.form_capture, migration 0008, append only).
 - `formulary.js` (106 lines): S4.07a (E4.7): the formulary store. A local product (for example a Nepal brand) is mapped to an RxNorm ingredient or clinical drug,
 - `resources.js` (154 lines): S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
-- `validate.js` (117 lines): S2.03b (E1.3): checks of a resource's own content before it is stored. Pure: no database, no network.
+- `validate.js` (118 lines): S2.03b (E1.3): checks of a resource's own content before it is stored. Pure: no database, no network.
 
 ### `src/terminology/`
 - `index.js` (93 lines): S2.04b: lookup and ranked text search over the terminology demo subset (terminology/demo-subset.json).
@@ -206,7 +206,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `client.js` (142 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 
 ### `terminology/`
-- `demo-subset.json` (28 lines)
+- `demo-subset.json` (30 lines)
 
 ### `test/`
 - 70 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-encounters-db.test.js`, `server-forms-save-db.test.js`, `server-formulary-db.test.js` ...

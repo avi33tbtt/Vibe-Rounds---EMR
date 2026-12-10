@@ -64,6 +64,7 @@ const RULES = {
   Observation: (r, add) => {
     status(r, add, 'Observation'); code(r, add);
     if (!hasKey(r, /^effective[A-Z]/)) add('effective[x] (when it was measured) is required');
+    if (r.effectivePeriod !== undefined && r.effectivePeriod && r.effectivePeriod.start !== undefined && !validDate(r.effectivePeriod.start)) add('effectivePeriod.start is not a valid date');
     if (!hasValue(r) && !list(r.component) && r.dataAbsentReason === undefined) add('a value[x], a component or a dataAbsentReason is required');
     if (r.valueQuantity !== undefined && !(obj(r.valueQuantity) && typeof r.valueQuantity.value === 'number' && Number.isFinite(r.valueQuantity.value))) add('valueQuantity.value must be a number');
     if (r.component !== undefined && !Array.isArray(r.component)) add('component must be a list');
