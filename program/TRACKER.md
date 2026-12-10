@@ -11,7 +11,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
-| 2026-12-10 | S7.01 | Market: `scripts/coding-coverage.js` and `test/coding-coverage.test.js` (4). `fhir/`: 9 packages, 0 violations (cohort dm2 and htn hold SNOMED, ICD-10 as crosswalk, LOINC, RxNorm; 3 pathways match by words only; 3 case profiles LOINC only). Market `node --test` 83 pass, 28 skipped. Built from Market main; not yet pushed |
+| 2026-12-10 | S7.01 | Market: `scripts/coding-coverage.js` and `test/coding-coverage.test.js` (4). `fhir/`: 9 packages, 0 violations (cohort dm2 and htn hold SNOMED, ICD-10 as crosswalk, LOINC, RxNorm; 3 pathways match by words only; 3 case profiles LOINC only). Market `node --test` 83 pass, 28 skipped. Market `721a599` |
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
@@ -78,7 +78,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## S6. Signals from VCC-FHIR
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
-- [~] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`. Built: `scripts/coding-coverage.js` (violations: condition list without SNOMED, package with only ICD-10 or local codes; notes: ICD crosswalk, words only, no codes; exit 1 on a violation) and `test/coding-coverage.test.js` (4, includes planted faults). Real `fhir/`: 9 packages, 0 violations; the 3 pathways match by words only and the 3 case profiles hold LOINC only (notes). Market `node --test` 83 pass, 0 fail, 28 skipped. Market commit pending push
+- [~] **S7.01** [Market] Integration EMR-1: coding coverage report for `fhir/`. Built: `scripts/coding-coverage.js` (violations: condition list without SNOMED, package with only ICD-10 or local codes; notes: ICD crosswalk, words only, no codes; exit 1 on a violation) and `test/coding-coverage.test.js` (4, includes planted faults). Real `fhir/`: 9 packages, 0 violations; the 3 pathways match by words only and the 3 case profiles hold LOINC only (notes). Market `node --test` 83 pass, 0 fail, 28 skipped. Market `721a599`
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks
 - [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
