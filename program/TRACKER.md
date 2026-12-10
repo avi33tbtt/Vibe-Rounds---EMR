@@ -17,11 +17,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 7 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 8 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 
-**Next row: S6.06c** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.07** [VCC] (two tasks, split first). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -90,10 +90,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S6.05a** [VCC] T-044 core: `src/marketplace/sync.js`, verified snapshots under `cache/`, fails closed. VCC `723cfac`
   - [x] **S6.05b** [VCC] T-044 sources: `syncFrom` (Pages, raw GitHub, `git pull`) and the `refresh.json` rules. VCC `034c8a5`
   - [x] **S6.05c** [VCC] T-045 `src/marketplace/diff.js`: per package added, removed, changed (version, status, checksum), counts, stable JSON. VCC `e2427a0`; selftest and 21/21 VCC selftests pass
-- [ ] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries. Split 2026-12-10 into a to c; tick when all are done
+- [x] **S6.06** [VCC] T-050, T-051, T-053 builder, identity, graph queries. Split 2026-12-10 into a to c; all done
   - [x] **S6.06a** [VCC] T-050 `src/connectome/builder.js`: package nodes, concept nodes, structural and is-a edges into a draft `connectome/1`, stable order, `checksumOf`. VCC `292cbee`; selftest (mini Marketplace on disk, and the real clone: 123 nodes, 182 edges, no problems, twice identical) and 22/22 VCC selftests pass
   - [x] **S6.06b** [VCC] T-051 `src/connectome/identity.js`: normalised `system|code`, duplicates, unresolved report. VCC `fee978f`; selftest and 23/23 VCC selftests pass
-  - [ ] **S6.06c** [VCC] T-053 graph queries: neighbours, path between two concepts, packages that relate to a concept, concepts a package uses. Done when: selftests on the built DM2 and HTN connectome
+  - [x] **S6.06c** [VCC] T-053 `src/connectome/queries.js`: neighbours, path, packages for a concept, concepts of a package. VCC `0301a27`; selftest on the built DM2 and HTN connectome and 24/24 VCC selftests pass
 - [ ] **S6.07** [VCC] T-055, T-056 review state and update script
 - [ ] **S6.08** [VCC] T-054 publisher only. T-052 (editing and review of clinical edges in VCC) is dropped: relationships are written and reviewed only in the Marketplace (owner decision 2026-12-10)
 - [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine
@@ -159,6 +159,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.06c | VCC `0301a27`: `queries.js` (`createGraph`: `neighbours`, `path`, `packagesForConcept`, `conceptsOfPackage`; direct and indirect results marked, with `via`). A path or indirect result is a metadata or terminology link, not a clinical relationship; one shortest path is returned, ties by id. No review-state filter (S6.07, T-055). VCC 24/24. T-053 and S6.06 ticked |
 | 2026-12-10 | S6.06b | VCC `fee978f`: `identity.js` (`normalise`, `resolveIdentity`); `buildConnectome` also returns `identity` (connectome and checksum unchanged). Different codes join only through a stated equivalence with a source (V-026), none is passed in yet; Marketplace crosswalks are not read; nodes are not merged. Real clone: 38 unresolved (no index or outside the demo subsets), 0 duplicates. Fixed the mini test's `rxnorm` string (read as four codes; real modules use arrays, but the extractor still does not refuse a string). V-025, cited by S6.06a, is not in VCC `DECISIONS.md`. VCC 23/23. T-051 ticked |
 | 2026-12-10 | S6.06a | VCC `292cbee`: S6.06 split into a to c. `src/connectome/builder.js` (`buildConnectome(mp, {marketplaceCommit})` gives `{connectome, checksum, stats, problems}`; package nodes (T-042), concept nodes, structural edges (T-043), SNOMED is-a edges (T-023); sorted, no timestamps; returned only if the whole thing validates). Decision V-025: the connectome stays `draft` with checksum null as the schema says, and `checksumOf` (sha256 of the sorted-key JSON with checksum null) gives the value the publisher T-054 will write and re-check. Concepts named by the Marketplace but absent from the demo indexes (ICD-10, RxNorm, other codes) are kept as nodes, version `unversioned`, status `unverified`. Selftest: mini Marketplace on disk always runs; real clone (found beside the repo or by `VCC_MARKETPLACE_DIR`): 123 nodes, 182 edges, 0 problems, same bytes twice. VCC 22/22. T-050 ticked in VCC PLAN. Not done: identity resolution (S6.06b) so two codes for one concept are still two nodes |
 | 2026-12-10 | S6.05c | VCC `e2427a0`: `src/marketplace/diff.js` (`diff(before, after)`, `diffSnapshots(dirA, dirB)` through the reader, `toJson`): packages are CCIS artefacts (`type:id`, one entry per version) and FHIR catalogue items (case pathways and analytics, cohort modules and analytics; checksum is the item's own file or, with no file, the hash of its catalogue entry); output lists added, removed, changed (version, status, checksum per version) and counts the unchanged. A version bump is paired only when each side has one version; otherwise a dropped and an added version are listed separately. Selftest: none, add, remove, version, status, checksum, FHIR items, same bytes twice, two real snapshots from `sync`; VCC 21/21; the real Marketplace snapshot against itself: 0 changes, 64 unchanged. T-045 ticked in VCC PLAN. S6.05 ticked. Not done: `scripts/update-connectome.js` that calls sync and diff is S6.07 (T-056) |
