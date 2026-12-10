@@ -29,7 +29,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.03b [Market] (S5.09 is `[~]`, waiting for `run tests`).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S4.07i2b/c and i3 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.03c [Market] (S5.09 is `[~]`, waiting for `run tests`).** S4.08 is done (a to c). Finished rows were moved to the archive in one batch on 2026-12-10 (owner request); main keeps only rows still to do or waiting for tests. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -107,7 +107,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S7.13** [Market] Case pathway SNOMED CT draft codes, Market `36f82f7`: dm2 44054006, htn 38341003 (dm2-htn both), status draft, unverified (S0.10); kept in `scripts/import-fhir.js` and `fhir/manifest.json` (`case.pathways[].appliesWhen.codes`), not in the copied template files (they stay byte for byte; a re-import would erase edits); `coding-coverage.js` reads them from the manifest: 9 packages, 0 violations, no `terms-only`; Market `node --test` 89 pass, 28 skipped. Case app reading these codes is not part of this row
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
   - [~] **S7.03a** [Market] 2.1 Terminology reference records. Built, Market `2371acf`: type `terminology-reference` (`scripts/terminology-schema.js`), four draft records (SNOMED CT, LOINC, RxNorm as anchors; ICD-10 crosswalk-only), no real release claimed (`release` null, S0.10), `license.redistributed` must be false so no content is held; index 25 entries; `test/terminology-schema.test.js` (2, planted faults). Market `node --test` 85 pass, 0 fail, 28 skipped. Licence notes are plain summaries written by Claude: owner to check
-  - [ ] **S7.03b** [Market] 2.2 Crosswalk records for the vertical-slice elements (ICD, local codes), draft, with mapType and source version
+  - [x] **S7.03b** [Market] 2.2 Crosswalk records, Market `c29b87f`: draft ICD-10 crosswalks on `dm.type-2-diabetes` (E11 broader), `htn.hypertension` (I10 to I13, I15 narrower), `core.fever` (R50.9 related), source version "edition not verified (S0.10)", no reviewer; observation elements have none (ICD maps to conditions); no local codes exist for these elements, none invented (the Cohort module also lists I16: not added, not sure it is in WHO ICD-10); `test/crosswalks.test.js` (3); Market `node --test` 92 pass, 28 skipped; index rebuilt
   - [ ] **S7.03c** [Market] 2.3 Inbound resolver: a code from any system to an element
   - [ ] **S7.03d** [Market] 2.4 Outbound resolver: an element to its codes and FHIR representation
   - [ ] **S7.03e** [Market] 2.5 Mapping coverage report (mapped and unmapped, by element and system)
@@ -163,7 +163,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.03b | Market `c29b87f`: draft ICD-10 crosswalks on three condition elements; `node --test` 92 pass |
 | 2026-12-10 | S7.13 | Market `36f82f7`: draft SNOMED CT code for each Case pathway (manifest and importer); coverage 0 violations, no terms-only; `node --test` 89 pass |
 | 2026-12-10 | S5.09d4b5e, S5.09 | VCF `cd4781d`: docs for forms-only release; S5.09d4b5 and S5.09 a to d all built; S5.09 `[~]` waits for `run tests` (EMR contract test needs PostgreSQL); `npm test` 34 of 34 |
-| 2026-12-10 | S5.09d4b5d | VCF `b196271`: relationship store, queries and folder removed; `npm test` 34 of 34 |
 | 2026-12-10 | S5.09d4b5b, c | VCF `df42dd4`: package release and export forms only; relationships field out of `vcf/package/1`; `npm test` 36 of 36 |
