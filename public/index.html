@@ -56,6 +56,30 @@
     <section id="opened" class="card" aria-labelledby="openedName" tabindex="-1" hidden>
       <h3 id="openedName"></h3>
       <p id="openedDetail"></p>
+      <h4>Complaints</h4>
+      <p class="note-meta">What the patient reports. Not a diagnosis.</p>
+      <p id="complaintStatus" role="status"></p>
+      <div class="scroll">
+        <table id="complaints" hidden>
+          <thead><tr><th>Complaint</th><th>SNOMED CT code</th><th>Onset</th><th>Recorded</th><th><span class="sr-only">Correct</span></th></tr></thead>
+          <tbody id="complaintRows"></tbody>
+        </table>
+      </div>
+      <p id="complaintError" class="error" role="alert"></p>
+      <details id="addComplaint" hidden>
+        <summary>Add a complaint</summary>
+        <form id="complaintSearch" class="row" role="search">
+          <label for="complaintQ">Search SNOMED CT</label>
+          <input id="complaintQ" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find</button>
+        </form>
+        <p id="complaintFound" role="status"></p>
+        <form id="complaintForm">
+          <label for="complaintConcept">Complaint</label><select id="complaintConcept" required></select>
+          <label for="complaintOnset">Onset (optional)</label><input id="complaintOnset" type="date">
+          <button class="btn-primary" type="submit">Add complaint</button>
+        </form>
+      </details>
       <h4>Problems</h4>
       <p id="problemStatus" role="status"></p>
       <div class="scroll">
@@ -420,6 +444,7 @@
 </div>
 <script src="/app.js"></script>
 <script src="/patients.js"></script>
+<script src="/complaints.js"></script>
 <script src="/problems.js"></script>
 <script src="/forms.js"></script>
 <script src="/signals.js"></script>
