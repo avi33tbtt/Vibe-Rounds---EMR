@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.05 [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
+**Next row: S7.05a, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.05b [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -75,7 +75,13 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S7.03a** [Market] 2.1 Terminology reference records. Built, Market `2371acf`: type `terminology-reference` (`scripts/terminology-schema.js`), four draft records (SNOMED CT, LOINC, RxNorm as anchors; ICD-10 crosswalk-only), no real release claimed (`release` null, S0.10), `license.redistributed` must be false so no content is held; index 25 entries; `test/terminology-schema.test.js` (2, planted faults). Market `node --test` 85 pass, 0 fail, 28 skipped. Licence notes are plain summaries written by Claude: owner to check
   - [~] **S7.03e** [Market] 2.5 Mapping coverage report (mapped and unmapped, by element and system). Built, Market `45bf7fb`: `scripts/mapping-coverage.js` (`mappingCoverage`, `--json`, `--strict`): per element state mapped, unmapped, wrong-system or composite (composites have no code, not counted as unmapped), expected system by kind (condition SNOMED CT, observation LOINC, medication RxNorm), gap notes (no ICD-10 crosswalk, draft crosswalks only); per system: anchored, crosswalked, expected but missing; nothing filled in. Real content: 18 elements, 7 mapped, 0 unmapped, 11 composite; `test/mapping-coverage.test.js` (3, planted faults); Market `node --test` 108 pass, 0 fail, 28 skipped. Waits for `run tests` (then S7.03 ticks)
   - (3 finished sub-row(s) of S7.03 are in TRACKER_ARCHIVE.md)
-- [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging
+- [ ] **S7.05** [Market] Encyclopedia 4.1 to 4.6 artifact types and packaging. Six chunks, so split into a to f (the plan's chunk numbers; sized 2026-12-10); tick when all are done
+  - [~] **S7.05a** [Market] 4.1 Internal forms. Built, Market `7898371`: type `form` (`scripts/form-schema.js`: fields each point at one element, exact element dependencies, no codes on the form, no FHIR Questionnaire per D2); `checkFormAgainstElements` checks each field against its element (has a value, input type, unit); index builder validates forms and runs that check; draft example `core.vitals-form` (temperature, BMI); `test/form-schema.test.js` (4, planted faults, one through the index); pinned count in `encyclopedia-index.test.js` 25 to 26. Market `node --test` 112 pass, 0 fail, 28 skipped
+  - [ ] **S7.05b** [Market] 4.2 Trajectories and pathways linked to elements and forms
+  - [ ] **S7.05c** [Market] 4.3 CQL libraries and decision-support packages (triggers, eligibility, missing-data checks)
+  - [ ] **S7.05d** [Market] 4.4 Analytics specs for the case and cohort apps, expressed on elements
+  - [ ] **S7.05e** [Market] 4.5 Dependency and compatibility metadata
+  - [ ] **S7.05f** [Market] 4.6 Review status, provenance and license fields across all artifact types. Done when: packages validate
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections
 - [ ] **S7.07** [Market] Publish VCF and VCC releases under `fhir/`, not `ccis-market/1` (see VCF `docs/ARTEFACT-PROPOSAL.md`) Since S5.09d4b5 VCF publishes forms only; its relations come from the Market slices (S5.09b).
 - [ ] **S7.08** [Market] Encyclopedia 6.1 to 6.5 suggestion engine. First decide how it differs from VCF and VCC, so there are not three suggestion engines
@@ -127,7 +133,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.05a | Market `7898371`: internal form type and validator, draft vitals form, index checks fields against elements; `node --test` 112 pass |
 | 2026-12-10 | S7.03e | Market `45bf7fb`: mapping coverage report by element and system (7 mapped, 0 unmapped, 11 composite); `node --test` 108 pass |
 | 2026-12-10 | S7.03d | Market `9c89c13`: outbound resolver (element to codes and FHIR definition); `node --test` 105 pass |
 | 2026-12-10 | S7.03c | Market `bfa57ec`: inbound resolver (code from any system to an element); `node --test` 98 pass |
-| 2026-12-10 | S7.03b | Market `c29b87f`: draft ICD-10 crosswalks on three condition elements; `node --test` 92 pass |
