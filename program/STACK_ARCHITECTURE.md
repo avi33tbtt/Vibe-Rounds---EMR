@@ -23,13 +23,15 @@ All under https://github.com/avi33tbtt/.
 ## Who uses what (owner, 2026-12-10, D-08)
 | Part | What the user does with it |
 |---|---|
-| EMR | Records care; shows forms and, from the installation's setup, signals |
+| EMR | Records care; shows forms suggested by VCF |
 | Case app | Analyses one case at a time; can install extra pathways and analytics from the Marketplace (S3.10) |
 | Cohort app | Analyses groups; can install extra disease modules from the Marketplace (S3.11) |
 | Connectome explorer (VCC) | Browses the connectome built from the Marketplace (S8) |
 | VCC setup | Chooses which relations and connectome portions drive this installation's EMR signals; choosing only, relations are written and reviewed in the Marketplace (S6.17 to S6.20) |
 | CCIS | Builds new analytics (CCIS side, outside this programme) |
 | Marketplace | Publishes analytics and the relations between contextual elements |
+
+> Owner 2026-12-10: only VCF suggests to the EMR. VCC signals to the EMR are to be removed (S6.21, S6.22).
 
 ## Data flow
 ```
@@ -38,10 +40,10 @@ All under https://github.com/avi33tbtt/.
              v            v             v
  user --> EMR --Bundle--> VCF (/suggest /prefill /extract)      Case + Cohort
           | ^  <-answers-                                          ^
-          | +--signals (planned) <-- VCC                           |
+          | +  (no signals from VCC)                               |
           +----- projector: de-identified fhir_*_emr rows ---------+
 ```
-- Only the EMR writes clinical records. VCF and VCC suggest and display.
+- Only the EMR writes clinical records. VCF suggests; VCC only displays.
 - EMR to VCF: server side, loopback, one patient's Bundle, permission checked first.
 - EMR to analytics: only through the feed tables (schema in Case `server.js`, vendored in EMR `vendor/`). Suffix `emr` is reserved.
 - Marketplace to VCF/VCC/analytics: read `fhir/`, verify `fhir/manifest.json`.

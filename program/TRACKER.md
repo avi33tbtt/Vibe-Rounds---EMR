@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 10 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 20 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 20 / 22 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.10 [VCF], then S7.09 [Market].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.10 [VCF], then S6.21 [EMR].** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -56,6 +56,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
   - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
 - [ ] **S5.10** [VCF] Admin regulates what VCF takes from the Marketplace (owner 2026-12-10). Today only `slices/installed.json`. Admin sees what is available, switches it on or off; nothing off is used by `/suggest`. Split before building. Done when: a switched-off relation is never suggested, a switched-on one is
+
+## S6. Signals from VCC-FHIR
+Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
+- [ ] **S6.21** [EMR] Remove the connectome signals panel and the EMR calls to VCC (built in S6.12). Split if over size S. Done when: the EMR makes no VCC call and VCF suggestions still work
+- [ ] **S6.22** [VCC] Retire the setup that chooses what drives EMR signals (S6.17 to S6.20) and the EMR signals contract; keep browsing. Size and split first. Done when: VCC offers nothing to the EMR
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
@@ -94,7 +99,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
 - [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code)
 - [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
-- [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility; integration EMR-3
+- [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility (EMR-3 integration dropped: only VCF suggests to the EMR)
 - [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
