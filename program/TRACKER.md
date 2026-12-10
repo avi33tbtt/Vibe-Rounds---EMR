@@ -168,4 +168,3 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | 2026-12-10 | S5.09d4b5a | VCF `6271060`: LLM gate test forms only; row S5.09d4b5 split into a to e; `npm test` 36 of 36 |
 | 2026-12-10 | S5.09d4b4 | VCF `a4ffbe6`: no fallback to own relationship files; server, CDS Hooks, UI selftests on slices; `npm test` 36 of 36 |
 | 2026-12-10 | S5.09d4b3 | VCF `231cbe2`: review command removed; `npm test` 36 of 36 |
-| 2026-12-10 | S5.09d4b2 | VCF `66d52b5`: AI page stops proposing relationships; `POST /authoring/relationships` removed (404); `npm test` 37 of 37 |
