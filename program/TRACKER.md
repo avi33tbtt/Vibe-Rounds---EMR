@@ -20,8 +20,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S6 Signals from VCC-FHIR | 10 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
+| S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
+| S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
+| S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.09** [VCC] (two tasks, split first). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S3.06b3 and S0.10 wait for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.09** [VCC] (two tasks, split first). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -36,7 +39,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## S3. Feed to the two analytics apps
 - [ ] **S3.06** [Cohort] Integration EMR-1, EMR-2, EMR-3. Split into a, b, c (the Cohort row ids); tick when all are done
   - [ ] **S3.06b** [Cohort] EMR-2: cohorts and disease modules on EMR-shaped rows. Split below (the check found two gaps); tick when 1, 2 and 3 are done
-    - [!] **S3.06b3** [Cohort] Vaccination coverage must count SNOMED CT vaccine codes (CVX only today). Needs SNOMED codes verified against a SNOMED release. Done when: the second KNOWN GAP test is turned into a passing count. Blocked 2026-12-10 on S0.10 [Owner]: no SNOMED CT release to check the vaccine codes against, and nothing here may be marked verified on the owner's behalf
+    - [ ] **S3.06b3** [Cohort] Vaccination coverage must count SNOMED CT vaccine codes (CVX only today), using draft codes marked unverified (owner 2026-12-10; real codes come with S10). Done when: the second KNOWN GAP test is turned into a passing count
     - (2 finished sub-row(s) of S3.06b are in TRACKER_ARCHIVE.md)
   - (3 finished sub-row(s) of S3.06 are in TRACKER_ARCHIVE.md)
 - [ ] **S3.08** [Case] Check a case file: upload the EMR's downloaded Bundle and see which analytics suit it (added 2026-12-10 at the owner's request; for apps not connected to the EMR). Relationships come from the connectome slices of installed modules (S6.13, S6.14), by code, no LLM; the check stores nothing from the file. Split into a to c; tick when all are done
@@ -150,8 +153,22 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
 
+## S9. EMR ease of use and FHIR profiles
+- [ ] **S9.01** [Owner] Describe the EMR ease-of-use changes and the FHIR profiles wanted (after S0 to S8 are complete). Claude then splits the work into rows here. Done when: the owner's description is written down as rows
+- [ ] **S9.02** [EMR] Modify the EMR for ease of use and FHIR profiles, as described in S9.01. Split before building. Done when: set per sub-row when S9.01 is answered
+
+## S10. Real terminology across the whole ecosystem
+- [ ] **S10.01** [All] Inventory every place each repo uses demo or draft codes, and how each could load real SNOMED CT, LOINC and RxNorm files (the Cohort app already can add SNOMED files). Propose one shared way. Done when: the list and proposal are agreed by the owner
+- [ ] **S10.02** [All] Load real terminology files from the owner's own licensed copies in every app (EMR, VCF, VCC, Case, Cohort, Market), easily, with the release and version shown. Licensed files are never committed. Split before building. Done when: each app loads a release and shows its version
+- [ ] **S10.03** [All] Real terminology takes over: once loaded, demo and draft codes are not used; a missing code is reported, never filled from the demo set. Split before building. Done when: end-to-end test: with a release loaded no app reads a demo code
+
+## S11. User guide
+- [ ] **S11.01** [All] User guide: first, everything critically important (prototype, synthetic data only, not for clinical use, draft and unreviewed content, licences, security, known limits); then how to set up the whole stack, load real terminology, and use each app. Split before building. Done when: the owner follows it on a clean machine and it works
+
+**Order:** S9, then S10, then S11, all after S0 to S8. `do next` does not start them earlier.
+
 ## Later, not scheduled
-- Real terminology (owner 2026-12-10): all codes in the project today are draft placeholders. After this tracker is complete the owner will add ways to load real terminology files (the Cohort app already can for SNOMED), which take over from the demo codes in each app, so the demo codes are not used then. Until that, nothing is marked verified. Licensed files are never committed.
+- Draft codes (owner 2026-12-10): all codes today are draft placeholders; Claude may add draft codes where a row needs them (S3.06b3 vaccine codes; body temperature and the three fixture medicines before S6.09), marked unverified, never verified. Replacing them with real terminology is S10.
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
 - EMR E7.2 CCIS FHIR Mode mapping.
 - Case app IR10b, IR10c.
@@ -162,6 +179,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | tracker | Owner added S9 (EMR ease of use and FHIR profiles, details after S0 to S8), S10 (real terminology everywhere) and S11 (user guide). S3.06b3 unblocked with draft unverified codes. No code changed |
 | 2026-12-10 | S6.08 | VCC `281cb95`: `npm run publish-connectome -- --version x.y.z` writes `connectome/released/<id>/<version>.json`, a status sidecar and `index.json`; refuses an existing version or an altered earlier release; leaves out proposed edges. "released" means frozen, not reviewed (index counts reviewed packages). Trial publish of the real working connectome to a temp folder: 0 of 67 reviewed; no release committed (owner's call). VCC 27/27. T-054 ticked. V-025 is in VCC `PLAN.md`, not `DECISIONS.md` (corrects the S6.06b note) |
 | 2026-12-10 | S6.07b | VCC `b69becc`: `npm run update` syncs a Marketplace clone, diffs from the last built snapshot and writes `cache/working/` (connectome and meta with `packageStatus`). A web address needs `--commit` (never guessed), so there is no one-command update from Pages yet. A clone with local changes is refused. Unchanged content keeps the earlier commit and checksum. Real clone: 123 nodes, 182 edges, second run "Nothing new". VCC 26/26. T-056 and S6.07 ticked |
 | 2026-12-10 | S6.07a | VCC `bb7a00d`: S6.07 split. `review-state.js`, `mappings/review-state-map.json`; every query now returns `{items, hiddenCount}` and takes `reviewState`; `buildConnectome` also returns `packageStatus`. V-027. Real Marketplace: 0 of 67 packages reviewed (26 draft, 3 demo, 3 starter, 35 with no status, all treated as draft). VCC 25/25. T-055 ticked |
