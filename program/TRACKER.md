@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 10 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 11 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.09d** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.10** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -101,11 +101,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S6.07a** [VCC] T-055 review state and `reviewed`/`all` filter (`src/connectome/review-state.js`, `queries.js`). VCC `bb7a00d`; selftest and 25/25 VCC selftests pass
   - [x] **S6.07b** [VCC] T-056 `scripts/update-connectome.js` (`npm run update`). VCC `b69becc`; selftest and 26/26 VCC selftests pass
 - [x] **S6.08** [VCC] T-054 publisher `scripts/publish-connectome.js` (T-052 stays dropped). VCC `281cb95`; same version refused, new version succeeds; 27/27 VCC selftests pass
-- [ ] **S6.09** [VCC] T-060, T-061 context resolver and signal engine. Split 2026-12-10 into a to d; tick when all are done
+- [x] **S6.09** [VCC] T-060, T-061 context resolver and signal engine. a to d done
   - [x] **S6.09a** [VCC] T-060 part: `src/context/resolver.js`, patient state from a Bundle (conditions, latest observations, medications and classes, encounter recency). VCC `3339779`; selftest on the seven fixtures, 28/28 VCC selftests pass
   - [x] **S6.09b** [VCC] T-060 rest: `missingExpected` in `resolveContext`. VCC `5433ab0`; selftest: DM2 without HbA1c reports it missing, with it (even stale) not; 28/28 VCC selftests
   - [x] **S6.09c** [VCC] Draft codes, unverified. VCC `1be0a18`; selftests: temperature `8310-5` mapped, each fixture medicine gets a draft class; 28/28 VCC selftests
-  - [ ] **S6.09d** [VCC] T-061 `src/signals/engine.js`: reviewed rules only, returns `signal/1` with matched and missing inputs, evidence, rule version. Done when: selftest: reviewed rule fires, proposed never fires, "DM2 missing HbA1c" fires
+  - [x] **S6.09d** [VCC] T-061 `src/signals/engine.js`. VCC `4907fef`; selftest: reviewed rule fires, proposed, draft and retired never fire, "DM2 missing HbA1c" fires; 29/29 VCC selftests
 - [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup (S6.18) has switched on
@@ -183,6 +183,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.09d | VCC `4907fef`: `src/signals/engine.js` `evaluate(context, rules)` gives `{signals, skipped}`. Only `reviewed` rules run (others listed as `not-reviewed`; an invalid reviewed rule as `invalid`). Rule applies when its `appliesTo` conditions are active (any or all); conditions use true, false, unknown: unknown data (no birth date, a value with a comparator, another unit, an undated result) never fires and `not` of unknown stays unknown. Signals are checked with `validateSignal`; matched has the conditions and the observations used with date, value, unit; missing has the rule's concepts not in the record. Resolver now also returns `ageYears` (from Patient.birthDate at asOf). Not done: rules are passed in; the demo rules and wording tests are S6.10; the API is S6.11. VCC 29/29. T-061 ticked, S6.09 ticked |
 | 2026-12-10 | S6.09c | VCC `1be0a18`: body temperature `8310-5` (unit Cel) added to the LOINC demo subset and the concept map (the known-gap list in the concept-map selftest shrinks to the 3 RxNorm codes). New `mappings/draft-drug-classes.json` (metformin biguanide, lisinopril ACE inhibitor, acetaminophen analgesic and antipyretic; unverified, S0.10 and S10). The resolver reports them as `draftClasses` on each medication, apart from `classes` (Marketplace names only), and never when the Marketplace already names a class. `identity.js` selftest now uses LOINC `2708-6` as its not-in-index example. All codes typed from memory. VCC 28/28 |
 | 2026-12-10 | S6.09b | VCC `5433ab0`: `resolveContext` also returns `missingExpected` (`{concept, display, roles, forConditions, packages}`): for each active condition with a connectome node, the disease-module packages whose structural edge names it with role `condition` expect their `lab` and `threshold` concepts; those with no observation at all are listed. Not judged: staleness (a stale HbA1c is not missing), `monitoring` (often a procedure the resolver does not read), ICD prefix conditions (SNOMED nodes only). Tested on synthetic edges, not the real working connectome (no Marketplace clone here). VCC 28/28. T-060 ticked in VCC PLAN |
 | 2026-12-10 | S6.09a | VCC `3339779`: S6.09 split into a to d. `resolveContext(bundle, {connectome, asOf})`; no clock, later-dated records left out. On the real working connectome the fixture conditions map, but no fixture medicine gets a drug class (S6.09c). VCC 28/28 |
