@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 14 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 15 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.18c** [VCC] (then S6.12). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.12** [EMR] (to see signals on screen, VCC needs `VCC_DEMO=1` and a setup file with rules on; see the S6.18c log line). S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -120,10 +120,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
 - [x] **S6.16** [Market] VCF's two relationships (fever-temperature, dm2-hba1c) are draft relation sets in the encyclopedia with source and checksum; none reviewed. Market `d132a07`
 - [x] **S6.17** [Owner] Setup decision: the owner accepted all five proposals on 2026-12-10, recorded as D-09 (`MASTER_PLAN.md` section 4)
-- [ ] **S6.18** [VCC] Setup store, one per installation: which relation sets and slices are switched on, `reviewed only` or `show draft` (draft only in demo mode), the version pinned per item, who changed it and when. Default: nothing on. The matcher (S6.14) and the signal engine (S6.09) read only what is on. Done when: selftest: the same Bundle under two setups gives two answers; an empty setup gives no signals; a draft item stays hidden outside demo even if switched on Split into a to c; tick when all are done
+- [x] **S6.18** [VCC] Setup store per installation; matcher, engine and server read only what is on. a to c done
   - [x] **S6.18a** [VCC] Setup store `src/setup/store.js` (nothing on by default, pinned version and checksum, who and when). VCC `5f5f5bb`; selftest and 32/32 VCC selftests pass
   - [x] **S6.18b** [VCC] Setup selection `src/setup/select.js`: only what is on, changed items left out and reported, draft only with demo mode and `show` draft. VCC `664730d`; selftest and 33/33 VCC selftests pass
-  - [ ] **S6.18c** [VCC] The server uses the stored setup: `POST /signals` runs only what is on, a read-only `GET /setup`, `docs/SIGNALS-API.md` updated; no write route (changing it waits for S6.19 with admin sign-in). Done when: server selftest: empty setup gives no signals, a setup with one rule gives only that rule
+  - [x] **S6.18c** [VCC] `POST /signals` runs only what is on, read-only `GET /setup`. VCC `39933aa`; server selftest and 33/33 VCC selftests pass
 - [ ] **S6.19** [VCC] Setup screen (admin only): browse what the Marketplace offers by disease or pathway, switch items on or off, see in plain words what each would signal and what data it needs (previewed on a fixture, never a patient), draft and unreviewed items labelled. Split before building. After S6.18. Done when: browser check at 1200 px and 375 px, no sideways scroll
 - [ ] **S6.20** [VCC] Setup stays current after an Update: after S6.07, say which switched-on items have a newer version or changed (from the S6.05c diff), keep the pinned version until the admin accepts the new one, and only count changes to items that are off. Done when: selftest: a changed item that is on is reported and not applied; one that is off is only counted
 
@@ -192,6 +192,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.18c | VCC `39933aa`: `/signals` response gains `setup: {show, rulesOn, leftOut}`; `demo` is now true only with `VCC_DEMO=1` and `show: draft`. Setup file `data/setup.json` or `VCC_SETUP_FILE`, read per request; none means no signals; damaged means 500. Until S6.19 nothing in the app writes it: for S6.12 testing, make one with `saveSetup`, `setShow` and `switchOn(pinOf('rule', r))` from `src/setup/`. VCC 33/33 |
 | 2026-12-10 | S6.18b | VCC `664730d`: `select(setup, {slices, rules}, {demo})` and `pinOf`. Outside demo, draft relations are removed from the merged slices and draft rules are not returned; a slice with only draft relations is reported `draft-hidden`. Nothing calls it from the server yet (S6.18c). VCC 33/33 |
 | 2026-12-10 | S6.18a | VCC `5f5f5bb`: owner accepted the S6.17 proposals (D-09). S6.18 split into a to c. `src/setup/store.js`: item kinds are `slice` and `rule` (the engine runs rules, so rules must be switchable too; Marketplace relation sets arrive as slices, S6.15). Claude's reading, owner may correct. History is the audit trail; a stale or hand-edited record is refused. No write route and no admin sign-in yet (S6.19). VCC 32/32 |
 | 2026-12-10 | S6.11b | VCC `34350fa`: `GET /connectome` and `GET /concept/:system/:code` (system as loinc, snomed, rxnorm, icd10 or the encoded address); `reviewState` default `reviewed` (hidden results counted in `hiddenCount`; `all` shows them with their state); `404 not-built` when no working connectome is loaded, `400 bad-system`, `404 not-found`. New option `cacheDir`. Smoke test: all seven fixtures through `/signals`, every route, PUT, DELETE and PATCH refused on every route, POST refused on the GET routes, a server with no connectome. Tested on `docs/examples/connectome-draft.json`, not the real built connectome (no Marketplace clone here). `FHIR_EMR_INTEGRATION.md` EMR-2 and PLAN T-070 ticked; `docs/SIGNALS-API.md` updated. S6.12 (EMR signals panel) is next in order but its row says it shows only what S6.18 (VCC setup store) has switched on, and S6.18 waits for your S6.17 decision: ask the owner whether to build S6.12 with everything on, or do S6.15 and S6.17 first. VCC 31/31 |
