@@ -33,6 +33,8 @@ All under https://github.com/avi33tbtt/.
 
 > Owner 2026-12-10: only VCF suggests to the EMR. The EMR no longer calls VCC (S6.21); VCC side still to retire (S6.22).
 
+> Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature), (2) pathways (fever -> 6 hourly fever charting), (3) case app analytics and (4) cohort app analytics (diabetes or hypertension -> that module). Only what an admin has activated in VCF is recommended. The connectome shows the whole encyclopedia; VCF shows only what is implemented.
+
 ## Data flow
 ```
           Marketplace fhir/ (checksum-verified)

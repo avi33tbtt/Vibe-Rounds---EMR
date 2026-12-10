@@ -775,3 +775,6 @@ No `[x]` rows in main; one log line moved.
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-10 | S6.21 | EMR `ad502ae`: connectome signals removed; 390 pass; complaint gap raised (S6.23) |
+
+## Finished 2026-12-10 (S6.23)
+- [x] **S6.23** [Owner] Complaints should trigger recommendations too (reply "ok" 2026-12-10, taken as yes). Built in S5.15.

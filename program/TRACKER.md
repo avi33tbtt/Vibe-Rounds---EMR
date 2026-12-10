@@ -16,15 +16,15 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 6 / 10 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 21 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S5 Forms from VCF | 6 / 15 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S6 Signals from VCC-FHIR | 22 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.22 [VCC], then S7.09 [Market]; S6.23 [Owner] waits for you.** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.11 [VCF], then S6.22 [VCC], S5.15.** All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -55,11 +55,16 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
 - [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
   - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
+Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature), (2) pathways (fever -> 6 hourly fever charting), (3) case app analytics and (4) cohort app analytics (diabetes or hypertension -> that module). Only what an admin has activated in VCF is recommended. The connectome shows the whole encyclopedia; VCF shows only what is implemented.
+- [ ] **S5.11** [VCF] Nothing is recommended until an admin activates it (today everything installed is on unless switched off, S5.10). Done when: a newly installed relation is not recommended until activated
+- [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
+- [ ] **S5.13** [VCF] Recommend pathways, case analytics and cohort analytics, and list them in the admin screen. Split first; after S5.11, S5.12
+- [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
+- [ ] **S5.15** [VCF] A complaint (for example fever) also triggers recommendations; it stays a non-diagnosis. Done when: a fever complaint gets the temperature form
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
 - [ ] **S6.22** [VCC] Retire the setup that chooses what drives EMR signals (S6.17 to S6.20) and the EMR signals contract; keep browsing. Size and split first. Done when: VCC offers nothing to the EMR
-- [ ] **S6.23** [Owner] A fever recorded as a complaint gets no form: complaints are Observations and VCF reacts only to active problems. Should complaints trigger suggestions too? Proposed: yes, handled in VCF, complaints staying non-diagnoses. Done when: answered
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
