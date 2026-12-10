@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 11 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 12 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.10d** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.11** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -106,11 +106,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [x] **S6.09b** [VCC] T-060 rest: `missingExpected` in `resolveContext`. VCC `5433ab0`; selftest: DM2 without HbA1c reports it missing, with it (even stale) not; 28/28 VCC selftests
   - [x] **S6.09c** [VCC] Draft codes, unverified. VCC `1be0a18`; selftests: temperature `8310-5` mapped, each fixture medicine gets a draft class; 28/28 VCC selftests
   - [x] **S6.09d** [VCC] T-061 `src/signals/engine.js`. VCC `4907fef`; selftest: reviewed rule fires, proposed, draft and retired never fire, "DM2 missing HbA1c" fires; 29/29 VCC selftests
-- [ ] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests. Split 2026-12-10 into a to d; tick when all are done
+- [x] **S6.10** [VCC] T-062, T-063, T-064 demo rules, wording, safety tests. a to d done
   - [x] **S6.10a** [VCC] T-064 part: engine demo mode (V-013): `evaluate(context, rules, {demo})`; off by default; on, `draft` rules also run and their signals say `ruleStatus: draft`; proposed and retired never run. VCC `d75cd61`; selftest passes, 29/29
   - [x] **S6.10b** [VCC] T-062 four draft demo rules in `rules/demo/` and golden files in `fixtures/golden/`. VCC `5ad95fd`; selftest: expected signal set for each of the seven fixtures in demo mode, none outside it; 30/30 VCC selftests
   - [x] **S6.10c** [VCC] T-063 `src/signals/explain.js`. VCC `4b26dc5`; selftest: golden files for the seven fixtures, no order word in any text, draft said, order-like wording refused; 31/31 VCC selftests
-  - [ ] **S6.10d** [VCC] T-064 rest: safety tests. Done when: the engine never changes its input (deep-frozen context and rules), a concept the connectome does not know gives "insufficient context" and no guess, every draft signal is labelled
+  - [x] **S6.10d** [VCC] T-064 safety tests in the engine selftest. VCC `e8590cb`; frozen inputs unchanged, uncomparable data gives insufficient context and no signal, draft signals labelled; 31/31 VCC selftests
 - [ ] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract
 - [ ] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup (S6.18) has switched on
 - [x] **S6.13** [VCC] Slice contract `connectome-slice/1`: validator, merge, draft fever example, `docs/SLICES.md`; relations in the Market format. VCC `dd7e2cb`
@@ -187,6 +187,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.10d | VCC `e8590cb`: `evaluate` now returns `{signals, skipped, insufficient, demo}`; `insufficient` lists rules that apply to the patient but came out unknown, with reasons `age-unknown`, `value-not-comparable` (comparator, other unit, no number), `undated-result`; no signal is made. `signal/1` is unchanged (it has no such field). Selftest: deep-frozen Bundle, connectome, rules and context are unchanged by resolver, engine and explainer; the fever Bundle (codes the connectome does not know): same unit judged, other unit or a value like ">38" or an undated result gives insufficient context; a rule that does not apply or is simply false is not reported; every draft signal says draft in the field and the explanation, and nothing fires without demo mode. T-064 ticked; S6.10 ticked. Still open: `missing` on `any` rules (see S6.10c). VCC 31/31 |
 | 2026-12-10 | S6.10c | VCC `4b26dc5`: `src/signals/explain.js` `explain(signal, {labels})`: draft notice, the rule's message, "Found in the record" (names, value and unit, date), "Not found in the record", source line (rule, version, status, as of), information-only line. Names come from the demo LOINC and SNOMED subsets, else the code. Checks the signal with `validateSignal` and the text with `findOrderWording`; throws rather than return order-like text. Golden files `fixtures/golden/<fixture>.explanations.json` (8 texts). T-062 and T-063 ticked in VCC PLAN (T-064 open). Gap: for an `any` rule the engine's `missing` lists every concept the rule reads that is absent, so "cohort analytics available" for DM2 also says hypertension was not found; consider a rule-level choice in S6.10d or later. VCC 31/31 |
 | 2026-12-10 | S6.10b | VCC `5ad95fd`: `rules/demo/*.rule.json` (HbA1c overdue over 180 days, HbA1c missing, DM2 plus HTN pathway link, cohort analytics available; all `draft`, no reviewer, no evidence) and `src/signals/demo-rules.js` (`load`, `run`, `--write-golden`). Golden files `fixtures/golden/<fixture>.signals.json` at asOf 2026-12-10; the selftest also checks hand-written expected sets (dm2-a: analytics; missing HbA1c: analytics and missing; stale: analytics and overdue; dm2+htn: analytics and pathway; htn-b: analytics; fever and empty: none) and that nothing fires outside demo mode. Pathway and analytics rules link to disease-module packages only: no pathway or analytic package key is known here. Golden files hold the rule's current wording; S6.10c will change them. The 180-day window is a demo choice, not clinical advice. VCC 30/30 |
 | 2026-12-10 | S6.10a | VCC `d75cd61`: S6.10 split into a to d (a: demo mode, b: T-062 demo rules and golden files, c: T-063 wording, d: T-064 safety tests). `evaluate(context, rules, {demo})` returns `{signals, skipped, demo}`; without demo only `reviewed` run; with demo `draft` also run and the signal keeps `ruleStatus: draft` as its label (the signal schema has no other field); proposed and retired never run. Gap noted for S6.10d: "insufficient context" has no place in `signal/1` yet. VCC 29/29 |
