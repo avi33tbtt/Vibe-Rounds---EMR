@@ -17,14 +17,14 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S3 Feed to the two analytics apps | 8 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 6 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 5 / 9 | [stages/S5-vcf.md](stages/S5-vcf.md) |
-| S6 Signals from VCC-FHIR | 15 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
+| S6 Signals from VCC-FHIR | 16 / 20 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 2 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.12c** [EMR]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
+**Next row: S6.15** [VCC]. S3.08c and S3.09c are `[~]`: waiting for `run tests` (browser check with files from the running EMR and the real import). S3.09 and S3.08 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.) Rows marked `[~]` below are built and wait for `run tests`.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -114,10 +114,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 - [x] **S6.11** [VCC] T-070 read-only API; integration EMR-2 signals contract. a and b done
   - [x] **S6.11a** [VCC] `POST /context` and `POST /signals` (Bundle in, answer out, nothing stored or echoed), contract in `docs/SIGNALS-API.md`. VCC `75cc76f`; selftest: all seven fixtures give the golden signals and explanations, refusals with fixed text, other methods refused; 31/31 VCC selftests
   - [x] **S6.11b** [VCC] `GET /connectome`, `GET /concept/:system/:code`, smoke test. VCC `34350fa`; every route answered, no write route, reviewed view hides and counts proposed edges; 31/31 VCC selftests; EMR-2 and T-070 ticked
-- [ ] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup (S6.18) has switched on. Split into a to c; tick when all are done
+- [x] **S6.12** [EMR] E6.1 signals panel, showing only what the installation's setup has switched on. a to c done
   - [x] **S6.12a** [EMR] VCC client `src/vcc/client.js` (env `EMR_VCC_DIR` for the real-server test). EMR `29db505`; 5 client tests pass, including against the real VCC server
   - [x] **S6.12b** [EMR] Route `POST /api/patients/:id/signals`. EMR `6ac66f0`; DB tests on PostgreSQL 16 pass (roles, 403 sends nothing, medicines in the body, outage), 27/27 with the VCF route tests
-  - [ ] **S6.12c** [EMR] Signals panel in the chart: rule, version, matched, missing, explanation; draft label shown; unavailable and no-signals said in different words; read-only. Done when: browser check at 1200 px and 375 px with VCC running (`PORT=3100 VCC_DEMO=1` and a setup file), no sideways scroll, no outside request
+  - [x] **S6.12c** [EMR] Signals panel `public/signals.js`. EMR `d9f7da4`; headless Chromium on the real EMR, PostgreSQL 16 and real VCC, 73/73 at 1200 and 375 px
 - [x] **S6.13** [VCC] Slice contract `connectome-slice/1`: validator, merge, draft fever example, `docs/SLICES.md`; relations in the Market format. VCC `dd7e2cb`
 - [x] **S6.14** [VCC] Shared matcher `src/connectome/matcher.js`. VCC `c1679e9`; selftest on the seven fixtures passes (18/18 VCC selftests), draft hidden outside demo and labelled in demo.
 - [ ] **S6.15** [VCC] Export slices from a built connectome (after S6.06 and S6.08). Done when: same input gives the same checksum
@@ -195,6 +195,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S6.12c | EMR `d9f7da4`: Signals block above Forms for doctor, nurse and viewer; lab has none. Separate words for unavailable, no rules running, and no signals. Browser: empty setup, all four demo rules on the four contract patients, VCC stopped, opening a chart by keyboard, no sideways scroll, no page error, no outside request. The explanation text repeats the rule id and the draft notice already in the heading; trim it in S9 if wanted. Full EMR suite not run |
 | 2026-12-10 | S6.12b | EMR `6ac66f0`: `src/server/vcc.js`. The Bundle is VCF's four types plus MedicationStatement (what the EMR records; the row had named only MedicationRequest) and MedicationRequest, all permission checked; `buildPatientBundle` takes the type list. Doctor, nurse and viewer may ask. End to end (client to the real VCC server, all demo rules on, the four contract fixtures): dm2-a and htn-b analytics, dm2htn-c analytics and pathway, fever none. Full EMR suite not run |
 | 2026-12-10 | S6.12a | EMR `29db505`: S6.12 split into a to c. `createVccClient().signals(bundle)` gives `{status:'ok', answer}` or `unavailable`; `loopbackUrl` is now shared from `src/vcf/client.js`. Port 3100 is Claude's choice (VCC's own default is 3000). Noted: the VCC server listens on 0.0.0.0 with no sign-in, so S6.12b will send identified records to a service others on the network could reach; make VCC listen on loopback before real use (S8.14). Full EMR suite not run |
 | 2026-12-10 | S6.18c | VCC `39933aa`: `/signals` response gains `setup: {show, rulesOn, leftOut}`; `demo` is now true only with `VCC_DEMO=1` and `show: draft`. Setup file `data/setup.json` or `VCC_SETUP_FILE`, read per request; none means no signals; damaged means 500. Until S6.19 nothing in the app writes it: for S6.12 testing, make one with `saveSetup`, `setShow` and `switchOn(pinOf('rule', r))` from `src/setup/`. VCC 33/33 |
