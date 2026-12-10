@@ -654,3 +654,4 @@ Text unchanged. Rows moved because the main tracker had grown; the main tracker 
 | 2026-12-10 | S7.03c | Market `bfa57ec`: inbound resolver (code from any system to an element); `node --test` 98 pass |
 | 2026-12-10 | S7.03d | Market `9c89c13`: outbound resolver (element to codes and FHIR definition); `node --test` 105 pass |
 | 2026-12-10 | S7.03e | Market `45bf7fb`: mapping coverage report by element and system (7 mapped, 0 unmapped, 11 composite); `node --test` 108 pass |
+| 2026-12-10 | S7.05a | Market `7898371`: internal form type and validator, draft vitals form, index checks fields against elements; `node --test` 112 pass |
