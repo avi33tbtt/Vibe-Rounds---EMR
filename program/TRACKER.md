@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.05a, S7.05b, S7.05c1, S7.05c2, S7.05d, S7.06a, S7.05e, S7.05f, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.06b [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
+**Next row: S7.05a, S7.05b, S7.05c1, S7.05c2, S7.05d, S7.06a, S7.06b, S7.05e, S7.05f, S7.03e, S4.07i2b/c, S4.07i3, S5.07e3, S5.07f, S5.08b, S5.09b, S3.08c, S3.09c and S0.02 are `[~]` (waiting for `run tests`); the next `[ ]` row is S7.06c [Market].** Finished rows were moved to the archive in batches on 2026-12-10 (the latest at owner request); main keeps only rows still to do or waiting for tests. S3.08 and S3.09 tick when their c rows pass. (S5.08 waits for `run tests`; S0.10 waits for your SNOMED CT release and licence.)
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] Run tests and browser checks for T-100a/b, T-101, T-102 and T-072e (UI-CHECK). Done: T-102, T-072e, T-072. Waiting for [Owner] real OpenRouter key run: T-100a/b, T-101 (UI-CHECK AI settings 4, 12-28)
@@ -86,7 +86,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
   - [~] **S7.05f** [Market] 4.6 Review status, provenance and license across all artifact types. Built: Market `f5560f5`, `scripts/check-governance.js` over all 8 types, CI step; real content 30 artifacts, 0 errors; `node --test` 140 pass, 0 fail, 28 skipped. Done when: packages validate (S7.05 parent ticks after `run tests`)
 - [ ] **S7.06** [Market] Encyclopedia 5.1 to 5.3 projections. Sized 2026-12-10: more than one module, so split into a to e; tick when all are done. Done when: FHIR output validates
   - [~] **S7.06a** [Market] 5.1 Native package. Built: Market `feaee7e`, `scripts/build-native-package.js`, generated `encyclopedia/projections/native/package.json` (30 artifacts), `--check`, CI step; `node --test` 144 pass, 0 fail, 28 skipped
-  - [ ] **S7.06b** [Market] 5.2 FHIR package, part 1: elements to ObservationDefinition, ValueSet and CodeSystem references (definitions and bindings only, no resources, no Questionnaire; draft codes stay labelled). Done when: generated under `encyclopedia/projections/fhir/`, `--check`, test with planted faults
+  - [~] **S7.06b** [Market] 5.2 FHIR package, part 1: elements to ObservationDefinition, ValueSet, code system references. Built: Market `6f708cf`, `scripts/build-fhir-package.js`, generated `encyclopedia/projections/fhir/package.json` (4 ObservationDefinition, 7 ValueSet, 2 code systems, 11 composites skipped), anchor codes only, draft stays draft and experimental, `--check`, CI step; `node --test` 151 pass, 0 fail, 28 skipped. Not validated against a FHIR validator (S7.06e)
   - [ ] **S7.06c** [Market] 5.2 part 2: trajectories to PlanDefinition. Done when: as S7.06b
   - [ ] **S7.06d** [Market] 5.2 part 3: CQL libraries to Library, analytics specs to Measure. Done when: as S7.06b
   - [ ] **S7.06e** [Market] 5.3 Projection validation against FHIR validators. Done when: generated output validates with no manual edits. Needs the HL7 validator (Java); if Java or the download is not available here, say so and do only the structural checks, never claim it validated
@@ -140,7 +140,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-10 | S7.06b | Market `6f708cf`: FHIR package part 1 (elements to ObservationDefinition, ValueSet, code system references), generated, `--check`; `node --test` 151 pass |
 | 2026-12-10 | S7.06a | Market `feaee7e`: native package projection (30 artifacts, repeatable, `--check`), CI step; S7.06 split into a to e; `node --test` 144 pass |
 | 2026-12-10 | S7.05f | Market `f5560f5`: governance check across all 8 artifact types (provenance, license, reviewer, status), CI step; `node --test` 140 pass |
 | 2026-12-10 | S7.05e | Market `f2ef720` (found pushed, tracker behind): dependency check across types; verified `check-dependencies` 0 errors, test 4/4 |
-| 2026-12-10 | S7.05d | Market `098e748`: analytics spec type (measure on elements for case and cohort), draft HbA1c recency spec; `node --test` 129 pass |
