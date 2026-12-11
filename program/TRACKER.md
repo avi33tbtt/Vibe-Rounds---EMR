@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.12b [EMR]** (S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.12c [EMR]** (S8.12b, S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -71,7 +71,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import (plan: identified, permission-gated, audited export; import only through a review staging step). Sized 2026-12-11: four jobs, split into a to d; tick when all are done. Done when: round trip
   - [x] **S8.12a** [EMR] `GET /api/patients/:id/fhir-export`: the whole chart (all 14 clinical types, latest version, entered-in-error left out) as a downloaded `collection` Bundle; doctor only (`chart.export`, one audit row, refusals too; the nurse may take the 4-type case file but not this). EMR `src/server/fhir-export.js`; tested 2026-12-11 on PostgreSQL: `test/fhir-export-db.test.js` 4/4 (types beyond the four, entered-in-error left out, other patient's records absent, 403 and 401, audit rows, 404, 400), permission and auth tests 23/23. No screen yet (b)
-  - [ ] **S8.12b** [EMR] "Download chart (FHIR)" button on an opened chart, for the doctor only. Done when: the downloaded file equals the route's Bundle; a nurse does not see the button
+  - [~] **S8.12b** [EMR] "Download chart (FHIR)" button on an opened chart, doctor only. `public/chart-export.js`, `public/index.html`; browser check `test/browser/chart-export.check.py` written, **not run** (no PostgreSQL or Playwright here). Done when: the downloaded file equals the route's Bundle; a nurse does not see the button
   - [ ] **S8.12c** [EMR] Staged import, part 1: a staging table (migration) and `POST /api/import/stage` that takes a FHIR Bundle, checks every resource with the coding rules and the store's validation, and holds it as staged, not as records. Nothing reaches the chart. Done when: a good Bundle is staged, a bad one is refused with the reasons, no record is created
   - [ ] **S8.12d** [EMR] Staged import, part 2: list staged items, a doctor accepts or rejects each; accepting writes the records under new EMR ids with one Provenance; plus the round trip (export, stage into a second patient, accept, compare). Done when: the round trip passes. Split again if over size S
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
@@ -111,7 +111,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.12b | EMR: "Download chart (FHIR)" button for the doctor built (`public/chart-export.js`); browser check written, not run |
 | 2026-12-11 | S8.12 | EMR: S8.12 split a to d; S8.12a full-chart FHIR export route done and tested (4/4 on PostgreSQL) |
 | 2026-12-11 | tests | Run tests: S8.08b live (15 checks), S8.10a, S8.11d, S8.11e, S8.04b pass; S8.10b, c and S8.11a, b dropped, S8.11c rescoped |
 | 2026-12-11 | S8.11c | VCC `f0280cb`: `docs/EMR-INTEGRATION.md` (how the EMR relates to VCC: it does not use it); S8.11 done |
-| 2026-12-11 | archive | Archive batch 11: 14 finished rows moved to TRACKER_ARCHIVE.md |
