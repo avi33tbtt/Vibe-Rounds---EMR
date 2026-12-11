@@ -51,3 +51,5 @@ Needs a running PostgreSQL, and clones of VCF, VCC, Case and Cohort (`npm instal
     STACK_DATABASE_URL=postgres://user:password@127.0.0.1:5432/vr_stack STACK_READONLY_PASSWORD=choose-a-long-one npm run stack
 
 Other settings are listed at the top of `scripts/stack.js`. To sign in to the analytics apps set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 characters or more). They share the EMR's database, so they share accounts and the audit log. Their feed is empty until `npm run feed:rebuild`.
+
+End-to-end test: `npm run stack:e2e` (settings are listed at the top of `test/stack-e2e.test.js`).
