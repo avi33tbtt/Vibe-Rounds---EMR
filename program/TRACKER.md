@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.14 [EMR]** (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.14b [EMR]** (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -84,6 +84,11 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [x] **S8.12d3** [EMR] Round trip. `test/import-roundtrip-db.test.js` 2/2 on PostgreSQL 2026-12-11 (`pt-dm2htn-c`, `pt-fever-d`): export, stage, accept every item into a new patient, export again; every record equals the original apart from ids, references and the version stamp; one import Provenance each (new patient first, the doctor, the batch and entry); no reference to the source patient; the source chart unchanged
 - [x] **S8.13** [EMR] `npm run stack` starts all five apps; `npm run stack:e2e` passes (connectome built, fever gives the body temperature form from VCF's demo relations in a throw-away copy, feed rebuilt, de-identified patient listed in Case and Cohort). Run 2026-12-11. **Owner check**: Case and Cohort share the database, accounts and audit log
 - [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
+  - Sized 2026-12-11: three jobs and six repos, split into a to d; tick when all are done. Done when: restore proven; findings listed
+  - [x] **S8.14a** [EMR] `node scripts/backup.js backup|restore <file>`: owner-only file, restore only into a new database, password not on the command line. `test/backup-db.test.js` 2/2 on 2026-12-11 (restored fixtures equal row for row, append-only rule back). The file is not encrypted; roles, `EMR_FEED_KEY` and app folders are not in it
+  - [ ] **S8.14b** [EMR] HTTPS for the stack: only the browser-facing apps (EMR, VCC explorer, Case, Cohort) behind TLS with a local certificate, secure cookies on; VCF stays on loopback. Done when: each answers over HTTPS and sign-in works
+  - [ ] **S8.14c** [EMR] Security review of EMR, VCF and VCC: findings in `docs/SECURITY_REVIEW_S8_14.md`. Start with: VCC listens on every address unless `--allow-refresh`. Done when: findings listed
+  - [ ] **S8.14d** [EMR] Same for Case, Cohort and Marketplace, added to that file. Start with: both apps listen on every address (the stack works around it), shared accounts and audit log. Done when: findings listed
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
 
 ## S9. EMR ease of use and FHIR profiles
@@ -119,7 +124,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.14a | EMR: S8.14 split a to d; backup and restore built, restore proven 2/2 |
 | 2026-12-11 | S8.13c | EMR: end-to-end test passes on the whole stack; S8.13 done |
 | 2026-12-11 | S8.13b | EMR: Case and Cohort added to `npm run stack`, tested 2/2 |
 | 2026-12-11 | S8.13a | EMR: S8.13 split a to c; `npm run stack` starts VCF, VCC and the EMR, tested 2/2 |
-| 2026-12-11 | S8.12d3 | EMR: round trip test passes (export, stage, accept, compare); S8.12d done |

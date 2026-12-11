@@ -53,3 +53,9 @@ Needs a running PostgreSQL, and clones of VCF, VCC, Case and Cohort (`npm instal
 Other settings are listed at the top of `scripts/stack.js`. To sign in to the analytics apps set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 characters or more). They share the EMR's database, so they share accounts and the audit log. Their feed is empty until `npm run feed:rebuild`.
 
 End-to-end test: `npm run stack:e2e` (settings are listed at the top of `test/stack-e2e.test.js`).
+
+## Backup and restore (S8.14a)
+    EMR_DATABASE_URL=... node scripts/backup.js backup stack.dump
+    EMR_RESTORE_URL=postgres://.../a_new_database node scripts/backup.js restore stack.dump
+
+The file is not encrypted and holds identified records and password hashes. What it leaves out is listed at the top of `scripts/backup.js`.
