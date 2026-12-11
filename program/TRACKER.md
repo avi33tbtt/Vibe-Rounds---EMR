@@ -43,7 +43,9 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Decision taken 2026-12-11 (recommended, owner: "take your recommended decision")**: yes, extend the format this way. Then size S per repo
     - [x] **S5.12c1** [Market] `signals` may end at an `analytics-spec`; checker and test. Market `ac81978`; run tests 2026-12-12: Market 255 (0 fail, 29 skipped), VCC 38/38, VCF 38/38
-    - [ ] **S5.12c2** [VCF] `to-slice.js` carries a `signals` element to `analytics-spec` edge instead of reporting it as left out. Done when: selftest with one such relation; slice has the edge
+    - [x] **S5.12c2a** [VCC] `src/connectome/slice.js`: `signals` may end at an `analytics-spec` (selftest: valid; a form end and memberOf still refused); matcher selftest: such a signal gives no suggestion, patient result unchanged; `docs/SLICES.md` updated. VCC `67d58f8`; 38/38 selftests. Sized M (VCC, VCF vendor, to-slice): split of S5.12c2 into a, b, c, done 2026-12-12
+    - [ ] **S5.12c2b** [VCF] Re-vendor `vendor/vcc/slice.js` from VCC `67d58f8` with `scripts/vendor-sync` (not by hand), update `vendor/PROVENANCE.json`. Done when: `node scripts/verify-vendor.js` passes and the vendored file allows the edge
+    - [ ] **S5.12c2c** [VCF] `to-slice.js` takes a fourth argument `specs` `{id: {version, name}}` and keeps an element to `analytics-spec` `signals` relation (node with no codes), else leaves it out as `spec-not-given`; check `source.js` and `admin.js` for the new end kind. Done when: selftest covers kept, not-given and bad-spec; slice validates
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Decision taken 2026-12-11 (recommended)**: yes, add a kind `module` (ends = `index.json` `disease-module` entries). Then size S per repo
   - (finished sub-rows S5.12b are in TRACKER_ARCHIVE.md, batch 2026-12-11)
 
@@ -156,7 +158,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S5.12c2a | VCC: `signals` may end at an `analytics-spec`; validator, matcher test, docs; VCC `67d58f8`; S5.12c2 split a, b, c |
 | 2026-12-12 | run tests | S5.12c1 passed (Market 255, VCC 38/38, VCF 38/38) -> `[x]`; other `[~]` rows not re-run (need browser, database or other repos) |
 | 2026-12-12 | S5.12c1 | Market: `signals` may end at an `analytics-spec`; checker and test; S5.12c split c1, c2; Market `ac81978` |
-| 2026-12-11 | S12.09a | EMR: why pathways do not show (`docs/WHY_NO_PATHWAYS_S12_09.md`); S12.09 split a to d |
 | 2026-12-11 | S12.03 | VCF: demo mode is an on/off switch on the admin page (`GET/PUT /admin/demo`), tested; VCF `fb2614f` |
