@@ -61,7 +61,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (21 lines)
-- `ARCHITECTURE.md` (262 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (263 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -109,7 +109,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (169 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (170 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1002 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -239,7 +239,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 89 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `login-throttle.test.js`, `outbox-db.test.js`, `pathway-view.test.js` ...
+- 90 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `login-throttle.test.js`, `outbox-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
@@ -249,6 +249,11 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `test/browser/__pycache__/`
 - `chart-export.check.cpython-312.pyc` (34 lines)
+
+### `test/fixtures/import-outside/`
+- `bad-hand-edited.json` (12 lines)
+- `synthea-transaction-armand155-mcglynn426.json` (65319 lines)
+- `README.md` (17 lines): Outside sample files for the import (S12.19)
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.

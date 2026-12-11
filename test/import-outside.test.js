@@ -1,5 +1,5 @@
 'use strict';
-// S12.19a: outside sample files (test/fixtures/import-outside/, see its README) go through convert, left-out and check. No database or browser needed.
+// S12.19a and b: outside sample files (test/fixtures/import-outside/, see its README) go through convert, left-out and check. No database or browser needed.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -37,4 +37,14 @@ test('a hand-edited bad file: what is left out is listed, and every problem is n
   for (const re of [/Condition: code needs a coding/, /must refer to its patient/, /effective\[x\].*required/, /Patient\/someone-else, which is not the Patient in the Bundle/]) assert.match(text, re);
   assert.strictEqual(check.problems.length, 4);
   assert.deepStrictEqual(check.unmapped.map((u) => u.path), ['code']);
+});
+
+test('a HAPI-style searchset (hand-written look-alike): references rewritten, directory records left out, the rest passes with one text-only place', () => {
+  const { conv, split, check } = run('hapi-style-searchset.json');
+  assert.deepStrictEqual(conv.changes.map((c) => c.message), ['Condition: reference Patient/hs-p1/_history/2 written as Patient/hs-p1', 'Observation: reference http://hapi.example.org/baseR4/Patient/hs-p1 written as Patient/hs-p1']);
+  assert.deepStrictEqual([split.leftOut.total, split.leftOut.byType], [2, { Practitioner: 1, Organization: 1 }]);
+  assert.deepStrictEqual(check.problems, []);
+  assert.strictEqual(check.ok, true);
+  assert.deepStrictEqual(check.resources.map((r) => `${r.type}/${r.id}`), ['Patient/hs-p1', 'Condition/hs-c1', 'Observation/hs-o1', 'Observation/hs-o2']);
+  assert.deepStrictEqual(check.unmapped, [{ entry: 3, resource: 'Observation/hs-o2', path: 'valueCodeableConcept' }]);
 });
