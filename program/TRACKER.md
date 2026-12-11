@@ -23,7 +23,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S9 EMR ease of use and FHIR profiles (ON HOLD) | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
-| S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 15 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
+| S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 
 **Next row: S8.15h** (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -128,6 +128,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.13** [Market] Snake bite pack (20 min clotting time, pathway): proof that the route repeats
 - [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
 - [ ] **S12.15** [VCF] Explore and install screen over the pack list. Last
+- [ ] **S12.16** [EMR] Import size: raise the 1 MB limit for the import route only (suggest 10 MB), same message on screen and server. Found 2026-12-11: a downloaded FHIR case file was refused as larger than 1 MB. **Do this first among S12.16 to S12.19**
+- [ ] **S12.17** [EMR] Outside-file converter: transaction, searchset or batch Bundle to `collection`; `urn:uuid` references to `Type/id`; several Patients: choose one; nothing guessed silently
+- [ ] **S12.18** [EMR] Show what the import left out (types not taken, ICD-coded places, text-only codes) with a reason each
+- [ ] **S12.19** [EMR] 3 outside sample files as test fixtures (big Synthea patient, HAPI-style example, a bad file) with their source in a README
 
 ## Later, not scheduled
 - Found 2026-12-11 (S8.14c): finding 1 in `docs/SECURITY_REVIEW_S8_14.md` (analytics apps held the EMR owner login) is fixed (owner asked; stack tests 4/4). Finding 2 (no sign-in lockout) is fixed too (`test/login-throttle.test.js` 2/2). Findings 3 to 19 are open.
@@ -146,6 +150,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S12.16-19 | Added after a downloaded FHIR case file was refused (over 1 MB; outside files are often transaction type, multi-patient, with unsupported types) |
 | 2026-12-11 | S12 | New stage S12 added at owner's request (disease packs, pathways in EMR, demo switch, connected apps); S12.01 done, S12.02 built |
 | 2026-12-11 | VCC | Explorer empty on deployed site: committed seed snapshot fallback, VCC `4ca6410`, 38/38 tests |
 | 2026-12-11 | tracker | Done rows archived; S0.10 after 1 Jan 2027; decisions taken: S5.12c yes, S5.12d yes, S7.09e drop |
