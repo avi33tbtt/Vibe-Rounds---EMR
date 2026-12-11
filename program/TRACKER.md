@@ -16,7 +16,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 11 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 12 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 22 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.14c [EMR]** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.16 / S5.17 are `[~]` and wait for `run tests`; the next `[ ]` row to build is S4.07i (its `[~]` sub-rows wait for tests; no browser script exists yet, see Later). S5.14 is built and browser-checked; S5.14a and S5.14b stay `[~]` until `run tests`** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -63,8 +63,8 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - [x] **S5.13d** [VCF] Admin screen lists form and pathway relations in two groups; browser check `scripts/ui-check-admin.py` passed at 1200 and 375 px; VCF `d05caf6`
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Sized 2026-12-11 (EMR `src/vcf/client.js` and `src/server/vcf.js` hand VCF's `/suggest` answer on unchanged, so `pathways` already reaches the browser; the screen `public/forms.js` reads only `suggestions`). Split into a to c; tick when all are done. Only pathways: Case and Cohort analytics wait for S5.12c and S5.12d
   - [~] **S5.14a** [EMR] Contract `contracts/integration.md` 2.1 describes `pathways` (example with one entry; an older VCF may leave it out); client test: pathways come back unchanged, and an answer without them is not changed. `vcf-client.test.js` and `integration-contract.test.js` 15/15. The DB server test (`server-vcf-db.test.js`) uses the same example and was not run here. Waits for tests
-  - [~] **S5.14b** [EMR] "Suggested pathways" block in the chart (`public/pathways.js`, `index.html`; `forms.js` hands its one `/suggest` answer on in a `suggestions` event, so no second request). Doctor and nurse only (viewer and lab never ask); name, version, review state, DEMO, VCF text; no button; unavailable, insufficient-context and an answer without `pathways` said in words. `node --check` and a throwaway fake-DOM run of the six cases passed; no browser yet. Waits for S5.14c
-  - [ ] **S5.14c** [EMR] Browser check `test/browser/pathways.check.py` on a real VCF `--demo` with an activated pathway relation: doctor 1200 px and nurse 375 px see the pathway for a DM2 chart and none for fever; viewer and lab none; no sideways scroll, page error or outside request. Done when: it passes
+  - [~] **S5.14b** [EMR] (browser check passed in S5.14c) "Suggested pathways" block in the chart (`public/pathways.js`, `index.html`; `forms.js` hands its one `/suggest` answer on in a `suggestions` event, so no second request). Doctor and nurse only (viewer and lab never ask); name, version, review state, DEMO, VCF text; no button; unavailable, insufficient-context and an answer without `pathways` said in words. `node --check` and a throwaway fake-DOM run of the six cases passed; no browser yet. Waits for S5.14c
+  - [x] **S5.14c** [EMR] `test/browser/pathways.check.py` passed 24/24 on a real VCF `--demo` with the real Marketplace `dm.pathway-relations` installed by VCF's own installer and activated (helper `real-vcf.js` got an `install` option): doctor 1200 px and nurse 375 px see the dm pathway for a DM2 chart (version, draft, DEMO, no button) and none for fever; viewer sees no block; lab cannot read a chart (403) so no block; no sideways scroll, page error or outside request
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split 2026-12-10 into a to d (reuses how S3.10 and S3.11 install); tick when all are done. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
   - [~] **S5.16d** [VCF] Admin screen `/ui/admin.html`: browse, install, activate. Scripted browser check at 1200 and 375 px passed; 37/37 modules pass. VCF `013e45e`. Waits for tests
 - [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Sized 2026-12-10: needs the S7.12 list format, and its four kinds come from different places, so split into a to d; tick when all are done. Done when: VCF can list from it alone and CI fails on a missing file or checksum
@@ -152,7 +152,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S5.14c | EMR: `pathways.check.py` 24/24 on real VCF with real `dm.pathway-relations` installed and activated; doctor and nurse see the dm pathway for DM2, none for fever; viewer and lab no block |
 | 2026-12-11 | S5.14b | EMR: pathways block in the chart (`public/pathways.js`), fed by the forms `/suggest` answer; syntax and fake-DOM cases pass; browser check is S5.14c |
 | 2026-12-11 | S5.14a | S5.14 split into a to c; contract 2.1 describes `pathways`; client test passes it through unchanged; 15/15 |
 | 2026-12-11 | S5.13d | VCF `d05caf6`: admin lists form and pathway relations in two groups; scripted browser check 1200 and 375 px passed; 37/37 pass |
-| 2026-12-11 | S5.13c3 | VCF `fb112e8`: `/suggest` returns `pathways`; pathway recommendation schema; docs; 37/37 pass |

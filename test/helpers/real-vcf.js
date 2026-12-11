@@ -26,10 +26,17 @@ function checkClone(dir) {
 
 // S5.11: VCF suggests nothing until an admin activates a relation, so the tests start it on a throw-away root that links to the clone and has its own
 // slices folder with the shipped relations activated (the clone itself is never changed). `activate: false` starts it as shipped.
-function activatedRoot(dir) {
+// S5.14c: `install` = { marketDir, items: [{ kind, id, version }] } also installs those Marketplace relation sets into the throw-away slices folder with VCF's own
+// installer (checksums verified, as an admin would), before everything listed is activated. The clone and the Marketplace folder are never changed.
+function activatedRoot(dir, install = null) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'emr-vcf-root-'));
   for (const name of fs.readdirSync(dir)) if (name !== 'slices' && name !== '.git' && name !== 'node_modules') fs.symlinkSync(path.join(dir, name), path.join(root, name));
   fs.cpSync(path.join(dir, 'slices'), path.join(root, 'slices'), { recursive: true });
+  if (install) {
+    const { installRelation } = require(path.join(dir, 'src', 'market', 'add-slice.js'));
+    const rec = path.join(root, '.market-installed'); fs.mkdirSync(rec);
+    for (const pick of install.items) installRelation({ marketDir: install.marketDir, dir: rec, slicesDir: path.join(root, 'slices') }, pick, { at: '2026-12-11T00:00:00.000Z' });
+  }
   const file = path.join(root, 'slices', 'installed.json');
   const list = JSON.parse(fs.readFileSync(file, 'utf8'));
   const ids = [];
@@ -42,9 +49,9 @@ function activatedRoot(dir) {
 }
 
 // Resolves { baseUrl, port, stop() }. stop() always ends the child and resolves when it has exited.
-async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [], activate = true } = {}) {
+async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [], activate = true, install = null } = {}) {
   checkClone(dir);
-  const root = activate && fs.existsSync(path.join(dir, 'slices', 'installed.json')) ? activatedRoot(dir) : null;
+  const root = activate && fs.existsSync(path.join(dir, 'slices', 'installed.json')) ? activatedRoot(dir, install) : null;
   const child = spawn(process.execPath, [ENTRY, '--port', '0', '--host', '127.0.0.1', '--demo', ...(root ? ['--root', root] : []), ...extraArgs], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
   let exited = false;
   const exit = new Promise((resolve) => { child.once('exit', (code, signal) => { exited = true; resolve({ code, signal }); }); child.once('error', () => { exited = true; resolve({ code: null, signal: null }); }); });
