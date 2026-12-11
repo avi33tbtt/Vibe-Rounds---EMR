@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.09d [Market]** (then S7.09b and S7.09c; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.09b [Case]** (then S7.09c [Cohort]; both can use the S7.09d reader; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -103,7 +103,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S7.09a** [Market] 7.4 field-mapping tool `scripts/field-mapping.js`: an EMR lists its own fields with their codes, the tool maps each to an element by code only (mapped, ambiguous, unmapped; field names never guessed); Market `29022f4`; 7 tests pass, full Market tests 201 pass, 0 fail. Waits for tests
   - [ ] **S7.09b** [Case] 7.3 Case app reads element definitions (code to element, by the resolvers) for its analytics. Size it first: S7.05d says no app reads analytics specs yet
   - [ ] **S7.09c** [Cohort] 7.3 the same for the Cohort app
-  - [ ] **S7.09d** [Market] 7.3 analytics specs: a small reader (load a spec, check data needs against the elements) that Case and Cohort can reuse. Do before b and c if they need it
+  - [~] **S7.09d** [Market] 7.3 shared reader `scripts/analytics-spec-reader.js`: `readSpec` (validates, checks elements and app, gives a plan with each input's anchor codes), `checkAvailable` (ready, partial, missing from the codes an app holds; never fills a gap), `loadSpecs`; Market `972f20c`; 5 tests, full Market tests 206 pass, 0 fail. Waits for tests
   - [ ] **S7.09e** [Market] 7.4 external connector (CDS Hooks / FHIR API). **Owner decision**: VCF already serves CDS Hooks and `/suggest` (S5), and VCC T-081 is CDS Hooks (S8.11). Drop this row, or say what a Marketplace connector adds
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
@@ -157,7 +157,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.09d | Market `972f20c`: shared analytics-spec reader (plan with codes, availability ready/partial/missing), 5 tests, Market 206 pass 0 fail |
 | 2026-12-11 | S7.09a | S7.09 split into a to e; Market `29022f4`: field-mapping tool (code to element, no guessing), 7 tests, Market 201 pass 0 fail |
 | 2026-12-11 | S5.14c | EMR: `pathways.check.py` 24/24 on real VCF with real `dm.pathway-relations` installed and activated; doctor and nurse see the dm pathway for DM2, none for fever; viewer and lab no block |
 | 2026-12-11 | S5.14b | EMR: pathways block in the chart (`public/pathways.js`), fed by the forms `/suggest` answer; syntax and fake-DOM cases pass; browser check is S5.14c |
-| 2026-12-11 | S5.14a | S5.14 split into a to c; contract 2.1 describes `pathways`; client test passes it through unchanged; 15/15 |
