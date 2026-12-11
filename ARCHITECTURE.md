@@ -59,7 +59,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (244 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (245 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -185,7 +185,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `host.js` (6 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `import-stage.js` (25 lines): S8.12c3 (E7.1): POST /api/import/stage. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `import-stage.js` (52 lines): S8.12c3 (E7.1): POST /api/import/stage. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-orders.js` (93 lines): S4.05a (E4.5): laboratory test search and lab orders (ServiceRequest). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -202,7 +202,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `coding.js` (88 lines): S2.05a: coding-rule validator (E2.3). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `form-capture.js` (58 lines): S5.07c (E5.2): which VCF form a stored QuestionnaireResponse came from (table emr.form_capture, migration 0008, append only).
 - `formulary.js` (106 lines): S4.07a (E4.7): the formulary store. A local product (for example a Nepal brand) is mapped to an RxNorm ingredient or clinical drug,
-- `import-staging.js` (118 lines): S8.12c2 (E7.1): holds a checked FHIR Bundle as staged items (emr.import_batch and emr.import_item, migration 0009). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `import-staging.js` (129 lines): S8.12c2 (E7.1): holds a checked FHIR Bundle as staged items (emr.import_batch and emr.import_item, migration 0009). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `resources.js` (154 lines): S2.03a (E1.3): the versioned resource store. create, amend (a new version), mark entered-in-error, get, history.
 - `validate.js` (118 lines): S2.03b (E1.3): checks of a resource's own content before it is stored. Pure: no database, no network.
 

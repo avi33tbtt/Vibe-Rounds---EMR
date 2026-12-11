@@ -11,6 +11,7 @@
 //     is refused until that item is accepted. Each accepted item gets ONE Provenance (target: the new patient then the record; agent: the doctor; entity: the batch
 //     and entry it came from). The record, its Provenance and the item's decision are written together (a Patient is created first, then its Provenance
 //     and the decision together). The store checks (permission create, validation, coding rules, patient exists) run as for any new record.
+//   batches(client, { limit }) -> [{ id, sourcePatientId, entryCount, checksum, stagedBy, stagedAt, staged, accepted, rejected }] newest first (default 50, at most 200)
 //   items(client, batchId) -> [{ entry, type, id, state, resource, decidedBy, decidedAt }] by entry; null when there is no such batch
 // No permission check here (the route will use a guard, S8.12c3). Call on a connection that is not already inside a transaction.
 const crypto = require('node:crypto');
@@ -115,4 +116,14 @@ async function accept(client, user, { batchId, entry } = {}) {
   return { type: it.resource_type, id, provenanceId: provenance.id };
 }
 
-module.exports = { stage, items, accept, reject, newId };
+async function batches(client, { limit = 50 } = {}) {
+  const n = Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200);
+  const r = await client.query(
+    `SELECT b.id, b.source_patient_id, b.entry_count, b.checksum, b.staged_by, b.staged_at,
+            count(*) FILTER (WHERE i.state = 'staged') AS staged, count(*) FILTER (WHERE i.state = 'accepted') AS accepted, count(*) FILTER (WHERE i.state = 'rejected') AS rejected
+       FROM emr.import_batch b LEFT JOIN emr.import_item i ON i.batch_id = b.id GROUP BY b.id ORDER BY b.id DESC LIMIT $1`, [n]);
+  return r.rows.map((x) => ({ id: String(x.id), sourcePatientId: x.source_patient_id, entryCount: x.entry_count, checksum: x.checksum, stagedBy: x.staged_by, stagedAt: x.staged_at,
+    staged: +x.staged, accepted: +x.accepted, rejected: +x.rejected }));
+}
+
+module.exports = { stage, items, batches, accept, reject, newId };

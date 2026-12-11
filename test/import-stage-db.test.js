@@ -78,3 +78,46 @@ test('every other role and nobody signed in is refused, audited, and learns noth
   assert.strictEqual(a.length, 8); assert.ok(a.every((x) => x.outcome === 'refused'));
   assert.deepStrictEqual(await counts(), before);
 });
+
+// ---- S8.12d2: list, accept, reject through HTTP ----
+const call = (who, method, url) => fetch(base + url, { method, headers: { ...(who ? { cookie: cookies[who] } : {}), ...(method === 'POST' ? { 'content-type': 'application/json' } : {}) }, body: method === 'POST' ? '{}' : undefined });
+
+test('a doctor lists batches and items, accepts and rejects through HTTP; records appear only after accept', { skip }, async () => {
+  const b = chart('pt-htn-b.json');
+  const batchId = (await (await post('doctor', b)).json()).batch.id;
+  const list = await (await call('doctor', 'GET', '/import/batches')).json();
+  const mine = list.batches.find((x) => x.id === batchId);
+  assert.ok(mine && mine.staged === b.entry.length && mine.accepted === 0 && mine.rejected === 0);
+  assert.strictEqual(list.batches[0].id, batchId, 'newest first');
+  const items = (await (await call('doctor', 'GET', `/import/batches/${batchId}/items`)).json()).items;
+  assert.strictEqual(items.length, b.entry.length);
+  const pat = items.find((x) => x.type === 'Patient'), other = items.find((x) => x.type !== 'Patient');
+  const before = await counts();
+  assert.strictEqual((await call('doctor', 'POST', `/import/batches/${batchId}/items/${other.entry}/accept`)).status, 409);   // Patient first
+  assert.deepStrictEqual(await counts(), before);
+  const a = await call('doctor', 'POST', `/import/batches/${batchId}/items/${pat.entry}/accept`);
+  assert.strictEqual(a.status, 200);
+  const aj = await a.json(); assert.ok(aj.id.startsWith('imp-') && aj.type === 'Patient');
+  assert.strictEqual((await pool.query("SELECT count(*) n FROM emr.current WHERE type = 'Patient' AND id = $1", [aj.id])).rows[0].n, '1');
+  assert.strictEqual((await call('doctor', 'POST', `/import/batches/${batchId}/items/${pat.entry}/accept`)).status, 409);   // once
+  const rj = await call('doctor', 'POST', `/import/batches/${batchId}/items/${other.entry}/reject`);
+  assert.strictEqual(rj.status, 200); assert.strictEqual((await rj.json()).id, other.id);
+  assert.strictEqual((await call('doctor', 'POST', `/import/batches/${batchId}/items/${other.entry}/accept`)).status, 409);
+  const after = (await (await call('doctor', 'GET', '/import/batches')).json()).batches.find((x) => x.id === batchId);
+  assert.ok(after.accepted === 1 && after.rejected === 1 && after.staged === b.entry.length - 2);
+  assert.strictEqual((await call('doctor', 'GET', '/import/batches/999999/items')).status, 404);
+  assert.strictEqual((await call('doctor', 'POST', `/import/batches/${batchId}/items/9999/accept`)).status, 404);
+  assert.strictEqual((await call('doctor', 'GET', '/import/batches/abc/items')).status, 400);
+  assert.strictEqual((await call('doctor', 'POST', `/import/batches/${batchId}/items/x/accept`)).status, 400);
+});
+
+test('other roles and nobody signed in cannot list, read, accept or reject; each refusal is audited', { skip }, async () => {
+  const batchId = (await (await post('doctor', chart('pt-fever-d.json'))).json()).batch.id;
+  const before = await counts(), a0 = (await audits()).length;
+  const urls = [['GET', '/import/batches'], ['GET', `/import/batches/${batchId}/items`], ['POST', `/import/batches/${batchId}/items/0/accept`], ['POST', `/import/batches/${batchId}/items/0/reject`]];
+  for (const who of ['nurse', 'viewer', 'lab', 'admin']) for (const [m, u] of urls) assert.strictEqual((await call(who, m, u)).status, 403, who + ' ' + m + ' ' + u);
+  for (const [m, u] of urls) assert.strictEqual((await call(null, m, u)).status, 401);
+  const a = (await audits()).slice(a0);
+  assert.strictEqual(a.length, 16); assert.ok(a.every((x) => x.outcome === 'refused'));
+  assert.deepStrictEqual(await counts(), before);
+});

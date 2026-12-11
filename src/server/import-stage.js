@@ -3,11 +3,38 @@
 //   body: a FHIR `collection` Bundle (the JSON body limit of the API, 1 MB, applies)   doctor only (`chart.import`, one audit row per call, refusals too)
 //   201 { batch: { id, entryCount, checksum, sourcePatientId }, unmapped: [{ entry, resource, path }] }   the Bundle is held as staged items
 //   400 { code: 'INVALID', error, problems: [text] }   the Bundle failed a check; every reason is listed (at most 200) and nothing is stored
+//   GET  /api/import/batches                              200 { batches: [...] } newest first, with how many items are staged, accepted, rejected
+//   GET  /api/import/batches/:id/items                    200 { batch: id, items: [{ entry, type, id, state, resource, decidedBy, decidedAt }] }; 404 no such batch
+//   POST /api/import/batches/:id/items/:entry/accept      200 { type, id, provenanceId }  the record is written under a NEW EMR id (S8.12d1)
+//   POST /api/import/batches/:id/items/:entry/reject      200 { type, id }                nothing is written
+//   All four: doctor only (`chart.import`, one audit row per call, refusals too, role checked first). An item already decided, or one that needs another
+//   item to be accepted first, gives 409 with the reason; no such item gives 404.
 // Staging creates NO record: nothing reaches the chart, the outbox or the feed. Accepting an item is S8.12d.
 const { authorizeChartImport } = require('../auth/guard');
-const { stage } = require('../store/import-staging');
+const { stage, items, batches, accept, reject } = require('../store/import-staging');
+const { ValidationError, NotFoundError } = require('../store/resources');
+
+const BATCH = /^[1-9][0-9]{0,17}$/, ENTRY = /^(0|[1-9][0-9]{0,5})$/;
+const ids = (req) => {
+  if (!BATCH.test(req.params.id)) throw new ValidationError('the batch id must be a number');
+  if (req.params.entry !== undefined && !ENTRY.test(req.params.entry)) throw new ValidationError('the item number must be a number');
+  return { batchId: req.params.id, entry: req.params.entry === undefined ? undefined : Number(req.params.entry) };
+};
 
 const importStageRoutes = (pool) => (api) => {
+  // one connection per call (staging and accepting run in transactions); the role is checked and audited first
+  const run = (work) => async (req, res, next) => {
+    const client = await pool.connect();
+    try { await authorizeChartImport(client, req.user); res.set('Cache-Control', 'no-store'); res.json(await work(client, req)); } catch (e) { next(e); } finally { client.release(); }
+  };
+  api.get('/import/batches', run(async (client) => ({ batches: await batches(client) })));
+  api.get('/import/batches/:id/items', run(async (client, req) => {
+    const { batchId } = ids(req), it = await items(client, batchId);
+    if (!it) throw new NotFoundError(`no staged batch ${batchId}`);
+    return { batch: batchId, items: it };
+  }));
+  api.post('/import/batches/:id/items/:entry/accept', run((client, req) => accept(client, req.user, ids(req))));
+  api.post('/import/batches/:id/items/:entry/reject', run((client, req) => reject(client, req.user, ids(req))));
   api.post('/import/stage', async (req, res, next) => {
     const client = await pool.connect();                  // one connection: staging runs in a transaction
     try {

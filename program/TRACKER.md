@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.12d2 [EMR]** (S8.12b, S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.12d3 [EMR]** (S8.12b, S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -80,7 +80,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [ ] **S8.12d** [EMR] Staged import, part 2: list staged items, a doctor accepts or rejects each; accepting writes the records under new EMR ids with one Provenance; plus the round trip (export, stage into a second patient, accept, compare). Done when: the round trip passes. Split again if over size S
     - Sized 2026-12-11: store accept and reject, the routes with their roles, and the round trip are three jobs. Split into d1 to d3; tick d when all are done. Decisions made while sizing (change them if you disagree): accepting the Patient item creates a NEW EMR patient (nothing is merged into an existing patient); new ids are made from the batch and the item so a retry cannot write twice; an item that refers to another item is refused until that one is accepted; each accepted item gets one Provenance
     - [x] **S8.12d1** [EMR] Store: `accept` and `reject` in `src/store/import-staging.js` (new ids, references rewritten, Provenance, tags kept, record and decision written together, retry-safe). `test/import-staging-db.test.js` 7/7 on PostgreSQL 2026-12-11 (order rule, whole fixture chart accepted with no old reference left, reject, accept once, half-finished Patient accept finished by a retry). Note: the store's own permission is `create` per type, so a nurse could accept through the store; the route must be doctor only
-    - [ ] **S8.12d2** [EMR] Routes: list batches and a batch's items, `POST` accept and reject for one item (`src/server/import-stage.js`); doctor only (`chart.import`, audited, refusals too); stale or decided item gives 409. Done when: a doctor lists, accepts and rejects through HTTP, other roles get 403, records appear only after accept
+    - [x] **S8.12d2** [EMR] Routes in `src/server/import-stage.js`: `GET /api/import/batches`, `GET /api/import/batches/:id/items`, `POST .../items/:entry/accept` and `/reject`; doctor only (`chart.import`, audited, refusals too, role checked first); decided or blocked item 409, unknown 404, bad ids 400. Store `batches` added. `test/import-stage-db.test.js` 5/5 on PostgreSQL 2026-12-11 (doctor lists, accepts, rejects; records only after accept; nurse, viewer, lab, admin 403 and nobody 401 on all four, 16 refused audit rows, nothing written). No screen yet (a doctor uses the API; a screen is not in S8.12)
     - [ ] **S8.12d3** [EMR] Round trip: export a chart, stage it, accept every item into a new patient, compare (same records apart from ids, references and meta; one Provenance each). Done when: the round trip test passes
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
 - [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
@@ -119,7 +119,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.12d2 | EMR: import list, accept and reject routes built (doctor only), DB tested 5/5 |
 | 2026-12-11 | S8.12d1 | EMR: S8.12d split d1 to d3; store accept and reject built, DB tested 7/7 |
 | 2026-12-11 | S8.12c3 | EMR: `POST /api/import/stage` built and DB tested 3/3; S8.12c done |
 | 2026-12-11 | S8.12c2 | EMR: staging tables (migration 0009) and store built; tested on PostgreSQL 4/4 |
-| 2026-12-11 | S8.12c | EMR: S8.12c split c1 to c3; c1 bundle checker built and unit tested (5/5, no database) |
