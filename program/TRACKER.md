@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.15g6b [Cohort]**, then S8.15h (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.15h** (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -104,7 +104,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
       - [~] **S8.15g5b** [Cohort] Finding 18: the same patch as Case's S8.15g4c applied to Cohort's `knowledge.js` (private-address check, redirects by hand). Cohort `eb24e56`; `ehr-private-address.test.js` 4/4; `knowledge.js` selftest, all 19 root test files and `npm test` pass. Case `376181f`: the vendor pin note for `knowledge.js` had lost its older B4d4 and D05 text when I recorded S8.15g4c; restored and extended; `vendor.test.js` 7/7. Case is still pinned to the old Cohort commit (a full re-sync would overwrite other local edits; left for you to decide). Not tried against a real FHIR server
     - [~] **S8.15g6** [Cohort] Findings 11, 15, 16. Sized 2026-12-11: three findings, split into a and b; tick when both are done
       - [~] **S8.15g6a** [Cohort] Findings 15, 16: new `db-ssl.js` (certificate checked; `DB_SSL_CA`, `DB_SSL_INSECURE`) and `http-headers.js` (CSP with Google Fonts, frame protection, nosniff, Referrer-Policy, HSTS over HTTPS, Host check 421, `COHORT_ALLOWED_HOSTS`). Cohort `8d55699`; `http-headers.test.js` 3/3, all root test files and `npm test` pass; headless browser: `index.html`, `about.html`, `login.html` load with no policy violation (static, no database or sign-in). Not tried against a remote database or `npm run stack:e2e`
-      - [ ] **S8.15g6b** [Cohort] Finding 11: batch and batch-group deletes and imports get their own permission in `security.js`, which `reviewer` does not hold. Done when: a reviewer gets 403 on them and an admin does not
+      - [x] **S8.15g6b** [Cohort] Finding 11 fixed: `data:import` (the four import-gated routes) and `data:delete` (batches, batch groups) in `security.js`, which `reviewer` does not hold. Cohort `1fb22bb`; security selftest checks reviewer 403 and admin 200 on all of them; `npm test` passes; KNOWN-LIMITS updated. Cohort-record (cohort) deletes left as they were
   - [ ] **S8.15h** [All] T-091: `CHANGES.md` entry, tag `v0.1.0-demo` in each repo, first connectome release (DM2 + HTN). Blocked on a to g and a final `run tests` on all repos
 
 ## S9. EMR ease of use and FHIR profiles
@@ -141,7 +141,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.15g6b | Cohort: imports and batch deletes need own permissions; reviewer 403 (finding 11), tested |
 | 2026-12-11 | S8.15g6a | Cohort: DB certificate check, headers, Host check (findings 15, 16), tested |
 | 2026-12-11 | S8.15g5b | Cohort: FHIR fetch refuses private-network addresses (finding 18), tested |
 | 2026-12-11 | S8.15g5a | Cohort: body limits, loopback default, no CORS (findings 12, 13, 17), tested |
-| 2026-12-11 | S8.15g4c | Case: FHIR fetch refuses private-network addresses (finding 18), tested |
