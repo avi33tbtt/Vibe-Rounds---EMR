@@ -81,12 +81,26 @@ Response `200`:
    "matched": [ "http://loinc.org|4548-4", "http://snomed.info/sct|44054006" ],
    "missing": [],
    "evidence": [], "reviewState": "proposed", "demo": true, "text": "DEMO (relationship not reviewed): Recorded: Hemoglobin A1c/Hemoglobin.total in Blood, Diabetes mellitus type 2. Consider the form \"hba1c\" (available)." } ],
+ "pathways": [
+  {
+   "pathwayId": "dm",
+   "pathwayVersion": "0.1.0",
+   "pathwayName": "dm",
+   "relationshipId": "dm2-signals-dm-pathway",
+   "matched": [ "http://snomed.info/sct|44054006" ],
+   "missing": [],
+   "reviewState": "draft",
+   "demo": true,
+   "text": "DEMO (relationship not reviewed): Recorded: Diabetes mellitus type 2. Consider the pathway \"dm\" (available)."
+  }
+ ],
  "suppressed": [],
  "gaps": [],
  "skipped": []
 }
 ```
 
+- `pathways` (VCF from S5.13c2; always present from then, empty when none; an older VCF may leave it out, so read it as empty then) is a separate list of recommended Marketplace pathways: `{ pathwayId, pathwayVersion, pathwayName, relationshipId, matched, missing, reviewState, demo, text }`. It is never a form: there is nothing to open or fill, and VCF does not serve or run the pathway. Show `demo` and `reviewState` as for forms. The EMR passes the list on as VCF wrote it.
 - `status: "insufficient-context"` (still `200`) means VCF could not judge. It is not "nothing to suggest".
 - Without `--demo`, only released forms and reviewed relationships are used. VCF ships none yet (row S5.03).
 - Show `demo` and `reviewState` to the user.

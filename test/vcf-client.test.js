@@ -175,3 +175,16 @@ test('bad input is refused before anything is sent', async () => {
     assert.strictEqual(f.seen.length, 0);
   } finally { await f.close(); }
 });
+
+test('suggest: pathways come back unchanged, and an older VCF answer without them is not changed or made up (S5.14a)', async () => {
+  assert.ok(Array.isArray(ex['suggest-response'].pathways) && ex['suggest-response'].pathways.length === 1, 'the contract example shows one pathway');
+  const { pathways, ...older } = ex['suggest-response'];
+  for (const answer of [ex['suggest-response'], older]) {
+    const f = await fakeVcf(json(200, answer));
+    try {
+      const a = await createVcfClient({ baseUrl: f.url }).suggest(bundle, { patientId: 'pt-dm2-a', asOf: '2026-12-08' });
+      assert.deepStrictEqual(a, answer);
+      assert.strictEqual('pathways' in a, 'pathways' in answer);
+    } finally { await f.close(); }
+  }
+});
