@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.10a2 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.10a3 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -119,7 +119,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps. Sized 2026-12-11: four plan chunks, and 8.1 alone is about 10 new elements plus relations; split into a to d; tick when all are done. Done when: gap list
   - [ ] **S7.10a** [Market] 8.1 slice content: from 18 to about 30 draft elements (plan: 20 to 30 diabetes and hypertension elements with bindings, crosswalks and relations). Each element is draft, its LOINC or RxNorm code typed from general knowledge, marked unverified (S0.10, never verified here). Split into a1 to a5; tick when all are done
     - [~] **S7.10a1** [Market] Glucose: `dm.fasting-glucose` (LOINC 1558-6) and `dm.plasma-glucose` (LOINC 2345-7), draft; index, native and FHIR packages regenerated; tests that count elements updated (the migrated-11 test now finds later elements by their provenance); Market `98badde`; full Market tests 208 pass, 0 fail; mapping-coverage and relation checks clean. Waits for tests (`check-market --ccis` not run here)
-    - [ ] **S7.10a2** [Market] Kidney: creatinine (LOINC 2160-0), eGFR (62238-1), urine albumin to creatinine ratio (9318-7), draft. Done when: index and both packages current, Market tests pass
+    - [~] **S7.10a2** [Market] Kidney: `ckd.creatinine` (2160-0), `ckd.egfr` (62238-1), `ckd.urine-albumin-creatinine-ratio` (9318-7), draft, codes unverified (S0.10); index, native and FHIR packages regenerated; 3 count tests and the file map updated; Market `c17f8e2`; full Market tests 208 pass, 0 fail; `check-relations --strict` clean. Waits for tests (`check-market --ccis` not run here)
     - [ ] **S7.10a3** [Market] Lipids and body size: LDL cholesterol (13457-7), total cholesterol (2093-3), body weight (29463-7), body height (8302-2), draft. Done when: as a2
     - [ ] **S7.10a4** [Market] Medicines (RxNorm ingredient, draft): metformin (6809), lisinopril (29046), amlodipine (17767). Done when: as a2
     - [ ] **S7.10a5** [Market] Relations and crosswalks for the new elements (a relation set naming them; ICD-10 crosswalks only where a condition needs one; no new kind of relation). Done when: `check-relations --strict` clean, tests pass, mapping coverage shows the gaps in words
@@ -177,7 +177,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.10a2 | Market `c17f8e2`: three draft kidney elements, packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.10a1 | S7.10 split into a to d, a into a1 to a5; Market `98badde`: two draft glucose elements, packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.09c4c | Cohort `9341034`: `/api/cohorts/:id/specs` and the card "Measures a cohort can feed"; route tests 4/4 on PostgreSQL, browser check 32/32 |
 | 2026-12-11 | S7.09c4b | Cohort `161eefe`: `spec-cohort.js` counts specs over a population's tables read-only; real PostgreSQL test 3/3 |
-| 2026-12-11 | S7.09c4a | S7.09c4 split into a to c; Cohort `6ec2a50`: `countSpecs` counts ready, partial, missing over many patients; 5 tests pass |
