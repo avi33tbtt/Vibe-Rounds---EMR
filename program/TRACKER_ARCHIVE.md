@@ -816,3 +816,10 @@ Log lines moved from main:
 | 2026-12-10 | S5.16c1 | VCF `24ba3a6`: S5.16c split into c1 to c3; converter relation set to slice; real sets convert |
 | 2026-12-10 | S5.16b | VCF `db12617`: admin routes browse and install; altered file refused, record unchanged |
 | 2026-12-10 | S5.16a | VCF `b1caac9`: S5.16 split into a to d; offered list and verified install; 35/35 selftests pass |
+
+Log lines moved from main (2026-12-11):
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-11 | S5.13a | VCF `9237e94`: S5.13 split into a to d; converter keeps element to pathway signals; 37/37 pass |
+| 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |
