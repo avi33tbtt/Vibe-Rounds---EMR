@@ -11,10 +11,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
-| 2026-12-11 | run tests | S5.12a (Market `0689e3b`: 194 pass, all checks clean) and S5.13a (VCF `9237e94`: 37/37) passed on fresh clones; EMR DB tests not run here |
-| 2026-12-11 | S5.13a | VCF `9237e94`: S5.13 split into a to d; converter keeps element to pathway signals; 37/37 pass |
-| 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |
-| 2026-12-11 | S5.12 | split into a to d after reading the relation format: pathways fit now (a), fever pathway needs S7.11 (b), Case analytics (c) and Cohort modules (d) need a format decision |
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
@@ -170,6 +166,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | run tests | S5.12a (Market `0689e3b`: 194 pass, all checks clean) and S5.13a (VCF `9237e94`: 37/37) passed on fresh clones; EMR DB tests not run here |
+| 2026-12-11 | S5.13a | VCF `9237e94`: S5.13 split into a to d; converter keeps element to pathway signals; 37/37 pass |
+| 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |
+| 2026-12-11 | S5.12 | split into a to d after reading the relation format: pathways fit now (a), fever pathway needs S7.11 (b), Case analytics (c) and Cohort modules (d) need a format decision |
 | 2026-12-11 | S5.15 | VCF `25638a1`: complaint Observation triggers suggestions; fever complaint gets temperature form; 37/37 pass |
 | 2026-12-11 | S6.22b | VCC `58c916d`: setup code, browser checks and docs deleted; 35 selftests pass |
 | 2026-12-11 | S6.22a | VCC `69479af`: signals, context and setup routes and setup screen retired; 42 selftests pass |
