@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.05 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.06 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -76,7 +76,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.04a** [VCC] Cytoscape.js 3.35.0 (npm tarball, a month old; sha512 equals the registry's) vendored byte for byte with its MIT licence by `scripts/vendor-npm.js`; version, tarball integrity and sha256 in the new `npm` list of `vendor/PROVENANCE.json` (V-028); `vendor/verify.js` checks and catches edits; the server serves only listed files under `/vendor/` and refuses one that no longer matches. VCC `5f82f7c`; a real browser loaded it, built a 2-node graph, made no external request
   - [~] **S8.04b** [VCC] `ui/graph.html` graph canvas: search, click to expand neighbours, colour by node type, line style by edge class, draft items dashed and faded, zoom, pan, fit, links from the browser tables. VCC `9be9383`; selftest ok; UI-CHECK 20 to 26 pass at 1280 and 390 on the real build with Cytoscape in no-canvas mode, because Chromium here crashes on any canvas redraw (even a bare page). **Owner: look at the drawn picture once in a normal browser** (`/graph.html?q=4548-4`), then it can be `[x]`
   - [~] **S8.04c** [VCC] Cap (40, "N more hidden", Show 40 more), Reviewed only / Show all, edge class boxes and graph/list toggle on `graph.html`. VCC `34740a6`; selftest ok; UI-CHECK 27 to 33 pass on the real build in no-canvas mode (drawn picture not seen). Only structural edges exist in the build, so other edge classes were not exercised
-- [ ] **S8.05** [VCC] T-078 detail panel and version history
+- [~] **S8.05** [VCC] T-078 detail panel and version history. VCC `80fc73a`: `GET /graph/detail` and a panel for concepts, packages and edges; explorer selftest covers a concept, a package, a structural and a reviewed-clinical edge; UI-CHECK 34 to 39 pass in no-canvas mode (no reviewed-clinical edge in the real build: its panel was checked with a mocked response). History is the build plus what the last Update changed: only the last diff is stored
 - [ ] **S8.06** [VCC] T-079 four browsing modes: global, concept, pathway, analytics
 - [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
 - [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code)
@@ -121,7 +121,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.05 | VCC `80fc73a`: detail route and panel; UI-CHECK 34 to 39 pass (reviewed-clinical panel mocked) |
 | 2026-12-11 | S8.04c | VCC `34740a6`: cap, review toggle, edge filters, list toggle; UI-CHECK 27 to 33 pass without drawing |
 | 2026-12-11 | S8.04b | VCC `9be9383`: graph canvas page; UI-CHECK 20 to 26 pass without drawing; owner to look once |
 | 2026-12-11 | S8.04a | VCC `5f82f7c`: Cytoscape.js vendored with provenance; S8.04 split a to c |
-| 2026-12-11 | S8.03 | VCC `02d1c3b`: Marketplace value view; UI-CHECK 14 to 19 pass |
