@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.13 [EMR]** (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.13b [EMR]** (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -83,6 +83,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [x] **S8.12d2** [EMR] Routes in `src/server/import-stage.js`: `GET /api/import/batches`, `GET /api/import/batches/:id/items`, `POST .../items/:entry/accept` and `/reject`; doctor only (`chart.import`, audited, refusals too, role checked first); decided or blocked item 409, unknown 404, bad ids 400. Store `batches` added. `test/import-stage-db.test.js` 5/5 on PostgreSQL 2026-12-11 (doctor lists, accepts, rejects; records only after accept; nurse, viewer, lab, admin 403 and nobody 401 on all four, 16 refused audit rows, nothing written). No screen yet (a doctor uses the API; a screen is not in S8.12)
     - [x] **S8.12d3** [EMR] Round trip. `test/import-roundtrip-db.test.js` 2/2 on PostgreSQL 2026-12-11 (`pt-dm2htn-c`, `pt-fever-d`): export, stage, accept every item into a new patient, export again; every record equals the original apart from ids, references and the version stamp; one import Provenance each (new patient first, the doctor, the batch and entry); no reference to the source patient; the source chart unchanged
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
+  - Sized 2026-12-11: six services and an end-to-end test are over size S. Split into a to c; tick when all are done. Done when: one command, all ok
+  - [x] **S8.13a** [EMR] `npm run stack` (`scripts/stack.js`): against a running PostgreSQL (creates the database), starts VCF (demo), VCC (this machine only) and the EMR, waits for each, stops them together. `test/stack.test.js` 2/2 and one real run 2026-12-11. In that run VCF had 0 activated relations and VCC had no built connectome: both belong to c
+  - [ ] **S8.13b** [EMR] Add the Case and Cohort apps to the stack, on the database that holds the EMR feed tables, with their read-only role and own ports. Done when: one command, all five apps answer
+  - [ ] **S8.13c** [EMR] End-to-end test: build the VCC connectome, activate VCF relations in a throw-away copy, record in the EMR, see a form suggested, and see the feed rows in both analytics apps. Done when: the script passes
 - [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags
 
@@ -119,7 +123,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.13a | EMR: S8.13 split a to c; `npm run stack` starts VCF, VCC and the EMR, tested 2/2 |
 | 2026-12-11 | S8.12d3 | EMR: round trip test passes (export, stage, accept, compare); S8.12d done |
 | 2026-12-11 | S8.12d2 | EMR: import list, accept and reject routes built (doctor only), DB tested 5/5 |
 | 2026-12-11 | S8.12d1 | EMR: S8.12d split d1 to d3; store accept and reject built, DB tested 7/7 |
-| 2026-12-11 | S8.12c3 | EMR: `POST /api/import/stage` built and DB tested 3/3; S8.12c done |

@@ -44,3 +44,10 @@ EMR_VCF_DIR=/path/to/VCF EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5
 ## Rules
 - Never commit `.env` or anything under `terminology/licensed/` (both are in `.gitignore`).
 - Only synthetic data is used.
+
+## Run the stack (S8.13a: EMR, VCF, VCC)
+Needs a running PostgreSQL, and clones of VCF and VCC (and optionally the Marketplace) beside this folder.
+
+    STACK_DATABASE_URL=postgres://user:password@127.0.0.1:5432/vr_stack npm run stack
+
+Other settings are listed at the top of `scripts/stack.js`. The analytics apps are not part of it yet (S8.13b).

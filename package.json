@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "feed:rebuild": "node scripts/feed-rebuild.js",
-    "start": "node scripts/serve.js"
+    "start": "node scripts/serve.js",
+    "stack": "node scripts/stack.js"
   },
   "dependencies": {
     "express": "^5.3.0",
