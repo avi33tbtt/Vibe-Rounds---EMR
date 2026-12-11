@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.15b [EMR]** (S8.15a built, waits for tests) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.15c [VCF]** (S8.15a and S8.15b built, doc-only) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -86,7 +86,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [x] **S8.14** [EMR] Backup and restore proven (`scripts/backup.js`), HTTPS for the four browser apps, security review `docs/SECURITY_REVIEW_S8_14.md` (19 findings; 1 and 2, the high ones, fixed). Done 2026-12-11. **Owner decision**: which findings to fix before the `v0.1.0-demo` tags (S8.15)
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags. Sized 2026-12-11: six repos plus an owner decision, so split into a to h; tick when all are done
   - [~] **S8.15a** [VCC] T-090: full test run 38/38 with and without a Marketplace clone; fixed the two selftests that failed on `analytics-spec` (encyclopedia reader now skips the other Marketplace types); README rewritten; `docs/KNOWN-LIMITS.md`. VCC `0248061`
-  - [ ] **S8.15b** [EMR] README tidy and `docs/KNOWN-LIMITS.md` (include the open findings 3 to 19 of the security review, TZ note, parallel DB tests, browser checks not run)
+  - [~] **S8.15b** [EMR] README tidy and `docs/KNOWN-LIMITS.md` (open EMR findings 3, 4, 5, 8, 9, 10; TZ note; browser checks not run). Docs only, no test needed
   - [ ] **S8.15c** [VCF] README tidy and `docs/KNOWN-LIMITS.md`
   - [ ] **S8.15d** [Case] README tidy and `docs/KNOWN-LIMITS.md`
   - [ ] **S8.15e** [Cohort] README tidy and `docs/KNOWN-LIMITS.md`
@@ -128,7 +128,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.15b | EMR: README tidy, docs/KNOWN-LIMITS.md |
 | 2026-12-11 | S8.15a | VCC: tests green with clone, reader fix, README, KNOWN-LIMITS; S8.15 split a to h |
 | 2026-12-11 | S8.14d | Case, Cohort, Market security review: 9 findings; S8.14 done; finding 1 fixed |
 | 2026-12-11 | S8.14c | EMR, VCF, VCC security review written: 10 findings, 2 high |
-| 2026-12-11 | S8.14b | EMR: HTTPS for the four browser apps in the stack, tested 1/1 |

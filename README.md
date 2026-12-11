@@ -2,10 +2,10 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use. No real patient data, ever.**
 
-A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It is planned to record coded data (SNOMED CT, LOINC, RxNorm), take form suggestions from VCF, and feed the Case and Cohort analytics apps with a de-identified copy.
+A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It records coded data (SNOMED CT, LOINC, RxNorm: demo and draft codes only), takes form suggestions from VCF, exports and imports charts as FHIR Bundles (import only through a doctor's review step), and feeds the Case and Cohort analytics apps with a de-identified copy.
 
 ## Status
-Scaffold, contracts and fixtures, and the first database migration (rows S1.01 to S1.05, S2.01). There is no application yet. Task order is in [`program/TRACKER.md`](program/TRACKER.md) (finished rows: `program/TRACKER_ARCHIVE.md`); the layout is in [`ARCHITECTURE.md`](ARCHITECTURE.md); the design is in [`PLAN.md`](PLAN.md).
+A working prototype (programme stages S1 to S8). Read [`docs/KNOWN-LIMITS.md`](docs/KNOWN-LIMITS.md) before relying on anything. Task order is in [`program/TRACKER.md`](program/TRACKER.md) (finished rows: `program/TRACKER_ARCHIVE.md`); the layout is in [`ARCHITECTURE.md`](ARCHITECTURE.md); the design is in [`PLAN.md`](PLAN.md); the security review is in [`docs/SECURITY_REVIEW_S8_14.md`](docs/SECURITY_REVIEW_S8_14.md).
 
 ## Run the checks
 Needs Node 22.
@@ -37,6 +37,7 @@ EMR_VCF_DIR=/path/to/VCF EMR_TEST_ADMIN_URL=postgres://user:password@127.0.0.1:5
 | `vendor/` | Code copied from the Case app, each file with its source commit and checksum in `vendor/vendor-pin.json` |
 | `contracts/` | Shared contracts: coding rules, integration contracts and the synthetic fixture Bundles (`fixtures/`) |
 | `migrations/` | Numbered SQL files for schema `emr`; `src/db/migrate.js` applies them and refuses a changed one |
+| `docs/` | Reviews, decisions and `KNOWN-LIMITS.md` |
 | `DECISIONS.md` | Decisions and their status |
 | `NOTICE.md` | Terminology licence notice and data rules |
 | `.github/workflows/ci.yml` | CI: `npm test` on every push and pull request |
