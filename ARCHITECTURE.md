@@ -109,7 +109,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (164 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (169 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1002 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -184,6 +184,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `src/import/`
 - `check-bundle.js` (58 lines): S8.12c1 (E7.1): checks a FHIR Bundle that someone wants to import. Pure: no database, no network, nothing stored. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `convert-bundle.js` (144 lines): S12.17a: turns a Bundle from outside (a Synthea or HAPI file: transaction, batch or searchset; or a collection) into the `collection` Bundle that
+- `left-out.js` (37 lines): S12.18: what an import leaves out, reported and never dropped silently. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `limits.js` (7 lines): S12.16: the size limit of one file on the Import tab, in bytes. Only POST /api/import/stage may carry a body this large; every other
 
 ### `src/seed/`
@@ -238,7 +239,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 88 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-limit.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `login-throttle.test.js`, `outbox-db.test.js`, `pathway-view.test.js`, `permissions.test.js` ...
+- 89 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `login-throttle.test.js`, `outbox-db.test.js`, `pathway-view.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)

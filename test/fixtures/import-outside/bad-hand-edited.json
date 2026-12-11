@@ -1,0 +1,12 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000001", "resource": { "resourceType": "Patient", "name": [{ "family": "Badfile", "given": ["Test"] }], "gender": "female", "birthDate": "1980-01-01" }, "request": { "method": "POST", "url": "Patient" } },
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000002", "resource": { "resourceType": "Practitioner", "name": [{ "family": "Doctor" }] }, "request": { "method": "POST", "url": "Practitioner" } },
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000003", "resource": { "resourceType": "Condition", "subject": { "reference": "urn:uuid:b0000000-0000-0000-0000-000000000001" }, "code": { "coding": [{ "system": "http://hl7.org/fhir/sid/icd-10", "code": "E11.9" }], "text": "Type 2 diabetes" } }, "request": { "method": "POST", "url": "Condition" } },
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000004", "resource": { "resourceType": "Condition", "subject": { "reference": "urn:uuid:b0000000-0000-0000-0000-000000000001" }, "code": { "text": "high blood sugar, not coded" } }, "request": { "method": "POST", "url": "Condition" } },
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000005", "resource": { "resourceType": "Observation", "status": "final", "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs" }] }], "code": { "coding": [{ "system": "http://loinc.org", "code": "8302-2" }] }, "valueQuantity": { "value": 170, "unit": "cm", "system": "http://unitsofmeasure.org", "code": "cm" } }, "request": { "method": "POST", "url": "Observation" } },
+    { "fullUrl": "urn:uuid:b0000000-0000-0000-0000-000000000006", "resource": { "resourceType": "Encounter", "status": "finished", "class": { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "AMB" }, "subject": { "reference": "Patient/someone-else" } }, "request": { "method": "POST", "url": "Encounter" } }
+  ]
+}
