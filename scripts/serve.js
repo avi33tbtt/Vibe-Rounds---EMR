@@ -4,7 +4,7 @@
 // EMR_DOCTOR_USER and EMR_DOCTOR_PASSWORD (optional: the same for a doctor, who can see patients; the admin cannot),
 // EMR_EXPLORER_URL (optional: VCC explorer address for the "Explore" link on problems, e.g. http://127.0.0.1:3000),
 // EMR_VCF_URL (default http://127.0.0.1:8080, loopback only; anything else stops start-up),
-// HOST (default 127.0.0.1, or 0.0.0.0 when RENDER is set, see src/server/host.js). On Render, or with EMR_SECURE_COOKIE=true, the cookie is HTTPS only.
+// EMR_ALLOWED_HOSTS (comma list of host names the server answers to; default loopback names, none checked on Render; S8.15g2). HOST (default 127.0.0.1, or 0.0.0.0 when RENDER is set, see src/server/host.js). On Render, or with EMR_SECURE_COOKIE=true, the cookie is HTTPS only.
 const { Pool } = require('pg');
 const { migrate } = require('../src/db/migrate');
 const { createUser, usernameProblem } = require('../src/auth/accounts');
@@ -28,7 +28,7 @@ const { immunizationRoutes } = require('../src/server/immunizations');
 const { labResultRoutes } = require('../src/server/lab-results');
 const { noteRoutes } = require('../src/server/notes');
 const { vcfRoutes } = require('../src/server/vcf');
-const { listenHost } = require('../src/server/host');
+const { listenHost, allowedHostList } = require('../src/server/host');
 
 async function main() {
   const { EMR_DATABASE_URL: url, EMR_ADMIN_USER: user, EMR_ADMIN_PASSWORD: password, PORT = '3070' } = process.env;
@@ -59,6 +59,6 @@ async function main() {
       }
     }
   } finally { client.release(); }
-  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); complaintRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); vcfRoutes(pool)(api); explorerRoutes()(api); fhirExportRoutes(pool)(api); importStageRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
+  createApp({ pool, allowedHosts: allowedHostList(), secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); complaintRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); vcfRoutes(pool)(api); explorerRoutes()(api); fhirExportRoutes(pool)(api); importStageRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });

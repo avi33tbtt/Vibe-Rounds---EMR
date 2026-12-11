@@ -11,9 +11,9 @@ Findings 1 and 2 are fixed. Open, EMR side (the owner decides in S8.15g which ge
 - 3: fixed 2026-12-11 (S8.15g1): sign-ins, failed sign-ins, throttled attempts and sign-outs now write audit rows (the typed user name is kept, never the password).
 - 4: the app connects as the owner of its tables, so it could switch off the append-only protections.
 - 5: no screen or route to change a password or switch an account off.
-- 8: no Host header check.
+- 8: fixed 2026-12-11 (S8.15g2): the EMR answers only to loopback names, plus any in `EMR_ALLOWED_HOSTS`; others get 421. On Render, with no name set, nothing is checked (set `EMR_ALLOWED_HOSTS` or `RENDER_EXTERNAL_HOSTNAME`). Reaching the EMR by another name, such as a LAN address, needs it listed.
 - 9: `scripts/backup.js` writes an unencrypted file holding identified records and password hashes.
-- 10: no `Strict-Transport-Security` header.
+- 10: EMR part fixed 2026-12-11 (S8.15g2): `Strict-Transport-Security` (180 days) is sent when the request came over HTTPS (the stack's TLS proxy or `X-Forwarded-Proto: https`). A browser that visited the EMR by a name (not an IP address) over HTTPS will then refuse plain http for it.
 - The sign-in lockout (8 failures in 15 minutes) is kept in memory and resets on restart.
 - HTTPS in the stack uses a self-signed local certificate, for this machine only.
 - Findings 6, 7, 11 to 19 concern the other repos (see the review).

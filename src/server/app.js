@@ -20,11 +20,24 @@ const fail = (res, status, code, error) => res.status(status).json({ code, error
 const publicUser = (u) => ({ username: u.username, role: u.role });
 
 // `pool` is a pg Pool. `routes(api)` adds signed-in routes; each one finds the user in req.user.
-function createApp({ pool, routes, logger = console, secureCookie = false, throttle = makeThrottle() } = {}) {
+// S8.15g2 (security findings 8 and 10). hostName('127.0.0.1:3070') -> '127.0.0.1'; '[::1]:3070' -> '[::1]'; anything odd -> ''.
+const hostName = (h) => { const m = typeof h === 'string' && /^(\[[0-9a-f:.]+\]|[a-z0-9.-]+)(:\d{1,5})?$/i.exec(h.trim()); return m ? m[1].toLowerCase() : ''; };
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+
+// allowedHosts: a list of host names the server answers to (no ports), or null for no check (used on a host whose name is not known in advance).
+function createApp({ pool, routes, logger = console, secureCookie = false, throttle = makeThrottle(), allowedHosts = LOOPBACK_HOSTS } = {}) {
   if (!pool) throw new Error('createApp needs a pool');
   const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/', secure: secureCookie };
   const app = express();
   app.disable('x-powered-by');
+  const hosts = allowedHosts ? new Set(allowedHosts.map((h) => String(h).toLowerCase())) : null;
+  app.use((req, res, next) => {
+    // A page on another site that was pointed at this address (DNS rebinding) carries its own Host name; refuse it.
+    if (hosts && !hosts.has(hostName(req.headers.host))) return fail(res, 421, 'BAD_HOST', 'this host name is not allowed; set EMR_ALLOWED_HOSTS');
+    // Only a browser that came over HTTPS (the stack's TLS proxy says so) is told to keep using it; over plain http the header is ignored by browsers.
+    if (req.headers['x-forwarded-proto'] === 'https' || req.socket.encrypted) res.set('Strict-Transport-Security', 'max-age=15552000');
+    next();
+  });
   app.use((req, res, next) => {
     res.set({ 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' });
@@ -95,4 +108,4 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   return app;
 }
 
-module.exports = { createApp, COOKIE };
+module.exports = { createApp, COOKIE, LOOPBACK_HOSTS };
