@@ -35,6 +35,7 @@ If a task turns out bigger while building, stop, deliver what is complete, and a
 ## `do next`
 1. Read `STACK_ARCHITECTURE.md` and `TRACKER.md`, fetch the row's repo `ARCHITECTURE.md`, clone as above. If a clone fails, stop and say so. If the last delivered change is not in the repo, say so and stop.
 2. Take the first `[ ]` row, or the row you name. `[~]` rows are waiting for tests: mention them, do not rebuild them. Rows that are themselves test rows (stage S0) are done with `run tests`.
+   **S9, S10 and S11 are ON HOLD (owner 2026-12-11): never start, split, edit or re-plan them, and never take them as the next row, until the owner gives the plan.** If nothing else is left, say so and stop.
 3. Apply the split rule.
 4. Build the one task. Do not run the full test suite (saves the limit); a quick syntax check or the changed module's selftest is fine.
 5. **Give the changed and new files only, as a zip**, one zip per repo, paths relative to that repo's root, including the updated `TRACKER.md` (in the EMR zip) and `ARCHITECTURE.md` if files were added, moved or removed. Say which repo each zip goes to. List files to delete separately.
