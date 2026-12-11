@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.11c [Market]** (S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S0.02 waits for your OpenRouter key run.
+**Next row: S7.11d [Market]** (S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -56,7 +56,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps. Sized 2026-12-11: four plan chunks, and 8.1 alone is about 10 new elements plus relations; split into a to d; tick when all are done. Done when: gap list
   - [!] **S7.10c** [Owner] 8.3 clinical review of the slice content. Prepared 2026-12-11: `docs/REVIEW_S7_10c.md` (12 new and 7 older coded elements with code, unit, range and crosswalks; the 14 slice relations; questions on LDL, eGFR and UACR variants and units). Blocked on your answers; nothing is marked reviewed on your behalf. Done when: reviewed status set by a named reviewer
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Sized 2026-12-11: no slice file format exists yet (`install-list.json` has no `slicePath`), and two packages need building, so split into a to d; tick when all are done. Done when: checksums verify
-  - [ ] **S7.11c** [Market] The 6 hourly fever chart as a draft package that declares what it needs (body temperature, at least 4 readings in 24 hours, every 6 hours). Done when: as b
+  - [x] **S7.11c** [Market] Draft `core.fever-chart` (4 temperatures in 24 hours, every 6 hours; new optional `requirements` on trajectories), listed for VCF; Market `3b48462`; 249 pass 0 fail, CCIS check clean. The FHIR PlanDefinition does not carry `requirements`
   - [ ] **S7.11d** [Market] One slice beside each package (b and c), listed in the install list as `slicePath`, built by script from the relations and requirements, with `--check` in CI. Done when: `check-market` and the install list check verify both slice checksums, and a planted altered slice fails
 
 ## S8. Visual Connectome explorer, interoperability, hardening, release
@@ -105,7 +105,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.11c | Market `3b48462`: 6 hourly fever chart draft; 249 pass 0 fail |
 | 2026-12-11 | archive | 9 rows closed on owner instruction (not checked); finished rows moved to the archive |
 | 2026-12-11 | run tests | EMR 391/391, VCF 37/37, VCC 35/0, Market 247/0 (2 skipped) with CCIS, Cohort pass; Case 3 UI tests fixed `520df9d` |
 | 2026-12-11 | S7.11b | Owner chose A; Market `0b6fa5b`; 220 pass 0 fail; VCF side noted in S5.12b |
-| 2026-12-11 | S7.11a | S7.11 split into a to d; Market `98afca8`: slice format and checker; 218 pass 0 fail |
