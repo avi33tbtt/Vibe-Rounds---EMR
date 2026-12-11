@@ -74,7 +74,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [x] **S8.03** [VCC] T-076b Marketplace value view: `ui/market.html`. VCC `02d1c3b`; `docs/UI-CHECK.md` 14 to 19 pass in Chromium on the real build: 67 packages (41 FHIR + 26 CCIS) equal to the status route; the 12 case-analytic gap flags equal the coverage doc's 12; all 26 CCIS flagged local codes only. The changed badge was checked with a planted last-diff (no real package change at hand)
 - [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN). Sized 2026-12-11: vendoring with provenance, the canvas, and the cap with filters are three jobs, so split into a to c; tick when all are done. Done when: HbA1c-style search (LOINC 4548-4), expand, filters and review toggle change the picture; cap notice on a large expansion
   - [x] **S8.04a** [VCC] Cytoscape.js 3.35.0 (npm tarball, a month old; sha512 equals the registry's) vendored byte for byte with its MIT licence by `scripts/vendor-npm.js`; version, tarball integrity and sha256 in the new `npm` list of `vendor/PROVENANCE.json` (V-028); `vendor/verify.js` checks and catches edits; the server serves only listed files under `/vendor/` and refuses one that no longer matches. VCC `5f82f7c`; a real browser loaded it, built a 2-node graph, made no external request
-  - [~] **S8.04b** [VCC] `ui/graph.html` graph canvas: search, click to expand neighbours, colour by node type, line style by edge class, draft items dashed and faded, zoom, pan, fit, links from the browser tables. VCC `5f82f7c`; selftest ok; UI-CHECK 20 to 26 pass at 1280 and 390 on the real build with Cytoscape in no-canvas mode, because Chromium here crashes on any canvas redraw (even a bare page). **Owner: look at the drawn picture once in a normal browser** (`/graph.html?q=4548-4`), then it can be `[x]`
+  - [~] **S8.04b** [VCC] `ui/graph.html` graph canvas: search, click to expand neighbours, colour by node type, line style by edge class, draft items dashed and faded, zoom, pan, fit, links from the browser tables. VCC `9be9383`; selftest ok; UI-CHECK 20 to 26 pass at 1280 and 390 on the real build with Cytoscape in no-canvas mode, because Chromium here crashes on any canvas redraw (even a bare page). **Owner: look at the drawn picture once in a normal browser** (`/graph.html?q=4548-4`), then it can be `[x]`
   - [ ] **S8.04c** [VCC] Drawn-node cap with "N more hidden" notice, graph/list toggle, and the review toggle and edge filters of the list browser applied to the canvas. Done when: UI-CHECK: filters and toggle change the picture; cap notice on a large expansion
 - [ ] **S8.05** [VCC] T-078 detail panel and version history
 - [ ] **S8.06** [VCC] T-079 four browsing modes: global, concept, pathway, analytics
@@ -121,7 +121,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-11 | S8.04b | VCC `5f82f7c`: graph canvas page; UI-CHECK 20 to 26 pass without drawing; owner to look once |
+| 2026-12-11 | S8.04b | VCC `9be9383`: graph canvas page; UI-CHECK 20 to 26 pass without drawing; owner to look once |
 | 2026-12-11 | S8.04a | VCC `5f82f7c`: Cytoscape.js vendored with provenance; S8.04 split a to c |
 | 2026-12-11 | S8.03 | VCC `02d1c3b`: Marketplace value view; UI-CHECK 14 to 19 pass |
 | 2026-12-11 | S8.02c | VCC `cc8750a`: Update button and banner; UI-CHECK 9 to 13 pass; S8.02 done |
