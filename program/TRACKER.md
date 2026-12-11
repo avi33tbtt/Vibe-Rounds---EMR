@@ -134,7 +134,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
 - [ ] **S12.15** [VCF] Explore and install screen over the pack list. Last
 - [~] **S12.16** [EMR] Import size: raise the 1 MB limit for the import route only (suggest 10 MB), same message on screen and server. Found 2026-12-11: a downloaded FHIR case file was refused as larger than 1 MB. **Do this first among S12.16 to S12.19**. Built 2026-12-12: new `src/import/limits.js` (10 MB, shared words); `/api/import/stage` has its own 10 MB JSON parser, every other route keeps 1 MB; 413 `PAYLOAD_TOO_LARGE` names the limit; `public/import.js` uses the same number and message; `test/import-limit.test.js` 2/2 (2 MB read, over 10 MB refused, other route 413 at 2 MB, screen equals server). A real 1 to 10 MB file staging on PostgreSQL not run here
-- [ ] **S12.17** [EMR] Outside-file converter: transaction, searchset or batch Bundle to `collection`; `urn:uuid` references to `Type/id`; several Patients: choose one; nothing guessed silently
+- [ ] **S12.17** [EMR] Outside-file converter: transaction, searchset or batch Bundle to `collection`; `urn:uuid` references to `Type/id`; several Patients: choose one; nothing guessed silently. Sized 2026-12-12: converter, route and screen are over size S. Split into a to c; tick when all are done. Decisions made while sizing (tell me to change): one new file `src/import/convert-bundle.js`; a Bundle that names several Patients is never guessed: the answer is the list to choose from; an id that is not usable gets a stable new one (`imp-` and 16 hex), or the `urn:uuid` of its fullUrl
+  - [~] **S12.17a** [EMR] Pure converter `src/import/convert-bundle.js`: transaction, batch, searchset or collection to `collection`; `urn:uuid`, absolute URL and `Type/id` references to `Type/id`; unusable ids replaced; entries without a resource dropped; several Patients: `choose` list, or keep one chosen Patient; every change listed. EMR 2026-12-12; selftest ok, `test/import-convert.test.js` 1/1; checker unchanged
+  - [ ] **S12.17b** [EMR] `POST /api/import/stage` runs the converter first (optional `patient` id in the body); answers with `changes` and, for several Patients, `choose` (nothing staged). Done when: a Synthea-style transaction Bundle with one Patient stages; one with two asks which; test added
+  - [ ] **S12.17c** [EMR] Import screen: show the changes, and a choose-Patient list that sends the pick. Done when: the screen stages a two-Patient file after a pick (browser check)
 - [ ] **S12.18** [EMR] Show what the import left out (types not taken, ICD-coded places, text-only codes) with a reason each
 - [ ] **S12.19** [EMR] 3 outside sample files as test fixtures (big Synthea patient, HAPI-style example, a bad file) with their source in a README
 
@@ -155,7 +158,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.17a | EMR: converter for outside Bundles (pure); S12.17 split a to c; selftest ok |
 | 2026-12-12 | S12.16 | EMR: import route takes up to 10 MB, other routes 1 MB, same message on screen and server; `import-limit.test.js` 2/2; DB staging of a big file not run |
 | 2026-12-12 | S12.09c | EMR: chart panel shows name, why suggested, numbered steps; `pathway-view.test.js` 3/3; browser check added, not run |
 | 2026-12-12 | S12.09b | VCF: a pathway suggestion carries `reason` and `steps` (read from the verified pathway at install); real DM2 demo check passed; 38/38; VCF `e0187c2` |
-| 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |

@@ -997,3 +997,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
 | 2026-12-12 | run tests | S5.12c1, c2a, c2b, c2c confirmed on fresh clones: Market `ac81978` 253 pass, 0 fail, 2 skipped (with CCIS `285a70f`); `check-market` passed; VCC `67d58f8` 38/38; VCF `c630537` 38/38; verify-vendor ok, vendored slice.js sha equals VCC source |
 | 2026-12-12 | S5.12c2c | VCF: `to-slice.js` keeps an element to `analytics-spec` signal (`specs`); 38/38; VCF `c630537`; follow-up S5.12c2d (install pinning, admin label) |
+| 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
