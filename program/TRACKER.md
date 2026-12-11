@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.07 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.07b [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -81,7 +81,9 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S8.06a** [VCC] Mode switcher on `graph.html`; Global overview (concepts, pathways, case analytics, cohort analytics, other CCIS content; review toggle); the existing search and expand view is the Concept explorer. VCC `18fc1ee`; app selftest ok; UI-CHECK 40 to 45 pass at 1280 and 390 in no-canvas mode (drawn picture not seen)
   - [~] **S8.06b** [VCC] Pathway explorer mode. VCC `b70edff`; UI-CHECK 46 to 51 pass on `dm2-comprehensive` and `htn-comprehensive` (no-canvas mode). The build holds no monitoring links, and only 2 of 11 DM2 and 2 of 10 HTN analytics link to any concept
   - [~] **S8.06c** [VCC] Analytics explorer mode. VCC `d443230`; UI-CHECK 52 to 57 pass on a case and a cohort analytic (no-canvas mode). `cohort-dm2-control` links to no pathway
-- [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
+- [ ] **S8.07** [VCC] T-079b shortest path and subgraph export. Sized 2026-12-11: two jobs, split into a and b; tick when both are done
+  - [~] **S8.07a** [VCC] Shortest path between two selected nodes, drawn and listed with edge classes. VCC `354e512`; explorer path selftest; UI-CHECK 58 to 60 pass (no-canvas mode, drawn path not seen)
+  - [ ] **S8.07b** [VCC] Export the shown subgraph: JSON in `vcc-fhir/connectome/1` shape marked `draft`, and a CSV edge list. Done when: exported JSON validates under `schema.js`
 - [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code)
 - [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
 - [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility (EMR-3 integration dropped: only VCF suggests to the EMR)
@@ -124,7 +126,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.07a | VCC `354e512`: shortest path; S8.07 split a, b; UI-CHECK 58 to 60 pass |
 | 2026-12-11 | S8.06c | VCC `d443230`: Analytics explorer; all four modes built; UI-CHECK 52 to 57 pass |
 | 2026-12-11 | S8.06b | VCC `b70edff`: Pathway explorer; UI-CHECK 46 to 51 pass |
 | 2026-12-11 | S8.06a | VCC `18fc1ee`: mode switcher and Global overview; S8.06 split a to c; UI-CHECK 40 to 45 pass without drawing |
-| 2026-12-11 | S8.05 | VCC `80fc73a`: detail route and panel; UI-CHECK 34 to 39 pass (reviewed-clinical panel mocked) |
