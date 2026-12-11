@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.06b [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.06c [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -79,7 +79,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [~] **S8.05** [VCC] T-078 detail panel and version history. VCC `80fc73a`: `GET /graph/detail` and a panel for concepts, packages and edges; explorer selftest covers a concept, a package, a structural and a reviewed-clinical edge; UI-CHECK 34 to 39 pass in no-canvas mode (no reviewed-clinical edge in the real build: its panel was checked with a mocked response). History is the build plus what the last Update changed: only the last diff is stored
 - [ ] **S8.06** [VCC] T-079 four browsing modes: global, concept, pathway, analytics. Sized 2026-12-11: four modes on one page is over size S, so split into a to c; tick when all are done. Done when: each mode works in a browser
   - [~] **S8.06a** [VCC] Mode switcher on `graph.html`; Global overview (concepts, pathways, case analytics, cohort analytics, other CCIS content; review toggle); the existing search and expand view is the Concept explorer. VCC `18fc1ee`; app selftest ok; UI-CHECK 40 to 45 pass at 1280 and 390 in no-canvas mode (drawn picture not seen)
-  - [ ] **S8.06b** [VCC] Pathway explorer mode: pick a pathway, show its concepts, monitoring and analytics as far as the build links them; say what is not linked. Done when: UI-CHECK passes on a DM2 and an HTN pathway
+  - [~] **S8.06b** [VCC] Pathway explorer mode. VCC `b70edff`; UI-CHECK 46 to 51 pass on `dm2-comprehensive` and `htn-comprehensive` (no-canvas mode). The build holds no monitoring links, and only 2 of 11 DM2 and 2 of 10 HTN analytics link to any concept
   - [ ] **S8.06c** [VCC] Analytics explorer mode: pick an analytic, show the concepts and pathways it uses; say what is not linked. Done when: UI-CHECK passes on a case and a cohort analytic
 - [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
 - [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code)
@@ -124,7 +124,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.06b | VCC `b70edff`: Pathway explorer; UI-CHECK 46 to 51 pass |
 | 2026-12-11 | S8.06a | VCC `18fc1ee`: mode switcher and Global overview; S8.06 split a to c; UI-CHECK 40 to 45 pass without drawing |
 | 2026-12-11 | S8.05 | VCC `80fc73a`: detail route and panel; UI-CHECK 34 to 39 pass (reviewed-clinical panel mocked) |
 | 2026-12-11 | S8.04c | VCC `34740a6`: cap, review toggle, edge filters, list toggle; UI-CHECK 27 to 33 pass without drawing |
-| 2026-12-11 | S8.04b | VCC `9be9383`: graph canvas page; UI-CHECK 20 to 26 pass without drawing; owner to look once |
