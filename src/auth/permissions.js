@@ -96,4 +96,7 @@ const canExportCase = (role) => role === 'doctor' || role === 'nurse';
 // S8.12a (E7.1): downloading one patient's whole chart as an identified FHIR Bundle. Doctor only (more than the case file, which is four types). Deny by default.
 const canExportChart = (role) => role === 'doctor';
 
-module.exports = { canSaveForm, canExportCase, canExportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S8.12c3 (E7.1): staging a FHIR Bundle for import. Doctor only. Staging creates no record; accepting an item (S8.12d) is a separate step. Deny by default.
+const canImportChart = (role) => role === 'doctor';
+
+module.exports = { canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
