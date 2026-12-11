@@ -58,7 +58,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (232 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (238 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -100,7 +100,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (117 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (121 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (961 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
