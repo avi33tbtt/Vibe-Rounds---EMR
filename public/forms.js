@@ -12,6 +12,7 @@ const VALUE_KEYS = { decimal: 'valueDecimal', integer: 'valueInteger', string: '
 async function loadForms(patient, mine) {
   const r = await api(`/patients/${encodeURIComponent(patient.id)}/suggest`, {});
   if (mine !== charted) return;
+  document.dispatchEvent(new CustomEvent('suggestions', { detail: { patient, mine, r } }));   // S5.14b: the pathways block reads the same answer (one request)
   if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
   const say = (t) => { $('formStatus').textContent = t; };
   if (r.status !== 200) return say('Form suggestions not loaded: ' + r.body.error);
