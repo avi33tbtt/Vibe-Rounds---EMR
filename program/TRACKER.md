@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.02b [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.02c [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -69,7 +69,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.01c** [VCC] opt-in `POST /connectome/refresh` (runs T-056): only with `--allow-refresh`, localhost only, writes only under `cache/` (V-015); 404 `refresh-disabled` without the flag. VCC `bc28fc5`; 36 selftests pass; also run for real: server with the flag against the Market clone built 123 nodes and 182 edges into a temp cache and served them without a restart; second call 'nothing-new'; a foreign Host, Origin or content type is refused
 - [ ] **S8.02** [VCC] T-076 searchable list browser with filters. Sized 2026-12-11: no route lists relationships, `/graph/search` needs `q`, and the page is still a stub, so the UI alone is over size S. Split into a to c; tick when all are done. Done when: concepts, packages, relationships searchable
   - [x] **S8.02a** [VCC] `GET /graph/nodes` (q optional) and `GET /graph/edges` (type, class, review state, both ends; filters, hiddenCount). VCC `9825807`; explorer selftest and app HTTP test pass; real build (Market clone): 123 nodes, 182 edges, reviewed view shows 7 and hides 175, each answer under 10 ms. Selftests of `encyclopedia.js` and `export-slices.js` fail when a Marketplace clone sits beside VCC (see Later)
-  - [ ] **S8.02b** [VCC] `ui/` list browser: tabs Concepts / Packages / Relationships as searchable tables over the routes; filters node type, edge class, edge type; `Reviewed only | Show all` (default Show all, remembered, hidden count shown); draft / synthetic labels; start `docs/UI-CHECK.md`. Done when: the UI-CHECK section passes: toggle changes counts
+  - [x] **S8.02b** [VCC] List browser UI (`ui/index.html`: tabs, search, filters, remembered `Reviewed only | Show all` with hidden count). VCC `ba33e91`; `docs/UI-CHECK.md` 8 checks pass in Chromium (1280 and 390 wide) on the real build; also fixed `hiddenCount` of `/graph/nodes` to count only matching nodes; 34 of 36 selftests pass (the 2 known clone failures)
   - [ ] **S8.02c** [VCC] Update button (uses the opt-in `POST /connectome/refresh`) with last-updated time, progress and a result banner ("3 new, 1 changed, 0 removed" or "already up to date"). Done when: UI-CHECK: a changed fixture shows the banner; a tampered upstream shows an error and keeps the old data
 - [ ] **S8.03** [VCC] T-076b Marketplace value view
 - [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN)
@@ -118,7 +118,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.02b | VCC `ba33e91`: list browser UI; UI-CHECK 8 pass; hiddenCount fix |
 | 2026-12-11 | S8.02a | VCC `9825807`: list routes /graph/nodes and /graph/edges; real build 123 nodes, 182 edges; S8.02 split a to c |
 | 2026-12-11 | S8.01c | VCC `bc28fc5`: opt-in refresh route; S8.01 done; 36 selftests pass |
 | 2026-12-11 | S8.01b | VCC `bf627ba`: explorer routes packages and changes; 36 selftests pass |
-| 2026-12-11 | S5.12b2 | Market `d42a0c3`: fever to fever-trajectory relation; 252 pass 0 fail |
