@@ -15,12 +15,14 @@ async function loadLabResults(patient, mine) {
     offerLabOrders([]);
     return;
   }
+  const explorer = await explorerBaseUrl();             // explorer-link.js
+  if (mine !== charted) return;
   $('labResultRows').replaceChildren(...r.body.results.map((x) => {
     const tr = document.createElement('tr');
     const ack = x.acknowledged ? `${x.acknowledged.by || 'not recorded'}, ${x.acknowledged.at || 'time not recorded'}` : 'Not acknowledged';
     // a value of 0 is a result, so only a missing one reads "not recorded"
     for (const v of [x.effective, x.display, x.code, x.value, x.unit, x.orderStatus, ack]) tr.insertCell().textContent = v ?? 'not recorded';
-    tr.insertCell().append(...labResultActions(patient, x));
+    tr.insertCell().append(...labResultActions(patient, x), ...explorerLink(explorer, x.code, x.display));
     return tr;
   }));
   $('labResults').hidden = !r.body.results.length;

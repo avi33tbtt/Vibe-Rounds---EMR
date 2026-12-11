@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.08b [EMR]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.10 [VCC]** (S8.08b waits for tests; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -86,7 +86,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.07b** [VCC] Export of the shown subgraph (draft JSON, CSV edges). VCC `9b584d3`; downloaded JSON passes `validateConnectome`; UI-CHECK 61 to 64
 - [ ] **S8.08** [EMR] Open the visual explorer from a chart, problem or signal, at that concept (no patient data sent, only the code). Sized 2026-12-11: split into a and b; tick when both are done. The EMR has had no VCC signals since S6.21, so there is no signal to link from
   - [x] **S8.08a** [EMR] "Explore" link on each problem, shown only when `EMR_EXPLORER_URL` is set. EMR `e3c0ad6`; unit test 3/3; real EMR, PostgreSQL and VCC in Chromium at 1280 and 390: link opens `?q=44054006` at type 2 diabetes, no referrer, no opener; `complaints.check.py` 30/30
-  - [ ] **S8.08b** [EMR] The same link on lab result and vital rows (LOINC code). Done when: a row opens its concept, or the explorer says it is not found
+  - [~] **S8.08b** [EMR] The same link on lab result and vital rows (LOINC code). Done when: a row opens its concept, or the explorer says it is not found. Built 2026-12-11: `public/vitals.js`, `public/lab-results.js` (no new files). Checked in Chromium with the real page scripts and a stubbed API: links `graph.html?q=8310-5`, `85354-9`, `4548-4`, no patient data, `noopener noreferrer`. Not run against a live EMR, PostgreSQL and VCC (no database here); "not found" is the explorer's own search page
 - [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
 - [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility (EMR-3 integration dropped: only VCF suggests to the EMR)
 - [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
@@ -128,7 +128,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.08b | EMR: Explore link on lab result and vital rows; browser check with stubbed API; `[~]` |
 | 2026-12-11 | S8.08a | EMR `e3c0ad6`: Explore link on problems; checked end to end; S8.08 split a, b |
 | 2026-12-11 | S8.07b | VCC `9b584d3`: subgraph export; exported JSON validates |
 | 2026-12-11 | S8.07a | VCC `354e512`: shortest path; S8.07 split a, b; UI-CHECK 58 to 60 pass |
-| 2026-12-11 | S8.06c | VCC `d443230`: Analytics explorer; all four modes built; UI-CHECK 52 to 57 pass |

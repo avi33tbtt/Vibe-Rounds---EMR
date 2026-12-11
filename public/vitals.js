@@ -22,10 +22,12 @@ async function loadVitals(patient, mine) {
     $('vitalStatus').textContent = 'Vital signs not loaded: ' + (r.status === 403 ? 'your role cannot see them.' : r.body.error);
     return;
   }
+  const explorer = await explorerBaseUrl();             // explorer-link.js
+  if (mine !== charted) return;
   $('vitalRows').replaceChildren(...r.body.vitals.map((x) => {
     const tr = document.createElement('tr');
     for (const v of [x.effective, VITAL_NAMES[x.code] || x.display, reading(x)]) tr.insertCell().textContent = v || 'not recorded';
-    tr.insertCell().append(...vitalActions(patient, x));
+    tr.insertCell().append(...vitalActions(patient, x), ...explorerLink(explorer, x.code, VITAL_NAMES[x.code] || x.display));
     return tr;
   }));
   $('vitals').hidden = !r.body.vitals.length;

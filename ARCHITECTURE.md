@@ -40,7 +40,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | DB change | `migrations/` (add the next number), `src/db/migrate.js` |
 | auth / permissions | `src/auth/*`, `test/auth-db.test.js`, `test/server-auth-db.test.js` |
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
-| explorer link (S8.08) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
+| explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
 ## Conventions
