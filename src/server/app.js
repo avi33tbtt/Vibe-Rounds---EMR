@@ -5,6 +5,7 @@
 const path = require('node:path');
 const express = require('express');
 const A = require('../auth/accounts');
+const { makeThrottle } = require('../auth/throttle');
 
 const COOKIE = 'emr_session';
 const tokenOf = (req) => {
@@ -18,7 +19,7 @@ const fail = (res, status, code, error) => res.status(status).json({ code, error
 const publicUser = (u) => ({ username: u.username, role: u.role });
 
 // `pool` is a pg Pool. `routes(api)` adds signed-in routes; each one finds the user in req.user.
-function createApp({ pool, routes, logger = console, secureCookie = false } = {}) {
+function createApp({ pool, routes, logger = console, secureCookie = false, throttle = makeThrottle() } = {}) {
   if (!pool) throw new Error('createApp needs a pool');
   const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/', secure: secureCookie };
   const app = express();
@@ -47,7 +48,14 @@ function createApp({ pool, routes, logger = console, secureCookie = false } = {}
   api.post('/auth/login', async (req, res) => {
     const { username, password } = req.body || {};
     if (typeof username !== 'string' || typeof password !== 'string') return fail(res, 400, 'BAD_REQUEST', 'username and password are required');
+    const key = `${req.socket.remoteAddress}|${username.toLowerCase().slice(0, 64)}`;
+    const wait = throttle.attempt(key);
+    if (wait) {
+      res.set('Retry-After', String(wait));
+      return fail(res, 429, 'TOO_MANY_ATTEMPTS', 'too many failed sign-ins; try again later');
+    }
     const s = await A.login(pool, username, password);
+    throttle.clear(key);
     res.cookie(COOKIE, s.token, { ...cookieOptions, expires: new Date(s.expiresAt) });
     res.json({ user: publicUser(s.user) });
   });

@@ -38,7 +38,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | coding queue / formulary (S4.07) | `src/server/coding-queue.js`, `src/server/formulary.js`, `src/store/coding*.js`, `public/needs-coding.js`, `public/coding.js`, `docs/DECISIONS_S4_07b.md` |
 | feed / analytics (S3) | `src/feed/*`, `test/feed-*.test.js`, `PLAN.md` section 4.2, 5 |
 | DB change | `migrations/` (add the next number), `src/db/migrate.js` |
-| auth / permissions | `src/auth/*`, `test/auth-db.test.js`, `test/server-auth-db.test.js` |
+| auth / permissions | `src/auth/*` (sign-in limit: `throttle.js`), `test/auth-db.test.js`, `test/server-auth-db.test.js`, `test/login-throttle.test.js` |
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
@@ -61,7 +61,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (21 lines)
-- `ARCHITECTURE.md` (250 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (251 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -87,6 +87,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
 - `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
 - `REVIEW_S7_10c.md` (89 lines): S7.10c review sheet: the diabetes and hypertension slice
+- `SECURITY_REVIEW_S8_14.md` (52 lines): S8.14 security review
 
 ### `migrations/`
 - `0001_emr_core.sql` (79 lines): S2.01 (E1.1): schema emr, the resource store table and its append-only rule.
@@ -104,7 +105,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (131 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (126 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (961 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -153,7 +154,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
 - `loopback-only.js` (9 lines): S8.13b: preloaded (node -r) by the stack for the two analytics apps, which listen on every network address when no host is given.
 - `serve.js` (64 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `stack.js` (182 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
+- `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 
 ### `src/auth/`
@@ -180,7 +181,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/server/`
 - `allergies.js` (109 lines): S4.03a (E4.3): allergy list and writes, and the substance search. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `app.js` (84 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `app.js` (92 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `catalog.js` (12 lines): One terminology source per code system, for the search and save routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
 - `coding-queue.js` (129 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.

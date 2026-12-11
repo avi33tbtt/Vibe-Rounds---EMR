@@ -8,13 +8,13 @@ Method: read the sign-in, permission, audit and request handling code; probed a 
 | # | Severity | Where | Finding | Seen how | Suggested fix |
 |---|---|---|---|---|---|
 | 1 | High, **fixed 2026-12-11** | Stack | Case and Cohort are given the same database login as the EMR (`scripts/stack.js`, since S8.13b), so those processes can read and change the identified record in schema `emr`. Only their user-written SQL runs as `vibe_readonly`. | code | Done: login `vibe_analytics` with no rights on `emr` or `terminology`; EMR settings no longer passed to other apps. Tested. The processes still share one operating system user |
-| 2 | High | EMR | No limit or lockout on failed sign-ins | 30 wrong passwords, all 401, then the right one worked | Throttle by account and address |
+| 2 | High, **fixed 2026-12-11** | EMR | No limit or lockout on failed sign-ins | 30 wrong passwords, all 401, then the right one worked | Done: 8 failures in 15 minutes per address and user name, then 429 (`src/auth/throttle.js`). In memory, so a restart forgets. Guessing across many names is not limited |
 | 3 | Medium | EMR | Sign-ins, failed sign-ins and sign-outs are not audited | 0 audit rows after 31 attempts | Write an audit row for each (the `reason` check in migration 0003 needs a new migration) |
 | 4 | Medium | EMR | The app connects as the owner of its tables (a superuser in the test set-up), which can switch off the append-only triggers on records and audit log | code, probe | A separate owner for migrations and a restricted login for running |
 | 5 | Medium | EMR | No way in the app to change a password or switch an account off | no route calls it | Admin routes under `users.manage` |
 | 6 | Medium | VCF | Admin and authoring routes have no sign-in: with `--allow-admin` any program or user on this machine can change which relations drive suggestions. Off by default; the stack opens it only with `STACK_VCF_ADMIN=true` | code | Keep off except while setting up; add sign-in before any shared machine |
 | 7 | Low | VCC | Started on its own without `--allow-refresh` it listens on every network address, with no sign-in. The stack avoids this. It serves knowledge content, not patient data | code | Default to 127.0.0.1 |
-| 8 | Low | EMR, VCC | No Host header check (VCF has one), so a DNS rebinding page can reach them. EMR cookies would not go with it; sign-in guessing (finding 2) would | foreign Host answered 200 | Accept only expected host names |
+| 8 | Low | EMR, VCC | No Host header check (VCF has one), so a DNS rebinding page can reach them. EMR cookies would not go with it; sign-in attempts would (limited since finding 2) | foreign Host answered 200 | Accept only expected host names |
 | 9 | Low | EMR | `scripts/backup.js` writes an unencrypted file (S8.14a) | code | Encrypt, or keep on an encrypted disk |
 | 10 | Low | EMR, VCC | No `Strict-Transport-Security`; VCC pages have no Content-Security-Policy | response headers | Add both |
 
@@ -44,7 +44,7 @@ Method: read the sign-in, role, upload and cross-origin code; probed both apps i
 | 19 | Low | Stack | Case and Cohort share accounts, sessions and audit log, so an account for one works in the other. `AUTH_DISABLED=true` turns sign-in off outside production (the stack forces it off) | code | Decide whether sharing is wanted |
 
 ## Checked, no problem found
-- Case and Cohort limit failed sign-ins (8, then 429; probed). The EMR does not (finding 2).
+- Case and Cohort limit failed sign-ins (8, then 429; probed). The EMR now does too (finding 2).
 - Signed-out requests to import are refused before the body is read.
 - User-written cohort SQL runs as the read-only role, behind a text guard (the guard was not attacked).
 

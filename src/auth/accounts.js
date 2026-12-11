@@ -2,7 +2,7 @@
 // S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
 // The session token is 32 random bytes; only its SHA-256 is stored. Unknown user and wrong password give the
 // same error, and an unknown user still costs one password check, so the answer does not reveal which accounts exist.
-// Not done here (listed for S8.14): lockout after repeated failures, rate limiting, password change, HTTPS cookies.
+// Failed sign-ins are limited by the HTTP route (throttle.js). Not done: password change.
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const crypto = require('node:crypto');
 const { hashPassword, verifyPassword } = require('./password');
