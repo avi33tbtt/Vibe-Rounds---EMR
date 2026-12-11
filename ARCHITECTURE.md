@@ -61,7 +61,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (21 lines)
-- `ARCHITECTURE.md` (263 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (268 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -109,7 +109,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (170 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (176 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1002 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -212,7 +212,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `problems.js` (83 lines): S4.02b (E4.2): SNOMED CT search and problem list writes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `procedures.js` (105 lines): S4.06a (E4.6): procedure search and Procedure routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `terminology-releases.js` (40 lines): S4.07g1 (E4.7): which terminology each code system answers from. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `vcf.js` (149 lines): S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vcf.js` (150 lines): S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `vitals.js` (136 lines): S4.04b (E4.4): vital signs (Observation, category vital-signs). PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/store/`
@@ -233,7 +233,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/vcf/`
 - `bundle.js` (38 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
-- `client.js` (142 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
+- `client.js` (164 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 
 ### `terminology/`
 - `demo-subset.json` (30 lines)
@@ -252,6 +252,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `test/fixtures/import-outside/`
 - `bad-hand-edited.json` (12 lines)
+- `hapi-style-searchset.json` (16 lines)
 - `synthea-transaction-armand155-mcglynn426.json` (65319 lines)
 - `README.md` (17 lines): Outside sample files for the import (S12.19)
 

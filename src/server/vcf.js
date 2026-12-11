@@ -20,7 +20,8 @@
 // file (application/fhir+json, attachment case-<id>.json), for uploading by hand in VCF's fill page. Nothing is sent to VCF and nothing is stored.
 // questionnaire (S5.07e2a): GET /api/patients/:id/questionnaire?formId=&version= with the same roles and patient check; nothing about the
 // patient is sent to VCF. 200 { status: 'ok', formStatus, questionnaire } or unavailable; VCF's refusals keep their status.
-// VCF address: env EMR_VCF_URL, default http://127.0.0.1:8080 (loopback only; anything else stops start-up).
+// VCF address: env EMR_VCF_URL, default http://127.0.0.1:8080 (loopback only). S12.14a: an https address is allowed only for a host named in env EMR_VCF_ALLOWED_HOSTS,
+// and env EMR_VCF_TOKEN is sent as a bearer token; anything else stops start-up (see src/vcf/client.js).
 const crypto = require('node:crypto');
 const { authorizeFormSave, authorizeCaseExport } = require('../auth/guard');
 const F = require('../store/form-capture');

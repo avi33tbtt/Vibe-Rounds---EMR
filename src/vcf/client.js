@@ -1,6 +1,9 @@
 'use strict';
 // S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
-//   - Loopback only: a base URL that is not plain http to 127.0.0.0/8, ::1 or localhost is refused when the client is made.
+//   - Loopback only unless named (S12.14a): a base URL must be plain http to 127.0.0.0/8, ::1 or localhost, OR https to a host listed in env EMR_VCF_ALLOWED_HOSTS
+//     (comma list of host names, no ports; nothing is allowed by default). Anything else is refused when the client is made.
+//   - Sign-in (S12.14a): env EMR_VCF_TOKEN (or opts.token) is sent as `Authorization: Bearer` on every call. 16 to 200 printable characters, no spaces; a bad one is
+//     refused without echoing it. It is never put in an error, an answer or a log line.
 //   - Always sends `asOf` (the clinic date from src/server/clock.js unless the caller names one) and `patientId`.
 //   - A body over 1,000,000 bytes is refused with VcfBodyTooLargeError before anything is sent. It is never cut.
 //   - A VCF failure (cannot connect, timeout, non-200, unreadable or unexpected answer) gives { status: 'unavailable', reason }.
@@ -10,6 +13,7 @@
 //   - questionnaire (S5.07e2a) is a GET with no body: { status: 'ok', formStatus, questionnaire }; refusals as for extract.
 // Nothing is written to the record here. PROTOTYPE. Synthetic data only. Not for clinical use.
 const http = require('node:http');
+const https = require('node:https');
 const { clinicDate } = require('../server/clock');
 
 const MAX_BODY_BYTES = 1000000;
@@ -38,6 +42,19 @@ function loopbackUrl(baseUrl, label = 'VCF', ConfigError = VcfConfigError) {
   return u;
 }
 
+// S12.14a: the address of a VCF that is not on this computer: https only, and only a host the owner named.
+function remoteUrl(baseUrl, allowedHosts, label = 'VCF', ConfigError = VcfConfigError) {
+  let u;
+  try { u = new URL(baseUrl); } catch { throw new ConfigError(`${label} address is not a valid URL`); }
+  if (u.protocol !== 'https:') throw new ConfigError(`${label} address must be https, or plain http on this computer (loopback)`);
+  if (u.username || u.password) throw new ConfigError(`${label} address must not carry a user name or password`);
+  const h = u.hostname.toLowerCase();
+  if (!allowedHosts.includes(h)) throw new ConfigError(`${label} host ${h} is not in EMR_VCF_ALLOWED_HOSTS`);
+  return u;
+}
+const hostList = (v) => (Array.isArray(v) ? v : String(v || '').split(',')).map((h) => String(h).trim().toLowerCase()).filter(Boolean);
+const TOKEN = /^[\x21-\x7e]{16,200}$/;
+
 function realDay(s) {
   if (typeof s !== 'string' || !DAY.test(s)) return false;
   const d = new Date(s + 'T00:00:00Z');
@@ -45,11 +62,15 @@ function realDay(s) {
 }
 
 function createVcfClient(opts = {}) {
-  const base = loopbackUrl(opts.baseUrl === undefined ? 'http://127.0.0.1:8080' : opts.baseUrl);
+  const env = opts.env || process.env;
+  const want = opts.baseUrl === undefined ? 'http://127.0.0.1:8080' : opts.baseUrl;
+  const remote = /^https:/i.test(String(want));
+  const base = remote ? remoteUrl(want, hostList(opts.allowedHosts === undefined ? env.EMR_VCF_ALLOWED_HOSTS : opts.allowedHosts)) : loopbackUrl(want);
+  const token = opts.token === undefined ? env.EMR_VCF_TOKEN : opts.token;
+  if (token !== undefined && token !== '' && !TOKEN.test(String(token))) throw new VcfConfigError('the VCF token must be 16 to 200 printable characters with no spaces');
   const timeoutMs = opts.timeoutMs === undefined ? DEFAULT_TIMEOUT_MS : opts.timeoutMs;
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1) throw new VcfConfigError('timeoutMs must be a positive whole number');
   const now = opts.now || (() => new Date());
-  const env = opts.env || process.env;
 
   function post(pathname, params, body, passRefusals) {
     const get = body === undefined;                              // a GET carries no patient data at all
@@ -61,9 +82,10 @@ function createVcfClient(opts = {}) {
     return new Promise((resolve) => {
       let done = false;
       const finish = (v) => { if (!done) { done = true; clearTimeout(timer); resolve(v); } };
-      const req = http.request({
-        host: base.hostname.replace(/^\[|\]$/g, ''), port: base.port || 80, method: get ? 'GET' : 'POST', path: pathname + '?' + qs,
-        headers: get ? {} : { 'Content-Type': 'application/json', 'Content-Length': bytes },
+      const headers = get ? {} : { 'Content-Type': 'application/json', 'Content-Length': bytes };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const req = (remote ? https : http).request({
+        host: base.hostname.replace(/^\[|\]$/g, ''), port: base.port || (remote ? 443 : 80), method: get ? 'GET' : 'POST', path: pathname + '?' + qs, headers,
       }, (res) => {
         const chunks = []; let n = 0;
         res.on('data', (c) => {
@@ -139,4 +161,4 @@ function createVcfClient(opts = {}) {
   };
 }
 
-module.exports = { createVcfClient, loopbackUrl, VcfConfigError, VcfRequestError, VcfBodyTooLargeError, MAX_BODY_BYTES };
+module.exports = { createVcfClient, loopbackUrl, remoteUrl, VcfConfigError, VcfRequestError, VcfBodyTooLargeError, MAX_BODY_BYTES };
