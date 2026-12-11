@@ -29,4 +29,24 @@ Method: read the sign-in, permission, audit and request handling code; probed a 
 VCF's and VCC's browser scripts for injection (VCF uses `innerHTML` with an escaping helper; every use was not checked), the browser-side LLM key handling, the terminology loaders, import of hostile files, and the operating system and PostgreSQL configuration.
 
 ## Part 2 (S8.14d): Case, Cohort, Marketplace
-Not done yet.
+Method: read the sign-in, role, upload and cross-origin code; probed both apps in a running stack; `npm audit` (0 known vulnerabilities in both); searched current files for secrets (none found in Case and Cohort).
+
+| # | Severity | Where | Finding | Seen how | Suggested fix |
+|---|---|---|---|---|---|
+| 11 | Medium | Cohort | Role `reviewer` can reach everything except the audit log and Marketplace admin, including `DELETE /api/batches` and batch groups, which ask for no import password | code (not tried) | Give imports and deletes their own permission |
+| 12 | Medium | Cohort, Case | A signed-in user may send up to 10 GB (Cohort, every route's parser) or 512 MB (Case), enough to exhaust memory. Signed-out requests are refused first (probed) | code | Small default limit, large only on the import route |
+| 13 | Medium | Case, Cohort | Started on their own they listen on every network address (the stack holds them to this machine) | code | Default to 127.0.0.1 |
+| 14 | Medium | Marketplace | Apps check `fhir/` against checksums that travel with the content, and I found no signature check in the apps' Marketplace readers. Anyone who can push to the repository can change what is installed. CI requires a signature only on release tags, and there is no `index.sig.json` today | code, files | Sign releases and verify in the apps; protect the main branch |
+| 15 | Medium | Case, Cohort | With a remote database over TLS the server certificate is not checked (`rejectUnauthorized: false`). Not used by the local stack | code | Verify the certificate |
+| 16 | Low | Case, Cohort | No Content-Security-Policy or frame protection; `X-Powered-By` sent; no Host header check. The pages use `innerHTML` widely, so a policy would matter | probe | Add the headers and a Host check |
+| 17 | Low | Cohort | `Access-Control-Allow-Origin: *` on every route. Cookies are not sent with it | probe, code | Remove |
+| 18 | Low | Case, Cohort | The FHIR server fetch accepts private-network addresses unless `EHR_ALLOWED_HOSTS` is set | code | Set it, or block private ranges by resolved address |
+| 19 | Low | Stack | Case and Cohort share accounts, sessions and audit log, so an account for one works in the other. `AUTH_DISABLED=true` turns sign-in off outside production (the stack forces it off) | code | Decide whether sharing is wanted |
+
+## Checked, no problem found
+- Case and Cohort limit failed sign-ins (8, then 429; probed). The EMR does not (finding 2).
+- Signed-out requests to import are refused before the body is read.
+- User-written cohort SQL runs as the read-only role, behind a text guard (the guard was not attacked).
+
+## Not looked at
+The many `innerHTML` uses in both pages, the SQL guard against hostile input, the EHR connector's key handling, LLM data egress rules, and Marketplace content itself.
