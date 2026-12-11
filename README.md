@@ -59,3 +59,11 @@ End-to-end test: `npm run stack:e2e` (settings are listed at the top of `test/st
     EMR_RESTORE_URL=postgres://.../a_new_database node scripts/backup.js restore stack.dump
 
 The file is not encrypted and holds identified records and password hashes. What it leaves out is listed at the top of `scripts/backup.js`.
+
+## HTTPS for the stack (S8.14b)
+Make a local certificate once (the browser will warn, because it is self-signed), keep the key out of git, then add the two settings to `npm run stack`:
+
+    openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj /CN=localhost -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -keyout ~/vr-key.pem -out ~/vr-cert.pem
+    STACK_TLS_CERT=$HOME/vr-cert.pem STACK_TLS_KEY=$HOME/vr-key.pem ... npm run stack
+
+EMR https://127.0.0.1:3443, VCC :3444, Case :3445, Cohort :3446. This machine only.

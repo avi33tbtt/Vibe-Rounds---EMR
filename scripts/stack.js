@@ -7,6 +7,9 @@
 // ADMIN_PASSWORD (12 characters or more) are passed on to them. The feed stays empty until `npm run feed:rebuild`.
 // Clones (npm install done in Case and Cohort): STACK_VCF_DIR, STACK_VCC_DIR, STACK_CASE_DIR, STACK_COHORT_DIR, else folders with the repository names beside this one. STACK_MARKET_DIR is optional.
 // Ports: STACK_EMR_PORT 3070, STACK_VCF_PORT 8080, STACK_VCC_PORT 3000, STACK_CASE_PORT 3056, STACK_COHORT_PORT 3055. EMR_ADMIN_* and EMR_DOCTOR_* are passed on to the EMR.
+// HTTPS (S8.14b): set STACK_TLS_CERT and STACK_TLS_KEY (PEM files) to also serve the EMR, VCC, Case and Cohort over HTTPS on this machine,
+// ports STACK_EMR_HTTPS_PORT 3443, STACK_VCC_HTTPS_PORT 3444, STACK_CASE_HTTPS_PORT 3445, STACK_COHORT_HTTPS_PORT 3446; cookies are then
+// marked Secure. The plain ports stay open on this machine for the stack's own calls; VCF has no HTTPS.
 // VCF runs in demo mode (nothing is released yet). STACK_VCF_ADMIN=true also opens VCF's admin screen, to activate relations.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -14,12 +17,14 @@ const { spawn } = require('node:child_process');
 const { Client } = require('pg');
 const { ensureFeed } = require('../src/feed/schema');
 const { grantFeed } = require('../src/feed/grants');
+const { startTlsProxy } = require('./tls-proxy');
 
 const ROOT = path.join(__dirname, '..');
 const HOST = '127.0.0.1';
 const REPOS = { vcf: 'VibeRounds-Context-Forms---VCF', vcc: 'VibeRounds-Clinical-Connectome-VCC-FHIR', market: 'Vibe-Rounds---Marketplace',
   case: 'VibeRounds-Case-Based-Clinical-Analytics-App', cohort: 'VibeRounds-Clinical-Analytics-App' };
 const ANALYTICS = ['case', 'cohort'];
+const BROWSER_APPS = { emr: '3443', vcc: '3444', case: '3445', cohort: '3446' };
 
 // Settings -> what to start. Reads the file system, starts nothing. Every missing thing is named at once.
 function plan(env = process.env) {
@@ -36,7 +41,19 @@ function plan(env = process.env) {
   };
   const ports = { vcf: port('STACK_VCF_PORT', '8080'), vcc: port('STACK_VCC_PORT', '3000'), emr: port('STACK_EMR_PORT', '3070'),
     case: port('STACK_CASE_PORT', '3056'), cohort: port('STACK_COHORT_PORT', '3055') };
-  if (new Set(Object.values(ports)).size !== 5) problems.push('the five ports must differ');
+  const certFile = env.STACK_TLS_CERT, keyFile = env.STACK_TLS_KEY;
+  let tls = null;
+  if (certFile || keyFile) {
+    const read = (name, file) => {
+      if (file && fs.existsSync(file)) return fs.readFileSync(file);
+      problems.push(`${name} must name a PEM file (STACK_TLS_CERT and STACK_TLS_KEY go together)`);
+      return null;
+    };
+    tls = { cert: read('STACK_TLS_CERT', certFile), key: read('STACK_TLS_KEY', keyFile),
+      proxies: Object.entries(BROWSER_APPS).map(([name, fallback]) => ({ name, port: port(`STACK_${name.toUpperCase()}_HTTPS_PORT`, fallback), to: ports[name] })) };
+  }
+  const all = [...Object.values(ports), ...(tls ? tls.proxies.map((x) => x.port) : [])];
+  if (new Set(all).size !== all.length) problems.push('the ports must differ');
   const clone = (key, entry = path.join('src', 'server', 'app.js')) => {
     const name = `STACK_${key.toUpperCase()}_DIR`;
     const dir = path.resolve(env[name] || path.join(ROOT, '..', REPOS[key]));
@@ -65,7 +82,12 @@ function plan(env = process.env) {
       // Set here so that a .env file in the clone cannot switch sign-in or the read-only role off.
       env: { DATABASE_URL: database, DATABASE_READONLY_URL: readonly(), REQUIRE_READONLY: 'true', AUTH_DISABLED: 'false', PORT: String(ports[k]), ...marketEnv } });
   }
-  return { database, roPassword, sqlFiles: ANALYTICS.map((k) => path.join(dirs[k], 'db-readonly.sql')), services, market: hasMarket ? market : null };
+  if (tls) {
+    const env = (name) => services.find((x) => x.name === name).env;
+    Object.assign(env('emr'), { EMR_SECURE_COOKIE: 'true', EMR_EXPLORER_URL: `https://${HOST}:${tls.proxies.find((x) => x.name === 'vcc').port}` });
+    for (const k of ANALYTICS) env(k).TRUST_PROXY = '1';
+  }
+  return { tls, database, roPassword, sqlFiles: ANALYTICS.map((k) => path.join(dirs[k], 'db-readonly.sql')), services, market: hasMarket ? market : null };
 }
 
 // Creates the database when it is missing, by way of the server's own "postgres" database.
@@ -100,7 +122,7 @@ async function prepareAnalytics({ database, roPassword, sqlFiles }) {
 }
 
 // Resolves { stop(), failed } once every service answers. `failed` resolves with the name of a service that exits on its own.
-async function startStack({ database, roPassword, sqlFiles, services }, { env = process.env, log = console.log, timeoutMs = 30000 } = {}) {
+async function startStack({ tls, database, roPassword, sqlFiles, services }, { env = process.env, log = console.log, timeoutMs = 30000 } = {}) {
   for (const s of services) {
     // A port that already answers would pass the health check for the wrong program.
     if (await fetch(s.health, { signal: AbortSignal.timeout(1000) }).then(() => true, () => false)) throw new Error(`${s.name}: something already answers at ${s.health}`);
@@ -108,11 +130,13 @@ async function startStack({ database, roPassword, sqlFiles, services }, { env = 
   await ensureDatabase(database);
   await prepareAnalytics({ database, roPassword, sqlFiles });
   const running = [];
+  const proxies = [];
   let stopping = false;
   let report;
   const failed = new Promise((resolve) => { report = resolve; });
   const stop = async () => {
     stopping = true;
+    await Promise.all(proxies.splice(0).map((x) => x.stop()));
     await Promise.all(running.map(async ({ child, exit }) => {
       child.kill('SIGTERM');
       const t = setTimeout(() => child.kill('SIGKILL'), 3000);
@@ -133,6 +157,10 @@ async function startStack({ database, roPassword, sqlFiles, services }, { env = 
         await new Promise((r) => setTimeout(r, 200));
       }
       log(`ok  ${s.name}  ${s.health}`);
+    }
+    for (const x of (tls ? tls.proxies : [])) {
+      proxies.push(await startTlsProxy({ cert: tls.cert, key: tls.key, port: x.port, to: x.to }));
+      log(`ok  ${x.name}  https://${HOST}:${x.port}/`);
     }
   } catch (e) { await stop(); throw e; }
   return { stop, failed };
