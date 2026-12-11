@@ -55,4 +55,4 @@ function checkBundle(bundle) {
   return out();
 }
 
-module.exports = { checkBundle, MAX_ENTRIES };
+module.exports = { checkBundle, MAX_ENTRIES, CHART_TYPES };

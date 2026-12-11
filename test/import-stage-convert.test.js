@@ -46,3 +46,23 @@ test('a transaction Bundle with one Patient is converted and staged; changes are
     assert.match(bad.body.problems[0], /cannot be converted/);
   } finally { await new Promise((r) => srv.close(r)); }
 });
+
+// S12.18: what is left out is reported; a file with only skipped types stages nothing
+test('left-out types are reported and not staged; a file of only skipped types says so and stages nothing', async () => {
+  const app = express(); app.use(express.json()); app.use((q, r, n) => { q.user = { username: 'doc' }; n(); });
+  const router = express.Router(); importStageRoutes({ connect: async () => ({ release() {} }) })(router); app.use('/api', router);
+  const srv = await new Promise((r) => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
+  try {
+    const port = srv.address().port;
+    staged = null;
+    const file = tx([1]); file.entry.push({ fullUrl: 'urn:uuid:d0000001-0000-0000-0000-000000000001', resource: { resourceType: 'Practitioner', name: [{ family: 'D' }] } }, { fullUrl: 'urn:uuid:d0000002-0000-0000-0000-000000000002', resource: { resourceType: 'Claim', status: 'active' } });
+    const ok = await send(port, '/api/import/stage', file);
+    assert.strictEqual(ok.status, 201);
+    assert.deepStrictEqual([ok.body.leftOut.total, ok.body.leftOut.byType], [2, { Practitioner: 1, Claim: 1 }]);
+    assert.deepStrictEqual(staged.entry.map((e) => e.resource.resourceType), ['Patient', 'Condition'], 'only what is taken is staged');
+    staged = null;
+    const none = await send(port, '/api/import/stage', { resourceType: 'Bundle', type: 'transaction', entry: [{ resource: { resourceType: 'Claim' } }, { resource: { resourceType: 'ExplanationOfBenefit' } }] });
+    assert.deepStrictEqual([none.status, none.body.code, none.body.leftOut.total, staged], [400, 'NOTHING_TO_IMPORT', 2, null]);
+    assert.match(none.body.error, /every item was left out/);
+  } finally { await new Promise((r) => srv.close(r)); }
+});

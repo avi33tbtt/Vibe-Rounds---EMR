@@ -3,11 +3,16 @@
 // Server text goes in with textContent only. PROTOTYPE. Synthetic data only. Not for clinical use.
 let importSession = 0, openBatch = null;
 
+function clearImportReport() {
+  for (const k of ['importLeftOut', 'importUnmapped']) { $(k).hidden = true; $(k + 'Rows').replaceChildren(); $(k + 'Heading').textContent = ''; }
+}
+
 function clearImport() {
   importSession++; openBatch = null;
   for (const id of ['importStatus', 'importError', 'batchesStatus', 'itemsStatus', 'itemsError']) $(id).textContent = '';
   $('importProblems').replaceChildren(); $('importProblems').hidden = true;
   $('importChoose').hidden = true; $('importChooseRows').replaceChildren(); $('importChanges').hidden = true; $('importChangeRows').replaceChildren();
+  clearImportReport();
   $('batchRows').replaceChildren(); $('batches').hidden = true;
   $('itemRows').replaceChildren(); $('batchItemsCard').hidden = true;
   $('importFile').value = '';
@@ -84,11 +89,22 @@ function showImportChanges(changes) {
   $('importChanges').hidden = !v.heading;
 }
 
+// S12.18: what was left out and which places have text only; the server text goes in with textContent only
+function showImportReport(body) {
+  clearImportReport();
+  for (const [k, v] of [['importLeftOut', leftOutLines(body.leftOut)], ['importUnmapped', unmappedLines(body.unmapped)]]) {
+    $(k + 'Heading').textContent = v.heading;
+    $(k + 'Rows').replaceChildren(...v.lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    $(k).hidden = !v.heading;
+  }
+}
+
 // patientId: the Patient picked from the list (a file with several patients), else none
 async function stageChosenFile(patientId) {
   $('importError').textContent = ''; $('importStatus').textContent = '';
   $('importProblems').replaceChildren(); $('importProblems').hidden = true;
   $('importChoose').hidden = true; $('importChooseRows').replaceChildren(); $('importChanges').hidden = true; $('importChangeRows').replaceChildren();
+  clearImportReport();
   const file = $('importFile').files[0];
   if (!file) { $('importError').textContent = 'Choose a .json file first.'; return; }
   if (file.size > 10000000) { $('importError').textContent = 'The file is larger than 10 MB, the import limit.'; return; }   // S12.16: same number and words as src/import/limits.js
@@ -104,6 +120,7 @@ async function stageChosenFile(patientId) {
     const u = (r.body.unmapped || []).length;
     $('importStatus').textContent = `Staged batch ${r.body.batch.id}: ${r.body.batch.entryCount} item(s)` + (u ? `, ${u} place(s) with text only (not coded).` : '.') + ' Nothing is in the chart yet. Accept or reject each item below.';
     showImportChanges(r.body.changes);
+    showImportReport(r.body);
     $('importFile').value = '';
     await loadBatches();
     await loadItems(r.body.batch.id);
@@ -119,11 +136,12 @@ async function stageChosenFile(patientId) {
       return li;
     }));
     $('importChoose').hidden = false;
-  } else if (r.status === 400 && r.body.code === 'INVALID') {
+  } else if (r.status === 400 && (r.body.code === 'INVALID' || r.body.code === 'NOTHING_TO_IMPORT')) {
     $('importError').textContent = 'The file was not staged: ' + r.body.error;
     $('importProblems').replaceChildren(...(r.body.problems || []).map((p) => { const li = document.createElement('li'); li.textContent = typeof p === 'string' ? p : (p.message || JSON.stringify(p)); return li; }));
     $('importProblems').hidden = false;
     showImportChanges(r.body.changes);
+    showImportReport(r.body);
   } else if (r.status === 403) $('importError').textContent = 'Only a doctor can import.';
   else if (r.status === 0) $('importError').textContent = 'No answer from the server. Try again.';
   else $('importError').textContent = 'Not staged: ' + r.body.error;

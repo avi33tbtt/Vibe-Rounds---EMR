@@ -27,6 +27,6 @@ test('the choose list shows name and id; a missing name is said; bad entries are
 test('the page loads the view script before the import script, and the screen sends the pick as ?patient=', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   assert.ok(html.indexOf('/import-view.js') > 0 && html.indexOf('/import-view.js') < html.indexOf('/import.js'));
-  for (const id of ['importChoose', 'importChooseRows', 'importChanges', 'importChangesHeading', 'importChangeRows']) assert.ok(html.includes(`id="${id}"`), id);
+  for (const id of ['importChoose', 'importChooseRows', 'importChanges', 'importChangesHeading', 'importChangeRows', 'importLeftOut', 'importLeftOutHeading', 'importLeftOutRows', 'importUnmapped', 'importUnmappedHeading', 'importUnmappedRows']) assert.ok(html.includes(`id="${id}"`), id);
   assert.ok(fs.readFileSync(path.join(__dirname, '..', 'public', 'import.js'), 'utf8').includes("'?patient=' + encodeURIComponent(patientId)"));
 });
