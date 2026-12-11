@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.10d [Market]** (S7.10c waits for your review answers) (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.11 [Market]** (S7.10c waits for your review answers) (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -129,7 +129,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [~] **S7.10b3** [Market] Steps internal use and external suggestion in `slice-e2e.js`: a made-up DM2 patient (HbA1c, creatinine) gets 8 suggested elements through `fromAvailable` (none if drafts are not asked for); a made-up EMR field list of 7 maps 4 by code, 3 unmapped, none guessed; the step shows NOT REAL because the EMR to VCF route is another repo; planted faults fail; Market `5f5ea0f`; full Market tests 213 pass, 0 fail. Waits for tests
     - [x] **S7.10b4** [Market] Steps analytics and feedback and the closing list in `slice-e2e.js`: the one analytics spec (`dm.hba1c-recency`) is read and gives ready, partial, missing, missing for four made-up code sets; feedback is NOT REAL (6.4, 6.5 not built); the run ends `RESULT: passed` and `Not real yet: project, external suggestion, feedback`; the run was done and passed; planted faults fail; Market `3750acc`; full Market tests 214 pass, 0 fail. Gap: 17 coded elements feed no analytics spec (S7.10d)
   - [!] **S7.10c** [Owner] 8.3 clinical review of the slice content. Prepared 2026-12-11: `docs/REVIEW_S7_10c.md` (12 new and 7 older coded elements with code, unit, range and crosswalks; the 14 slice relations; questions on LDL, eGFR and UACR variants and units). Blocked on your answers; nothing is marked reviewed on your behalf. Done when: reviewed status set by a named reviewer
-  - [ ] **S7.10d** [Market] 8.4 demo and gap list: what works, what is draft, what is missing (terminology, review, CQL compile, FHIR validator, apps not reading it). Done when: `docs/GAPS.md` lists every gap with its row
+  - [x] **S7.10d** [Market] 8.4 demo and gap list: Market `docs/GAPS.md` (what works, what is draft, 16 gaps each with its row; two gaps have no row and say so); `test/gaps.test.js` 2/2 (every gap names a row or says it has none; every NOT REAL step of the run is named); Market `283b6dd`; full Market tests 216 pass, 0 fail
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
 - [ ] **S7.12** [Market] Install list (owner 2026-12-10): a machine-readable list of what the Case and Cohort apps can install (id, kind, version, status, checksum, slice path, which app it fits, data needs), built from the manifest and checked in CI, so the apps do not parse folders. Sized 2026-12-10: split into a to d; tick when all are done. Done when: the install screens S3.10 and S3.11 can list from it alone, and CI fails on a missing slice or checksum
   - [~] **S7.12a** [Market] Format, schema, selftest (`scripts/install-list-schema.js`, `docs/INSTALL_LIST.md`), `6a16052`. Selftest and its test pass
@@ -181,7 +181,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.10d | Market `283b6dd`: `docs/GAPS.md`, 16 gaps with rows; 216 pass 0 fail |
 | 2026-12-11 | S7.10c | Review sheet `docs/REVIEW_S7_10c.md` prepared; blocked on the owner; nothing marked reviewed |
 | 2026-12-11 | S7.10b4 | Market `3750acc`: `slice-e2e.js` analytics, feedback and closing list; run passes, lists 3 not-real steps; 214 pass 0 fail |
 | 2026-12-11 | S7.10b3 | Market `5f5ea0f`: `slice-e2e.js` internal use and external suggestion steps (suggestion NOT REAL: EMR to VCF elsewhere); 213 pass 0 fail |
-| 2026-12-11 | S7.10b2 | Market `8803b1e`: `slice-e2e.js` publish and project steps; project NOT REAL (no validator jar); 212 pass 0 fail |
