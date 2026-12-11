@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.13c3 [VCF]** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.13d [VCF]** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -59,7 +59,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - [ ] **S5.13c** [VCF] The reader and `/suggest` recommend an activated pathway relation as a separate list `pathways` (never a form), only for an active condition or complaint. Sized 2026-12-11: split into c1 to c3; tick when all are done. Done when: diabetes gives the `dm` pathway only after activation
     - [~] **S5.13c1** [VCF] `loadSlices` returns `pathways` (activated element or group to pathway signals; pathway must be a slice node; drafts hidden outside demo), VCF `a4a9f2a`; selftest passes, 37/37 modules; the real installed `dm.pathway-relations` reads as one pathway recommendation. Waits for tests
     - [~] **S5.13c2** [VCF] `suggestFromSlices` returns `pathways` (separate from forms; activated, active condition or complaint, `when`); VCF `5130644`; selftest passes (DM2 gives `dm` only after activation, fever none, draft hidden outside demo), 37/37 modules. Waits for tests
-    - [ ] **S5.13c3** [VCF] API: `/suggest` answer, `docs/API.md`, schema, KNOWN-LIMITS; CDS Hooks unchanged (said); server selftest
+    - [~] **S5.13c3** [VCF] `/suggest` answers with `pathways` (always present); contract `validatePathwayRecommendation` and schema; `docs/API.md`, KNOWN-LIMITS; CDS Hooks unchanged; VCF `fb112e8`; server selftest and 37/37 modules pass. Waits for tests
   - [ ] **S5.13d** [VCF] Admin screen lists pathway relations beside form relations. Done when: browser check at 1200 and 375 px
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split 2026-12-10 into a to d (reuses how S3.10 and S3.11 install); tick when all are done. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
@@ -149,7 +149,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S5.13c3 | VCF `fb112e8`: `/suggest` returns `pathways`; pathway recommendation schema; docs; 37/37 pass |
 | 2026-12-11 | S5.13c2 | VCF `5130644`: `suggestFromSlices` returns `pathways` beside `suggestions`; DM2 gives `dm` only after activation, fever none; 37/37 pass |
 | 2026-12-11 | S5.13c1 | VCF `a4a9f2a`: S5.13c split into c1 to c3; reader returns activated pathway recommendations; 37/37 pass |
 | 2026-12-11 | S5.13b | VCF `b5205c5`: install pins the pathway; real `dm.pathway-relations` installs, not activated; 37/37 pass |
-| 2026-12-11 | run tests (DB and browser) | EMR 390/390 with PostgreSQL 16 and real VCF `9237e94` (TZ=UTC); new `test/browser/forms.check.py` 28/28 at 1200 and 375 px: fever complaint gets the temperature form, check, save, not suggested twice, case download; S5.07, S5.08, S5.09, S5.11, S5.16a to c3, S5.17b ticked |
