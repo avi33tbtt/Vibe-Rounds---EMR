@@ -159,7 +159,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | run tests | S5.12c1, c2a, c2b, c2c confirmed on fresh clones: Market `ac81978` 253 pass, 0 fail, 2 skipped (with CCIS `285a70f`); `check-market` passed; VCC `67d58f8` 38/38; VCF `c630537` 38/38; verify-vendor ok, vendored slice.js sha equals VCC source |
 | 2026-12-12 | S5.12c2c | VCF: `to-slice.js` keeps an element to `analytics-spec` signal (`specs`); 38/38; VCF `c630537`; follow-up S5.12c2d (install pinning, admin label) |
 | 2026-12-12 | S5.12c2b | VCF: slice.js re-vendored from VCC `67d58f8`; vendor-copy.js extended (`--only`); verify-vendor ok; 38/38; VCF `43aaed3` |
-| 2026-12-12 | S5.12c2a | VCC: `signals` may end at an `analytics-spec`; validator, matcher test, docs; VCC `67d58f8`; S5.12c2 split a, b, c |
 | 2026-12-12 | run tests | S5.12c1 passed (Market 255, VCC 38/38, VCF 38/38) -> `[x]`; other `[~]` rows not re-run (need browser, database or other repos) |
