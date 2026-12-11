@@ -44,6 +44,7 @@ test('a fever recorded in the EMR brings a form suggestion and reaches both anal
   const db = `vr_e2e_${process.pid}`;
   const url = new URL(admin);
   url.pathname = `/${db}`;
+  const hadApp = (await query(admin, "SELECT 1 FROM pg_roles WHERE rolname = 'vibe_analytics'")).rowCount > 0;
   const hadRole = (await query(admin, "SELECT 1 FROM pg_roles WHERE rolname = 'vibe_readonly'")).rowCount > 0;
   const cache = fs.mkdtempSync(path.join(os.tmpdir(), 'vr-e2e-vcc-'));
   const doctor = { username: 'e2e-doctor', password: secret() };
@@ -53,7 +54,7 @@ test('a fever recorded in the EMR brings a form suggestion and reaches both anal
     execFileSync(process.execPath, ['scripts/update-connectome.js', '--dir', path.resolve(market), '--cache', cache], { cwd: vccDir, stdio: 'pipe' });
     root = activatedRoot(path.resolve(vcfDir));
     const env = { STACK_DATABASE_URL: url.toString(), STACK_VCF_DIR: vcfDir, STACK_VCC_DIR: vccDir, STACK_CASE_DIR: caseDir, STACK_COHORT_DIR: cohortDir,
-      STACK_MARKET_DIR: market, STACK_READONLY_PASSWORD: process.env.STACK_READONLY_PASSWORD || 'test-readonly-pw',
+      STACK_MARKET_DIR: market, STACK_READONLY_PASSWORD: process.env.STACK_READONLY_PASSWORD || 'test-readonly-pw', STACK_ANALYTICS_PASSWORD: process.env.STACK_ANALYTICS_PASSWORD || 'test-analytics-pw',
       STACK_EMR_PORT: '3961', STACK_VCF_PORT: '3962', STACK_VCC_PORT: '3963', STACK_CASE_PORT: '3964', STACK_COHORT_PORT: '3965' };
     const p = plan(env);
     p.services[0].args.push('--root', root);
@@ -90,5 +91,6 @@ test('a fever recorded in the EMR brings a form suggestion and reaches both anal
     fs.rmSync(cache, { recursive: true, force: true });
     await query(admin, `DROP DATABASE IF EXISTS "${db}" WITH (FORCE)`);
     if (!hadRole) await query(admin, 'DROP ROLE IF EXISTS vibe_readonly');
+    if (!hadApp) await query(admin, 'DROP ROLE IF EXISTS vibe_analytics');
   }
 });

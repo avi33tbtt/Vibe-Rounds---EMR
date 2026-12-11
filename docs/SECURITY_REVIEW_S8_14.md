@@ -7,7 +7,7 @@ Method: read the sign-in, permission, audit and request handling code; probed a 
 
 | # | Severity | Where | Finding | Seen how | Suggested fix |
 |---|---|---|---|---|---|
-| 1 | High | Stack | Case and Cohort are given the same database login as the EMR (`scripts/stack.js`, since S8.13b), so those processes can read and change the identified record in schema `emr`. Only their user-written SQL runs as `vibe_readonly`. | code | Give the analytics apps their own login with no rights on `emr` or `terminology` |
+| 1 | High, **fixed 2026-12-11** | Stack | Case and Cohort are given the same database login as the EMR (`scripts/stack.js`, since S8.13b), so those processes can read and change the identified record in schema `emr`. Only their user-written SQL runs as `vibe_readonly`. | code | Done: login `vibe_analytics` with no rights on `emr` or `terminology`; EMR settings no longer passed to other apps. Tested. The processes still share one operating system user |
 | 2 | High | EMR | No limit or lockout on failed sign-ins | 30 wrong passwords, all 401, then the right one worked | Throttle by account and address |
 | 3 | Medium | EMR | Sign-ins, failed sign-ins and sign-outs are not audited | 0 audit rows after 31 attempts | Write an audit row for each (the `reason` check in migration 0003 needs a new migration) |
 | 4 | Medium | EMR | The app connects as the owner of its tables (a superuser in the test set-up), which can switch off the append-only triggers on records and audit log | code, probe | A separate owner for migrations and a restricted login for running |

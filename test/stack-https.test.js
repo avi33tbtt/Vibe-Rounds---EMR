@@ -42,12 +42,13 @@ test('the four browser apps answer over HTTPS, sign-in works and cookies are Sec
   const db = `vr_tls_${process.pid}`;
   const url = new URL(admin);
   url.pathname = `/${db}`;
+  const hadApp = (await query(admin, "SELECT 1 FROM pg_roles WHERE rolname = 'vibe_analytics'")).rowCount > 0;
   const hadRole = (await query(admin, "SELECT 1 FROM pg_roles WHERE rolname = 'vibe_readonly'")).rowCount > 0;
   const password = crypto.randomBytes(18).toString('hex');
   let stack;
   try {
     const env = { STACK_DATABASE_URL: url.toString(), STACK_VCF_DIR: vcf, STACK_VCC_DIR: vcc, STACK_CASE_DIR: caseDir, STACK_COHORT_DIR: cohort,
-      STACK_READONLY_PASSWORD: process.env.STACK_READONLY_PASSWORD || 'test-readonly-pw', STACK_TLS_CERT: certFile, STACK_TLS_KEY: keyFile,
+      STACK_READONLY_PASSWORD: process.env.STACK_READONLY_PASSWORD || 'test-readonly-pw', STACK_ANALYTICS_PASSWORD: process.env.STACK_ANALYTICS_PASSWORD || 'test-analytics-pw', STACK_TLS_CERT: certFile, STACK_TLS_KEY: keyFile,
       STACK_EMR_PORT: '3951', STACK_VCF_PORT: '3952', STACK_VCC_PORT: '3953', STACK_CASE_PORT: '3954', STACK_COHORT_PORT: '3955',
       STACK_EMR_HTTPS_PORT: '3956', STACK_VCC_HTTPS_PORT: '3957', STACK_CASE_HTTPS_PORT: '3958', STACK_COHORT_HTTPS_PORT: '3959' };
     assert.throws(() => plan({ ...env, STACK_TLS_KEY: '' }), /STACK_TLS_KEY/);
@@ -70,5 +71,6 @@ test('the four browser apps answer over HTTPS, sign-in works and cookies are Sec
     fs.rmSync(dir, { recursive: true, force: true });
     await query(admin, `DROP DATABASE IF EXISTS "${db}" WITH (FORCE)`);
     if (!hadRole) await query(admin, 'DROP ROLE IF EXISTS vibe_readonly');
+    if (!hadApp) await query(admin, 'DROP ROLE IF EXISTS vibe_analytics');
   }
 });
