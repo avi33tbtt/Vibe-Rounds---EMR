@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.09b2 [Case]** (then b3, b4, then S7.09c [Cohort]; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.09b3 [Case]** (then b4, then S7.09c [Cohort]; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -103,7 +103,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S7.09a** [Market] 7.4 field-mapping tool `scripts/field-mapping.js`: an EMR lists its own fields with their codes, the tool maps each to an element by code only (mapped, ambiguous, unmapped; field names never guessed); Market `29022f4`; 7 tests pass, full Market tests 201 pass, 0 fail. Waits for tests
   - [ ] **S7.09b** [Case] 7.3 Case app reads element definitions and analytics specs. Sized 2026-12-11 (Case installs only Marketplace `fhir/case` pathways and profiles today, `market-install.js`; nothing lists or reads a spec): split into b1 to b4; tick when all are done. Done when: a case file shows which specs it can feed (ready, partial, missing)
     - [~] **S7.09b1** [Market] The install list also lists analytics specs (`kind analytics-spec`, `fits` = the spec's apps, `dataNeeds` `element:<id>`); schema, builder, docs, 2 tests; Market `5f77446`; full Market tests 208 pass, 0 fail. Waits for tests (CI `check-market --ccis` not run here)
-    - [ ] **S7.09b2** [Case] Copy the reader with what it needs from Market as byte-identical files with a provenance list (reader, schema, resolve-inbound, graph-queries, the elements, the specs), as `connectome/PROVENANCE.json` does. Size first: the reader reads the Market's own folders
+    - [~] **S7.09b2** [Case] `market-copy/` (23 byte-identical files from Market `5f77446`: reader, schema, resolve-inbound, graph-queries, 18 elements, the spec) with `PROVENANCE.json`; `market-copy-sync.js` copies and `--check`s against a clone; Case `78324c3`; 5 new tests pass; the reader runs from the copy. Waits for tests. Case suite also has failures in UI panel tests (`document.querySelector is not a function`, e.g. `report-modenote.test.js`) that fail the same without this change
     - [ ] **S7.09b3** [Case] `spec-check.js`: from a case file's codes (`extractBundle`, as `slice-check.js`) say for each spec ready, partial or missing; pure, nothing stored
     - [ ] **S7.09b4** [Case] Route and card in the case-file check (S3.08) listing the specs; browser check
   - [ ] **S7.09c** [Cohort] 7.3 the same for the Cohort app (after S7.09b2 to b4 show the way; S7.09b1 already lists the specs for it)
@@ -161,7 +161,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.09b2 | Case `78324c3`: Marketplace copy for the spec reader with provenance, sync and check script; 5 tests pass; reader runs from the copy |
 | 2026-12-11 | S7.09b1 | S7.09b split into b1 to b4; Market `5f77446`: install list lists analytics specs for Case and Cohort; Market 208 pass 0 fail |
 | 2026-12-11 | S7.09d | Market `972f20c`: shared analytics-spec reader (plan with codes, availability ready/partial/missing), 5 tests, Market 206 pass 0 fail |
 | 2026-12-11 | S7.09a | S7.09 split into a to e; Market `29022f4`: field-mapping tool (code to element, no guessing), 7 tests, Market 201 pass 0 fail |
-| 2026-12-11 | S5.14c | EMR: `pathways.check.py` 24/24 on real VCF with real `dm.pathway-relations` installed and activated; doctor and nurse see the dm pathway for DM2, none for fever; viewer and lab no block |
