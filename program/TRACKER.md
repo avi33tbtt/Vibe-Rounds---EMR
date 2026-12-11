@@ -23,6 +23,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S9 EMR ease of use and FHIR profiles (ON HOLD) | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
+| S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 15 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 
 **Next row: S8.15h** (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -110,6 +111,24 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 
 **Order:** S9, S10 and S11 are ON HOLD until the owner gives the plan for each. `do next` and `do next small` skip them, and nothing in them is touched until then.
 
+## S12. Disease packs, pathways in the EMR, demo switch, two connected apps
+> Added 2026-12-11 (owner). Do in order. Live: VCF https://viberounds-context-forms-vcf-s2u5.onrender.com/ui/fill.html , EMR https://vibe-rounds-emr.onrender.com/ . Nothing here marks anything reviewed.
+- [x] **S12.01** [VCF] 7 demo bundles in `fixtures/demo/` (`21cd0c1`); all pass the EMR import checker
+- [~] **S12.02** [EMR] Import tab, doctor only (`a85d1a8`); owner imported the demo cases on Render; browser check still to do
+- [ ] **S12.03** [VCF] Demo mode as an on/off switch on the admin page (default OFF, banner when ON, only draft relations affected, reviewed ones work either way). Done when: ON gives the 4 demo forms, OFF none, a reviewed relation works in both, test added
+- [ ] **S12.04** [Market] `docs/DISEASE_PACK.md`: pack folder and manifest (relations, forms, pathway, Case and Cohort modules, synthetic cases). Owner reads and answers before S12.05
+- [ ] **S12.05** [Market] Pack checker (one command, names every fault)
+- [ ] **S12.06** [Market] DM2 rebuilt as the first pack. Needs S5.12c, S5.12d
+- [ ] **S12.07** [Market] Synthetic case generator: the four standard outcomes, dates relative to today
+- [ ] **S12.08** [VCF] Install, activate, deactivate a pack on the admin page, showing review state
+- [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart
+- [ ] **S12.10** [EMR] Decision then build: pathway as SDC Questionnaire with terminology (owner chooses Questionnaire only, or PlanDefinition plus Questionnaire)
+- [ ] **S12.11** [Market] Hypertension pack. Needs S5.12d
+- [ ] **S12.12** [Market] Fever pack with the fever pathway. Needs S7.11
+- [ ] **S12.13** [Market] Snake bite pack (20 min clotting time, pathway): proof that the route repeats
+- [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
+- [ ] **S12.15** [VCF] Explore and install screen over the pack list. Last
+
 ## Later, not scheduled
 - Found 2026-12-11 (S8.14c): finding 1 in `docs/SECURITY_REVIEW_S8_14.md` (analytics apps held the EMR owner login) is fixed (owner asked; stack tests 4/4). Finding 2 (no sign-in lockout) is fixed too (`test/login-throttle.test.js` 2/2). Findings 3 to 19 are open.
 - Found 2026-12-11 (S8.02a): with the Marketplace clone beside VCC, `npm test` in VCC fails two selftests, `src/marketplace/encyclopedia.js` and `src/connectome/export-slices.js`: `encyclopedia/analytics-spec/dm.hba1c-recency/0.1.0.json: unknown type`. Market has a new `analytics-spec` type that VCC's encyclopedia reader does not know (all 36 pass without a clone). Needs a small VCC row; fits with S5.12c if the owner extends the format.
@@ -127,6 +146,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S12 | New stage S12 added at owner's request (disease packs, pathways in EMR, demo switch, connected apps); S12.01 done, S12.02 built |
 | 2026-12-11 | VCC | Explorer empty on deployed site: committed seed snapshot fallback, VCC `4ca6410`, 38/38 tests |
 | 2026-12-11 | tracker | Done rows archived; S0.10 after 1 Jan 2027; decisions taken: S5.12c yes, S5.12d yes, S7.09e drop |
 | 2026-12-11 | S8.15g6b | Cohort: imports and batch deletes need own permissions; reviewer 403 (finding 11), tested |
