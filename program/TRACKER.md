@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.15g5b [Cohort]**, then g6, then S8.15h (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.15g6 [Cohort]**, then then S8.15h (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -99,9 +99,9 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
       - [~] **S8.15g4a** [Case] Findings 12, 13, 15: JSON limit 6 MB (`JSON_MAX_BYTES`), import route only `IMPORT_MAX_BYTES`; listens on 127.0.0.1 (`HOST`; 0.0.0.0 on Render); DB certificate checked (`DB_SSL_CA`, `DB_SSL_INSECURE`). Case `8f1ed8f`; `test/server-hardening.test.js` 4/4, server and case-file tests pass; not tried against a real remote database or `npm run stack:e2e`
       - [~] **S8.15g4b** [Case] Finding 16: new `http-headers.js` first in `createApp`: CSP (inline allowed, `connect-src` http and https for the browser's LLM calls), frame protection, nosniff, Referrer-Policy, HSTS over HTTPS, no `X-Powered-By`, Host check 421 (`CASE_ALLOWED_HOSTS`). Case `bb45f00`; `test/http-headers.test.js` 3/3; all 206 Case test files pass one by one (database tests skipped). **Not seen in a real browser**: UI check of `index.html` and `login.html` still due (no PostgreSQL or Playwright here)
       - [~] **S8.15g4c** [Case] Finding 18: `knowledge.js` (vendored from Cohort; pin recorded with `--accept-local`, reason cites your "fix as needed"): a name that resolves to a private, link-local, shared or reserved address is refused before every FHIR or token request; redirects followed by hand (3 at most), each checked, no credentials to another origin; `EHR_ALLOWED_HOSTS` hosts and a typed loopback name stay allowed. Case `b799418`; `test/ehr-private-address.test.js` 4/4; all 207 Case test files pass one by one (database tests skipped); selftest ok. Not tried against a real FHIR server. **The Cohort copy of `knowledge.js` needs the same change in S8.15g5**
-    - [ ] **S8.15g5** [Cohort] Findings 12, 13, 17, 18. Sized 2026-12-11: `server.js` is one script and finding 18 is a change to the shared `knowledge.js`, so split into a and b; tick when both are done
+    - [~] **S8.15g5** [Cohort] Findings 12, 13, 17, 18. Sized 2026-12-11: `server.js` is one script and finding 18 is a change to the shared `knowledge.js`, so split into a and b; tick when both are done
       - [~] **S8.15g5a** [Cohort] Findings 12, 13, 17: new `http-limits.js` (6 MB default; `IMPORT_MAX_BYTES` 512 MB only for `/api/import-fhir` and `/api/snomed/hierarchy/load`; saved sessions keep 100 MB; listens on 127.0.0.1, `HOST`, 0.0.0.0 on Render); CORS headers removed. Cohort `c32e997`; `http-limits.test.js` 4/4 (includes the real `server.js` started without a database); all 18 root test files and `npm test` pass; database and browser checks not run
-      - [ ] **S8.15g5b** [Cohort] Finding 18: the same private-address check and hand-followed redirects in Cohort's `knowledge.js` as Case has (S8.15g4c), then bring Case's vendor pin back in line with it (test: `test/vendor.test.js`)
+      - [~] **S8.15g5b** [Cohort] Finding 18: the same patch as Case's S8.15g4c applied to Cohort's `knowledge.js` (private-address check, redirects by hand). Cohort `eb24e56`; `ehr-private-address.test.js` 4/4; `knowledge.js` selftest, all 19 root test files and `npm test` pass. Case `376181f`: the vendor pin note for `knowledge.js` had lost its older B4d4 and D05 text when I recorded S8.15g4c; restored and extended; `vendor.test.js` 7/7. Case is still pinned to the old Cohort commit (a full re-sync would overwrite other local edits; left for you to decide). Not tried against a real FHIR server
     - [ ] **S8.15g6** [Cohort] Findings 11, 15, 16
   - [ ] **S8.15h** [All] T-091: `CHANGES.md` entry, tag `v0.1.0-demo` in each repo, first connectome release (DM2 + HTN). Blocked on a to g and a final `run tests` on all repos
 
@@ -139,7 +139,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.15g5b | Cohort: FHIR fetch refuses private-network addresses (finding 18), tested |
 | 2026-12-11 | S8.15g5a | Cohort: body limits, loopback default, no CORS (findings 12, 13, 17), tested |
 | 2026-12-11 | S8.15g4c | Case: FHIR fetch refuses private-network addresses (finding 18), tested |
 | 2026-12-11 | S8.15g4b | Case: security headers, CSP, Host check (finding 16), tested; browser look due |
-| 2026-12-11 | S8.15g4a | Case: body limits, loopback default, DB certificate check (findings 12, 13, 15) |
