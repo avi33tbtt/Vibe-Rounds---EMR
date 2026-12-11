@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.11 [VCC]** (S8.08b and S8.10a wait for tests; S8.10b and S8.10c wait for your decision; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.11d [VCC]** (S8.08b, S8.10a and S8.11e wait for tests; S8.10b, S8.10c, S8.11a to c wait for your decision; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -92,7 +92,12 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S8.10a** [VCC] T-074 accessibility and banners. VCC `53242f7`: `<main>` landmark and skip link on all three pages, toggle buttons use `aria-pressed`, readable links in dark mode; `scripts/a11y-axe.js` (axe-core, WCAG 2.1 AA and best practice, light and dark, 1280 and 390) clean on 4 pages; `docs/A11Y-CHECKLIST.md`; VCC selftests 36/36. Not covered: keyboard use of the drawn graph canvas (the list view has the same facts), a screen reader run (**Owner or a tester**)
   - [!] **S8.10b** [VCC] T-072 signal viewer (paste a Bundle, see signals and "why / what's missing"). **Owner decision**: since S6.22a VCC has no signal route and takes no patient data over HTTP (only VCF suggests to the EMR). Drop this row, or say what it shows (for example fixture Bundles only, run in the browser, no server route)
   - [!] **S8.10c** [VCC] T-073 builder/review screen for proposed to reviewed edges. **Owner decision**: relations are written and reviewed in the Marketplace (S6.17 to S6.20) and VCC only displays. Drop this row, or say what VCC reviews
-- [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
+- [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub. Sized 2026-12-11: five tasks, split into a to e; tick when all are done
+  - [!] **S8.11a** [VCC] T-080 FHIR client (fetch a patient's data from a FHIR server, then resolver and signals). **Owner decision**: VCC takes no patient data over HTTP and offers nothing to the EMR (S6.22a); only VCF suggests. Drop this row, or say what it is for (for example a fixture server for tests only)
+  - [!] **S8.11b** [VCC] T-081 CDS Hooks wrapper. **Owner decision**: VCF already serves CDS Hooks and `/suggest` (S5); same question as S7.09e. Drop this row
+  - [!] **S8.11c** [VCC] T-082 `docs/EMR-INTEGRATION.md`. **Owner decision**: with a and b dropped, rescope to a short note "how the EMR relates to VCC: it does not (VCF suggests; VCC only displays)", or drop
+  - [ ] **S8.11d** [VCC] T-083 proof of consumption: an adapter in VCC that lets the Case and Cohort apps read the connectome (no edits to those repos, a patch proposal only). Size M: needs the two apps' formats read first; split when taken
+  - [~] **S8.11e** [VCC] T-084 `mappings/ccis-vcc-map.json` (22 native CCIS field codes, all `unmapped`, target null; real codes wait for S10) with `src/marketplace/ccis-map.js` validator; VCC `5dc0ccc`; selftest in `npm test` 37/37, and checked against the real Marketplace clone (all 22 codes listed). CCIS repo not touched
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
 - [ ] **S8.14** [EMR] E7.3 HTTPS, backup, restore test; security review of every service
@@ -131,7 +136,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.11 | VCC `5dc0ccc`: S8.11 split a to e; S8.11e (CCIS map stub) built `[~]`; a to c need owner decision |
 | 2026-12-11 | S8.10 | VCC `53242f7`: S8.10 split a to c; S8.10a (accessibility) built `[~]`; b, c need owner decision |
 | 2026-12-11 | S8.08b | EMR: Explore link on lab result and vital rows; browser check with stubbed API; `[~]` |
 | 2026-12-11 | S8.08a | EMR `e3c0ad6`: Explore link on problems; checked end to end; S8.08 split a, b |
-| 2026-12-11 | S8.07b | VCC `9b584d3`: subgraph export; exported JSON validates |
