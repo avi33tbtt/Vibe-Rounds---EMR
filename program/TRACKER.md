@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.09c2 [Cohort]** (S7.09c1 waits for `run tests`; S7.09b waits for `run tests` on b1 to b3; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.09c3 [Cohort]** (S7.09c1 and c2 wait for `run tests`; S7.09b waits for `run tests` on b1 to b3; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -108,7 +108,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [x] **S7.09b4** [Case] Case `4652380`: `/api/case-file/check` also answers `specs`; the check card shows "Measures this file can feed" (text only, draft labelled, hidden-draft note); route and screen tests 9/9 pass (+1 new); `test/browser/case-file-spec.check.py` 26/26 (demo and no-demo, 1200 and 375 px, no sideways scroll, page error or outside request)
   - [ ] **S7.09c** [Cohort] 7.3 the same for the Cohort app (after S7.09b2 to b4 show the way; S7.09b1 already lists the specs for it). Sized 2026-12-11: three modules like Case b2 to b4, so split into c1 to c3; tick when all are done. Done when: a cohort's data shows which specs it can feed (ready, partial, missing)
     - [~] **S7.09c1** [Cohort] `market-copy/` (23 byte-identical files from Market `5f77446`, with `PROVENANCE.json`); `market-copy-sync.js` copies and `--check`s against a clone; Cohort `2aca329`; `market-copy.test.js` 5/5 pass; the reader runs from the copy. Waits for tests
-    - [ ] **S7.09c2** [Cohort] `spec-check.js`: the codes of one case file or one cohort (read from `extractBundle` / the cohort's rows) give each Cohort spec ready, partial, missing or refused; a quantity measure needs a value; draft counts only with `demo`; nothing stored. Same rules as Case S7.09b3. Done when: tests pass on the four S1.05 Bundles
+    - [~] **S7.09c2** [Cohort] `spec-check.js`: one case file's codes (`extractBundle`) give each Cohort spec ready, partial, missing or refused; a quantity measure needs a value; draft counts only with `demo`; nothing stored; Cohort `1d44de1`; 7 tests pass (the four S1.05 Bundles: DM2 ready, HTN-only and fever missing). One patient file only, like S3.09; a whole cohort's rows are not read (no row for that: **Owner**, wanted?). Waits for tests
     - [ ] **S7.09c3** [Cohort] `/api/case-file/check` also answers `specs`; the check card shows "Measures this file can feed" (text only, draft labelled); route and screen tests, browser check at 1200 and 375 px. Done when: browser check passes
   - [~] **S7.09d** [Market] 7.3 shared reader `scripts/analytics-spec-reader.js`: `readSpec` (validates, checks elements and app, gives a plan with each input's anchor codes), `checkAvailable` (ready, partial, missing from the codes an app holds; never fills a gap), `loadSpecs`; Market `972f20c`; 5 tests, full Market tests 206 pass, 0 fail. Waits for tests
   - [ ] **S7.09e** [Market] 7.4 external connector (CDS Hooks / FHIR API). **Owner decision**: VCF already serves CDS Hooks and `/suggest` (S5), and VCC T-081 is CDS Hooks (S8.11). Drop this row, or say what a Marketplace connector adds
@@ -164,7 +164,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.09c2 | Cohort `1d44de1`: `spec-check.js` (ready, partial, missing, refused per spec from one case file); 7 tests pass |
 | 2026-12-11 | S7.09c1 | S7.09c split into c1 to c3; Cohort `2aca329`: Marketplace copy for the spec reader with provenance, sync and check script; 5 tests pass |
 | 2026-12-11 | S7.09b4 | Case `4652380`: case-file check also lists which analytics specs the file can feed; browser check 26/26 |
 | 2026-12-11 | S7.09b3 | Case `443b3c6`: `spec-check.js` (ready, partial, missing per spec from a case file); 6 tests pass |
-| 2026-12-11 | S7.09b2 | Case `78324c3`: Marketplace copy for the spec reader with provenance, sync and check script; 5 tests pass; reader runs from the copy |
