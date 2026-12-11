@@ -19,12 +19,12 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S5 Forms from VCF | 14 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 23 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 9 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
-| S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
+| S8 Visual Connectome explorer, interoperability, hardening, release | 1 / 15 | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles (ON HOLD) | 0 / 2 | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.01c [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.02 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -63,10 +63,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S7.11d** [Market] `slices/<id>/<version>.json` for both packages (`build-slices.js`, in CI), listed with `slicePath` and new `sliceChecksum`; altered slice fails; Market `8a0c733`; 252 pass 0 fail. Their `measuredBy` edge names VCF form `body-temperature`, the packages name `core.vitals-form`
 
 ## S8. Visual Connectome explorer, interoperability, hardening, release
-- [ ] **S8.01** [VCC] T-075 explorer API (read-only). Sized 2026-12-11: six routes and an opt-in write, so split into a to c; tick when all are done
+- [x] **S8.01** [VCC] T-075 explorer API (read-only), done 2026-12-11. Sized 2026-12-11: six routes and an opt-in write, so split into a to c; tick when all are done
   - [x] **S8.01a** [VCC] `GET /connectome/status`, `/graph/search`, `/graph/neighbours`, `/graph/path` with `reviewState`, `nodeType`, `edgeClass`, `edgeType`, `limit` (path honours reviewState and edgeClass only); VCC `6e608da`; 36 selftests pass; real build from the Market clone (123 nodes, 182 edges, "0 of 67 packages reviewed") answers every route in under 70 ms. The connectome holds only analytic packages and their concepts today, not the encyclopedia (a search for fever finds nothing)
   - [x] **S8.01b** [VCC] `GET /graph/packages` (list with concept counts; `?id=` one package and its concepts) and `GET /graph/changes` (from `working/last-diff.json`, own `type=` and `change=` filters; no diff file gives 200 `available: false`); VCC `bf627ba`; 36 selftests pass; real build: 3 disease modules (34, 49 and 18 concepts). A real non-empty diff is covered by the selftest only (the cache had one build)
-  - [ ] **S8.01c** [VCC] opt-in `POST /connectome/refresh` (runs T-056): only with `--allow-refresh`, localhost only, writes only under `cache/` (V-015); 404 or disabled without the flag. Done when: tests for both cases
+  - [x] **S8.01c** [VCC] opt-in `POST /connectome/refresh` (runs T-056): only with `--allow-refresh`, localhost only, writes only under `cache/` (V-015); 404 `refresh-disabled` without the flag. VCC `bc28fc5`; 36 selftests pass; also run for real: server with the flag against the Market clone built 123 nodes and 182 edges into a temp cache and served them without a restart; second call 'nothing-new'; a foreign Host, Origin or content type is refused
 - [ ] **S8.02** [VCC] T-076 searchable list browser with filters
 - [ ] **S8.03** [VCC] T-076b Marketplace value view
 - [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN)
@@ -114,7 +114,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.01c | VCC `bc28fc5`: opt-in refresh route; S8.01 done; 36 selftests pass |
 | 2026-12-11 | S8.01b | VCC `bf627ba`: explorer routes packages and changes; 36 selftests pass |
-| 2026-12-11 | S8.01a | VCC `6e608da`: explorer routes status, search, neighbours, path; real build answers all |
 | 2026-12-11 | S5.12b2 | Market `d42a0c3`: fever to fever-trajectory relation; 252 pass 0 fail |
 | 2026-12-11 | S7.11d | Market `8a0c733`: slices with checksums; S7.11 done; 252 pass 0 fail |
