@@ -11,6 +11,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
+| 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |
 | 2026-12-11 | S5.12 | split into a to d after reading the relation format: pathways fit now (a), fever pathway needs S7.11 (b), Case analytics (c) and Cohort modules (d) need a format decision |
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S1 Shared contracts and scaffold | 6 / 7 | [stages/S1-contracts.md](stages/S1-contracts.md) |
@@ -25,7 +26,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.12a [Market]** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.13 [VCF] (split first; S5.12a built)** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -60,7 +61,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [~] **S5.11** [VCF] Nothing recommended until an admin activates it. VCF `2b643a8`; admin and suggest selftests pass. Waits for tests
 - [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
-  - [ ] **S5.12a** [Market] DM2 and HTN to their pathways: draft `signals` relations element to pathway in a new relation set, ends only existing `index.json` pathways (for example `dm2-comprehensive`, `htn-comprehensive`; pick by reading their entries), `check-relations.js --strict` clean, planted-fault test. Size S. Done when: the set validates and is listed in `install-list.json`
+  - [~] **S5.12a** [Market] `dm.pathway-relations` (type 2 diabetes signals pathway `dm`), Market `0689e3b`; no HTN relation because `index.json` has no hypertension pathway (none invented). 194 tests pass, all `--check` and `check-relations --strict` clean, planted-fault test added. **Found:** VCF `relationSetToSlice` refuses this set ("slice.nodes: must be a non-empty list"), so installing it in VCF gives an error, not a suggestion; fixing that is part of S5.13. Waits for tests
   - [ ] **S5.12b** [Market] Fever to the fever pathway. Needs S7.11 first, and a decision whether a trajectory definition may be a `pathway` end (extend `check-relations.js`) or the fever pathway is published as an `index.json` pathway. Size S after that
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Owner decision**: extend the format this way? Then size S per repo
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Owner decision**: add a kind `module` (ends = `index.json` `disease-module` entries)? Then size S per repo
