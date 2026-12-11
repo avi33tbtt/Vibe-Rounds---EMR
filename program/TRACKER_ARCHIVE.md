@@ -778,3 +778,41 @@ No `[x]` rows in main; one log line moved.
 
 ## Finished 2026-12-10 (S6.23)
 - [x] **S6.23** [Owner] Complaints should trigger recommendations too (reply "ok" 2026-12-10, taken as yes). Built in S5.15.
+
+## Batch 2026-12-11 (archive batch, owner request): finished rows moved from main
+- [x] **S5.07** [EMR] Fill, extract, review, save. Done when: fever to temperature works end to end and is not suggested twice
+  - [x] **S5.07e** [EMR] Fill screen (`public/forms.js`)
+    - [x] **S5.07e3** [EMR] "Check form" built, `node --check` only. Needs browser checks (real VCF `--demo`)
+  - [x] **S5.07f** [EMR] Review and save screen. Done when: only kept observations saved, only on click, refusal keeps the form
+- [x] **S5.08** [EMR] Case export as FHIR Bundle for VCF (synthetic data only)
+  - [x] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
+- [x] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
+  - [x] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
+- [x] **S5.11** [VCF] Nothing recommended until an admin activates it. VCF `2b643a8`; admin and suggest selftests pass. Waits for tests
+  - [x] **S5.12a** [Market] `dm.pathway-relations` (type 2 diabetes signals pathway `dm`), Market `0689e3b`; no HTN relation because `index.json` has no hypertension pathway (none invented). 194 tests pass, all `--check` and `check-relations --strict` clean, planted-fault test added. **Found:** VCF `relationSetToSlice` refuses this set ("slice.nodes: must be a non-empty list"), so installing it in VCF gives an error, not a suggestion; fixing that is part of S5.13. Tested 2026-12-11 on a fresh clone: 194 pass, 0 fail; listed in `install-list.json`.
+  - [x] **S5.13a** [VCF] Converter keeps `signals` element to pathway when the pathway is given (`relationSetToSlice(set, elements, pathways)`), `9237e94`; selftest and 37/37 modules pass; the real `dm.pathway-relations` is not yet converted end to end (needs b). Tested 2026-12-11 on a fresh clone: 37/37 modules pass.
+- [x] **S5.15** [VCF] Complaint triggers suggestions, `25638a1`: an Observation with category `complaint` (EMR S4.08a shape) is read into `context.complaints` and its SNOMED code joins `triggers`; never a condition. Fever complaint with no Condition gets the temperature form (slice selftest, real fixture); absent, entered in error or non-SNOMED does not. 37/37 modules pass
+  - [x] **S5.16a** [VCF] Offered list from the Marketplace `install-list.json` and checksum-verified install (`src/market/install.js`), `b1caac9`. 35/35 selftests pass; the real Marketplace's 3 relation sets install; altered file refused. Done when: those checks pass in `run tests`
+  - [x] **S5.16b** [VCF] Admin routes `GET /admin/market`, `POST /admin/market/install` (`--allow-admin`, `--market DIR`, `--installed DIR`), `db12617`. Server selftest passes; real Marketplace's 3 relation sets install; altered file gets 422 and the record is unchanged. Waits for tests
+  - [x] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. VCF reads slices only, so a relation set needs converting. Sized 2026-12-10: split into c1 to c3; tick when all are done. Done when: nothing is suggested before activation, fever suggests temperature after
+    - [x] **S5.16c1** [VCF] Converter `src/market/to-slice.js`, `24ba3a6`: relation set plus encyclopedia elements to a sealed draft slice; codes only from element anchors, nothing invented; `measuredBy` form relations reported as left out; the real 3 sets convert (1, 5, 1 relations kept). Selftest passes, VCF 36/36 modules. Waits for tests
+    - [x] **S5.16c2** [VCF] Install verifies the elements, writes the converted slice and lists it, not activated (`src/market/add-slice.js`); altered element refused, nothing written; 37/37 modules pass. VCF `b1f0103`
+    - [x] **S5.16c3** [VCF] Activate through `PUT /admin/relations`, over HTTP: nothing suggested before, fever suggests temperature after (selftest, and the real Marketplace); API, UI-CHECK, KNOWN-LIMITS updated; 37/37 pass. VCF `4c003ab`
+  - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
+  - [x] **S5.17b** [Market] 3 relation sets (`core.fever`, `core.metabolic-risk`, `dm.hba1c`) listed with checksums, `cd768c8`; 181 Market tests pass. No module-link files exist, so none listed (none invented). Waits for tests
+  - [x] **S7.12c** [Market] 5 pathways and 10 analytics packages from `index.json` listed once each (24 entries), `60303b7`. Marked `fits: case`, but no app reads this format yet; no slices exist; encyclopedia specs not listed
+
+Log lines moved from main:
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-11 | S5.12 | split into a to d after reading the relation format: pathways fit now (a), fever pathway needs S7.11 (b), Case analytics (c) and Cohort modules (d) need a format decision |
+| 2026-12-11 | S5.15 | VCF `25638a1`: complaint Observation triggers suggestions; fever complaint gets temperature form; 37/37 pass |
+| 2026-12-11 | S6.22b | VCC `58c916d`: setup code, browser checks and docs deleted; 35 selftests pass |
+| 2026-12-11 | S6.22a | VCC `69479af`: signals, context and setup routes and setup screen retired; 42 selftests pass |
+| 2026-12-11 | S5.16d | VCF `013e45e`: admin screen browse, install, activate; browser check 1200 and 375 px passed |
+| 2026-12-11 | S5.16c3 | VCF `4c003ab`: install then activate over HTTP; fever suggests temperature only after activation; 37/37 pass |
+| 2026-12-11 | S5.16c2 | VCF `b1f0103`: install converts and lists the slice, not activated; altered element refused; 37/37 pass |
+| 2026-12-10 | S5.16c1 | VCF `24ba3a6`: S5.16c split into c1 to c3; converter relation set to slice; real sets convert |
+| 2026-12-10 | S5.16b | VCF `db12617`: admin routes browse and install; altered file refused, record unchanged |
+| 2026-12-10 | S5.16a | VCF `b1caac9`: S5.16 split into a to d; offered list and verified install; 35/35 selftests pass |
