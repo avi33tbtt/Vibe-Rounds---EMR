@@ -43,7 +43,7 @@ test('password hashes: salted, verifiable, wrong and malformed values refused, s
 
 test('the migration adds users and sessions; the role list equals the permission roles', { skip }, async () => {
   const t = (await c.query("SELECT table_name FROM information_schema.tables WHERE table_schema='emr' ORDER BY 1")).rows.map(r => r.table_name);
-  assert.deepStrictEqual(t, ['audit_log', 'coding_review', 'current', 'form_capture', 'formulary', 'outbox', 'resource', 'schema_migrations', 'sessions', 'users']);
+  assert.deepStrictEqual(t, ['audit_log', 'coding_review', 'current', 'form_capture', 'formulary', 'import_batch', 'import_item', 'outbox', 'resource', 'schema_migrations', 'sessions', 'users']);
   for (const role of ROLES) await A.createUser(c, { username: 'u-' + role, password: PW, role });
   await assert.rejects(A.createUser(c, { username: 'x-bad', password: PW, role: 'root' }), /unknown role/);
   await assert.rejects(c.query("INSERT INTO emr.users (username, role, password_hash) VALUES ('rawrole', 'root', 'scrypt$x')"), (e) => e.code === '23514');

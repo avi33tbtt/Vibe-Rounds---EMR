@@ -42,6 +42,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
+| staged import (S8.12c: checker, staging store, table) | `src/import/check-bundle.js`, `src/store/import-staging.js`, `migrations/0009_import_staging.sql`, `test/import-*.test.js` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
 ## Conventions
@@ -58,7 +59,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (238 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (242 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -164,6 +165,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `rebuild.js` (40 lines): S3.04c (E3.3, part c): rebuild the analytics feed from the private record. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `schema.js` (22 lines): S3.02b (E3.1): create the analytics feed tables public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,
 
+### `src/import/`
+- `check-bundle.js` (58 lines): S8.12c1 (E7.1): checks a FHIR Bundle that someone wants to import. Pure: no database, no network, nothing stored. PROTOTYPE. Synthetic data only. Not for clinical use.
+
 ### `src/seed/`
 - `synthetic.js` (71 lines): S3.01 (E3.0): seeded SYNTHETIC diabetes and hypertension patients, written through the resource store.
 
@@ -214,7 +218,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 72 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js` ...
+- 73 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `import-check-bundle.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
