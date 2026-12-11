@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.10 [VCC]** (S8.08b waits for tests; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.11 [VCC]** (S8.08b and S8.10a wait for tests; S8.10b and S8.10c wait for your decision; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -88,7 +88,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.08a** [EMR] "Explore" link on each problem, shown only when `EMR_EXPLORER_URL` is set. EMR `e3c0ad6`; unit test 3/3; real EMR, PostgreSQL and VCC in Chromium at 1280 and 390: link opens `?q=44054006` at type 2 diabetes, no referrer, no opener; `complaints.check.py` 30/30
   - [~] **S8.08b** [EMR] The same link on lab result and vital rows (LOINC code). Done when: a row opens its concept, or the explorer says it is not found. Built 2026-12-11: `public/vitals.js`, `public/lab-results.js` (no new files). Checked in Chromium with the real page scripts and a stubbed API: links `graph.html?q=8310-5`, `85354-9`, `4548-4`, no patient data, `noopener noreferrer`. Not run against a live EMR, PostgreSQL and VCC (no database here); "not found" is the explorer's own search page
 - [ ] **S8.09** [Owner] Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all`
-- [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility (EMR-3 integration dropped: only VCF suggests to the EMR)
+- [ ] **S8.10** [VCC] T-072, T-073, T-074 signal viewer, review screen, accessibility (EMR-3 integration dropped: only VCF suggests to the EMR). Sized 2026-12-11: three tasks, split into a to c; tick when all are done
+  - [~] **S8.10a** [VCC] T-074 accessibility and banners. VCC `53242f7`: `<main>` landmark and skip link on all three pages, toggle buttons use `aria-pressed`, readable links in dark mode; `scripts/a11y-axe.js` (axe-core, WCAG 2.1 AA and best practice, light and dark, 1280 and 390) clean on 4 pages; `docs/A11Y-CHECKLIST.md`; VCC selftests 36/36. Not covered: keyboard use of the drawn graph canvas (the list view has the same facts), a screen reader run (**Owner or a tester**)
+  - [!] **S8.10b** [VCC] T-072 signal viewer (paste a Bundle, see signals and "why / what's missing"). **Owner decision**: since S6.22a VCC has no signal route and takes no patient data over HTTP (only VCF suggests to the EMR). Drop this row, or say what it shows (for example fixture Bundles only, run in the browser, no server route)
+  - [!] **S8.10c** [VCC] T-073 builder/review screen for proposed to reviewed edges. **Owner decision**: relations are written and reviewed in the Marketplace (S6.17 to S6.20) and VCC only displays. Drop this row, or say what VCC reviews
 - [ ] **S8.11** [VCC] T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
@@ -128,7 +131,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.10 | VCC `53242f7`: S8.10 split a to c; S8.10a (accessibility) built `[~]`; b, c need owner decision |
 | 2026-12-11 | S8.08b | EMR: Explore link on lab result and vital rows; browser check with stubbed API; `[~]` |
 | 2026-12-11 | S8.08a | EMR `e3c0ad6`: Explore link on problems; checked end to end; S8.08 split a, b |
 | 2026-12-11 | S8.07b | VCC `9b584d3`: subgraph export; exported JSON validates |
-| 2026-12-11 | S8.07a | VCC `354e512`: shortest path; S8.07 split a, b; UI-CHECK 58 to 60 pass |
