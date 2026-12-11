@@ -61,11 +61,11 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (21 lines)
-- `ARCHITECTURE.md` (251 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (252 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
-- `README.md` (69 lines): VibeRounds EMR (FHIR edition)
+- `README.md` (70 lines): VibeRounds EMR (FHIR edition)
 
 ### `.github/workflows/`
 - `ci.yml` (35 lines)
@@ -85,6 +85,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `docs/`
 - `DECISIONS_S4_07b.md` (31 lines): S4.07b: who may read and review the coding queue and the formulary
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
+- `DECISION_S8_15g.md` (38 lines): S8.15g: decisions for the owner before the `v0.1.0-demo` tags
+- `KNOWN-LIMITS.md` (29 lines): Known limits (EMR, v0.1.0-demo candidate)
 - `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
 - `REVIEW_S7_10c.md` (89 lines): S7.10c review sheet: the diabetes and hypertension slice
 - `SECURITY_REVIEW_S8_14.md` (52 lines): S8.14 security review
@@ -105,7 +107,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (126 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (140 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (961 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -159,9 +161,10 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
-- `guard.js` (98 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `guard.js` (105 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
 - `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
 - `permissions.js` (102 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+- `throttle.js` (27 lines): Security finding 2 (docs/SECURITY_REVIEW_S8_14.md): limit on failed sign-ins, in memory, per address and user name.
 
 ### `src/db/`
 - `migrate.js` (41 lines): Applies the numbered .sql files in migrations/ in order, each in one transaction, and records each file's sha256
@@ -181,7 +184,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/server/`
 - `allergies.js` (109 lines): S4.03a (E4.3): allergy list and writes, and the substance search. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `app.js` (92 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `app.js` (98 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `catalog.js` (12 lines): One terminology source per code system, for the search and save routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
 - `coding-queue.js` (129 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -228,7 +231,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 80 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-roundtrip-db.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js` ...
+- 81 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-roundtrip-db.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `integration-contract.test.js`, `login-throttle.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)

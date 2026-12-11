@@ -8,7 +8,7 @@
 
 ## Security (review: `docs/SECURITY_REVIEW_S8_14.md`)
 Findings 1 and 2 are fixed. Open, EMR side (the owner decides in S8.15g which get fixed before the tags):
-- 3: sign-ins, failed sign-ins and sign-outs are not audited.
+- 3: fixed 2026-12-11 (S8.15g1): sign-ins, failed sign-ins, throttled attempts and sign-outs now write audit rows (the typed user name is kept, never the password).
 - 4: the app connects as the owner of its tables, so it could switch off the append-only protections.
 - 5: no screen or route to change a password or switch an account off.
 - 8: no Host header check.

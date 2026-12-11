@@ -5,6 +5,7 @@
 const path = require('node:path');
 const express = require('express');
 const A = require('../auth/accounts');
+const G = require('../auth/guard');
 const { makeThrottle } = require('../auth/throttle');
 
 const COOKIE = 'emr_session';
@@ -52,9 +53,13 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
     const wait = throttle.attempt(key);
     if (wait) {
       res.set('Retry-After', String(wait));
+      await G.auditAuth(pool, null, 'auth.login', 'refused', 'throttled', username);
       return fail(res, 429, 'TOO_MANY_ATTEMPTS', 'too many failed sign-ins; try again later');
     }
-    const s = await A.login(pool, username, password);
+    let s;
+    try { s = await A.login(pool, username, password); }
+    catch (e) { if (e && e.name === 'AuthError') await G.auditAuth(pool, null, 'auth.login', 'refused', 'bad-login', username); throw e; }
+    await G.auditAuth(pool, s.user, 'auth.login', 'allowed', null);   // before the cookie: if it cannot be written, there is no sign-in
     throttle.clear(key);
     res.cookie(COOKIE, s.token, { ...cookieOptions, expires: new Date(s.expiresAt) });
     res.json({ user: publicUser(s.user) });
@@ -68,6 +73,7 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   });
   api.get('/auth/me', (req, res) => res.json({ user: publicUser(req.user) }));
   api.post('/auth/logout', async (req, res) => {
+    await G.auditAuth(pool, req.user, 'auth.logout', 'allowed', null);
     await A.logout(pool, tokenOf(req));
     res.clearCookie(COOKIE, cookieOptions);
     res.json({ ok: true });

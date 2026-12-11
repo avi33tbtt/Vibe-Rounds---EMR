@@ -94,5 +94,5 @@ test('progress can be recorded; the version a row names cannot change; a waiting
 });
 
 test('the migration list now has nine files', { skip }, async () => {
-  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 9);
+  assert.strictEqual(await count('SELECT count(*) n FROM emr.schema_migrations'), 10);
 });

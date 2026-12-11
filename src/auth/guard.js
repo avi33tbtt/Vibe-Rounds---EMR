@@ -95,4 +95,11 @@ async function readAudit(client, user, { limit = 100, patientId, userId } = {}) 
   return r.rows;
 }
 
-module.exports = { authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
+// S8.15g1 (finding 3): one audit row for a sign-in, a failed sign-in, a throttled attempt or a sign-out. `user` is the account when known;
+// `typedName` is the user name that was typed (never the password). Fail closed for a successful sign-in: the caller writes this before it hands out a session.
+async function auditAuth(client, user, action, outcome, reason, typedName) {
+  const who = user || { username: typeof typedName === 'string' ? typedName.toLowerCase().slice(0, 64) : null };
+  await write(client, who, action, null, {}, outcome, reason);
+}
+
+module.exports = { auditAuth, authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
