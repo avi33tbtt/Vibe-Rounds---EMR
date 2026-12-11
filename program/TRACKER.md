@@ -115,7 +115,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 > Added 2026-12-11 (owner). Do in order. Live: VCF https://viberounds-context-forms-vcf-s2u5.onrender.com/ui/fill.html , EMR https://vibe-rounds-emr.onrender.com/ . Nothing here marks anything reviewed.
 - [x] **S12.01** [VCF] 7 demo bundles in `fixtures/demo/` (`21cd0c1`); all pass the EMR import checker
 - [~] **S12.02** [EMR] Import tab, doctor only (`a85d1a8`); owner imported the demo cases on Render; browser check still to do
-- [ ] **S12.03** [VCF] Demo mode as an on/off switch on the admin page (default OFF, banner when ON, only draft relations affected, reviewed ones work either way). Done when: ON gives the 4 demo forms, OFF none, a reviewed relation works in both, test added
+- [~] **S12.03** [VCF] Demo mode as an on/off switch on the admin page (default OFF, banner when ON, only draft relations affected, reviewed ones work either way). Done when: ON gives the 4 demo forms, OFF none, a reviewed relation works in both, test added Built: VCF `fb2614f`; `GET/PUT /admin/demo` and the switch with a banner on the admin page; server selftest 3b (OFF reviewed only, ON adds the draft labelled DEMO, OFF again, bad body 422, other origin 403, `--demo` start value); `npm test` 38/38. Not seen in a browser (UI-CHECK S12.03 steps 1 to 3 added); the DEMO banner is on the admin page only; held in memory (a restart returns to the start value)
 - [ ] **S12.04** [Market] `docs/DISEASE_PACK.md`: pack folder and manifest (relations, forms, pathway, Case and Cohort modules, synthetic cases). Owner reads and answers before S12.05
 - [ ] **S12.05** [Market] Pack checker (one command, names every fault)
 - [ ] **S12.06** [Market] DM2 rebuilt as the first pack. Needs S5.12c, S5.12d
@@ -150,10 +150,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S12.03 | VCF: demo mode is an on/off switch on the admin page (`GET/PUT /admin/demo`), tested; VCF `fb2614f` |
 | 2026-12-11 | S12.16-19 | Added after a downloaded FHIR case file was refused (over 1 MB; outside files are often transaction type, multi-patient, with unsupported types) |
 | 2026-12-11 | S12 | New stage S12 added at owner's request (disease packs, pathways in EMR, demo switch, connected apps); S12.01 done, S12.02 built |
 | 2026-12-11 | VCC | Explorer empty on deployed site: committed seed snapshot fallback, VCC `4ca6410`, 38/38 tests |
-| 2026-12-11 | tracker | Done rows archived; S0.10 after 1 Jan 2027; decisions taken: S5.12c yes, S5.12d yes, S7.09e drop |
-| 2026-12-11 | S8.15g6b | Cohort: imports and batch deletes need own permissions; reviewer 403 (finding 11), tested |
-| 2026-12-11 | S8.15g6a | Cohort: DB certificate check, headers, Host check (findings 15, 16), tested |
-| 2026-12-11 | S8.15g5b | Cohort: FHIR fetch refuses private-network addresses (finding 18), tested |
