@@ -11,6 +11,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Progress
 | Stage | Done / total | File |
 |---|---|---|
+| 2026-12-11 | S5.13a | VCF `9237e94`: S5.13 split into a to d; converter keeps element to pathway signals; 37/37 pass |
 | 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |
 | 2026-12-11 | S5.12 | split into a to d after reading the relation format: pathways fit now (a), fever pathway needs S7.11 (b), Case analytics (c) and Cohort modules (d) need a format decision |
 | S0 Baseline: prove what exists, decide what is open | 8 / 10 | [stages/S0-baseline.md](stages/S0-baseline.md) |
@@ -26,7 +27,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.13 [VCF] (split first; S5.12a built)** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.13b [VCF]** (S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format). S5.17 parent stays open until its sub-rows are tested. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -66,6 +67,11 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Owner decision**: extend the format this way? Then size S per repo
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Owner decision**: add a kind `module` (ends = `index.json` `disease-module` entries)? Then size S per repo
 - [ ] **S5.13** [VCF] Recommend pathways, case analytics and cohort analytics, and list them in the admin screen. Split first; after S5.11, S5.12
+  - Split 2026-12-11 (VCF `src/market/to-slice.js`, `src/slices/source.js`): a to d, tick when all are done. Case and Cohort recommendations wait for the S5.12c and S5.12d format decisions
+  - [~] **S5.13a** [VCF] Converter keeps `signals` element to pathway when the pathway is given (`relationSetToSlice(set, elements, pathways)`), `9237e94`; selftest and 37/37 modules pass; the real `dm.pathway-relations` is not yet converted end to end (needs b). Waits for tests
+  - [ ] **S5.13b** [VCF] Install passes the pathway's version and name from the Marketplace index entry (`add-slice.js`, `install.js`); refuses an altered or missing pathway entry. Done when: the real `dm.pathway-relations` installs as a slice, not activated
+  - [ ] **S5.13c** [VCF] The reader and `/suggest` recommend an activated pathway relation as a separate list `pathways` (never a form), only for an active condition or complaint; API doc, schema, CDS Hooks unchanged. Size first; may split into c1 (reader) and c2 (API). Done when: diabetes gives the `dm` pathway only after activation
+  - [ ] **S5.13d** [VCF] Admin screen lists pathway relations beside form relations. Done when: browser check at 1200 and 375 px
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
 - [x] **S5.15** [VCF] Complaint triggers suggestions, `25638a1`: an Observation with category `complaint` (EMR S4.08a shape) is read into `context.complaints` and its SNOMED code joins `triggers`; never a condition. Fever complaint with no Condition gets the temperature form (slice selftest, real fixture); absent, entered in error or non-SNOMED does not. 37/37 modules pass
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split 2026-12-10 into a to d (reuses how S3.10 and S3.11 install); tick when all are done. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
