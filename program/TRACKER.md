@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.02 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.02b [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -67,7 +67,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.01a** [VCC] `GET /connectome/status`, `/graph/search`, `/graph/neighbours`, `/graph/path` with `reviewState`, `nodeType`, `edgeClass`, `edgeType`, `limit` (path honours reviewState and edgeClass only); VCC `6e608da`; 36 selftests pass; real build from the Market clone (123 nodes, 182 edges, "0 of 67 packages reviewed") answers every route in under 70 ms. The connectome holds only analytic packages and their concepts today, not the encyclopedia (a search for fever finds nothing)
   - [x] **S8.01b** [VCC] `GET /graph/packages` (list with concept counts; `?id=` one package and its concepts) and `GET /graph/changes` (from `working/last-diff.json`, own `type=` and `change=` filters; no diff file gives 200 `available: false`); VCC `bf627ba`; 36 selftests pass; real build: 3 disease modules (34, 49 and 18 concepts). A real non-empty diff is covered by the selftest only (the cache had one build)
   - [x] **S8.01c** [VCC] opt-in `POST /connectome/refresh` (runs T-056): only with `--allow-refresh`, localhost only, writes only under `cache/` (V-015); 404 `refresh-disabled` without the flag. VCC `bc28fc5`; 36 selftests pass; also run for real: server with the flag against the Market clone built 123 nodes and 182 edges into a temp cache and served them without a restart; second call 'nothing-new'; a foreign Host, Origin or content type is refused
-- [ ] **S8.02** [VCC] T-076 searchable list browser with filters
+- [ ] **S8.02** [VCC] T-076 searchable list browser with filters. Sized 2026-12-11: no route lists relationships, `/graph/search` needs `q`, and the page is still a stub, so the UI alone is over size S. Split into a to c; tick when all are done. Done when: concepts, packages, relationships searchable
+  - [x] **S8.02a** [VCC] `GET /graph/nodes` (q optional) and `GET /graph/edges` (type, class, review state, both ends; filters, hiddenCount). VCC `9825807`; explorer selftest and app HTTP test pass; real build (Market clone): 123 nodes, 182 edges, reviewed view shows 7 and hides 175, each answer under 10 ms. Selftests of `encyclopedia.js` and `export-slices.js` fail when a Marketplace clone sits beside VCC (see Later)
+  - [ ] **S8.02b** [VCC] `ui/` list browser: tabs Concepts / Packages / Relationships as searchable tables over the routes; filters node type, edge class, edge type; `Reviewed only | Show all` (default Show all, remembered, hidden count shown); draft / synthetic labels; start `docs/UI-CHECK.md`. Done when: the UI-CHECK section passes: toggle changes counts
+  - [ ] **S8.02c** [VCC] Update button (uses the opt-in `POST /connectome/refresh`) with last-updated time, progress and a result banner ("3 new, 1 changed, 0 removed" or "already up to date"). Done when: UI-CHECK: a changed fixture shows the banner; a tampered upstream shows an error and keeps the old data
 - [ ] **S8.03** [VCC] T-076b Marketplace value view
 - [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN)
 - [ ] **S8.05** [VCC] T-078 detail panel and version history
@@ -100,6 +103,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 **Order:** S9, S10 and S11 are ON HOLD until the owner gives the plan for each. `do next` and `do next small` skip them, and nothing in them is touched until then.
 
 ## Later, not scheduled
+- Found 2026-12-11 (S8.02a): with the Marketplace clone beside VCC, `npm test` in VCC fails two selftests, `src/marketplace/encyclopedia.js` and `src/connectome/export-slices.js`: `encyclopedia/analytics-spec/dm.hba1c-recency/0.1.0.json: unknown type`. Market has a new `analytics-spec` type that VCC's encyclopedia reader does not know (all 36 pass without a clone). Needs a small VCC row; fits with S5.12c if the owner extends the format.
 - Found 2026-12-11: VCF `scripts/ui-check-shared.py` failed because it ignored slices (nothing activated) and tested the retired `mapper.html`; fixed in the VCF audit 2026-12-11, now passes (fill, builder, llm, preview; 1280 and 390; light and dark); `ui-check-admin.py` also passes. VCF refuses to install a `pathway` list entry (`not-installable`), part of S5.12b. Case DB tests collide if run in parallel on one database (25 files); they pass one at a time.
 - Found 2026-12-11: `test/feed-project-db.test.js` (feed rows equal `mapResource`) fails when the machine's time zone is not UTC (here Asia/Katmandu, +05:45: expected 1646006400000, got 1645985700000, the zone offset); passes with `TZ=UTC`. Real VCF tests also needed the helper to activate VCF's shipped relations (S5.11); fixed in `test/helpers/real-vcf.js`. Still not run: S4.07i2b, i2c, i3 browser checks (no script exists), S3.08c and S3.09c (Case and Cohort repos), S5.16d admin screen check, S0.02 (your OpenRouter key).
 - Draft codes (owner 2026-12-10): all codes today are draft placeholders; Claude may add draft codes where a row needs them (S3.06b3 vaccine codes; body temperature and the three fixture medicines before S6.09), marked unverified, never verified. Replacing them with real terminology is S10.
@@ -114,7 +118,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.02a | VCC `9825807`: list routes /graph/nodes and /graph/edges; real build 123 nodes, 182 edges; S8.02 split a to c |
 | 2026-12-11 | S8.01c | VCC `bc28fc5`: opt-in refresh route; S8.01 done; 36 selftests pass |
 | 2026-12-11 | S8.01b | VCC `bf627ba`: explorer routes packages and changes; 36 selftests pass |
 | 2026-12-11 | S5.12b2 | Market `d42a0c3`: fever to fever-trajectory relation; 252 pass 0 fail |
-| 2026-12-11 | S7.11d | Market `8a0c733`: slices with checksums; S7.11 done; 252 pass 0 fail |
