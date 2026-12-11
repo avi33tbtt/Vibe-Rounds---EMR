@@ -42,7 +42,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Decision taken 2026-12-11 (recommended, owner: "take your recommended decision")**: yes, extend the format this way. Then size S per repo
-    - [~] **S5.12c1** [Market] Format and checker: `signals` may end at an `analytics-spec` (`relation-schema.js`); `check-relations.js` resolves that end against `encyclopedia/analytics-spec` files (id, exact version) and index `analytics-package`; test added in `check-relations.test.js`. Market `ac81978`; 255 tests, 0 fail (29 skipped, no CCIS clone here); `check-relations` 0 errors, 0 warnings. Sized S: split of S5.12c into c1 (Market) and c2 (VCF), done 2026-12-12
+    - [x] **S5.12c1** [Market] `signals` may end at an `analytics-spec`; checker and test. Market `ac81978`; run tests 2026-12-12: Market 255 (0 fail, 29 skipped), VCC 38/38, VCF 38/38
     - [ ] **S5.12c2** [VCF] `to-slice.js` carries a `signals` element to `analytics-spec` edge instead of reporting it as left out. Done when: selftest with one such relation; slice has the edge
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Decision taken 2026-12-11 (recommended)**: yes, add a kind `module` (ends = `index.json` `disease-module` entries). Then size S per repo
   - (finished sub-rows S5.12b are in TRACKER_ARCHIVE.md, batch 2026-12-11)
@@ -156,7 +156,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | run tests | S5.12c1 passed (Market 255, VCC 38/38, VCF 38/38) -> `[x]`; other `[~]` rows not re-run (need browser, database or other repos) |
 | 2026-12-12 | S5.12c1 | Market: `signals` may end at an `analytics-spec`; checker and test; S5.12c split c1, c2; Market `ac81978` |
 | 2026-12-11 | S12.09a | EMR: why pathways do not show (`docs/WHY_NO_PATHWAYS_S12_09.md`); S12.09 split a to d |
-| 2026-12-11 | S12.04 | Market: `docs/DISEASE_PACK.md` written for owner review (open points A to H); Market `58510fb` |
 | 2026-12-11 | S12.03 | VCF: demo mode is an on/off switch on the admin page (`GET/PUT /admin/demo`), tested; VCF `fb2614f` |
