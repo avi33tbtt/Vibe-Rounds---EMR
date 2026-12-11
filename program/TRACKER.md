@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.10 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.10a2 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -116,7 +116,16 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
       - [x] **S7.09c4c** [Cohort] Cohort `9341034`: `GET /api/cohorts/:id/specs` (`cohort-specs-routes.js`; read-only pool; the cohort's criteria re-checked and run per batch) and the card "Measures a cohort can feed" under Existing Cohorts (`cohort-specs-ui.js`); counts only, draft labelled, hidden-draft note; `cohort-specs-routes.test.js` 4/4 on real PostgreSQL, screen tests 2/2, `cohort-specs.check.py` 32/32 (demo and no-demo, 1200 and 375 px, keyboard, no sideways scroll, page error or non-font outside request). 54 related Cohort tests pass
   - [~] **S7.09d** [Market] 7.3 shared reader `scripts/analytics-spec-reader.js`: `readSpec` (validates, checks elements and app, gives a plan with each input's anchor codes), `checkAvailable` (ready, partial, missing from the codes an app holds; never fills a gap), `loadSpecs`; Market `972f20c`; 5 tests, full Market tests 206 pass, 0 fail. Waits for tests
   - [ ] **S7.09e** [Market] 7.4 external connector (CDS Hooks / FHIR API). **Owner decision**: VCF already serves CDS Hooks and `/suggest` (S5), and VCC T-081 is CDS Hooks (S8.11). Drop this row, or say what a Marketplace connector adds
-- [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps
+- [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps. Sized 2026-12-11: four plan chunks, and 8.1 alone is about 10 new elements plus relations; split into a to d; tick when all are done. Done when: gap list
+  - [ ] **S7.10a** [Market] 8.1 slice content: from 18 to about 30 draft elements (plan: 20 to 30 diabetes and hypertension elements with bindings, crosswalks and relations). Each element is draft, its LOINC or RxNorm code typed from general knowledge, marked unverified (S0.10, never verified here). Split into a1 to a5; tick when all are done
+    - [~] **S7.10a1** [Market] Glucose: `dm.fasting-glucose` (LOINC 1558-6) and `dm.plasma-glucose` (LOINC 2345-7), draft; index, native and FHIR packages regenerated; tests that count elements updated (the migrated-11 test now finds later elements by their provenance); Market `98badde`; full Market tests 208 pass, 0 fail; mapping-coverage and relation checks clean. Waits for tests (`check-market --ccis` not run here)
+    - [ ] **S7.10a2** [Market] Kidney: creatinine (LOINC 2160-0), eGFR (62238-1), urine albumin to creatinine ratio (9318-7), draft. Done when: index and both packages current, Market tests pass
+    - [ ] **S7.10a3** [Market] Lipids and body size: LDL cholesterol (13457-7), total cholesterol (2093-3), body weight (29463-7), body height (8302-2), draft. Done when: as a2
+    - [ ] **S7.10a4** [Market] Medicines (RxNorm ingredient, draft): metformin (6809), lisinopril (29046), amlodipine (17767). Done when: as a2
+    - [ ] **S7.10a5** [Market] Relations and crosswalks for the new elements (a relation set naming them; ICD-10 crosswalks only where a condition needs one; no new kind of relation). Done when: `check-relations --strict` clean, tests pass, mapping coverage shows the gaps in words
+  - [ ] **S7.10b** [Market] 8.2 end-to-end test: author, validate, publish, project, internal use and external suggestion, analytics, feedback, as one scripted run over the slice. Size and split first. Done when: the run passes and says which step is not real yet
+  - [ ] **S7.10c** [Owner] 8.3 clinical review of the slice content. Claude prepares a review sheet (each element, its code, its definition, what is unverified) and waits; nothing is marked reviewed on your behalf. Done when: reviewed status set by a named reviewer
+  - [ ] **S7.10d** [Market] 8.4 demo and gap list: what works, what is draft, what is missing (terminology, review, CQL compile, FHIR validator, apps not reading it). Done when: `docs/GAPS.md` lists every gap with its row
 - [ ] **S7.11** [Market] Fever pathway and 6 hourly fever chart as draft packages that declare their data needs; publish a slice beside each package. Done when: checksums verify
 - [ ] **S7.12** [Market] Install list (owner 2026-12-10): a machine-readable list of what the Case and Cohort apps can install (id, kind, version, status, checksum, slice path, which app it fits, data needs), built from the manifest and checked in CI, so the apps do not parse folders. Sized 2026-12-10: split into a to d; tick when all are done. Done when: the install screens S3.10 and S3.11 can list from it alone, and CI fails on a missing slice or checksum
   - [~] **S7.12a** [Market] Format, schema, selftest (`scripts/install-list-schema.js`, `docs/INSTALL_LIST.md`), `6a16052`. Selftest and its test pass
@@ -168,7 +177,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.10a1 | S7.10 split into a to d, a into a1 to a5; Market `98badde`: two draft glucose elements, packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.09c4c | Cohort `9341034`: `/api/cohorts/:id/specs` and the card "Measures a cohort can feed"; route tests 4/4 on PostgreSQL, browser check 32/32 |
 | 2026-12-11 | S7.09c4b | Cohort `161eefe`: `spec-cohort.js` counts specs over a population's tables read-only; real PostgreSQL test 3/3 |
 | 2026-12-11 | S7.09c4a | S7.09c4 split into a to c; Cohort `6ec2a50`: `countSpecs` counts ready, partial, missing over many patients; 5 tests pass |
-| 2026-12-11 | S7.09c3 | Cohort `f5cc365`: case-file check also lists which analytics specs the files can feed; browser check 32/32. S7.09c4 added (whole cohort) |
