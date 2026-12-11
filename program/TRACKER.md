@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S6.22 [VCC].** S5.17 parent stays open until its sub-rows are tested. Then S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S6.22b [VCC].** S5.17 parent stays open until its sub-rows are tested. Then S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -77,7 +77,9 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
-- [ ] **S6.22** [VCC] Retire the setup that chooses what drives EMR signals (S6.17 to S6.20) and the EMR signals contract; keep browsing. Size and split first. Done when: VCC offers nothing to the EMR
+- [ ] **S6.22** [VCC] Retire the setup that chooses what drives EMR signals (S6.17 to S6.20) and the EMR signals contract; keep browsing. Size and split first. Done when: VCC offers nothing to the EMR Split 2026-12-11 into a and b; tick when both are done
+  - [~] **S6.22a** [VCC] Server no longer has `/signals`, `/context` or `/setup*`; `ui/setup.html` deleted; browsing stays; 42 selftests pass. VCC `69479af`. Waits for tests
+  - [ ] **S6.22b** [VCC] Delete `src/setup/` and its selftests, the setup sections of `docs/SLICES.md`, and leftover mentions (`PLAN.md`, `README.md`); keep the signal engine (S8.10 viewer). Done when: no setup code or docs remain and `npm test` passes
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.03** [Market] Encyclopedia 2.1 to 2.5 terminology and crosswalks. Five chunks, so split into a to e (the plan's chunk numbers); tick when all are done
@@ -154,6 +156,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S6.22a | VCC `69479af`: signals, context and setup routes and setup screen retired; 42 selftests pass |
 | 2026-12-11 | S5.16d | VCF `013e45e`: admin screen browse, install, activate; browser check 1200 and 375 px passed |
 | 2026-12-11 | S5.16c3 | VCF `4c003ab`: install then activate over HTTP; fever suggests temperature only after activation; 37/37 pass |
 | 2026-12-11 | S5.16c2 | VCF `b1f0103`: install converts and lists the slice, not activated; altered element refused; 37/37 pass |
