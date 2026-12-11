@@ -13,10 +13,10 @@ Method: read the sign-in, permission, audit and request handling code; probed a 
 | 4 | Medium | EMR | The app connects as the owner of its tables (a superuser in the test set-up), which can switch off the append-only triggers on records and audit log | code, probe | A separate owner for migrations and a restricted login for running |
 | 5 | Medium | EMR | No way in the app to change a password or switch an account off | no route calls it | Admin routes under `users.manage` |
 | 6 | Medium | VCF | Admin and authoring routes have no sign-in: with `--allow-admin` any program or user on this machine can change which relations drive suggestions. Off by default; the stack opens it only with `STACK_VCF_ADMIN=true` | code | Keep off except while setting up; add sign-in before any shared machine |
-| 7 | Low | VCC | Started on its own without `--allow-refresh` it listens on every network address, with no sign-in. The stack avoids this. It serves knowledge content, not patient data | code | Default to 127.0.0.1 |
-| 8 | Low, **EMR fixed 2026-12-11** | EMR, VCC | No Host header check (VCF has one), so a DNS rebinding page can reach them. EMR cookies would not go with it; sign-in attempts would (limited since finding 2) | foreign Host answered 200 | Accept only expected host names |
+| 7 | Low, **fixed 2026-12-11** | VCC | Started on its own without `--allow-refresh` it listens on every network address, with no sign-in. The stack avoids this. It serves knowledge content, not patient data | code | Default to 127.0.0.1 |
+| 8 | Low, **fixed 2026-12-11** (EMR and VCC) | EMR, VCC | No Host header check (VCF has one), so a DNS rebinding page can reach them. EMR cookies would not go with it; sign-in attempts would (limited since finding 2) | foreign Host answered 200 | Accept only expected host names |
 | 9 | Low | EMR | `scripts/backup.js` writes an unencrypted file (S8.14a) | code | Encrypt, or keep on an encrypted disk |
-| 10 | Low, **EMR fixed 2026-12-11** | EMR, VCC | No `Strict-Transport-Security`; VCC pages have no Content-Security-Policy | response headers | Add both |
+| 10 | Low, **fixed 2026-12-11** (EMR and VCC; VCC page policy keeps inline script and style) | EMR, VCC | No `Strict-Transport-Security`; VCC pages have no Content-Security-Policy | response headers | Add both |
 
 ## Checked, no problem found
 - EMR passwords hashed with scrypt; session tokens random and only their hash stored; 8 hour expiry; cookie HttpOnly and SameSite=Strict.
