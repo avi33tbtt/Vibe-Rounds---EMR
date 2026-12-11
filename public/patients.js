@@ -31,10 +31,12 @@ async function loadProblems(p, mine) {
   if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
   // a failure must never look like an empty problem list
   if (r.status !== 200) { $('problemStatus').textContent = 'Problems not loaded: ' + (r.status === 403 ? 'your role cannot see them.' : r.body.error); return; }
+  const explorer = await explorerBaseUrl();             // explorer-link.js
+  if (mine !== charted) return;
   $('problemRows').replaceChildren(...r.body.problems.map((x) => {
     const tr = document.createElement('tr');
     for (const v of [x.display, x.code, x.clinicalStatus, x.verificationStatus, x.onset]) tr.insertCell().textContent = v || 'not recorded';
-    tr.insertCell().append(...problemActions(p, x));       // problems.js
+    tr.insertCell().append(...problemActions(p, x), ...explorerLink(explorer, x.code, x.display));       // problems.js
     return tr;
   }));
   $('problems').hidden = !r.body.problems.length;

@@ -40,6 +40,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | DB change | `migrations/` (add the next number), `src/db/migrate.js` |
 | auth / permissions | `src/auth/*`, `test/auth-db.test.js`, `test/server-auth-db.test.js` |
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
+| explorer link (S8.08) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
 ## Conventions
@@ -81,6 +82,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISIONS_S4_07b.md` (31 lines): S4.07b: who may read and review the coding queue and the formulary
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
 - `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
+- `REVIEW_S7_10c.md` (89 lines): S7.10c review sheet: the diabetes and hypertension slice
 
 ### `migrations/`
 - `0001_emr_core.sql` (79 lines): S2.01 (E1.1): schema emr, the resource store table and its append-only rule.
@@ -95,10 +97,10 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `program/`
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
-- `README.md` (53 lines): Programme: VibeRounds FHIR stack
+- `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (158 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (825 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (132 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (920 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -212,10 +214,11 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `test/browser/`
 - `complaints.check.py` (79 lines)
 - `forms.check.py` (83 lines)
+- `pathways.check.py` (79 lines)
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
-- `real-vcf.js` (75 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
+- `real-vcf.js` (82 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
 
 ### `vendor/`
 - `ui-tokens.css` (10 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes. Source: https://github.com/avi33tbtt/VibeRounds-Case-Based-C
