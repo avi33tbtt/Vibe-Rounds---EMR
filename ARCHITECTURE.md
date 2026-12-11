@@ -56,8 +56,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (229 lines): EMR architecture (read this instead of the repo)
-- `DECISIONS.md` (20 lines): Decisions
+- `ARCHITECTURE.md` (224 lines): EMR architecture (read this instead of the repo)
+- `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
 - `README.md` (46 lines): VibeRounds EMR (FHIR edition)
@@ -96,9 +96,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (53 lines): Programme: VibeRounds FHIR stack
-- `STACK_ARCHITECTURE.md` (63 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (138 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (770 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
+- `TRACKER.md` (183 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (780 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -213,7 +213,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
-- `real-vcf.js` (55 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
+- `real-vcf.js` (75 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
 
 ### `vendor/`
 - `ui-tokens.css` (10 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes. Source: https://github.com/avi33tbtt/VibeRounds-Case-Based-C

@@ -16,7 +16,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 9 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 7 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 7 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 11 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 22 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 5 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 0 / 15 | [stages/S8-release.md](stages/S8-release.md) |
@@ -47,16 +47,16 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## S5. Forms from VCF
 - [!] **S5.02** [Owner] Review the three demo relationships and forms (named reviewer, evidence). Prepared 2026-12-09: `docs/REVIEW_S5_02.md`. Blocked on your answers. Found: only two relationship drafts exist (fever, DM2); HTN to Blood pressure has none Since S5.09 (2026-12-10) VCF serves these links from slices, so review them in the Marketplace relation sets (`core.fever-relations`, `dm.hba1c-relations`), not in VCF's old files
 - [!] **S5.03** [VCF] T-111 tag and first released package; integration EMR-4. Blocked on S5.02: `releasePackage` refuses proposed or draft relationships and a form needs a named reviewer, and nothing here may be marked reviewed on the owner's behalf. D-11 (2026-12-10): VCF no longer releases relationships; rescope this row to forms only in S5.09d4b5 Rescoped 2026-12-10 (S5.09d4b5): forms only, since VCF packages and exports hold no relationships.
-- [~] **S5.07** [EMR] Fill, extract, review, save. Done when: fever to temperature works end to end and is not suggested twice
-  - [~] **S5.07e** [EMR] Fill screen (`public/forms.js`)
-    - [~] **S5.07e3** [EMR] "Check form" built, `node --check` only. Needs browser checks (real VCF `--demo`)
-  - [~] **S5.07f** [EMR] Review and save screen. Done when: only kept observations saved, only on click, refusal keeps the form
-- [~] **S5.08** [EMR] Case export as FHIR Bundle for VCF (synthetic data only)
-  - [~] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
-- [~] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
-  - [~] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
+- [x] **S5.07** [EMR] Fill, extract, review, save. Done when: fever to temperature works end to end and is not suggested twice
+  - [x] **S5.07e** [EMR] Fill screen (`public/forms.js`)
+    - [x] **S5.07e3** [EMR] "Check form" built, `node --check` only. Needs browser checks (real VCF `--demo`)
+  - [x] **S5.07f** [EMR] Review and save screen. Done when: only kept observations saved, only on click, refusal keeps the form
+- [x] **S5.08** [EMR] Case export as FHIR Bundle for VCF (synthetic data only)
+  - [x] **S5.08b** [EMR] "Download case for VCF" button built, browser 24/24. Waits for tests
+- [x] **S5.09** [VCF] Relationships from connectome slices. Done when: same suggestions for the four S1.05 Bundles, drafts labelled
+  - [x] **S5.09b** [Market] `when` on `signals` relations, `e40db76`
 Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature), (2) pathways (fever -> 6 hourly fever charting), (3) case app analytics and (4) cohort app analytics (diabetes or hypertension -> that module). Only what an admin has activated in VCF is recommended. The connectome shows the whole encyclopedia; VCF shows only what is implemented.
-- [~] **S5.11** [VCF] Nothing recommended until an admin activates it. VCF `2b643a8`; admin and suggest selftests pass. Waits for tests
+- [x] **S5.11** [VCF] Nothing recommended until an admin activates it. VCF `2b643a8`; admin and suggest selftests pass. Waits for tests
 - [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
   - [x] **S5.12a** [Market] `dm.pathway-relations` (type 2 diabetes signals pathway `dm`), Market `0689e3b`; no HTN relation because `index.json` has no hypertension pathway (none invented). 194 tests pass, all `--check` and `check-relations --strict` clean, planted-fault test added. **Found:** VCF `relationSetToSlice` refuses this set ("slice.nodes: must be a non-empty list"), so installing it in VCF gives an error, not a suggestion; fixing that is part of S5.13. Tested 2026-12-11 on a fresh clone: 194 pass, 0 fail; listed in `install-list.json`.
@@ -72,16 +72,16 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.14** [EMR] Show those recommendations in the chart. Split first; after S5.13
 - [x] **S5.15** [VCF] Complaint triggers suggestions, `25638a1`: an Observation with category `complaint` (EMR S4.08a shape) is read into `context.complaints` and its SNOMED code joins `triggers`; never a condition. Fever complaint with no Condition gets the temperature form (slice selftest, real fixture); absent, entered in error or non-SNOMED does not. 37/37 modules pass
 - [ ] **S5.16** [VCF] Admin explores what the Marketplace offers and installs it from VCF, then activates it, as the Case and Cohort apps install analytics (S3.10, S3.11) (owner 2026-12-10). Flow: browse (what it is, draft or reviewed, version), install (checksum verified), activate (nothing is on until then, S5.11). Split 2026-12-10 into a to d (reuses how S3.10 and S3.11 install); tick when all are done. Done when: an admin finds, installs and activates an item without editing files, and an altered file is refused
-  - [~] **S5.16a** [VCF] Offered list from the Marketplace `install-list.json` and checksum-verified install (`src/market/install.js`), `b1caac9`. 35/35 selftests pass; the real Marketplace's 3 relation sets install; altered file refused. Done when: those checks pass in `run tests`
-  - [~] **S5.16b** [VCF] Admin routes `GET /admin/market`, `POST /admin/market/install` (`--allow-admin`, `--market DIR`, `--installed DIR`), `db12617`. Server selftest passes; real Marketplace's 3 relation sets install; altered file gets 422 and the record is unchanged. Waits for tests
-  - [ ] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. VCF reads slices only, so a relation set needs converting. Sized 2026-12-10: split into c1 to c3; tick when all are done. Done when: nothing is suggested before activation, fever suggests temperature after
-    - [~] **S5.16c1** [VCF] Converter `src/market/to-slice.js`, `24ba3a6`: relation set plus encyclopedia elements to a sealed draft slice; codes only from element anchors, nothing invented; `measuredBy` form relations reported as left out; the real 3 sets convert (1, 5, 1 relations kept). Selftest passes, VCF 36/36 modules. Waits for tests
-    - [~] **S5.16c2** [VCF] Install verifies the elements, writes the converted slice and lists it, not activated (`src/market/add-slice.js`); altered element refused, nothing written; 37/37 modules pass. VCF `b1f0103`
-    - [~] **S5.16c3** [VCF] Activate through `PUT /admin/relations`, over HTTP: nothing suggested before, fever suggests temperature after (selftest, and the real Marketplace); API, UI-CHECK, KNOWN-LIMITS updated; 37/37 pass. VCF `4c003ab`
+  - [x] **S5.16a** [VCF] Offered list from the Marketplace `install-list.json` and checksum-verified install (`src/market/install.js`), `b1caac9`. 35/35 selftests pass; the real Marketplace's 3 relation sets install; altered file refused. Done when: those checks pass in `run tests`
+  - [x] **S5.16b** [VCF] Admin routes `GET /admin/market`, `POST /admin/market/install` (`--allow-admin`, `--market DIR`, `--installed DIR`), `db12617`. Server selftest passes; real Marketplace's 3 relation sets install; altered file gets 422 and the record is unchanged. Waits for tests
+  - [x] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. VCF reads slices only, so a relation set needs converting. Sized 2026-12-10: split into c1 to c3; tick when all are done. Done when: nothing is suggested before activation, fever suggests temperature after
+    - [x] **S5.16c1** [VCF] Converter `src/market/to-slice.js`, `24ba3a6`: relation set plus encyclopedia elements to a sealed draft slice; codes only from element anchors, nothing invented; `measuredBy` form relations reported as left out; the real 3 sets convert (1, 5, 1 relations kept). Selftest passes, VCF 36/36 modules. Waits for tests
+    - [x] **S5.16c2** [VCF] Install verifies the elements, writes the converted slice and lists it, not activated (`src/market/add-slice.js`); altered element refused, nothing written; 37/37 modules pass. VCF `b1f0103`
+    - [x] **S5.16c3** [VCF] Activate through `PUT /admin/relations`, over HTTP: nothing suggested before, fever suggests temperature after (selftest, and the real Marketplace); API, UI-CHECK, KNOWN-LIMITS updated; 37/37 pass. VCF `4c003ab`
   - [~] **S5.16d** [VCF] Admin screen `/ui/admin.html`: browse, install, activate. Scripted browser check at 1200 and 375 px passed; 37/37 modules pass. VCF `013e45e`. Waits for tests
 - [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Sized 2026-12-10: needs the S7.12 list format, and its four kinds come from different places, so split into a to d; tick when all are done. Done when: VCF can list from it alone and CI fails on a missing file or checksum
   - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
-  - [~] **S5.17b** [Market] 3 relation sets (`core.fever`, `core.metabolic-risk`, `dm.hba1c`) listed with checksums, `cd768c8`; 181 Market tests pass. No module-link files exist, so none listed (none invented). Waits for tests
+  - [x] **S5.17b** [Market] 3 relation sets (`core.fever`, `core.metabolic-risk`, `dm.hba1c`) listed with checksums, `cd768c8`; 181 Market tests pass. No module-link files exist, so none listed (none invented). Waits for tests
   - [~] **S5.17c** [Market] Nothing listed for VCF, on purpose: no released forms (`fhir/vcf/` absent, S7.07b blocked), no VCF-readable pathway (S5.12, S7.11). A test pins it; `8fe5d04`. Owner: confirm this reading of "list what exists"
   - [~] **S5.17d** [Market] `7538214`: `check-market.js` checks the install list: 7 rule codes (missing, invalid, stale, source, file, checksum, slice), plain-words text, docs; planted-fault tests pass (192 pass, 0 fail, 29 skipped). Full `check-market.js --ccis` not run here (needs the CCIS checkout, CI has it); GitHub CI not checked
 
@@ -154,6 +154,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 **Order:** S9, then S10, then S11, all after S0 to S8. `do next` does not start them earlier.
 
 ## Later, not scheduled
+- Found 2026-12-11: `test/feed-project-db.test.js` (feed rows equal `mapResource`) fails when the machine's time zone is not UTC (here Asia/Katmandu, +05:45: expected 1646006400000, got 1645985700000, the zone offset); passes with `TZ=UTC`. Real VCF tests also needed the helper to activate VCF's shipped relations (S5.11); fixed in `test/helpers/real-vcf.js`. Still not run: S4.07i2b, i2c, i3 browser checks (no script exists), S3.08c and S3.09c (Case and Cohort repos), S5.16d admin screen check, S0.02 (your OpenRouter key).
 - Draft codes (owner 2026-12-10): all codes today are draft placeholders; Claude may add draft codes where a row needs them (S3.06b3 vaccine codes; body temperature and the three fixture medicines before S6.09), marked unverified, never verified. Replacing them with real terminology is S10.
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
 - Encyclopedia 6.4, 6.5 (suggestion response log, feedback to authors).
@@ -166,6 +167,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | run tests (DB and browser) | EMR 390/390 with PostgreSQL 16 and real VCF `9237e94` (TZ=UTC); new `test/browser/forms.check.py` 28/28 at 1200 and 375 px: fever complaint gets the temperature form, check, save, not suggested twice, case download; S5.07, S5.08, S5.09, S5.11, S5.16a to c3, S5.17b ticked |
 | 2026-12-11 | run tests | S5.12a (Market `0689e3b`: 194 pass, all checks clean) and S5.13a (VCF `9237e94`: 37/37) passed on fresh clones; EMR DB tests not run here |
 | 2026-12-11 | S5.13a | VCF `9237e94`: S5.13 split into a to d; converter keeps element to pathway signals; 37/37 pass |
 | 2026-12-11 | S5.12a | Market `0689e3b`: `dm.pathway-relations` draft set; 194 tests pass; VCF converter refuses it (S5.13) |

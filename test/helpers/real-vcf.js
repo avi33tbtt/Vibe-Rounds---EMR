@@ -4,6 +4,7 @@
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { spawn } = require('node:child_process');
 
 const ENTRY = path.join('src', 'server', 'app.js');
@@ -23,10 +24,28 @@ function checkClone(dir) {
   }
 }
 
+// S5.11: VCF suggests nothing until an admin activates a relation, so the tests start it on a throw-away root that links to the clone and has its own
+// slices folder with the shipped relations activated (the clone itself is never changed). `activate: false` starts it as shipped.
+function activatedRoot(dir) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'emr-vcf-root-'));
+  for (const name of fs.readdirSync(dir)) if (name !== 'slices' && name !== '.git' && name !== 'node_modules') fs.symlinkSync(path.join(dir, name), path.join(root, name));
+  fs.cpSync(path.join(dir, 'slices'), path.join(root, 'slices'), { recursive: true });
+  const file = path.join(root, 'slices', 'installed.json');
+  const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const ids = [];
+  for (const n of fs.readdirSync(path.join(root, 'slices')).filter((x) => x.endsWith('.slice.json'))) {
+    const sl = JSON.parse(fs.readFileSync(path.join(root, 'slices', n), 'utf8'));
+    if ((list.slices || []).includes(sl.id)) ids.push(...sl.relations.map((r) => r.id));
+  }
+  fs.writeFileSync(file, JSON.stringify({ ...list, activated: ids }));
+  return root;
+}
+
 // Resolves { baseUrl, port, stop() }. stop() always ends the child and resolves when it has exited.
-async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [] } = {}) {
+async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [], activate = true } = {}) {
   checkClone(dir);
-  const child = spawn(process.execPath, [ENTRY, '--port', '0', '--host', '127.0.0.1', '--demo', ...extraArgs], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
+  const root = activate && fs.existsSync(path.join(dir, 'slices', 'installed.json')) ? activatedRoot(dir) : null;
+  const child = spawn(process.execPath, [ENTRY, '--port', '0', '--host', '127.0.0.1', '--demo', ...(root ? ['--root', root] : []), ...extraArgs], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
   let exited = false;
   const exit = new Promise((resolve) => { child.once('exit', (code, signal) => { exited = true; resolve({ code, signal }); }); child.once('error', () => { exited = true; resolve({ code: null, signal: null }); }); });
   const stop = async () => {
@@ -35,6 +54,7 @@ async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [] } = {}
       const t = setTimeout(() => { if (!exited) child.kill('SIGKILL'); }, 3000);
       await exit; clearTimeout(t);
     }
+    if (root) fs.rmSync(root, { recursive: true, force: true });
   };
   let out = '', err = '';
   child.stderr.on('data', (d) => { err += d; });
@@ -52,4 +72,4 @@ async function startRealVcf(dir, { startTimeoutMs = 15000, extraArgs = [] } = {}
   } catch (e) { await stop(); throw e; }
 }
 
-module.exports = { startRealVcf, skipReason, checkClone, RealVcfError };
+module.exports = { startRealVcf, skipReason, checkClone, activatedRoot, RealVcfError };
