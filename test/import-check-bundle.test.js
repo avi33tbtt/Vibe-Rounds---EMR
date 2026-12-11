@@ -45,7 +45,7 @@ test('planted faults are all reported, each with its entry', () => {
   assert.match(m, /entry has no resource/);
 });
 
-test('exactly one Patient, ids checked, text-only coding is listed not refused', () => {
+test('exactly one Patient, ids checked, text-only required code is refused and listed', () => {
   const b = chart(index.bundles[0].file);
   const none = clone(b); none.entry = none.entry.filter((e) => e.resource.resourceType !== 'Patient');
   assert.match(msgs(checkBundle(none)), /exactly one Patient \(it holds 0\)/);
@@ -55,7 +55,7 @@ test('exactly one Patient, ids checked, text-only coding is listed not refused',
   t.entry[i].resource.code = { text: 'chest pain' };
   const r = checkBundle(t);
   assert.ok(r.unmapped.some((u) => u.entry === i), 'listed as unmapped');
-  assert.ok(!r.problems.some((p) => p.entry === i), 'not a problem');
+  assert.ok(r.problems.some((p) => p.entry === i && /code needs a coding/.test(p.message)), 'refused as on create');
 });
 
 test('the input is not changed', () => {

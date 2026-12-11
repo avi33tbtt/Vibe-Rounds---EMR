@@ -6,7 +6,7 @@
 //   - only the clinical types of the permission matrix (no Practitioner or Organization); each type and id appears once
 //   - exactly one Patient; every other resource refers to that Patient
 //   - each resource passes validate.js and the coding rules with onImport (ICD refused, wrong systems refused)
-//   - a coded place with text only is not a problem: it is listed in `unmapped`
+//   - a coded place with text only is listed in `unmapped`; it is a problem only where validate.js requires a real coding (for example Condition.code), as on create
 // Every problem is reported, not only the first, so the sender can fix the file once.
 const { validate } = require('../store/validate');
 const { validateResourceCodings } = require('../store/coding');
