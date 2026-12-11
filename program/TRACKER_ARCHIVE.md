@@ -999,3 +999,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S5.12c2c | VCF: `to-slice.js` keeps an element to `analytics-spec` signal (`specs`); 38/38; VCF `c630537`; follow-up S5.12c2d (install pinning, admin label) |
 | 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
 | 2026-12-12 | S12.09b | VCF: a pathway suggestion carries `reason` and `steps` (read from the verified pathway at install); real DM2 demo check passed; 38/38; VCF `e0187c2` |
+| 2026-12-12 | S12.09c | EMR: chart panel shows name, why suggested, numbered steps; `pathway-view.test.js` 3/3; browser check added, not run |

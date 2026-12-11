@@ -7,6 +7,7 @@ function clearImport() {
   importSession++; openBatch = null;
   for (const id of ['importStatus', 'importError', 'batchesStatus', 'itemsStatus', 'itemsError']) $(id).textContent = '';
   $('importProblems').replaceChildren(); $('importProblems').hidden = true;
+  $('importChoose').hidden = true; $('importChooseRows').replaceChildren(); $('importChanges').hidden = true; $('importChangeRows').replaceChildren();
   $('batchRows').replaceChildren(); $('batches').hidden = true;
   $('itemRows').replaceChildren(); $('batchItemsCard').hidden = true;
   $('importFile').value = '';
@@ -76,9 +77,18 @@ async function decide(batchId, it, what, button) {
   loadBatches();
 }
 
-$('importStage').addEventListener('click', async () => {
+function showImportChanges(changes) {
+  const v = importChangeLines(changes);
+  $('importChangesHeading').textContent = v.heading;
+  $('importChangeRows').replaceChildren(...v.lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  $('importChanges').hidden = !v.heading;
+}
+
+// patientId: the Patient picked from the list (a file with several patients), else none
+async function stageChosenFile(patientId) {
   $('importError').textContent = ''; $('importStatus').textContent = '';
   $('importProblems').replaceChildren(); $('importProblems').hidden = true;
+  $('importChoose').hidden = true; $('importChooseRows').replaceChildren(); $('importChanges').hidden = true; $('importChangeRows').replaceChildren();
   const file = $('importFile').files[0];
   if (!file) { $('importError').textContent = 'Choose a .json file first.'; return; }
   if (file.size > 10000000) { $('importError').textContent = 'The file is larger than 10 MB, the import limit.'; return; }   // S12.16: same number and words as src/import/limits.js
@@ -86,24 +96,39 @@ $('importStage').addEventListener('click', async () => {
   try { bundle = JSON.parse(await file.text()); } catch { $('importError').textContent = 'The file is not valid JSON.'; return; }
   const mine = importSession;
   $('importStage').disabled = true;
-  const r = await api('/import/stage', bundle);
+  const r = await api('/import/stage' + (patientId ? '?patient=' + encodeURIComponent(patientId) : ''), bundle);
   $('importStage').disabled = false;
   if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
   if (mine !== importSession) return;
   if (r.status === 201) {
     const u = (r.body.unmapped || []).length;
     $('importStatus').textContent = `Staged batch ${r.body.batch.id}: ${r.body.batch.entryCount} item(s)` + (u ? `, ${u} place(s) with text only (not coded).` : '.') + ' Nothing is in the chart yet. Accept or reject each item below.';
+    showImportChanges(r.body.changes);
     $('importFile').value = '';
     await loadBatches();
     await loadItems(r.body.batch.id);
+  } else if (r.status === 409 && r.body.code === 'CHOOSE_PATIENT') {
+    $('importStatus').textContent = 'Nothing was staged yet.';
+    showImportChanges(r.body.changes);
+    $('importChooseRows').replaceChildren(...choosePatientLines(r.body.choose).map((c) => {
+      const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('span');
+      t.textContent = c.label + ' ';
+      b.type = 'button'; b.className = 'btn-primary'; b.textContent = 'Import this patient';
+      b.addEventListener('click', () => stageChosenFile(c.id));
+      li.append(t, b);
+      return li;
+    }));
+    $('importChoose').hidden = false;
   } else if (r.status === 400 && r.body.code === 'INVALID') {
     $('importError').textContent = 'The file was not staged: ' + r.body.error;
     $('importProblems').replaceChildren(...(r.body.problems || []).map((p) => { const li = document.createElement('li'); li.textContent = typeof p === 'string' ? p : (p.message || JSON.stringify(p)); return li; }));
     $('importProblems').hidden = false;
+    showImportChanges(r.body.changes);
   } else if (r.status === 403) $('importError').textContent = 'Only a doctor can import.';
   else if (r.status === 0) $('importError').textContent = 'No answer from the server. Try again.';
   else $('importError').textContent = 'Not staged: ' + r.body.error;
-});
+}
+$('importStage').addEventListener('click', () => stageChosenFile(null));
 
 document.addEventListener('session', ({ detail: user }) => {
   clearImport();
