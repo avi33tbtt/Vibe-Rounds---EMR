@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.11d [VCC]** (S8.08b, S8.10a and S8.11e wait for tests; S8.10b, S8.10c, S8.11a to c wait for your decision; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.12 [EMR]** (S8.08b, S8.10a, S8.11d and S8.11e wait for tests; S8.10b, S8.10c, S8.11a to c wait for your decision; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -96,7 +96,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [!] **S8.11a** [VCC] T-080 FHIR client (fetch a patient's data from a FHIR server, then resolver and signals). **Owner decision**: VCC takes no patient data over HTTP and offers nothing to the EMR (S6.22a); only VCF suggests. Drop this row, or say what it is for (for example a fixture server for tests only)
   - [!] **S8.11b** [VCC] T-081 CDS Hooks wrapper. **Owner decision**: VCF already serves CDS Hooks and `/suggest` (S5); same question as S7.09e. Drop this row
   - [!] **S8.11c** [VCC] T-082 `docs/EMR-INTEGRATION.md`. **Owner decision**: with a and b dropped, rescope to a short note "how the EMR relates to VCC: it does not (VCF suggests; VCC only displays)", or drop
-  - [ ] **S8.11d** [VCC] T-083 proof of consumption: an adapter in VCC that lets the Case and Cohort apps read the connectome (no edits to those repos, a patch proposal only). Size M: needs the two apps' formats read first; split when taken
+  - [~] **S8.11d** [VCC] T-083 proof of consumption. VCC `7b73c9f`: `src/consumers/app-links.js` (loads the released connectome, returns Case and Cohort package links for a concept), selftest in `npm test` 38/38, run on the real build: DM2 gives 11 Cohort links (modules `dm2`, `dm2-htn`, 9 analytics), HTN 10; **Case gives 0 for both** because no Case analytic names a DM2 or HTN code (the known 12 gaps; closes with S5.12c). `docs/CONSUMPTION-PROOF.md`. No other repo changed, no patch needed (both apps already read the Marketplace)
   - [~] **S8.11e** [VCC] T-084 `mappings/ccis-vcc-map.json` (22 native CCIS field codes, all `unmapped`, target null; real codes wait for S10) with `src/marketplace/ccis-map.js` validator; VCC `5dc0ccc`; selftest in `npm test` 37/37, and checked against the real Marketplace clone (all 22 codes listed). CCIS repo not touched
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import
 - [ ] **S8.13** [EMR] Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test
@@ -136,7 +136,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.11d | VCC `7b73c9f`: proof of consumption adapter; DM2 11 and HTN 10 Cohort links, Case 0 (no codes yet); `[~]` |
 | 2026-12-11 | S8.11 | VCC `5dc0ccc`: S8.11 split a to e; S8.11e (CCIS map stub) built `[~]`; a to c need owner decision |
 | 2026-12-11 | S8.10 | VCC `53242f7`: S8.10 split a to c; S8.10a (accessibility) built `[~]`; b, c need owner decision |
 | 2026-12-11 | S8.08b | EMR: Explore link on lab result and vital rows; browser check with stubbed API; `[~]` |
-| 2026-12-11 | S8.08a | EMR `e3c0ad6`: Explore link on problems; checked end to end; S8.08 split a, b |
