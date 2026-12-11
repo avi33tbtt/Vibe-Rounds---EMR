@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.10a4 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.10a5 [Market]** (S7.09b waits for `run tests` on b1 to b3; S7.09c is all built and waits for `run tests` on c1, c2 and c4a; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -121,7 +121,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [~] **S7.10a1** [Market] Glucose: `dm.fasting-glucose` (LOINC 1558-6) and `dm.plasma-glucose` (LOINC 2345-7), draft; index, native and FHIR packages regenerated; tests that count elements updated (the migrated-11 test now finds later elements by their provenance); Market `98badde`; full Market tests 208 pass, 0 fail; mapping-coverage and relation checks clean. Waits for tests (`check-market --ccis` not run here)
     - [~] **S7.10a2** [Market] Kidney: `ckd.creatinine` (2160-0), `ckd.egfr` (62238-1), `ckd.urine-albumin-creatinine-ratio` (9318-7), draft, codes unverified (S0.10); index, native and FHIR packages regenerated; 3 count tests and the file map updated; Market `c17f8e2`; full Market tests 208 pass, 0 fail; `check-relations --strict` clean. Waits for tests (`check-market --ccis` not run here)
     - [~] **S7.10a3** [Market] Lipids and body size: `dm.ldl-cholesterol` (13457-7), `dm.total-cholesterol` (2093-3), `core.body-weight` (29463-7), `core.body-height` (8302-2), draft, unverified; packages regenerated; count tests and file map updated; Market `d2f026f`; full Market tests 208 pass, 0 fail; `check-relations --strict` clean. Waits for tests
-    - [ ] **S7.10a4** [Market] Medicines (RxNorm ingredient, draft): metformin (6809), lisinopril (29046), amlodipine (17767). Done when: as a2
+    - [~] **S7.10a4** [Market] Medicines (RxNorm ingredient, draft, unverified): `dm.metformin` (6809), `htn.lisinopril` (29046), `htn.amlodipine` (17767); kind medication, anchor MedicationRequest, no value; packages regenerated (RxNorm now a code system reference); count tests and file map updated; Market `7777a64`; full Market tests 208 pass, 0 fail; `check-relations --strict` clean; mapping coverage rxnorm 3 mapped. Waits for tests
     - [ ] **S7.10a5** [Market] Relations and crosswalks for the new elements (a relation set naming them; ICD-10 crosswalks only where a condition needs one; no new kind of relation). Done when: `check-relations --strict` clean, tests pass, mapping coverage shows the gaps in words
   - [ ] **S7.10b** [Market] 8.2 end-to-end test: author, validate, publish, project, internal use and external suggestion, analytics, feedback, as one scripted run over the slice. Size and split first. Done when: the run passes and says which step is not real yet
   - [ ] **S7.10c** [Owner] 8.3 clinical review of the slice content. Claude prepares a review sheet (each element, its code, its definition, what is unverified) and waits; nothing is marked reviewed on your behalf. Done when: reviewed status set by a named reviewer
@@ -177,7 +177,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S7.10a4 | Market `7777a64`: three draft medicine elements, packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.10a3 | Market `d2f026f`: four draft elements (lipids, weight, height), packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.10a2 | Market `c17f8e2`: three draft kidney elements, packages regenerated; 208 pass 0 fail |
 | 2026-12-11 | S7.10a1 | S7.10 split into a to d, a into a1 to a5; Market `98badde`: two draft glucose elements, packages regenerated; 208 pass 0 fail |
-| 2026-12-11 | S7.09c4c | Cohort `9341034`: `/api/cohorts/:id/specs` and the card "Measures a cohort can feed"; route tests 4/4 on PostgreSQL, browser check 32/32 |
