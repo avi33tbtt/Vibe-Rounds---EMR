@@ -61,6 +61,7 @@ try:
                 check(tag + 'block visible', pg.is_visible('#pathways'))
                 rows = pg.inner_text('#pathwayRows')
                 check(tag + 'DM2 chart shows the dm pathway with version, review state and DEMO', 'Pathway dm' in rows and 'version 0.1.0' in rows and 'draft' in rows and 'DEMO' in rows)
+                check(tag + 'S12.09c: why suggested and the numbered steps are shown', 'Why suggested:' in rows and '1. Documentation' in rows and pg.locator('#pathwayRows ol.pathway-steps li').count() >= 1)
                 check(tag + 'no button in the block', pg.locator('#pathways button').count() == 0)
                 pg.click('#close'); open_chart(pg, ids['fv'])
                 said(pg, 'pathwayStatus', 'No pathways suggested')

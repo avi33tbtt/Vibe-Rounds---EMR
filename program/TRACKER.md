@@ -125,7 +125,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.08** [VCF] Install, activate, deactivate a pack on the admin page, showing review state
 - [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart. Sized 2026-12-11: finding plus two builds across VCF and EMR, so split into a to d; tick when all are done
   - (finished sub-rows S12.09a, S12.09b are in TRACKER_ARCHIVE.md, batch 2026-12-12)
-  - [ ] **S12.09c** [EMR] Chart panel shows name, why suggested, steps (text only). Done when: a DM2 patient shows the panel; test added
+  - [~] **S12.09c** [EMR] Chart panel shows name, why suggested, steps (text only). Done when: a DM2 patient shows the panel; test added. Built 2026-12-12: `public/pathways.js` (`pathwayView`: name line, text, "Why suggested", numbered steps with hours; null or missing steps said in words), `public/index.html` note, `test/pathway-view.test.js` 3/3, `test/vcf-client.test.js` 11/11; `test/browser/pathways.check.py` has a new check (steps in the DM2 chart), **not run** (no PostgreSQL or Playwright here). Needs the real VCF with `dm.pathway-relations` activated and demo ON to show
   - [ ] **S12.09d** [Owner, EMR, VCF] Check the live apps (after S12.14): installs kept, admin page and demo switch reachable, panel shows
 - [ ] **S12.10** [EMR] Decision then build: pathway as SDC Questionnaire with terminology (owner chooses Questionnaire only, or PlanDefinition plus Questionnaire)
 - [ ] **S12.11** [Market] Hypertension pack. Needs S5.12d
@@ -155,6 +155,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.09c | EMR: chart panel shows name, why suggested, numbered steps; `pathway-view.test.js` 3/3; browser check added, not run |
 | 2026-12-12 | S12.09b | VCF: a pathway suggestion carries `reason` and `steps` (read from the verified pathway at install); real DM2 demo check passed; 38/38; VCF `e0187c2` |
 | 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
 | 2026-12-12 | run tests | S5.12c1, c2a, c2b, c2c confirmed on fresh clones: Market `ac81978` 253 pass, 0 fail, 2 skipped (with CCIS `285a70f`); `check-market` passed; VCC `67d58f8` 38/38; VCF `c630537` 38/38; verify-vendor ok, vendored slice.js sha equals VCC source |
