@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.16c3 [VCF].** S5.17 parent stays open until its sub-rows are tested. Then S5.16d, S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
+**Next row: S5.16d [VCF].** S5.17 parent stays open until its sub-rows are tested. Then S6.22, S5.15. All `[~]` rows wait for `run tests`. S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -67,7 +67,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - [ ] **S5.16c** [VCF] Installed relation sets can be activated and then suggest. VCF reads slices only, so a relation set needs converting. Sized 2026-12-10: split into c1 to c3; tick when all are done. Done when: nothing is suggested before activation, fever suggests temperature after
     - [~] **S5.16c1** [VCF] Converter `src/market/to-slice.js`, `24ba3a6`: relation set plus encyclopedia elements to a sealed draft slice; codes only from element anchors, nothing invented; `measuredBy` form relations reported as left out; the real 3 sets convert (1, 5, 1 relations kept). Selftest passes, VCF 36/36 modules. Waits for tests
     - [~] **S5.16c2** [VCF] Install verifies the elements, writes the converted slice and lists it, not activated (`src/market/add-slice.js`); altered element refused, nothing written; 37/37 modules pass. VCF `b1f0103`
-    - [ ] **S5.16c3** [VCF] Activate through the existing admin route, end to end over HTTP. Done when: nothing suggested before activation, fever suggests temperature after; `docs/API.md`, `docs/UI-CHECK.md` and `docs/KNOWN-LIMITS.md` say so
+    - [~] **S5.16c3** [VCF] Activate through `PUT /admin/relations`, over HTTP: nothing suggested before, fever suggests temperature after (selftest, and the real Marketplace); API, UI-CHECK, KNOWN-LIMITS updated; 37/37 pass. VCF `4c003ab`
   - [ ] **S5.16d** [VCF] Admin screen: browse (draft or reviewed, version), install, activate. Done when: browser check at 1200 and 375 px
 - [ ] **S5.17** [Market] List what VCF can install (forms, relations, pathways, module links), extending S7.12 to VCF. Sized 2026-12-10: needs the S7.12 list format, and its four kinds come from different places, so split into a to d; tick when all are done. Done when: VCF can list from it alone and CI fails on a missing file or checksum
   - [x] **S5.17a** [Market] VCF kinds and rules in the install-list schema and doc, `b68494f`; selftest passes
@@ -154,6 +154,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S5.16c3 | VCF `4c003ab`: install then activate over HTTP; fever suggests temperature only after activation; 37/37 pass |
 | 2026-12-11 | S5.16c2 | VCF `b1f0103`: install converts and lists the slice, not activated; altered element refused; 37/37 pass |
 | 2026-12-10 | S5.16c1 | VCF `24ba3a6`: S5.16c split into c1 to c3; converter relation set to slice; real sets convert |
 | 2026-12-10 | S5.16b | VCF `db12617`: admin routes browse and install; altered file refused, record unchanged |
