@@ -121,7 +121,11 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.06** [Market] DM2 rebuilt as the first pack. Needs S5.12c, S5.12d
 - [ ] **S12.07** [Market] Synthetic case generator: the four standard outcomes, dates relative to today
 - [ ] **S12.08** [VCF] Install, activate, deactivate a pack on the admin page, showing review state
-- [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart
+- [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart. Sized 2026-12-11: finding plus two builds across VCF and EMR, so split into a to d; tick when all are done
+  - [x] **S12.09a** [EMR] Why no pathway: `docs/WHY_NO_PATHWAYS_S12_09.md`. Four conditions in VCF (installed, activated, reviewed or demo ON, active trigger); reproduced locally for DM2 (none, none, then `dm` with demo ON); fever and HTN have no pathway relation. Live Render not reachable from here
+  - [ ] **S12.09b** [VCF] A pathway suggestion carries the pathway's steps and the reason, read from the pinned Marketplace pathway. Done when: `/suggest` for the DM2 demo bundle lists steps; selftest added
+  - [ ] **S12.09c** [EMR] Chart panel shows name, why suggested, steps (text only). Done when: a DM2 patient shows the panel; test added
+  - [ ] **S12.09d** [Owner, EMR, VCF] Check the live apps (after S12.14): installs kept, admin page and demo switch reachable, panel shows
 - [ ] **S12.10** [EMR] Decision then build: pathway as SDC Questionnaire with terminology (owner chooses Questionnaire only, or PlanDefinition plus Questionnaire)
 - [ ] **S12.11** [Market] Hypertension pack. Needs S5.12d
 - [ ] **S12.12** [Market] Fever pack with the fever pathway. Needs S7.11
@@ -150,7 +154,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S12.09a | EMR: why pathways do not show (`docs/WHY_NO_PATHWAYS_S12_09.md`); S12.09 split a to d |
 | 2026-12-11 | S12.04 | Market: `docs/DISEASE_PACK.md` written for owner review (open points A to H); Market `58510fb` |
 | 2026-12-11 | S12.03 | VCF: demo mode is an on/off switch on the admin page (`GET/PUT /admin/demo`), tested; VCF `fb2614f` |
 | 2026-12-11 | S12.16-19 | Added after a downloaded FHIR case file was refused (over 1 MB; outside files are often transaction type, multi-patient, with unsupported types) |
-| 2026-12-11 | S12 | New stage S12 added at owner's request (disease packs, pathways in EMR, demo switch, connected apps); S12.01 done, S12.02 built |
