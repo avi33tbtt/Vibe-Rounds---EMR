@@ -40,6 +40,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | DB change | `migrations/` (add the next number), `src/db/migrate.js` |
 | auth / permissions | `src/auth/*`, `test/auth-db.test.js`, `test/server-auth-db.test.js` |
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
+| FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
@@ -57,7 +58,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (19 lines)
-- `ARCHITECTURE.md` (226 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (229 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -99,8 +100,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (132 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (920 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (113 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (961 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -121,35 +122,36 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `public/`
 - `app.css` (73 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
-- `index.html` (464 lines): VibeRounds EMR
+- `index.html` (465 lines): VibeRounds EMR
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `coding.js` (66 lines): S4.07g2: Coding screen shell: tab switching and terminology release status. $, api, show come from app.js.
 - `complaints.js` (105 lines): S4.08b: complaints in the chart, above Problems: list, add, correct. $, api, show come from app.js; charted from patients.js.
 - `encounters.js` (91 lines): S4.04c: encounter list, start, finish, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
+- `explorer-link.js` (21 lines): S8.08a: "Explore" link to the VCC visual explorer at one concept. Only the code is in the address. PROTOTYPE. Synthetic data only.
 - `forms.js` (221 lines): S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `formulary.js` (147 lines): S4.07h1: formulary list, read only (Coding tab). $, api, show come from app.js. Server text goes in with textContent only.
 - `immunizations.js` (106 lines): S4.06d1: immunization list. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `lab-orders.js` (104 lines): S4.05d: lab orders list, order, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
-- `lab-results.js` (119 lines): S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
+- `lab-results.js` (121 lines): S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
 - `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `needs-coding.js` (184 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
 - `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
 - `pathways.js` (34 lines): S5.14b: pathways VCF recommends, in the chart beside Forms. $ and charted come from app.js and patients.js. Server text goes in with textContent only.
-- `patients.js` (102 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
+- `patients.js` (104 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
 - `problems.js` (86 lines): S4.02d: add and correct problems. $, api, show come from app.js; charted and loadProblems from patients.js. PROTOTYPE. Synthetic data only.
 - `procedures.js` (111 lines): S4.06b: procedure list, record and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
-- `vitals.js` (103 lines): S4.04d: vital signs list, record, entered in error. $, api, show, charted come from app.js and patients.js.
+- `vitals.js` (105 lines): S4.04d: vital signs list, record, entered in error. $, api, show, charted come from app.js and patients.js.
 
 ### `scripts/`
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
-- `serve.js` (60 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (63 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
-- `guard.js` (80 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `guard.js` (89 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
 - `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
-- `permissions.js` (96 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+- `permissions.js` (99 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
 
 ### `src/db/`
 - `migrate.js` (41 lines): Applies the numbered .sql files in migrations/ in order, each in one transaction, and records each file's sha256
@@ -172,6 +174,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `coding-queue.js` (129 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `complaints.js` (72 lines): S4.08a: complaints (what the patient reports). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `host.js` (6 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -209,7 +212,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 70 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-complaints-db.test.js`, `server-encounters-db.test.js` ...
+- 71 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host.test.js`, `integration-contract.test.js`, `outbox-db.test.js`, `permissions.test.js`, `resource-create-all-db.test.js`, `resource-store-db.test.js`, `resource-validation-db.test.js`, `scaffold.test.js`, `seed-synthetic.test.js`, `serve-settings.test.js`, `server-allergies-db.test.js`, `server-auth-db.test.js`, `server-case-export-db.test.js`, `server-coding-apply-db.test.js`, `server-coding-decision-db.test.js`, `server-coding-queue-db.test.js`, `server-coding-search-db.test.js`, `server-complaints-db.test.js` ...
 
 ### `test/browser/`
 - `complaints.check.py` (79 lines)

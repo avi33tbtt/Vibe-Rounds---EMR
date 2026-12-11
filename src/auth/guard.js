@@ -5,7 +5,7 @@
 // Note for callers: write the check on the connection you use for the audit, but do not put it inside a transaction
 // you may roll back, or a refusal's row is rolled back with it (use a separate connection or call it before BEGIN).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
-const { can, canAdmin, canCoding, canSaveForm, canExportCase } = require('./permissions');
+const { can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart } = require('./permissions');
 
 class ForbiddenError extends Error {
   constructor(m) { super(m); this.name = 'ForbiddenError'; this.code = 'FORBIDDEN'; }
@@ -67,6 +67,15 @@ async function authorizeCaseExport(client, user, patientId) {
   return true;
 }
 
+// Same for downloading a whole chart as a Bundle file (S8.12a): chart.export, doctor only, one audit row per call.
+async function authorizeChartExport(client, user, patientId) {
+  const signedIn = !!(user && typeof user.role === 'string');
+  const ok = signedIn && canExportChart(user.role);
+  await write(client, user, 'chart.export', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
+  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not chart.export` : 'not signed in');
+  return true;
+}
+
 // The audit log is read through the same check, so reading it is itself audited. Newest first, at most 500 rows.
 async function readAudit(client, user, { limit = 100, patientId, userId } = {}) {
   await authorizeAdmin(client, user, 'audit.read');
@@ -77,4 +86,4 @@ async function readAudit(client, user, { limit = 100, patientId, userId } = {}) 
   return r.rows;
 }
 
-module.exports = { authorizeFormSave, authorizeCaseExport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
+module.exports = { authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };

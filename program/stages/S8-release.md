@@ -21,7 +21,7 @@ Status is ticked in `../TRACKER.md`, not here.
 | S8.09 | Owner | Browse the connectome yourself: DM2 and HTN, all four modes, `Reviewed only` and `Show all` | you accept it, or list fixes as new rows |
 | S8.10 | VCC | T-072, T-073, T-074 signal viewer, review screen, accessibility; integration EMR-3 | checklist |
 | S8.11 | VCC | T-080 to T-084 FHIR client, CDS Hooks, docs, consumption proof, CCIS map stub | tests pass |
-| S8.12 | EMR | E7.1 FHIR export and staged import | round trip |
+| S8.12 | EMR | E7.1 FHIR export and staged import (a to d) | round trip |
 | S8.13 | EMR | Stack script: PostgreSQL, EMR, VCF, VCC, both analytics apps; end-to-end test | one command, all ok |
 | S8.14 | EMR | E7.3 HTTPS, backup, restore test; security review of every service | restore proven; findings listed |
 | S8.15 | All | VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags | tagged |

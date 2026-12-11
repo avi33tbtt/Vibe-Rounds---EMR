@@ -93,4 +93,7 @@ const canSaveForm = (role) => role === 'doctor';
 // S5.08a: downloading one patient's case as a FHIR Bundle file. Same roles as asking VCF for suggestions. Deny by default.
 const canExportCase = (role) => role === 'doctor' || role === 'nurse';
 
-module.exports = { canSaveForm, canExportCase, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S8.12a (E7.1): downloading one patient's whole chart as an identified FHIR Bundle. Doctor only (more than the case file, which is four types). Deny by default.
+const canExportChart = (role) => role === 'doctor';
+
+module.exports = { canSaveForm, canExportCase, canExportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

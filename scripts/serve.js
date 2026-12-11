@@ -10,6 +10,7 @@ const { migrate } = require('../src/db/migrate');
 const { createUser, usernameProblem } = require('../src/auth/accounts');
 const { createApp } = require('../src/server/app');
 const { explorerRoutes } = require('../src/server/explorer-link');
+const { fhirExportRoutes } = require('../src/server/fhir-export');
 const { patientRoutes } = require('../src/server/patients');
 const { problemRoutes } = require('../src/server/problems');
 const { complaintRoutes } = require('../src/server/complaints');
@@ -57,6 +58,6 @@ async function main() {
       }
     }
   } finally { client.release(); }
-  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); complaintRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); vcfRoutes(pool)(api); explorerRoutes()(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
+  createApp({ pool, secureCookie: !!process.env.RENDER || process.env.EMR_SECURE_COOKIE === 'true', routes: (api) => { patientRoutes(pool)(api); problemRoutes(pool)(api); complaintRoutes(pool)(api); allergyRoutes(pool)(api); medicationRoutes(pool)(api); encounterRoutes(pool)(api); vitalRoutes(pool)(api); labOrderRoutes(pool)(api); labResultRoutes(pool)(api); procedureRoutes(pool)(api); immunizationRoutes(pool)(api); noteRoutes(pool)(api); formularyRoutes(pool)(api); codingQueueRoutes(pool)(api); terminologyReleaseRoutes(pool)(api); vcfRoutes(pool)(api); explorerRoutes()(api); fhirExportRoutes(pool)(api); } }).listen(Number(PORT), HOST, () => console.log(`EMR running at http://${HOST}:${PORT}`));
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });
