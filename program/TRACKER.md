@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S5.12b2 [Market]** (S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S5.12c and S5.12d wait for your decision on the relation format. S0.02 waits for your OpenRouter key run.
+**Next row: S5.12b3 [VCF]** (S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S5.12c and S5.12d wait for your decision on the relation format. S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -42,7 +42,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
   - [ ] **S5.12b** [Market, VCF] Fever to the fever pathway (`core.fever-trajectory`, decision A). Split 2026-12-11 into b1 to b3 (tick when all are done)
     - [~] **S5.12b1** [VCF] `src/market/add-slice.js` `pinnedPathways` also pins an encyclopedia `trajectory-definition` (exact version when the relation names one; checksum verified; name from the definition; pin marked `kind: trajectory-definition`). Built 2026-12-11; selftest passes (good, altered, wrong version, not listed). Installing the listed pathway entry itself from VCF is not tried
-    - [ ] **S5.12b2** [Market] Add a draft `signals` relation `core.fever` to `core.fever-trajectory` (version 0.1.0) in `core.fever-relations`; regenerate checksums, lists and slices. Done when: `check-relations.js` and the Market tests pass
+    - [x] **S5.12b2** [Market] Draft `signals` relation `fever-signals-fever-trajectory` (`core.fever` to `core.fever-trajectory` 0.1.0, no `when`, so it applies whenever fever is recorded) in `core.fever-relations`; Market `d42a0c3`; 252 pass 0 fail with CCIS, `check-market` passes, all `--check` current; the slices of both fever packages gain this edge
     - [ ] **S5.12b3** [VCF] Install `core.fever-relations` from the real Marketplace into VCF; the slice holds the pathway node and the relation. Done when: a test with the real Market files passes and the relation shows as not activated
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Owner decision**: extend the format this way? Then size S per repo
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Owner decision**: add a kind `module` (ends = `index.json` `disease-module` entries)? Then size S per repo
@@ -109,6 +109,6 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-11 | S5.12b | split into b1 to b3; b1 built (VCF add-slice pins a trajectory definition), not yet run with the full VCF suite |
+| 2026-12-11 | S5.12b2 | Market `d42a0c3`: fever to fever-trajectory relation; 252 pass 0 fail |
 | 2026-12-11 | S7.11d | Market `8a0c733`: slices with checksums; S7.11 done; 252 pass 0 fail |
-| 2026-12-11 | S7.11c | Market `3b48462`: 6 hourly fever chart draft; 249 pass 0 fail |
 | 2026-12-11 | archive | 9 rows closed on owner instruction (not checked); finished rows moved to the archive |
