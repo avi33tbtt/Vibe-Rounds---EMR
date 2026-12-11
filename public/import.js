@@ -81,7 +81,7 @@ $('importStage').addEventListener('click', async () => {
   $('importProblems').replaceChildren(); $('importProblems').hidden = true;
   const file = $('importFile').files[0];
   if (!file) { $('importError').textContent = 'Choose a .json file first.'; return; }
-  if (file.size > 1000000) { $('importError').textContent = 'The file is larger than 1 MB.'; return; }
+  if (file.size > 10000000) { $('importError').textContent = 'The file is larger than 10 MB, the import limit.'; return; }   // S12.16: same number and words as src/import/limits.js
   let bundle;
   try { bundle = JSON.parse(await file.text()); } catch { $('importError').textContent = 'The file is not valid JSON.'; return; }
   const mine = importSession;

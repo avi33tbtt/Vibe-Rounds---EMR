@@ -1,4 +1,5 @@
 'use strict';
+const IMPORT = require('../import/limits');
 // S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 // The session token is in an HttpOnly, SameSite=Strict cookie and never in a response body. A POST must be application/json,
 // so a form on another site cannot send one. `secureCookie` marks it Secure (set behind HTTPS). Not done here (S8.14): rate limiting, lockout.
@@ -57,6 +58,7 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
     }
     next();
   });
+  api.use('/import/stage', express.json({ limit: IMPORT.IMPORT_MAX_BYTES }));   // S12.16: the import route only; the parser below skips a body already read
   api.use(express.json({ limit: '1mb' }));
 
   api.post('/auth/login', async (req, res) => {
@@ -101,6 +103,7 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
     if (res.headersSent) return next(err);
     const known = STATUS[err.name];
     if (known) return fail(res, known[0], known[1], err.message);
+    if (err.type === 'entity.too.large') return fail(res, 413, 'PAYLOAD_TOO_LARGE', req.path === '/api/import/stage' ? IMPORT.IMPORT_TOO_LARGE : IMPORT.API_TOO_LARGE);
     if (err.status >= 400 && err.status < 500) return fail(res, err.status, 'BAD_REQUEST', 'the request could not be read');
     logger.error('request failed:', err.message);
     fail(res, 500, 'INTERNAL', 'something went wrong');   // no detail: it can hold SQL or patient data

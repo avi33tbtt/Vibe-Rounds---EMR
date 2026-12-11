@@ -133,7 +133,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.13** [Market] Snake bite pack (20 min clotting time, pathway): proof that the route repeats
 - [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
 - [ ] **S12.15** [VCF] Explore and install screen over the pack list. Last
-- [ ] **S12.16** [EMR] Import size: raise the 1 MB limit for the import route only (suggest 10 MB), same message on screen and server. Found 2026-12-11: a downloaded FHIR case file was refused as larger than 1 MB. **Do this first among S12.16 to S12.19**
+- [~] **S12.16** [EMR] Import size: raise the 1 MB limit for the import route only (suggest 10 MB), same message on screen and server. Found 2026-12-11: a downloaded FHIR case file was refused as larger than 1 MB. **Do this first among S12.16 to S12.19**. Built 2026-12-12: new `src/import/limits.js` (10 MB, shared words); `/api/import/stage` has its own 10 MB JSON parser, every other route keeps 1 MB; 413 `PAYLOAD_TOO_LARGE` names the limit; `public/import.js` uses the same number and message; `test/import-limit.test.js` 2/2 (2 MB read, over 10 MB refused, other route 413 at 2 MB, screen equals server). A real 1 to 10 MB file staging on PostgreSQL not run here
 - [ ] **S12.17** [EMR] Outside-file converter: transaction, searchset or batch Bundle to `collection`; `urn:uuid` references to `Type/id`; several Patients: choose one; nothing guessed silently
 - [ ] **S12.18** [EMR] Show what the import left out (types not taken, ICD-coded places, text-only codes) with a reason each
 - [ ] **S12.19** [EMR] 3 outside sample files as test fixtures (big Synthea patient, HAPI-style example, a bad file) with their source in a README
@@ -155,8 +155,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.16 | EMR: import route takes up to 10 MB, other routes 1 MB, same message on screen and server; `import-limit.test.js` 2/2; DB staging of a big file not run |
 | 2026-12-12 | S12.09c | EMR: chart panel shows name, why suggested, numbered steps; `pathway-view.test.js` 3/3; browser check added, not run |
 | 2026-12-12 | S12.09b | VCF: a pathway suggestion carries `reason` and `steps` (read from the verified pathway at install); real DM2 demo check passed; 38/38; VCF `e0187c2` |
 | 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
-| 2026-12-12 | run tests | S5.12c1, c2a, c2b, c2c confirmed on fresh clones: Market `ac81978` 253 pass, 0 fail, 2 skipped (with CCIS `285a70f`); `check-market` passed; VCC `67d58f8` 38/38; VCF `c630537` 38/38; verify-vendor ok, vendored slice.js sha equals VCC source |
-| 2026-12-12 | S5.12c2c | VCF: `to-slice.js` keeps an element to `analytics-spec` signal (`specs`); 38/38; VCF `c630537`; follow-up S5.12c2d (install pinning, admin label) |

@@ -1,6 +1,6 @@
 'use strict';
 // S8.12c3 (E7.1): POST /api/import/stage. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   body: a FHIR `collection` Bundle (the JSON body limit of the API, 1 MB, applies)   doctor only (`chart.import`, one audit row per call, refusals too)
+//   body: a FHIR `collection` Bundle (S12.16: this route takes up to 10 MB, see src/import/limits.js; every other route keeps 1 MB)   doctor only (`chart.import`, one audit row per call, refusals too)
 //   201 { batch: { id, entryCount, checksum, sourcePatientId }, unmapped: [{ entry, resource, path }] }   the Bundle is held as staged items
 //   400 { code: 'INVALID', error, problems: [text] }   the Bundle failed a check; every reason is listed (at most 200) and nothing is stored
 //   GET  /api/import/batches                              200 { batches: [...] } newest first, with how many items are staged, accepted, rejected
