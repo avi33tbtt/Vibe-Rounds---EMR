@@ -87,7 +87,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S8.15** [All] VCC T-090, T-091; README, KNOWN-LIMITS, `v0.1.0-demo` tags. Sized 2026-12-11: six repos plus an owner decision, so split into a to h; tick when all are done
   - [~] **S8.15a** [VCC] T-090: full test run 38/38 with and without a Marketplace clone; fixed the two selftests that failed on `analytics-spec` (encyclopedia reader now skips the other Marketplace types); README rewritten; `docs/KNOWN-LIMITS.md`. VCC `0248061`
   - [~] **S8.15b** [EMR] README tidy and `docs/KNOWN-LIMITS.md` (open EMR findings 3, 4, 5, 8, 9, 10; TZ note; browser checks not run). Docs only, no test needed
-  - [~] **S8.15c** [VCF] README tidy and `docs/KNOWN-LIMITS.md` refreshed (security finding 6, current status). VCF `e1b8064`; `npm test` 38/38 on 2026-12-11
+  - [~] **S8.15c** [VCF] README tidy and `docs/KNOWN-LIMITS.md` refreshed (security finding 6, current status). VCF `1c8da9c`; `npm test` 38/38 on 2026-12-11
   - [ ] **S8.15d** [Case] README tidy and `docs/KNOWN-LIMITS.md`
   - [ ] **S8.15e** [Cohort] README tidy and `docs/KNOWN-LIMITS.md`
   - [ ] **S8.15f** [Market] README tidy and `docs/KNOWN-LIMITS.md`
