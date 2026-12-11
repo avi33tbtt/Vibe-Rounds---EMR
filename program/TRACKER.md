@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.04 [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
+**Next row: S8.04b [VCC]** (S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e and the 7.1 question wait for your decision). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -72,7 +72,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [x] **S8.02b** [VCC] List browser UI (`ui/index.html`: tabs, search, filters, remembered `Reviewed only | Show all` with hidden count). VCC `ba33e91`; `docs/UI-CHECK.md` 8 checks pass in Chromium (1280 and 390 wide) on the real build; also fixed `hiddenCount` of `/graph/nodes` to count only matching nodes; 34 of 36 selftests pass (the 2 known clone failures)
   - [x] **S8.02c** [VCC] Update button (opt-in `POST /connectome/refresh`) with last-updated time, progress and result banner. VCC `cc8750a`; `docs/UI-CHECK.md` 9 to 13 pass in Chromium on a copy of the Market clone moved between commits: first build, already up to date, upstream changed (banner, time and commit change), tampered file (error shown, data kept). A change that adds or removes packages was not at hand: its counts come from the already tested diff
 - [x] **S8.03** [VCC] T-076b Marketplace value view: `ui/market.html`. VCC `02d1c3b`; `docs/UI-CHECK.md` 14 to 19 pass in Chromium on the real build: 67 packages (41 FHIR + 26 CCIS) equal to the status route; the 12 case-analytic gap flags equal the coverage doc's 12; all 26 CCIS flagged local codes only. The changed badge was checked with a planted last-diff (no real package change at hand)
-- [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN)
+- [ ] **S8.04** [VCC] T-077 **visual graph canvas** (Cytoscape.js vendored, no CDN). Sized 2026-12-11: vendoring with provenance, the canvas, and the cap with filters are three jobs, so split into a to c; tick when all are done. Done when: HbA1c-style search (LOINC 4548-4), expand, filters and review toggle change the picture; cap notice on a large expansion
+  - [x] **S8.04a** [VCC] Cytoscape.js 3.35.0 (npm tarball, a month old; sha512 equals the registry's) vendored byte for byte with its MIT licence by `scripts/vendor-npm.js`; version, tarball integrity and sha256 in the new `npm` list of `vendor/PROVENANCE.json` (V-028); `vendor/verify.js` checks and catches edits; the server serves only listed files under `/vendor/` and refuses one that no longer matches. VCC `5f82f7c`; a real browser loaded it, built a 2-node graph, made no external request
+  - [ ] **S8.04b** [VCC] `ui/graph.html`: search box, show the node, **expand neighbours on click** (`/graph/neighbours`), colour by node type, line style by edge class, draft or proposed items dashed or faded, zoom, pan, fit; links from the browser tables. Done when: UI-CHECK: search 4548-4, click to expand, the picture grows
+  - [ ] **S8.04c** [VCC] Drawn-node cap with "N more hidden" notice, graph/list toggle, and the review toggle and edge filters of the list browser applied to the canvas. Done when: UI-CHECK: filters and toggle change the picture; cap notice on a large expansion
 - [ ] **S8.05** [VCC] T-078 detail panel and version history
 - [ ] **S8.06** [VCC] T-079 four browsing modes: global, concept, pathway, analytics
 - [ ] **S8.07** [VCC] T-079b shortest path and subgraph export
@@ -118,7 +121,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-11 | S8.04a | VCC `5f82f7c`: Cytoscape.js vendored with provenance; S8.04 split a to c |
 | 2026-12-11 | S8.03 | VCC `02d1c3b`: Marketplace value view; UI-CHECK 14 to 19 pass |
 | 2026-12-11 | S8.02c | VCC `cc8750a`: Update button and banner; UI-CHECK 9 to 13 pass; S8.02 done |
 | 2026-12-11 | S8.02b | VCC `ba33e91`: list browser UI; UI-CHECK 8 pass; hiddenCount fix |
-| 2026-12-11 | S8.02a | VCC `9825807`: list routes /graph/nodes and /graph/edges; real build 123 nodes, 182 edges; S8.02 split a to c |
