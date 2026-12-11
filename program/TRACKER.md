@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S8.15g [Owner]** is prepared and waits for your answers (`docs/DECISION_S8_15g.md`). Nothing else is open in S8.15 except S8.15h, which waits for it (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S8.15g1 [EMR]**, then g2 to g6, then S8.15h (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -91,7 +91,13 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S8.15d** [Case] README status tidy and new `docs/KNOWN-LIMITS.md` (findings 12 to 16, 18, 19). Case `76e361b`; all 204 test files pass one by one (database tests skipped); single `npm test` exceeded 4 minutes here
   - [~] **S8.15e** [Cohort] README banner and new `docs/KNOWN-LIMITS.md` (findings 11 to 13, 15 to 19 checked in code). Cohort `2929d5f`; `npm test` ok and 18 root test files pass one by one; database and browser checks not run
   - [~] **S8.15f** [Market] README status and new `docs/KNOWN-LIMITS.md`. Market `51749e7`; tests 254: 252 pass, 0 fail, 2 skipped with the pinned CCIS clone; catalog, index, relation and dependency checks pass. **Found: no `index.sig.json`, and CI requires a signature on a `v*` tag, so S8.15h needs the owner to sign the Marketplace release first**
-  - [!] **S8.15g** [Owner] Prepared 2026-12-11: `docs/DECISION_S8_15g.md` (each finding with fix size and a suggestion; signing steps). Blocked on your answers; nothing decided for you. Decide which of security findings 3 to 19 are fixed before the tags, and which stay in KNOWN-LIMITS as accepted; sign the Marketplace release (`index.sig.json`, your key) for its tag
+  - [~] **S8.15g** [Owner] Owner 2026-12-11: "fix as needed". Taken as the suggestions in `docs/DECISION_S8_15g.md`: **fix** 3, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18; **accept and document** 4, 5, 6, 9, 14; **19** stays as is (shared accounts, documented). Change any of it by telling me. Fixes are rows g1 to g6. Still yours: signing the Marketplace release, S8.09, tag name check
+    - [ ] **S8.15g1** [EMR] Finding 3: audit sign-in, failed sign-in and sign-out (migration for the `reason` check)
+    - [ ] **S8.15g2** [EMR] Findings 8, 10: Host header check, `Strict-Transport-Security` when HTTPS
+    - [ ] **S8.15g3** [VCC] Findings 7, 8, 10: default 127.0.0.1, Host check, HSTS and CSP
+    - [ ] **S8.15g4** [Case] Findings 12, 13, 15, 16, 18 (split again if over size S)
+    - [ ] **S8.15g5** [Cohort] Findings 12, 13, 17, 18 (split again if over size S)
+    - [ ] **S8.15g6** [Cohort] Findings 11, 15, 16
   - [ ] **S8.15h** [All] T-091: `CHANGES.md` entry, tag `v0.1.0-demo` in each repo, first connectome release (DM2 + HTN). Blocked on a to g and a final `run tests` on all repos
 
 ## S9. EMR ease of use and FHIR profiles
