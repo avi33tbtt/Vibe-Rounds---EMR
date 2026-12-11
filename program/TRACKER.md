@@ -24,7 +24,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 
-**Next row: S7.09b4 [Case]** (then then S7.09c [Cohort]; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
+**Next row: S7.09b4 [Case]** (then S7.09c [Cohort]; S7.09e and the 7.1 question wait for your decision). S5.12b waits for S7.11; S5.12c and S5.12d wait for your decision on the relation format. S4.07i sub-rows have no browser script yet (see Later). All `[~]` rows wait for `run tests` (S5.14a and S5.14b included; S5.14 is browser-checked). S0.10 waits for your SNOMED CT release and licence.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
