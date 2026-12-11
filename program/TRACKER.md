@@ -42,10 +42,7 @@ Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature),
 - [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
   - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
   - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Decision taken 2026-12-11 (recommended, owner: "take your recommended decision")**: yes, extend the format this way. Then size S per repo
-    - [x] **S5.12c1** [Market] `signals` may end at an `analytics-spec`; checker and test. Market `ac81978`; run tests 2026-12-12: Market 255 (0 fail, 29 skipped), VCC 38/38, VCF 38/38
-    - [x] **S5.12c2a** [VCC] `src/connectome/slice.js`: `signals` may end at an `analytics-spec` (selftest: valid; a form end and memberOf still refused); matcher selftest: such a signal gives no suggestion, patient result unchanged; `docs/SLICES.md` updated. VCC `67d58f8`; 38/38 selftests. Sized M (VCC, VCF vendor, to-slice): split of S5.12c2 into a, b, c, done 2026-12-12
-    - [x] **S5.12c2b** [VCF] `vendor/vcc/slice.js` re-vendored from VCC `67d58f8` by `scripts/vendor-copy.js --only vendor/vcc/slice.js`; the script now also lists matcher, slice, when (it knew only 4 of the 7 vendored files). `verify-vendor` passes, the edge validates through the vendored file, VCF 38/38. VCF `43aaed3`, 2026-12-12
-    - [x] **S5.12c2c** [VCF] `src/market/to-slice.js`: fourth argument `specs` `{id: {version, name}}`; an element to `analytics-spec` `signals` relation is kept (node with no codes), else left out as `spec-not-given`; `bad-spec` for a bad entry; selftest covers kept, not-given, mixed with a pathway, bad-spec, requires refused. Checked: `source.js` already says such a signal is not used (`target-not-an-element`, never silent); `admin.js` would label it a form. VCF `c630537`; 38/38; verify-vendor ok; 2026-12-12
+    - (finished sub-rows S5.12c1, S5.12c2a, S5.12c2b, S5.12c2c are in TRACKER_ARCHIVE.md, batch 2026-12-12)
     - [ ] **S5.12c2d** [VCF] `src/market/add-slice.js` pins each `analytics-spec` a set's signals end at (Marketplace `encyclopedia/analytics-spec` file, exact version when named, checksum) like `pinnedPathways`, passes `specs` to `relationSetToSlice`, records it in the install record; `admin.js` `listChoice` labels such a relation `analytics-spec` with its node name instead of `form`. Done when: selftest installs a set with such a signal and the admin list shows it
   - [ ] **S5.12d** [Market] Diabetes or hypertension signals a Cohort module. The format has no kind for a disease module. **Decision taken 2026-12-11 (recommended)**: yes, add a kind `module` (ends = `index.json` `disease-module` entries). Then size S per repo
   - (finished sub-rows S5.12b are in TRACKER_ARCHIVE.md, batch 2026-12-11)
@@ -118,7 +115,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 
 ## S12. Disease packs, pathways in the EMR, demo switch, two connected apps
 > Added 2026-12-11 (owner). Do in order. Live: VCF https://viberounds-context-forms-vcf-s2u5.onrender.com/ui/fill.html , EMR https://vibe-rounds-emr.onrender.com/ . Nothing here marks anything reviewed.
-- [x] **S12.01** [VCF] 7 demo bundles in `fixtures/demo/` (`21cd0c1`); all pass the EMR import checker
+- (finished row S12.01 is in TRACKER_ARCHIVE.md, batch 2026-12-12)
 - [~] **S12.02** [EMR] Import tab, doctor only (`a85d1a8`); owner imported the demo cases on Render; browser check still to do
 - [~] **S12.03** [VCF] Demo mode as an on/off switch on the admin page (default OFF, banner when ON, only draft relations affected, reviewed ones work either way). Done when: ON gives the 4 demo forms, OFF none, a reviewed relation works in both, test added Built: VCF `fb2614f`; `GET/PUT /admin/demo` and the switch with a banner on the admin page; server selftest 3b (OFF reviewed only, ON adds the draft labelled DEMO, OFF again, bad body 422, other origin 403, `--demo` start value); `npm test` 38/38. Not seen in a browser (UI-CHECK S12.03 steps 1 to 3 added); the DEMO banner is on the admin page only; held in memory (a restart returns to the start value)
 - [~] **S12.04** [Market] `docs/DISEASE_PACK.md` written (pack folder, manifest `vibe-disease-pack/1`, derived review state, checker plan, synthetic cases, install route; open points A to H with recommended answers). Market `58510fb`. Done when: owner has read it and answered A to H; S12.05 waits for that
@@ -127,8 +124,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S12.07** [Market] Synthetic case generator: the four standard outcomes, dates relative to today
 - [ ] **S12.08** [VCF] Install, activate, deactivate a pack on the admin page, showing review state
 - [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart. Sized 2026-12-11: finding plus two builds across VCF and EMR, so split into a to d; tick when all are done
-  - [x] **S12.09a** [EMR] Why no pathway: `docs/WHY_NO_PATHWAYS_S12_09.md`. Four conditions in VCF (installed, activated, reviewed or demo ON, active trigger); reproduced locally for DM2 (none, none, then `dm` with demo ON); fever and HTN have no pathway relation. Live Render not reachable from here
-  - [ ] **S12.09b** [VCF] A pathway suggestion carries the pathway's steps and the reason, read from the pinned Marketplace pathway. Done when: `/suggest` for the DM2 demo bundle lists steps; selftest added
+  - (finished sub-rows S12.09a, S12.09b are in TRACKER_ARCHIVE.md, batch 2026-12-12)
   - [ ] **S12.09c** [EMR] Chart panel shows name, why suggested, steps (text only). Done when: a DM2 patient shows the panel; test added
   - [ ] **S12.09d** [Owner, EMR, VCF] Check the live apps (after S12.14): installs kept, admin page and demo switch reachable, panel shows
 - [ ] **S12.10** [EMR] Decision then build: pathway as SDC Questionnaire with terminology (owner chooses Questionnaire only, or PlanDefinition plus Questionnaire)
@@ -159,7 +155,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.09b | VCF: a pathway suggestion carries `reason` and `steps` (read from the verified pathway at install); real DM2 demo check passed; 38/38; VCF `e0187c2` |
+| 2026-12-12 | S5.12c1, c2a, c2b, c2c; S12.01, S12.09a, S12.09b | finished rows moved from main to TRACKER_ARCHIVE.md |
 | 2026-12-12 | run tests | S5.12c1, c2a, c2b, c2c confirmed on fresh clones: Market `ac81978` 253 pass, 0 fail, 2 skipped (with CCIS `285a70f`); `check-market` passed; VCC `67d58f8` 38/38; VCF `c630537` 38/38; verify-vendor ok, vendored slice.js sha equals VCC source |
 | 2026-12-12 | S5.12c2c | VCF: `to-slice.js` keeps an element to `analytics-spec` signal (`specs`); 38/38; VCF `c630537`; follow-up S5.12c2d (install pinning, admin label) |
-| 2026-12-12 | S5.12c2b | VCF: slice.js re-vendored from VCC `67d58f8`; vendor-copy.js extended (`--only`); verify-vendor ok; 38/38; VCF `43aaed3` |
-| 2026-12-12 | run tests | S5.12c1 passed (Market 255, VCC 38/38, VCF 38/38) -> `[x]`; other `[~]` rows not re-run (need browser, database or other repos) |
