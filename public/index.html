@@ -35,6 +35,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" id="tab-patients" aria-controls="panel-patients" aria-selected="true">Patients</button>
     <button type="button" role="tab" id="tab-coding" aria-controls="panel-coding" aria-selected="false" tabindex="-1" hidden>Coding</button>
+    <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1" hidden>Import</button>
   </nav>
   <p id="shellError" class="error" role="alert"></p>
   <main id="panel-patients" role="tabpanel" aria-labelledby="tab-patients">
@@ -442,6 +443,42 @@
       <button type="button" id="queueReload" hidden>Read again</button>
     </section>
   </main>
+  <main id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+    <!-- S8.12e: Import screen. Doctor only. Pick a FHIR Bundle file, stage it, then accept or reject each item. -->
+    <section class="card" aria-labelledby="importHeading">
+      <h2 id="importHeading">Import a FHIR Bundle</h2>
+      <p class="note-meta">A collection Bundle with one Patient. Nothing reaches the chart until you accept an item.</p>
+      <div class="row">
+        <label for="importFile">FHIR Bundle (.json)</label>
+        <input id="importFile" type="file" accept=".json,application/json,application/fhir+json">
+        <button class="btn-primary" type="button" id="importStage">Stage file</button>
+      </div>
+      <p id="importStatus" role="status"></p>
+      <p id="importError" class="error" role="alert"></p>
+      <ul id="importProblems" hidden></ul>
+    </section>
+    <section class="card" aria-labelledby="batchesHeading">
+      <h3 id="batchesHeading">Staged batches</h3>
+      <p id="batchesStatus" role="status"></p>
+      <div class="scroll">
+        <table id="batches" hidden>
+          <thead><tr><th>Batch</th><th>Patient (source id)</th><th>Items</th><th>Accepted</th><th>Rejected</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody id="batchRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="batchItemsCard" class="card" aria-labelledby="batchItemsHeading" hidden>
+      <h3 id="batchItemsHeading"></h3>
+      <p id="itemsStatus" role="status"></p>
+      <div class="scroll">
+        <table id="batchItems">
+          <thead><tr><th>Type</th><th>Id</th><th>State</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody id="itemRows"></tbody>
+        </table>
+      </div>
+      <p id="itemsError" class="error" role="alert"></p>
+    </section>
+  </main>
 </div>
 <script src="/app.js"></script>
 <script src="/explorer-link.js"></script>
@@ -463,5 +500,6 @@
 <script src="/coding.js"></script>
 <script src="/formulary.js"></script>
 <script src="/needs-coding.js"></script>
+<script src="/import.js"></script>
 </body>
 </html>
