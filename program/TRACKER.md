@@ -24,9 +24,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
-| S13 CKD everywhere, installable diseases, generator with every disease | 2 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
+| S13 CKD everywhere, installable diseases, generator with every disease | 3 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next row: S13.03** (owner 2026-12-12: do S13 one by one).
+**Next row: S13.04** (owner 2026-12-12: do S13 one by one).
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -154,7 +154,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 > Added 2026-12-12 (owner). Do in order. Rules and decisions: `stages/S13-ckd-installable-diseases.md`.
 - [x] **S13.01** [Case] `npm test` ends by itself; 1524 tests, 1470 pass, 0 fail, 54 skipped (no database), 36 s (2026-12-12)
 - [x] **S13.02** [Market] CKD in `fhir/`: 3 files, `ckd-staging`, catalog and install list; both apps' own install code accepts them (2026-12-12)
-- [ ] **S13.03** [Cohort] CKD synthetic generator, as for DM2+HTN, from a `generator` block
+- [x] **S13.03** [Cohort] CKD synthetic data from a `generator` block in `ckd.json`; new checkbox; all 7 `ckd_*` analytics non-empty and matching the bundle in V2 and V4; output without the option unchanged (2026-12-12; checkbox not seen in a browser)
 - [ ] **S13.04** [Case] CKD data profile for the Case generator
 - [ ] **S13.05** [Cohort, Case] An installed disease brings its generator
 - [ ] **S13.06** [Market] Pack checker (S12.05) with a required generator; CKD pack
