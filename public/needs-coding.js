@@ -8,6 +8,9 @@ let queueAsked = 0, queueSession = 0, canDecide = false, deciding = null, decide
 
 function clearQueue() {
   closeDecide();
+  uncodedAsked++;
+  $('uncodedRows').replaceChildren();
+  $('uncodedStatus').textContent = '';
   $('queueRows').replaceChildren();
   $('queue').hidden = true;
   $('queueStatus').textContent = '';
@@ -15,7 +18,26 @@ function clearQueue() {
   $('queueTruncated').hidden = true;
 }
 
+// S12.10d4: pathway steps saved without a code. Read only, so no buttons.
+let uncodedAsked = 0;
+async function loadUncoded() {
+  const mine = ++uncodedAsked;
+  $('uncodedRows').replaceChildren();
+  $('uncodedStatus').textContent = 'Reading pathway steps...';
+  const r = await api('/coding/pathway-steps');
+  if (mine !== uncodedAsked || r.status === 401) return;      // loadQueue reports an ended session
+  if (r.status !== 200) { $('uncodedStatus').textContent = 'Pathway steps not loaded: ' + r.body.error; return; }
+  $('uncodedRows').replaceChildren(...r.body.items.map((x) => {
+    const li = document.createElement('li');
+    li.textContent = `${x.pathway}, step ${x.step}: ${x.text}`;
+    return li;
+  }));
+  const n = r.body.items.length;
+  $('uncodedStatus').textContent = !n ? 'No filled pathway step is without a code.' : r.body.truncated ? `Showing the first ${n} of ${r.body.total} steps.` : `${n} step(s) without a code.`;
+}
+
 async function loadQueue() {
+  loadUncoded();
   const mine = ++queueAsked;
   $('queueStatus').textContent = 'Reading the Needs coding queue...';
   const r = await api('/coding/queue');

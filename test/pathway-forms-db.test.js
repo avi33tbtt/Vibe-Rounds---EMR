@@ -20,6 +20,7 @@ test.before(async () => {
   const { Client, Pool } = require('pg');
   const { createApp } = require('../src/server/app');
   const { pathwayFormRoutes } = require('../src/server/pathway-forms');
+  const { codingQueueRoutes } = require('../src/server/coding-queue');
   dbName = 'emr_test_' + crypto.randomBytes(4).toString('hex');
   admin = new Client({ connectionString: ADMIN }); await admin.connect();
   await admin.query('CREATE DATABASE ' + dbName);
@@ -30,7 +31,7 @@ test.before(async () => {
   const doctor = (await A.login(pool, 'doctor', PW)).user;
   for (const id of ['p1', 'p2']) await S.create(pool, doctor, { resourceType: 'Patient', id });
   const client = { suggest: async () => answer };
-  srv = createApp({ pool, routes: (api) => pathwayFormRoutes(pool, { client })(api), logger: { error() {} } }).listen(0, '127.0.0.1');
+  srv = createApp({ pool, routes: (api) => { pathwayFormRoutes(pool, { client })(api); codingQueueRoutes(pool)(api); }, logger: { error() {} } }).listen(0, '127.0.0.1');
   await new Promise((r) => srv.once('listening', r));
   base = `http://127.0.0.1:${srv.address().port}/api`;
   for (const role of ROLES) {
@@ -102,4 +103,17 @@ test('S12.10d3: a step code is stored in the saved response; an ICD step code is
   answer = pathway({ system: 'http://hl7.org/fhir/sid/icd-10', code: 'R50.9' });
   assert.strictEqual((await send()).status, 422);
   assert.deepStrictEqual(await counts(), before);
+});
+
+test('S12.10d4: steps saved without a code are listed once, with no patient data; a coded answer takes a step off; viewer is refused', { skip }, async () => {
+  const list = async () => (await call('nurse', '/coding/pathway-steps')).body;
+  answer = { status: 'ok', pathways: [{ ...fever, pathwayId: 'x.demo', steps: [{ id: 'a', label: 'Step A' }] }] };
+  const save = (patient) => call('doctor', `/patients/${patient}/pathway-form/save`, { pathwayId: 'x.demo', pathwayVersion: '0.1.0', answers: { a: 'completed' } });
+  await save('p1'); await save('p2');
+  const mine = (b) => b.items.filter((x) => x.pathway.startsWith('x.demo'));
+  assert.deepStrictEqual(mine(await list()), [{ pathway: 'x.demo-0.1.0', step: 'a', text: 'Step A' }]);
+  answer.pathways[0].steps[0].code = { system: 'http://loinc.org', code: '8310-5' };
+  await save('p1');
+  assert.deepStrictEqual(mine(await list()), []);
+  assert.strictEqual((await call('viewer', '/coding/pathway-steps')).status, 403);
 });

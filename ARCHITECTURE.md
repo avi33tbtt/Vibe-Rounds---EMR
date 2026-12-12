@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (22 lines)
-- `ARCHITECTURE.md` (279 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (281 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -136,7 +136,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `public/`
 - `app.css` (75 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
-- `index.html` (531 lines): VibeRounds EMR
+- `index.html` (535 lines): VibeRounds EMR
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `chart-export.js` (45 lines): S8.12b (E7.1): "Download chart (FHIR)" button on an opened chart, doctor only. Saves exactly what GET /api/patients/:id/fhir-export returns. PROTOTYPE. Synthetic data onl
@@ -152,7 +152,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `lab-orders.js` (104 lines): S4.05d: lab orders list, order, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
 - `lab-results.js` (121 lines): S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
 - `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
-- `needs-coding.js` (184 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
+- `needs-coding.js` (206 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
 - `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
 - `pathway-fill.js` (116 lines): S12.10c: fill a suggested pathway in the chart, review, save, and show the saved answers. $, api, show, charted come from app.js and patients.js.
 - `pathways.js` (56 lines): S12.09c: what one suggested pathway says, as plain text lines (no DOM, so test/pathway-view.test.js can run it). Server text is never HTML.
@@ -205,7 +205,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `app.js` (114 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `catalog.js` (12 lines): One terminology source per code system, for the search and save routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
-- `coding-queue.js` (129 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `coding-queue.js` (152 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `complaints.js` (72 lines): S4.08a: complaints (what the patient reports). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -256,7 +256,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `chart-export.check.py` (64 lines)
 - `complaints.check.py` (79 lines)
 - `forms.check.py` (83 lines)
-- `pathway-fill.check.py` (94 lines)
+- `pathway-fill.check.py` (97 lines)
 - `pathways.check.py` (80 lines)
 
 ### `test/browser/__pycache__/`

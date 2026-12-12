@@ -81,6 +81,9 @@ try:
                 check(tag + 'reopened chart starts closed', not pg.is_visible('#pathwayFill'))
                 pg.click('button[aria-label^="Fill pathway"]'); said(pg, 'pathwayFillStatus', 'New answers')
                 check(tag + 'saved answers survive a reopen', 'version 2' in pg.inner_text('#pathwaySaved'))
+                pg.click('#tab-coding'); pg.click('#queueReload'); said(pg, 'uncodedStatus', 'step(s) without a code')   # read at sign-in, so read again
+                check(tag + 'S12.10d4: the uncoded steps are listed, with no button', 'Measure and record the temperature' in pg.inner_text('#uncodedRows') and pg.locator('#uncodedRows button').count() == 0)
+                check(tag + 'no sideways scroll on the Coding tab', fits(pg))
             else:
                 pg.wait_for_timeout(1500)
                 check(tag + 'no Fill pathway button', not pg.is_visible('#pathways') and pg.locator('button[aria-label^="Fill pathway"]').count() == 0)

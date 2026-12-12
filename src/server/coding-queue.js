@@ -4,6 +4,9 @@
 //   GET  /api/coding/queue/search?type=&id=&path=&resourceVersion=&q=[&system=]   (coding.review: doctor) S4.07i2a: codes the element may take (the systems the coding rules allow for it, never the caller's choice)
 //   POST /api/coding/queue/apply      { type, id, path, resourceVersion, expectedVersion }   (coding.review: doctor) writes an approved or edited code into the resource (S4.07f)
 //   POST /api/coding/queue/decision   { action: propose|approve|edit|reject, type, id, path, resourceVersion, expectedVersion, system?, code? }   (coding.review: doctor)
+//   GET  /api/coding/pathway-steps    (coding.queue.read) S12.10d4: pathway steps that were saved without a terminology code. Read only: the code belongs
+//        in the Marketplace pathway, not in one patient's answers, so there is no decide or apply. No patient data. A step is listed when its most
+//        recently saved answer has no code; a step never filled in is not known here.
 // A coded element that has text and no code is never guessed (PLAN section 3); it is listed here. The queue is found from the current
 // version of each resource (not entered in error) with validateResourceCodings(...).unmapped, so a coded element is never listed and an
 // element that gets a code leaves the queue by itself. Each item: patientId, type, id, version, path, text, key, state.
@@ -97,6 +100,20 @@ async function searchCodes(db, q) {
   return { systems: allowed.map((u) => ({ system: u, name: SYSTEMS[u] || u })), results };
 }
 
+async function uncodedSteps(db) {
+  const r = await db.query(
+    `SELECT * FROM (
+       SELECT DISTINCT ON (r.json->>'questionnaire' COLLATE "C", i->>'linkId' COLLATE "C")
+              r.json->>'questionnaire' AS questionnaire, i->>'linkId' AS link, i->>'text' AS text,
+              jsonb_path_exists(i, '$.extension[*] ? (@.url == "urn:vibe-rounds:pathway-step-code")') AS coded
+         FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
+         CROSS JOIN LATERAL jsonb_array_elements(r.json->'item') AS i
+        WHERE c.type = 'QuestionnaireResponse' AND c.status = 'active' AND starts_with(r.json->>'questionnaire', 'Questionnaire/pathway-')
+        ORDER BY r.json->>'questionnaire' COLLATE "C", i->>'linkId' COLLATE "C", r.recorded_at DESC
+     ) latest WHERE NOT coded`);
+  return r.rows.map((x) => ({ pathway: x.questionnaire.slice('Questionnaire/pathway-'.length), step: x.link.slice('step.'.length), text: x.text }));
+}
+
 const bodyOf = (req) => (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {});
 
 function codingQueueRoutes(pool, { limit = LIMIT } = {}) {
@@ -104,6 +121,12 @@ function codingQueueRoutes(pool, { limit = LIMIT } = {}) {
     api.get('/coding/queue', async (req, res) => {
       await authorizeCoding(pool, req.user, 'coding.queue.read');
       const items = await findQueue(pool);
+      res.json({ items: items.slice(0, limit), total: items.length, truncated: items.length > limit });
+    });
+
+    api.get('/coding/pathway-steps', async (req, res) => {
+      await authorizeCoding(pool, req.user, 'coding.queue.read');
+      const items = await uncodedSteps(pool);
       res.json({ items: items.slice(0, limit), total: items.length, truncated: items.length > limit });
     });
 
