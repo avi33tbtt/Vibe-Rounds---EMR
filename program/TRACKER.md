@@ -29,6 +29,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 1 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
+| S15 EMR core as contextual elements and pathways | 0 / 8 | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
 
 **Next: `do next`** = S14.02 (S14.01 done; O-1 to O-6 decided). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
@@ -227,6 +228,17 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S14.11** [EMR] Feed parity for encounter-built data. Done when: real-PostgreSQL test passes
 - [ ] **S14.12** [EMR] `engine` setting local or vcf, parity on the live demo. Done when: both give the same suggestions
 - [ ] **S14.13** [Owner] Record one full encounter by the engine on the live EMR
+
+## S15. EMR core as contextual elements and pathways
+> Added 2026-12-13 (owner idea). Details: `stages/S15-contextual-emr-core.md`. After S14.
+- [ ] **S15.01** [EMR] Design note: the OPD, IPD and emergency journeys, what each step records, gaps in the element format. Done when: owner has answered its open points
+- [ ] **S15.02** [Market] Vitals element set. Done when: installs; each element has code and unit
+- [ ] **S15.03** [Market] SOAP note template format and one OPD template. Done when: checker refuses a bad template
+- [ ] **S15.04** [EMR] SOAP note saved as Composition in the encounter. Done when: database test passes
+- [ ] **S15.05** [Market] Consult form content as Questionnaire, one OPD fever consult. Done when: checker passes
+- [ ] **S15.06** [EMR] Every existing save (problems, allergies, medications, labs) accepts the encounter. Done when: database test per save
+- [ ] **S15.07** [EMR] OPD fever visit end to end on the engine. Done when: browser check at 1280 and 390
+- [ ] **S15.08** [Owner] Use the OPD visit; say what is missing before IPD is planned. Done when: written feedback
 
 ## Later, not scheduled
 - Found 2026-12-12 (S13.02): Marketplace CI fails in `test/slice-e2e.test.js` (263 pass, 1 fail), the same on the commit before S13.02. The test needs the CCIS checkout, so it is skipped in a local run; because CI stops there, the later CI steps (including `check-market.js`) do not run.
