@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/avi33tbtt/VibeRounds-Context-Forms---VCF",
+  "commit": "ea946c62132d263f827d451e305da2f68e31d554",
+  "rule": "Whole files, verbatim, same relative paths. Never edit here; change VCF and copy again.",
+  "files": {
+    "src/runtime/context.js": "sha256:3e6d2f874e95a80e1758401d2afbc35f728b8a6c0e71e20b3f660a02a44d8181",
+    "src/forms/schema.js": "sha256:d521652b1244158e6e79687a6012cce8aed0c1ce7da0f3c4d9c02ccfaf1df409",
+    "src/terminology/triggers.js": "sha256:a98a2b481f79b67917599edd47aae78925ddf6444a9e76adc83b8985860646fd",
+    "mappings/item-kind-system.json": "sha256:0b1bc217b405c10de3b5d465c8f3f43a7576b5697889d090f25bcec8ccf08a5a",
+    "LICENSE": "sha256:35f8fd121b39d15fa5357a3835079762951b05b4bb6099b79937a26d7f68cfc5"
+  }
+}

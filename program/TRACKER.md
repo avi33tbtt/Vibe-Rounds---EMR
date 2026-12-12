@@ -28,10 +28,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
-| S14 Context engine in the EMR: elements and pathways build the encounter | 4 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
+| S14 Context engine in the EMR: elements and pathways build the encounter | 5 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
 
-**Next: `do next`** = S14.05 (S14.04 done). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
+**Next: `do next`** = S14.06 (S14.05 done; S14.06 also copies VCF's relation-set converter and suggest step, O-2; size it first). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -219,7 +219,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [x] **S14.02** [EMR] content loader `src/context/content.js`, `npm run content:install`; `test/context-content.test.js` 7/7; installs from Market `f229454`, a changed copy refused
 - [x] **S14.03** [EMR] element field spec `src/context/field.js`; `test/context-field.test.js` 3/3; 32 real elements: 13 number, 4 presence, 15 not inputs (with reason)
 - [x] **S14.04** [EMR] element writer `src/context/writer.js`: measurement or complaint with Encounter and Provenance; `test/context-writer-db.test.js` 3/3 on PostgreSQL 16. Fever and snake bite are complaints, diagnoses go through Problems (recommended 2026-12-13). Procedure and MedicationStatement not written: no element needs them yet
-- [ ] **S14.05** [EMR] Context builder (pure) from the patient's resources. Done when: same record, same context
+- [x] **S14.05** [EMR] context builder `src/context/builder.js` on VCF's resolver (vendored, `vendor/vcf/`); `test/context-builder.test.js` 3/3 on PostgreSQL 16
 - [ ] **S14.06** [EMR] Engine: vendored VCC matcher, `evaluate`. Done when: fever cases right and parity with VCF on every pack's generated cases
 - [ ] **S14.07** [EMR] Route `GET /api/encounters/:id/context`. Done when: permission matrix and outage test pass
 - [ ] **S14.08** [EMR] Encounter workspace screen. Done when: browser check at 1280 and 390
@@ -260,7 +260,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-13 | S14.01 | design note `docs/CONTEXT_ENGINE.md`; owner accepted O-1 to O-6; S14.01 done |
 | 2026-12-13 | S14.02 | content loader; 7/7; real Marketplace install and refusal checked |
 | 2026-12-13 | S14.03 | element field spec; 3/3; checked against the 32 real elements |
 | 2026-12-13 | S14.04 | element writer; database tests 18/18 with the related ones |
+| 2026-12-13 | S14.05 | context builder on the vendored VCF resolver; 34/34 with the related tests |
