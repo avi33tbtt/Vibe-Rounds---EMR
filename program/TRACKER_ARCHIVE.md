@@ -1035,3 +1035,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S13.06b2 | server start seeds the built-ins; remove CKD gone after restart; install again back; Cohort `7e400b7`, market tests 27/27 |
 | 2026-12-12 | S13.06b3 | Cohort card shows built-ins; remove, restart, install again checked in a browser; S13.06b built; Cohort `4932e1c` |
 | 2026-12-12 | S13.06c | split into c1 to c4; c1 built: `seedDefaults` in the Case install list; Case `47eb7d7`, market tests 35/35 |
+| 2026-12-12 | S13.06c2 | server start seeds the built-in diseases in the Case app; remove CKD stays gone after restart; Case `8feca5b`, `npm test` 0 fail |
