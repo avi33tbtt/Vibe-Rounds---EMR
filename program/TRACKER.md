@@ -19,7 +19,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 11 / 11 | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 8 / 8 | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 14 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 15 / 17 | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 23 / 23 | [stages/S6-vcc.md](stages/S6-vcc.md) |
 | S7 Marketplace: pathways, encyclopedia, analytics modules | 9 / 12 | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 8 / 15 | [stages/S8-release.md](stages/S8-release.md) |
@@ -45,12 +45,9 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 - [~] **S5.02** [Owner] FORMS DONE 2026-12-12: you named reviewer `avinash`, evidence "demo, no clinical claim", windows 7 and 90 days accepted; the three forms are released (VCF `75e64b8`). **Still open: the relations** (`core.fever-relations`, `dm.hba1c-relations` stay draft, no reviewer; HTN to Blood pressure draft not written; SNOMED 38341003, 90 days agreed). Was: Review the three demo relationships and forms (named reviewer, evidence). Prepared 2026-12-09: `docs/REVIEW_S5_02.md`. Blocked on your answers. Found: only two relationship drafts exist (fever, DM2); HTN to Blood pressure has none Since S5.09 (2026-12-10) VCF serves these links from slices, so review them in the Marketplace relation sets (`core.fever-relations`, `dm.hba1c-relations`), not in VCF's old files
 - (finished row S5.03 is in TRACKER_ARCHIVE.md, batch 2026-12-13)
 Owner 2026-12-10: VCF recommends (1) contextual elements (fever -> temperature), (2) pathways (fever -> 6 hourly fever charting), (3) case app analytics and (4) cohort app analytics (diabetes or hypertension -> that module). Only what an admin has activated in VCF is recommended. The connectome shows the whole encyclopedia; VCF shows only what is implemented.
-- [ ] **S5.12** [Market] Draft relations for pathways, case modules and cohort modules (fever, diabetes, hypertension), as far as the relation format allows; needs S7.11 for the fever pathway. Split first
-  - Sized 2026-12-11 (Market `scripts/relation-schema.js`): a `signals` relation goes from element or group to **pathway or element only**; `analytics-spec` is allowed only as the start of `requires`; there is no kind for a Cohort disease module; and `check-relations.js` resolves a `pathway` end only to `index.json` entries of type `pathway`, not to encyclopedia trajectories (so `core.fever-trajectory` cannot be an end yet). Split into a to d; tick when all are done
-  - [ ] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic. The format cannot say it: needs `signals` element to `analytics-spec` in `relation-schema.js`, `check-relations.js`, and VCF `to-slice.js` (it reports unknown kinds as left out). **Decision taken 2026-12-11 (recommended, owner: "take your recommended decision")**: yes, extend the format this way. Then size S per repo
-    - (finished sub-rows S5.12c1, S5.12c2a, S5.12c2b, S5.12c2c are in TRACKER_ARCHIVE.md, batch 2026-12-12)
-    - (finished rows S5.12c2d, S5.12d are in TRACKER_ARCHIVE.md, batch 2026-12-12 b)
-  - (finished sub-rows S5.12b are in TRACKER_ARCHIVE.md, batch 2026-12-11)
+- [x] **S5.12** [Market] Relations for pathways, case analytics and cohort modules (fever, diabetes, hypertension): a to d all done and tested 2026-12-12 (Market `0689e3b`, `d42a0c3`, `ac81978`, `183fc69`; VCC `67d58f8`, `5690809`; VCF `a1c691a`, `5e7d040`). Detail rows are in TRACKER_ARCHIVE.md
+  - [x] **S5.12c** [Market] Diabetes or hypertension signals a Case analytic: c1, c2a to c2d done (format extended, see S5.12)
+  - (finished sub-rows S5.12a, S5.12b, S5.12c1, S5.12c2a to c2d, S5.12d are in TRACKER_ARCHIVE.md)
 
 ## S6. Signals from VCC-FHIR
 Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows content to analysts and builders.
@@ -226,7 +223,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-13 | S5.12 | all sub-rows (a to d, c1 to c2d) already `[x]` and tested; parent ticked, main lines shortened; no code change |
 | 2026-12-13 | S12.13c | `packs/snake-bite` added (draft), 5 packs pass the checker with the EMR import step; Market `ced7d10`, 288 pass 0 fail; S12.13 ticks after run tests |
 | 2026-12-13 | S12.13b | snake bite elements, draft clotting time form and relation set added to the encyclopedia (draft codes, unverified); Market `f842e1a`, 286 pass 0 fail |
 | 2026-12-13 | S12.13a | snake bite Case pathway and profile authored and published under `fhir/case/` (draft codes, unverified); S12.13 split into a to c; Market `2659bec`, 286 pass 0 fail |
-| 2026-12-13 | run tests | PostgreSQL 16.16 here: EMR 455 tests, 442 pass, 0 fail, 13 skipped; Case 1544 tests, 1540 pass, 0 fail, 4 skipped; Market 317 tests, 286 pass, 0 fail, 31 skipped; packs ckd, dm2, fever, htn pass the checker with the EMR import step; ticked S12.06 (a to c), S12.12c, S12.16, S12.18 |
