@@ -1032,3 +1032,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S12.17a | EMR: converter for outside Bundles (pure); S12.17 split a to c; selftest ok |
 | 2026-12-12 | S12.16 | EMR: import route takes up to 10 MB, other routes 1 MB, same message on screen and server; `import-limit.test.js` 2/2; DB staging of a big file not run |
 | 2026-12-12 | S13.06b | split into b1 to b3; b1 built: `seedDefaults` in the Cohort install list; Cohort `a14602c`, market tests 22/22 |
+| 2026-12-12 | S13.06b2 | server start seeds the built-ins; remove CKD gone after restart; install again back; Cohort `7e400b7`, market tests 27/27 |
