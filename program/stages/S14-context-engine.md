@@ -35,7 +35,7 @@
 | S14.06 | EMR | Engine: vendor VCC `matcher.js`, `slice.js`, `when.js`, `reader.js`; `evaluate(context, content, asOf, demo)` gives elements to capture, pathways, why, matched and missing inputs | fever with no temperature gives the temperature element and the fever pathway; a recent temperature gives neither; parity with VCF on the four generated cases of every pack |
 | S14.07 | EMR | Route `GET /api/encounters/:id/context` (doctor, nurse; audited); content or engine down gives 200 `unavailable` with a reason | permission matrix and outage test pass |
 | S14.08 | EMR | Encounter workspace: checklist of elements with the right input per value type, pathway list, save one element, context refreshes | browser check at 1280 and 390: fever visit shows the temperature field, saving it removes it from the list |
-| S14.09 | EMR | Pathway steps as an SDC Questionnaire on the engine (replaces S12.10b to d): a step may be an element to capture; step status uses HL7 event-status; saved with Provenance | fever pathway fills and saves from the encounter |
+| S14.09 | EMR | Pathway steps that capture elements, on the engine (extends S12.10b to d): a step may be an element to capture; step status uses HL7 event-status; saved with Provenance | fever pathway fills and saves from the encounter |
 | S14.10 | EMR | Encounter record view: everything captured in this encounter, each item with what asked for it (element, relation, pathway) | a fever encounter lists its temperature, pathway steps and the relation behind each |
 | S14.11 | EMR | Feed parity: encounter-built data reaches the nine feed tables unchanged (de-identified, BP components) | real-PostgreSQL test: rows equal `mapResource`, nothing identified |
 | S14.12 | EMR | `engine` setting (`local` or `vcf`), parity check on the live demo, VCF kept for forms | both settings give the same suggestions on the demo patients |
@@ -45,4 +45,4 @@
 - All 32 elements and all relations are **draft, unreviewed**; the engine shows them only in demo mode. Reviewed content is a Marketplace and owner task (S5.02, S7.10c).
 - Five value types do not cover every real form (ranges, several answers, components). Blood pressure is a composite element today; S14.03 must show how, or say it cannot.
 - Codes are draft placeholders until S10 (real terminology); the engine never fills a missing code.
-- `S12.10b to d` are replaced by S14.09 if this stage is accepted; `S12.10a` (the pure Questionnaire module) is reused.
+- Owner 2026-12-13: S12.10b to d are built first, in order; S14.09 then extends that pathway form (steps that capture elements) and does not replace it.

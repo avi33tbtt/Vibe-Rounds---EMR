@@ -209,7 +209,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - (finished row S13.11 is in TRACKER_ARCHIVE.md, batch 2026-12-13)
 
 ## S14. Context engine in the EMR
-> Added 2026-12-13 (owner idea, planned by me). Details, decisions D-14a to D-14f and limits: `stages/S14-context-engine.md`. Do in order; it comes after the open S12 rows. Changes the 2026-12-10 note "only VCF suggests to the EMR" (recommended, tell me to change). If accepted, S14.09 replaces S12.10b to d.
+> Added 2026-12-13 (owner idea, planned by me). Details, decisions D-14a to D-14f and limits: `stages/S14-context-engine.md`. Do in order; it comes after the open S12 rows. Changes the 2026-12-10 note "only VCF suggests to the EMR" (recommended, tell me to change). Owner 2026-12-13: build S12.10b to d first, then S14 in order; S14.09 then builds on the saved pathway form of S12.10 instead of replacing it.
 - [ ] **S14.01** [EMR] `docs/CONTEXT_ENGINE.md`: boundary with VCF, element value type to FHIR, which saves carry an Encounter reference. Done when: note written, owner answered open points
 - [ ] **S14.02** [EMR] Content loader from a Marketplace folder, checksum-verified, pinned copy. Done when: a changed file is refused
 - [ ] **S14.03** [EMR] Element field spec (pure): five value types to FHIR value and input. Done when: each type right, implausible value refused
