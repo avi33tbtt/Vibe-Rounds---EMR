@@ -126,7 +126,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [~] **S12.04** [Market] `docs/DISEASE_PACK.md` written (pack folder, manifest `vibe-disease-pack/1`, derived review state, checker plan, synthetic cases, install route; open points A to H with recommended answers). Market `58510fb`. Done when: owner has read it and answered A to H; S12.05 waits for that
 - [ ] **S12.05** [Market] Pack checker (one command, names every fault)
 - [ ] **S12.06** [Market] DM2 rebuilt as the first pack. Needs S5.12c, S5.12d
-- [ ] **S12.07** [Market] Synthetic case generator: the four standard outcomes, dates relative to today
+- [~] **S12.07** [Market] Synthetic case generator: the four standard outcomes, dates relative to today. Built 2026-12-12: `scripts/pack-cases.js` (rules format `vibe-pack-case-rules/1`: trigger Condition, result with window, noRule Condition; writes four collection Bundles plus `index.json` with the date used and sha256s; `--check` regenerates with the recorded date and names every difference), `test/pack-cases.test.js` 6/6 (same outcomes for three different dates; planted faults named; the four Bundles pass the EMR `checkBundle` when `EMR_DIR` is given, which I ran), fixture `test/fixtures/pack-cases/rules.dm2.json`, `docs/DISEASE_PACK.md` section 5 note. Market `c1f1045`; all 262 test files: 232 pass, 0 fail, 30 skipped (no CCIS clone); `build-catalog --check` ok. Used the recommended answers E (committed, checked by regenerating) while A to H are still unanswered; the real DM2 `rules.json` comes with S12.06; not run against VCF (the "suggested or not" outcomes are by construction, not yet checked in VCF)
 - [ ] **S12.08** [VCF] Install, activate, deactivate a pack on the admin page, showing review state
 - [ ] **S12.09** [EMR] Find why pathways do not show; show the VCF pathway suggestion in the chart. Sized 2026-12-11: finding plus two builds across VCF and EMR, so split into a to d; tick when all are done
   - (finished sub-rows S12.09a, S12.09b are in TRACKER_ARCHIVE.md, batch 2026-12-12)
@@ -171,6 +171,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.07 | Market: synthetic case generator `scripts/pack-cases.js` (four outcomes, dates relative to today, `--check`); `pack-cases.test.js` 6/6; Market `c1f1045` |
 | 2026-12-12 | S5.12d4 | VCF: install pins `module` ends (install-list `disease-module`, checksum, version, record `modules`); admin lists them as `module`; `npm test` 38/38; VCF `5e7d040` |
 | 2026-12-12 | S5.12d3 | VCF: slice.js re-vendored (VCC `ea6cca2`); `to-slice.js` keeps element to module signals (`modules`); 38/38; VCF `a441fe1` |
 | 2026-12-12 | S5.12d2 | VCC: slice `signals` may end at a `module`; selftests 38/38; VCC `5690809` |
