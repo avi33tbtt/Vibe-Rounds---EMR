@@ -26,7 +26,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 5 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next row: S13.06.3b** (owner 2026-12-12: do S13 one by one).
+**Next row: S13.06.3b2** (owner 2026-12-12: do S13 one by one).
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -162,7 +162,9 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S13.06.2** [Market] (first part of S12.05) `scripts/check-pack.js <pack-dir>` (and `--all`): manifest via the schema, every part exists with the exact version and checksum (`fhir/manifest.json`, `install-list.json`, encyclopedia index), dependsOn exists and has no cycle, **opens the generator carrier and names the part when it has no `generator` block**. Done when: passes on a good pack; names every fault of a broken one, including a missing generator. Built 2026-12-12: `test/check-pack.test.js` 10/10 (good pack; missing generator in a module and in a profile; unreleased, wrong version or checksum; changed file; all faults at once; review rule; dependsOn missing, wrong version, cycle; the real released CKD files pass, also from the command line); schema now accepts version `unversioned` for parts; Marketplace suite 251 pass, 0 fail, 30 skipped; catalog, install-list and relations checks pass
   - [ ] **S13.06.3** [Market] The other checks of `docs/DISEASE_PACK.md` section 4. Needs S12.04 open points A to G (recommended answers assumed; H open). Sized 2026-12-12: five checks over size S, split into a to c; tick when all are done
     - [~] **S13.06.3a** [Market] Checks 4 (relation half) and 5: relation sets of a pack pass the relation schema; every end is a part of the pack or of a `dependsOn` pack; every `signals` ends in a pathway, Case analytic, Cohort module, or an element tied to a form by `measuredBy`. Market `fcd510c`; `test/check-pack.test.js` 15/15 (5 new, each with a failing example); Market suite 256 pass, 0 fail, 30 skipped; relation check ok. Decision made (tell me to change): the analytic and module ends count as signal ends, since S5.12c and S5.12d made them legal; the doc said only form or pathway. No real pack exists yet, so `--all` has nothing to check until S13.06.4
-    - [ ] **S13.06.3b** [Market] Check 3 (every element code exists in the repo's terminology references; draft codes reported as `unverified`) and the forms half of check 4 (forms pass `scripts/form-schema.js`). Done when: each has a failing example in a test
+    - [ ] **S13.06.3b** [Market] Check 3 and the forms half of check 4. Sized 2026-12-12: two checks, split into b1 and b2; tick when both are done
+      - [~] **S13.06.3b1** [Market] Forms half of check 4: each form passes `form-schema.js`, each field fits its element (`checkFormAgainstElements`), each dependency (exact version) is a part of the pack or a `dependsOn` pack. Market `8dc8794`; `test/check-pack.test.js` 19/19 (4 new, each with a failing example; the 5 relation tests now use valid forms and elements)
+      - [ ] **S13.06.3b2** [Market] Check 3: every element code of the pack exists in the repo's terminology references (`encyclopedia/terminology-reference`: system, role); draft codes reported as `unverified`. Done when: a code in an unknown system fails in a test
     - [ ] **S13.06.3c** [Market] Checks 8 and 9: synthetic cases (rules file valid, `pack-cases.js --check` clean, all case ids start `synthetic-`, four outcomes shown; the EMR import checker part needs a decision on how Market reaches the EMR checker). Done when: each has a failing example in a test
   - [ ] **S13.06.4** [Market] CKD pack: `packs/ckd/pack.json`, `cases/rules.json`, generated cases; CI step `check-pack.js --all`. Done when: checker passes on the CKD pack and names a missing generator if the block is removed
 - [ ] **S13.06b** [Cohort] DM2, HTN, CKD: installed by default, removable, reinstall from the Marketplace
@@ -191,7 +193,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S13.06.3b1 | split 3b into b1, b2; b1 built: pack checker proves forms; Market `8dc8794`, check-pack tests 19/19 |
 | 2026-12-12 | S13.06.3 | split into a to c; S13.06.3a built: pack checker proves relation sets; Market `fcd510c`, check-pack tests 15/15 |
 | 2026-12-12 | run tests (database) | PostgreSQL 16 here: EMR 92 test files pass (one stale import test fixed), Case 207 and Cohort 21 files pass, `stack:e2e` passes, live-smoke passes 9 steps; S12.14c, S12.17b, S8.15d, S8.15e `[x]`; finished rows moved to the archive |
 | 2026-12-12 | run tests | VCF 38/38, VCC 38/38, Market 232 pass 0 fail 30 skipped; real `dm2` module install check ok; S5.12c2d, S5.12d1 to d4, S5.12d, S12.07 now `[x]` |
-| 2026-12-12 | S12.07 | Market: synthetic case generator `scripts/pack-cases.js` (four outcomes, dates relative to today, `--check`); `pack-cases.test.js` 6/6; Market `c1f1045` |
