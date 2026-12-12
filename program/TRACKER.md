@@ -26,7 +26,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 5 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next row: S13.06.3c** (owner 2026-12-12: do S13 one by one).
+**Next row: S13.06.4** (owner 2026-12-12: do S13 one by one). S13.06.3 has a to c built (`[~]`), tick it with S13.06.4.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -165,7 +165,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
     - [~] **S13.06.3b** [Market] Check 3 and the forms half of check 4. Sized 2026-12-12: two checks, split into b1 and b2; tick when both are done
       - [~] **S13.06.3b1** [Market] Forms half of check 4: each form passes `form-schema.js`, each field fits its element (`checkFormAgainstElements`), each dependency (exact version) is a part of the pack or a `dependsOn` pack. Market `8dc8794`; `test/check-pack.test.js` 19/19 (4 new, each with a failing example; the 5 relation tests now use valid forms and elements)
       - [~] **S13.06.3b2** [Market] Check 3: every element code (anchor and crosswalk) is in a system the repo's terminology references hold; an anchor only in an `anchor` system (ICD is crosswalk only); no code text is a fault; demo placeholder codes are listed as `unverified` (result and command line), not faults. Market `bd5ce78`; `test/check-pack.test.js` 22/22 (3 new). Checking against a real release's code list waits for S10
-    - [ ] **S13.06.3c** [Market] Checks 8 and 9: synthetic cases (rules file valid, `pack-cases.js --check` clean, all case ids start `synthetic-`, four outcomes shown; the EMR import checker part needs a decision on how Market reaches the EMR checker). Done when: each has a failing example in a test
+    - [~] **S13.06.3c** [Market] Checks 8 and 9: rules file valid and for this pack; `cases/generated/` equals what the rules give (`checkCases`); four outcomes shown with their expected result; file names, Bundle ids, resource ids carry `synthetic-`, synthetic tag present. Market `beccc42`; `test/check-pack.test.js` 29/29 (7 new, each with a failing example), also with `EMR_DIR` set to a real EMR clone; Market suite 269 pass, 0 fail, 31 skipped. Decision made (tell me to change): the EMR import checker runs on every case only when `EMR_DIR` names an EMR clone (like `CCIS_DIR`); without it the result says `skipped` and the command line prints `not run`, not a fault. CI would need an EMR checkout to prove it (S13.06.4). The existing test packs now carry real generated cases
   - [ ] **S13.06.4** [Market] CKD pack: `packs/ckd/pack.json`, `cases/rules.json`, generated cases; CI step `check-pack.js --all`. Done when: checker passes on the CKD pack and names a missing generator if the block is removed
 - [ ] **S13.06b** [Cohort] DM2, HTN, CKD: installed by default, removable, reinstall from the Marketplace
 - [ ] **S13.06c** [Case] The same in the Case app
@@ -193,7 +193,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S13.06.3c | pack checker proves synthetic cases (checks 8, 9); EMR checker runs with `EMR_DIR`, else `not run`; Market `beccc42`, check-pack tests 29/29 |
 | 2026-12-12 | S13.06.3b2 | pack checker proves element codes; `unverified` list; Market `bd5ce78`, check-pack tests 22/22 |
 | 2026-12-12 | S13.06.3b1 | split 3b into b1, b2; b1 built: pack checker proves forms; Market `8dc8794`, check-pack tests 19/19 |
 | 2026-12-12 | S13.06.3 | split into a to c; S13.06.3a built: pack checker proves relation sets; Market `fcd510c`, check-pack tests 15/15 |
-| 2026-12-12 | run tests (database) | PostgreSQL 16 here: EMR 92 test files pass (one stale import test fixed), Case 207 and Cohort 21 files pass, `stack:e2e` passes, live-smoke passes 9 steps; S12.14c, S12.17b, S8.15d, S8.15e `[x]`; finished rows moved to the archive |
