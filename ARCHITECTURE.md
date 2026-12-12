@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (22 lines)
-- `ARCHITECTURE.md` (270 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (271 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -90,6 +90,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `KNOWN-LIMITS.md` (29 lines): Known limits (EMR, v0.1.0-demo candidate)
 - `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
 - `REVIEW_S7_10c.md` (89 lines): S7.10c review sheet: the diabetes and hypertension slice
+- `S12_14d_CHECKLIST.md` (44 lines): S12.14d: connect the live EMR and VCF (owner checklist)
 - `SECURITY_REVIEW_S8_14.md` (52 lines): S8.14 security review
 - `WHY_NO_PATHWAYS_S12_09.md` (34 lines): Why pathways do not show in the chart (S12.09a)
 
@@ -110,8 +111,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (179 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (1002 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (229 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (1041 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -119,6 +120,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S10-real-terminology.md` (15 lines): Stage S10: Real terminology across the whole ecosystem
 - `S11-user-guide.md` (13 lines): Stage S11: User guide
 - `S12-disease-packs.md` (33 lines): Stage S12: Disease packs, pathways in the EMR, demo toggle, two connected apps
+- `S13-ckd-installable-diseases.md` (36 lines): Stage S13: CKD everywhere, installable diseases, a generator with every disease
 - `S2-emr-core.md` (18 lines): Stage S2: EMR core and terminology
 - `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
 - `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
