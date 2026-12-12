@@ -54,8 +54,8 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 
 ## S7. Marketplace: pathways, encyclopedia, analytics modules
 - [ ] **S7.07** [Market] Publish released VCF forms under `fhir/` (owner 2026-12-10: released only; nothing from VCC). Tick when b and c are done
-  - [!] **S7.07b** [Market] Released VCF forms only into `fhir/vcf/`: import script separate from `import-fhir.js`, byte-for-byte, manifest with source commit and sha256, `--check`. Blocked on S5.02, then S5.03. Done when: a package imports, checksums verify
-  - [!] **S7.07c** [Market] Catalog and `check-market.js` read the new `fhir/vcf/` section (no unlisted or changed file). Blocked on S7.07b. Done when: tests with planted faults pass
+  - [x] **S7.07b** [Market] BUILT 2026-12-12: `scripts/import-vcf-forms.js` (`--vcf-app`, `--check`, `--verify`), `fhir/vcf/` = 3 released forms + package `vcf-demo` 1 byte for byte, manifest with VCF `75e64b8` and sha256; CI runs `--verify`; `coding-coverage.js` skips `fhir/vcf`; Market `test/import-vcf-forms.test.js` 4/4, full Market 275 pass, 0 fail, 31 skipped. Was: Released VCF forms only into `fhir/vcf/`: import script separate from `import-fhir.js`, byte-for-byte, manifest with source commit and sha256, `--check`. Blocked on S5.02, then S5.03. Done when: a package imports, checksums verify
+  - [~] **S7.07c** [Market] PART 2026-12-12: the verifier names a missing, changed or unlisted file (planted-fault tests pass, CI step added). **Not done:** `catalog.json` and `check-market.js` do not list the forms yet, and `build-install-list.js` makes no `form` entries (the test says so). Needed before S12.06c. Was: Catalog and `check-market.js` read the new `fhir/vcf/` section (no unlisted or changed file). Blocked on S7.07b. Done when: tests with planted faults pass
 - [ ] **S7.09** [Market] Encyclopedia 7.1, 7.3, 7.4 consumers (7.2 and Studio belong to the CCIS side). Sized 2026-12-11: more than one repo and module, so split into a to e; tick when all are done. 7.1 (Studio shows Channel A suggestions) is the CCIS side, so it has no row here; **Owner**: confirm 7.1 is out of this programme
   - [ ] **S7.09e** [Market] 7.4 external connector (CDS Hooks / FHIR API). **Decision taken 2026-12-11 (recommended): drop this row**, nothing to build. VCF already serves CDS Hooks and `/suggest` (S5), and VCC T-081 is CDS Hooks (S8.11). Drop this row, or say what a Marketplace connector adds
 - [ ] **S7.10** [Market] Encyclopedia 8.1 to 8.4 slice, end to end, clinical review, gaps. Sized 2026-12-11: four plan chunks, and 8.1 alone is about 10 new elements plus relations; split into a to d; tick when all are done. Done when: gap list
@@ -222,6 +222,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 | 2026-12-12 | S12.06a | DM2 module has a `generator` block, output unchanged; Cohort `40b685d`, Market `39c4fe3` |
 | 2026-12-12 | run tests (EMR) | EMR on PostgreSQL 16: 455 tests, 442 pass, 0 fail, 13 skipped (TZ=UTC); S12.17a, S12.19a, S12.19b ticked |
 | 2026-12-12 | S5.02 (forms), S5.03 | three VCF forms released, reviewer avinash, package vcf-demo 1; VCF `75e64b8` |
+| 2026-12-12 | S7.07b | released VCF forms under `fhir/vcf/`, importer and verifier; Market `c3117a4` |
 | 2026-12-12 | S12.06b | DM2 profile has a `generator` block, other profiles unchanged; Case `4837bc3` |
 | 2026-12-12 | S12.06 | sized by a draft DM2 pack (not committed): the checker named 3 faults (no generator in module and profile, form end not a part); split into a to c; S12.05 set to `[~]` |
 | 2026-12-12 | S13.11 | one end-to-end script `scripts/s13-e2e.py`, 8/8 steps pass; fixed a race in the two Case install checks (Case `94b9250`) |
