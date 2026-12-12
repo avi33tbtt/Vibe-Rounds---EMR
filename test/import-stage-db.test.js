@@ -49,17 +49,31 @@ test('a doctor stages a good Bundle: 201, items held, no record created, one aud
   const a = await audits(); assert.strictEqual(a.length, a0 + 1); assert.deepStrictEqual(a.at(-1), { role: 'doctor', outcome: 'allowed', patient_id: null });
 });
 
-test('a bad Bundle is refused with every reason, nothing is stored', { skip }, async () => {
-  const before = await counts();
+test('S12.18: an ICD-coded resource and a Practitioner are left out and listed; the rest is staged', { skip }, async () => {
   const b = chart('pt-htn-b.json');
   const i = b.entry.findIndex((e) => e.resource.resourceType === 'Condition');
   b.entry[i].resource.code = { coding: [{ system: 'http://hl7.org/fhir/sid/icd-10', code: 'I10' }] };
   b.entry.push({ resource: { resourceType: 'Practitioner', id: 'x', name: [{ family: 'Y' }] } });
   const r = await post('doctor', b);
+  assert.strictEqual(r.status, 201);
+  const j = await r.json();
+  assert.strictEqual(j.leftOut.total, 2);
+  assert.ok(j.leftOut.items.some((m) => /ICD/.test(m.reason)) && j.leftOut.items.some((m) => /Practitioner/.test(m.resource)));
+  assert.strictEqual(j.batch.entryCount, b.entry.length - 2, 'the left-out items are not staged');
+});
+
+test('a bad Bundle is refused with every reason, nothing is stored', { skip }, async () => {
+  const before = await counts();
+  const b = chart('pt-htn-b.json');
+  const o = b.entry.find((e) => e.resource.resourceType === 'Condition');
+  b.entry.push(JSON.parse(JSON.stringify(o)));                                                          // the same Condition twice
+  const w = b.entry.find((e) => e.resource.resourceType === 'Observation') || b.entry.find((e) => e.resource.resourceType === 'Encounter');
+  w.resource.subject = { reference: 'Patient/someone-else' };                                           // refers to another patient
+  const r = await post('doctor', b);
   assert.strictEqual(r.status, 400);
   const j = await r.json();
   assert.strictEqual(j.code, 'INVALID');
-  assert.ok(j.problems.length >= 2 && j.problems.some((m) => /ICD/.test(m)) && j.problems.some((m) => /Practitioner/.test(m)));
+  assert.ok(j.problems.length >= 2 && j.problems.some((m) => /more than once/.test(m)) && j.problems.some((m) => /not the Patient in the Bundle/.test(m)), JSON.stringify(j.problems));
   assert.deepStrictEqual(await counts(), before);
   for (const x of [{}, [], { resourceType: 'Patient' }]) { assert.strictEqual((await post('doctor', x)).status, 400); }
   assert.deepStrictEqual(await counts(), before);
