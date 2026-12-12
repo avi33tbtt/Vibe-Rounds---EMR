@@ -29,7 +29,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next: `run tests`** (or S12.09d, S12.11 or S12.14d; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
+**Next: `run tests`** (or S12.11b, S12.09d or S12.14d; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -140,6 +140,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [ ] **S12.09d** [Owner, EMR, VCF] Check the live apps (after S12.14): installs kept, admin page and demo switch reachable, panel shows
 - [ ] **S12.10** [EMR] Decision then build: pathway as SDC Questionnaire with terminology (owner chooses Questionnaire only, or PlanDefinition plus Questionnaire)
 - [ ] **S12.11** [Market] Hypertension pack. Needs S5.12d
+  - Sized 2026-12-12 (same shape as S12.06): Cohort module `htn` and Case profile `htn` have no `generator` block, Market has no `packs/htn`, no HTN pathway exists in `index.json`, and the BP form is released in VCF only (same fault 3 as S12.06c). Over size S across three repos: split into a to c; tick when all are done. Decisions made (tell me to change): generator values = the built-in table, so no output changes; the pack is added only after a and b, and its BP form end waits on the S12.06c decision
+  - [~] **S12.11a** [Cohort] `generator` block in `disease-modules/htn.json` (`drug` thiazide 0.25, betablocker 0.15, mra 0.06; `attend` Potassium 0.70, Creatinine 0.65, eGFR 0.65; no `cohortShare`). Cohort `f3b7104`; with a fixed end date 9 seed and option combinations give identical bundles before and after; `synthetic-disease.js --selftest` 28, `disease-module.js --selftest` 178. Market copy of `htn.json` not refreshed yet (part of c)
+  - [ ] **S12.11b** [Case] `generator` block in `profiles/htn.json` (data shape like `dm2`); existing profiles unchanged
+  - [ ] **S12.11c** [Market] Import both, add `packs/htn` (relations, elements, module, profile, rules, 4 cases); BP form end per the S12.06c decision. Done when: `check-pack.js --all` passes with `htn`
 - [ ] **S12.12** [Market] Fever pack with the fever pathway. Needs S7.11
 - [ ] **S12.13** [Market] Snake bite pack (20 min clotting time, pathway): proof that the route repeats
 - [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
@@ -226,6 +230,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S12.11a | HTN Cohort module has a `generator` block, output unchanged; Cohort `f3b7104`; S12.11 split into a to c |
 | 2026-12-12 | S12.08a | install list kind `pack` (fits vcf only), one entry per pack manifest; Market `b20e9f0`, 310 tests 0 fail; S12.08 split into a to d |
 | 2026-12-12 | S12.06a | DM2 module has a `generator` block, output unchanged; Cohort `40b685d`, Market `39c4fe3` |
 | 2026-12-12 | run tests (EMR) | EMR on PostgreSQL 16: 455 tests, 442 pass, 0 fail, 13 skipped (TZ=UTC); S12.17a, S12.19a, S12.19b ticked |
