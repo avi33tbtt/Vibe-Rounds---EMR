@@ -112,7 +112,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (290 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (294 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1100 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -145,6 +145,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `chart-export.js` (45 lines): S8.12b (E7.1): "Download chart (FHIR)" button on an opened chart, doctor only. Saves exactly what GET /api/patients/:id/fhir-export returns. PROTOTYPE. Synthetic data onl
 - `coding.js` (66 lines): S4.07g2: Coding screen shell: tab switching and terminology release status. $, api, show come from app.js.
 - `complaints.js` (105 lines): S4.08b: complaints in the chart, above Problems: list, add, correct. $, api, show come from app.js; charted from patients.js.
+- `context-view.js` (59 lines): S14.08b: what the encounter workspace says, as plain data (no DOM, so test/context-view.test.js can run it). Server text is never HTML.
+- `context.js` (97 lines): S14.08b: encounter workspace: the elements to capture and the pathways suggested for one open encounter, save one element at a time.
 - `encounters.js` (94 lines): S4.04c: encounter list, start, finish, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
 - `explorer-link.js` (21 lines): S8.08a: "Explore" link to the VCC visual explorer at one concept. Only the code is in the address. PROTOTYPE. Synthetic data only.
 - `forms.js` (221 lines): S5.07e1: form suggestions from VCF in the chart. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
@@ -185,7 +187,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `src/context/`
 - `builder.js` (14 lines): S14.05: the patient's current resources -> the facts the engine reads. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `content.js` (108 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `engine.js` (63 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `engine.js` (80 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (57 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
@@ -262,17 +264,19 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 101 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js` ...
+- 102 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
 - `complaints.check.py` (79 lines)
+- `context.check.py` (93 lines)
 - `forms.check.py` (83 lines)
 - `pathway-fill.check.py` (97 lines)
 - `pathways.check.py` (80 lines)
 
 ### `test/browser/__pycache__/`
 - `chart-export.check.cpython-312.pyc` (34 lines)
+- `context.check.cpython-312.pyc` (38 lines)
 
 ### `test/fixtures/import-outside/`
 - `bad-hand-edited.json` (12 lines)

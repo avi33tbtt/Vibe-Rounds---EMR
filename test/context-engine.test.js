@@ -105,3 +105,26 @@ test('parity: the same answers as VCF on those cases', { skip: noMarket || (vcf 
     assert.ok(compared > 0, 'VCF suggested something to compare');
   } finally { fs.rmSync(dir, { recursive: true }); }
 });
+
+// S14.09a: the suggested pathway carries its steps, and they make the same Questionnaire the VCF route makes.
+const { enginePathwayInput } = require('../src/pathways/engine-steps');
+const { pathwayQuestionnaire } = require('../src/pathways/questionnaire');
+
+test('S14.09a: the fever pathway carries its steps, with the element each records', { skip: noMarket }, () => {
+  const p = evaluate(context([SN + '|386661006']), content, { demo: true }).pathways[0];
+  assert.deepStrictEqual(p.steps.map((s) => s.id), ['measure', 'recheck']);
+  assert.strictEqual(p.steps[1].dueWithinHours, 6);
+  assert.deepStrictEqual(p.steps[1].elements.map((e) => [e.id, e.field.input]), [['core.body-temperature', 'number']]);
+  assert.deepStrictEqual(p.steps[0].forms, ['core.vitals-form']);
+  const q = pathwayQuestionnaire(enginePathwayInput(p));
+  assert.strictEqual(q.item.length, 2);
+  assert.match(q.title, /draft/i);
+});
+
+test('S14.09a: an unknown step element is listed without a field; no steps give no form', () => {
+  const none = enginePathwayInput({ id: 'x', version: '0.1.0', name: 'X', draft: true, steps: null });
+  assert.deepStrictEqual(none.steps, []);
+  assert.throws(() => pathwayQuestionnaire(none), /no steps/);
+  const one = enginePathwayInput({ id: 'x', version: '0.1.0', draft: false, steps: [{ id: 'a', label: 'A', elements: [{ id: 'gone', field: null }] }] });
+  assert.deepStrictEqual([one.reviewState, one.steps], ['reviewed', [{ id: 'a', label: 'A' }]]);
+});
