@@ -3,4 +3,5 @@
 !.env.example
 terminology/licensed/
 node_modules/
+content/installed*/
 *.log

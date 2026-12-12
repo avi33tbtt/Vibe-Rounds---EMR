@@ -13,7 +13,8 @@
     "start": "node scripts/serve.js",
     "stack": "node scripts/stack.js",
     "stack:e2e": "node --test test/stack-e2e.test.js",
-    "smoke:live": "node scripts/live-smoke.js"
+    "smoke:live": "node scripts/live-smoke.js",
+    "content:install": "node scripts/install-content.js"
   },
   "dependencies": {
     "express": "^5.3.0",

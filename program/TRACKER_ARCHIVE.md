@@ -1092,3 +1092,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S13.08 | split into a to f (profile `analytic` block and generic analytic, V4 and V1, gate, data generator, Market files, browser check); nothing built |
 | 2026-12-12 | S13.07c | heart failure playbook on the Cohort dashboard, only while installed; checked with PostgreSQL and a browser, 29/29; Cohort `ddf8de0` |
 | 2026-12-12 | S13.07b | heart failure Cohort module published in the Marketplace only; Market `14efc56`, 298 tests 0 fail |
+| 2026-12-13 | S12.10d2 | trajectory step code allowed (SNOMED CT or LOINC); Market `f229454`, 290 pass 0 fail |
