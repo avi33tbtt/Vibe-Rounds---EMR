@@ -24,8 +24,11 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
+| S13 CKD everywhere, installable diseases, generator with every disease | 0 / 11 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next row: S8.15h** (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
+**Next row: S13.01** (owner 2026-12-12: do S13 one by one).
+
+Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
 ## S0. Baseline: prove what exists, decide what is open
 - [~] **S0.02** [VCF] T-100a/b, T-101 wait for [Owner] real OpenRouter key run (UI-CHECK AI settings 4, 12-28)
@@ -146,6 +149,20 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S12.19a** [EMR] Real Synthea transaction Bundle (owner's attachment, 600 entries, 2.2 MB, unedited) and a hand-edited bad file in `test/fixtures/import-outside/` with `README.md` (source of each, expected result); `test/import-outside.test.js` 2/2, all 19 import tests pass. **Finding: the real Synthea file is refused** (296 coding problems: survey Observations coded in LOINC, DiagnosticReports with two LOINC codings, CVX as primary vaccine code; 145 items left out first); so no "staged" file yet, see S12.20
   - [~] **S12.19b** [EMR] HAPI-style example: the owner has no real HAPI file (2026-12-12), so `hapi-style-searchset.json` is a **hand-written look-alike**, labelled so in the README (replace it if a real file turns up). Staged with a report: 2 references rewritten, 2 left out, 4 staged, 1 text-only place. `test/import-outside.test.js` 3/3
 - [ ] **S12.20** [Owner] Decide whether a real Synthea patient should stage. Today `contracts/coding-rules.json` refuses it: (1) Observation that is not laboratory or vital-signs: LOINC primary refused, rule wants SNOMED CT (254 places in the sample); (2) DiagnosticReport with a second LOINC coding (29); (3) Immunization with CVX as primary coding (13; rule: SNOMED CT first, CVX only additional). Options: keep the rules (the file stays refused, with reasons), or allow the three on import only. Nothing is changed until you decide
+
+## S13. CKD everywhere, installable diseases, a generator with every disease
+> Added 2026-12-12 (owner). Do in order. Rules and decisions: `stages/S13-ckd-installable-diseases.md`.
+- [ ] **S13.01** [Case] `npm test` ends by itself (it also starts the browser helper servers today)
+- [ ] **S13.02** [Market] Import CKD into `fhir/` (Case profile, pathway, analytic; Cohort module)
+- [ ] **S13.03** [Cohort] CKD synthetic generator, as for DM2+HTN, from a `generator` block
+- [ ] **S13.04** [Case] CKD data profile for the Case generator
+- [ ] **S13.05** [Cohort, Case] An installed disease brings its generator
+- [ ] **S13.06** [Market] Pack checker (S12.05) with a required generator; CKD pack
+- [ ] **S13.07** [Market, Cohort] Heart failure, Cohort, install first then use
+- [ ] **S13.08** [Market, Case] Heart failure, Case
+- [ ] **S13.09** [Market, Cohort] COPD, Cohort
+- [ ] **S13.10** [Market, Case] COPD, Case
+- [ ] **S13.11** [All] End to end: install, generate, analyse, remove
 
 ## Later, not scheduled
 - Found 2026-12-11 (S8.14c): finding 1 in `docs/SECURITY_REVIEW_S8_14.md` (analytics apps held the EMR owner login) is fixed (owner asked; stack tests 4/4). Finding 2 (no sign-in lockout) is fixed too (`test/login-throttle.test.js` 2/2). Findings 3 to 19 are open.
