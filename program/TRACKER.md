@@ -30,8 +30,10 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 6 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
+| S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 9 | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
+| S17 Authoring process | 0 / 3 | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 
-**Next: `do next`** = S14.07 (S14.06 done). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
+**Next: `do next`** = S14.07 (S14.06 done). Order: S14.07, S14.08, S17.01, S17.02, S14.09, S16, then S14.10 to S14.13, S17.03, S15. (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -239,6 +241,24 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S15.06** [EMR] Every existing save (problems, allergies, medications, labs) accepts the encounter. Done when: database test per save
 - [ ] **S15.07** [EMR] OPD fever visit end to end on the engine. Done when: browser check at 1280 and 390
 - [ ] **S15.08** [Owner] Use the OPD visit; say what is missing before IPD is planned. Done when: written feedback
+
+## S16. Intelligent follow-up (fever chart, snake bite)
+> Added 2026-12-13. Details: `stages/S16-S17-followup-authoring.md`. After S14.09 and S17.02.
+- [ ] **S16.01** [EMR] Design note: value rules (temperature above a limit), accept or skip a suggestion, due list, stopping a pathway. Done when: owner has answered its open points
+- [ ] **S16.02** [VCC, Market] `when` may test a value against a limit with a unit; checker and matcher agree; copied to VCF and EMR. Done when: parity cases pass, wrong unit refused
+- [ ] **S16.03** [Market] Relations to the 6 hourly fever chart and the snake bite pathway, with generated cases. Done when: engine suggests each in its case only
+- [ ] **S16.04** [EMR] Add a suggested pathway to the patient (CarePlan), skip it, or stop it. Done when: database test; a skipped one stays away for that encounter
+- [ ] **S16.05** [EMR] Due list from active pathways, overdue shown. Done when: a 6 hourly step shows due, then overdue, then done
+- [ ] **S16.06** [EMR] Fever chart: temperatures over time. Done when: browser check at 1280 and 390
+- [ ] **S16.07** [EMR] Patient timeline across encounters. Done when: two encounters show in order, entered-in-error left out
+- [ ] **S16.08** [EMR] Data consistency: same reading twice asks to confirm; a correction keeps history. Done when: database test
+- [ ] **S16.09** [Case, Cohort] Engine-recorded data is counted by the installed disease modules. Done when: a synthetic encounter changes the expected counts
+
+## S17. Authoring
+> Added 2026-12-13. One clear route from a clinical need to installed content. Start after S14.08.
+- [ ] **S17.01** [Market] Audit what the Studio, CCIS and the Marketplace scripts can author today (elements, relations, pathways, forms). Done when: a short table with gaps and one recommended route
+- [ ] **S17.02** [Market] `docs/AUTHORING.md`: need, draft, check, test cases, preview in the EMR, clinician review, publish. Done when: the owner authors one element and one relation by following it
+- [ ] **S17.03** [Market] One check command for design consistency (every element coded with a unit, every relation and pathway has cases, no orphan). Done when: a planted fault of each kind fails
 
 ## Later, not scheduled
 - Found 2026-12-12 (S13.02): Marketplace CI fails in `test/slice-e2e.test.js` (263 pass, 1 fail), the same on the commit before S13.02. The test needs the CCIS checkout, so it is skipped in a local run; because CI stops there, the later CI steps (including `check-market.js`) do not run.
