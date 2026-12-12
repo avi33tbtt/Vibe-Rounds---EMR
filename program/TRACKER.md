@@ -28,6 +28,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
+| S14 Context engine in the EMR: elements and pathways build the encounter | 0 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 
 **Next: `do next`** (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
@@ -206,6 +207,22 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S13.10a** [Market] COPD Case profile (`generator` data shape: 4 labs with typical and spread, 6 drug classes with shares, diabetes 0.2, hypertension 0.4; `analytic` block with the same labs and drug classes from the COPD module; 4 line charts `detail-chart-1` to `-4`) and pathway authored in `authored/case/` (committed first, `db65a1a`) and published under `fhir/case/`; `AUTHORED_CASE_DISEASES` and `PATHWAY_CODES` gain `copd` (draft SNOMED 13645005); the error filter in `import-fhir.js` now uses the disease key instead of the fixed text `hf`. Sources: Case `3317682`, Cohort `d627eb5` (unchanged, so no other manifest line moved). Market `f36066b`; 302 tests, 271 pass, 0 fail, 31 skipped (no CCIS checkout); every `--check` script, `check-relations`, `check-dependencies`, `check-governance`, `coding-coverage` pass; second import identical; coding-coverage count test raised 16 to 18. **Demo codes and numbers, not verified; not signed; CI not seen running; `check-market.js` not run (needs a CCIS checkout); eosinophils are generated to one decimal, so they take few distinct values**
   - [x] **S13.10b** [Case] `test/browser/copd-case.check.py` (like `hf-case.check.py`) on the real `server.js`, PostgreSQL 16, headless Chromium and the real Marketplace clone, **30/30**: clean app has no COPD profile, pathway, generator entry or analytic (generate refused in words); sync, install both from the card, restart: present; 60 generated COPD patients imported; `copd-review` runs in V2, V4 (4 line charts) and V1 with rows; remove both, restart: gone, `copd-review` cannot run, CKD untouched; no page error. `hf-case.check.py` still 30/30; Case `npm test` 1491 pass, 0 fail, 54 skipped. Case `8b4636b`; no Case code change needed. Screenshot only, not looked at by eye
 - (finished row S13.11 is in TRACKER_ARCHIVE.md, batch 2026-12-13)
+
+## S14. Context engine in the EMR
+> Added 2026-12-13 (owner idea, planned by me). Details, decisions D-14a to D-14f and limits: `stages/S14-context-engine.md`. Do in order; it comes after the open S12 rows. Changes the 2026-12-10 note "only VCF suggests to the EMR" (recommended, tell me to change). If accepted, S14.09 replaces S12.10b to d.
+- [ ] **S14.01** [EMR] `docs/CONTEXT_ENGINE.md`: boundary with VCF, element value type to FHIR, which saves carry an Encounter reference. Done when: note written, owner answered open points
+- [ ] **S14.02** [EMR] Content loader from a Marketplace folder, checksum-verified, pinned copy. Done when: a changed file is refused
+- [ ] **S14.03** [EMR] Element field spec (pure): five value types to FHIR value and input. Done when: each type right, implausible value refused
+- [ ] **S14.04** [EMR] Element writer: captured value to Observation, Condition, Procedure or MedicationStatement with Encounter, coding[0], Provenance. Done when: database test, wrong-system code refused
+- [ ] **S14.05** [EMR] Context builder (pure) from the patient's resources. Done when: same record, same context
+- [ ] **S14.06** [EMR] Engine: vendored VCC matcher, `evaluate`. Done when: fever cases right and parity with VCF on every pack's generated cases
+- [ ] **S14.07** [EMR] Route `GET /api/encounters/:id/context`. Done when: permission matrix and outage test pass
+- [ ] **S14.08** [EMR] Encounter workspace screen. Done when: browser check at 1280 and 390
+- [ ] **S14.09** [EMR] Pathway steps as Questionnaire on the engine. Done when: fever pathway fills and saves from the encounter
+- [ ] **S14.10** [EMR] Encounter record view with what asked for each item. Done when: fever encounter shows item and reason
+- [ ] **S14.11** [EMR] Feed parity for encounter-built data. Done when: real-PostgreSQL test passes
+- [ ] **S14.12** [EMR] `engine` setting local or vcf, parity on the live demo. Done when: both give the same suggestions
+- [ ] **S14.13** [Owner] Record one full encounter by the engine on the live EMR
 
 ## Later, not scheduled
 - Found 2026-12-12 (S13.02): Marketplace CI fails in `test/slice-e2e.test.js` (263 pass, 1 fail), the same on the commit before S13.02. The test needs the CCIS checkout, so it is skipped in a local run; because CI stops there, the later CI steps (including `check-market.js`) do not run.
