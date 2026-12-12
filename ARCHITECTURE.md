@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (305 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (316 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (24 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -112,7 +112,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (287 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (291 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1100 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -218,6 +218,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
 - `coding-queue.js` (152 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `complaints.js` (72 lines): S4.08a: complaints (what the patient reports). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `context.js` (83 lines): S14.07: GET /api/encounters/:id/context -> what to capture and which pathway to suggest. Writes nothing. PROTOTYPE. Synthetic data only.
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `fhir-export.js` (26 lines): S8.12a (E7.1): FHIR export of one patient's whole chart. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -261,7 +262,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 99 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js` ...
+- 100 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
