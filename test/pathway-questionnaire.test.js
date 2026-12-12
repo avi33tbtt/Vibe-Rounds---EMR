@@ -44,3 +44,14 @@ test('answers become a completed QuestionnaireResponse in pathway order; unknown
   refuse({ measure: 'completed' }, /authored/, { ...ctx, authored: 'yesterday' });
   refuse([], /object/);
 });
+
+test('S12.10d3: a coded step carries its code in the form and the response; another system refuses the pathway', () => {
+  const code = { system: 'http://loinc.org', code: '8310-5', display: 'Body temperature' };
+  const coded = { ...fever, steps: [{ id: 'measure', label: 'Measure', code }, { id: 'review', label: 'Review' }] };
+  const q = pathwayQuestionnaire(coded);
+  assert.deepStrictEqual(q.item.map((i) => i.code.map((c) => c.code)), [['8310-5', 'measure'], ['review']]);
+  const r = pathwayResponse(q, { measure: 'completed', review: 'not-done' }, { patientId: 'p1', authored: '2026-12-13T09:00:00Z' });
+  assert.deepStrictEqual(r.item.map((i) => i.extension), [[{ url: 'urn:vibe-rounds:pathway-step-code', valueCoding: code }], undefined]);
+  for (const system of ['http://hl7.org/fhir/sid/icd-10', 'http://www.nlm.nih.gov/research/umls/rxnorm']) bad({ ...fever, steps: [{ id: 'a', label: 'A', code: { system, code: '1' } }] }, /SNOMED CT or LOINC/);
+  bad({ ...fever, steps: [{ id: 'a', label: 'A', code: { system: 'http://loinc.org', code: 'a b' } }] }, /unusable code/);
+});

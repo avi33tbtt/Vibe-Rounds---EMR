@@ -7,6 +7,10 @@
   const say = (t) => { $('pathwayFillStatus').textContent = t; };
   const el = (tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; if (t !== undefined) x.textContent = t; return x; };
   const base = (o) => `/patients/${encodeURIComponent(o.patient.id)}/pathway-form`;
+  const SYSTEM_NAMES = { 'http://snomed.info/sct': 'SNOMED CT', 'http://loinc.org': 'LOINC' };
+  // A step's terminology code as words, or '' when it has none (the local step id is not shown).
+  const codeText = (c) => (c && SYSTEM_NAMES[c.system] ? `${SYSTEM_NAMES[c.system]} ${c.code}${c.display ? ' ' + c.display : ''}` : '');
+  const savedCode = (a) => codeText(((a.extension || []).find((e) => e.url === 'urn:vibe-rounds:pathway-step-code') || {}).valueCoding);
   const selects = () => [...$('pathwayFields').querySelectorAll('select')];
 
   function close() {
@@ -51,13 +55,15 @@
       label.htmlFor = select.id;
       select.append(new Option('Not answered', ''), ...it.answerOption.map((o) => new Option(o.valueCoding.display, o.valueCoding.code)));
       select.addEventListener('change', unreview);
+      const code = codeText((it.code || [])[0]);
       row.append(label, el('br'), select);
+      if (code) row.append(el('br'), el('span', 'note-meta', code));
       return row;
     }));
     $('pathwaySaved').replaceChildren(...(body.saved.length ? body.saved.map((s) => {
       const li = el('li'), change = el('button', '', 'Change');
       li.append(el('p', 'note-meta', `Saved ${new Date(s.authored).toLocaleString()} · version ${s.version}`),
-        ...s.item.map((a) => el('p', 'note-text', `${a.text}: ${a.answer[0].valueCoding.display}`)), change);
+        ...s.item.map((a) => el('p', 'note-text', `${a.text}: ${a.answer[0].valueCoding.display}${savedCode(a) ? ` (${savedCode(a)})` : ''}`)), change);
       change.type = 'button';
       change.addEventListener('click', () => fill(s.item, { responseId: s.responseId, version: s.version }));
       return li;

@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (22 lines)
-- `ARCHITECTURE.md` (278 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (279 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -111,7 +111,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (250 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (254 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1094 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -154,6 +154,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `needs-coding.js` (184 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
 - `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
+- `pathway-fill.js` (116 lines): S12.10c: fill a suggested pathway in the chart, review, save, and show the saved answers. $, api, show, charted come from app.js and patients.js.
 - `pathways.js` (56 lines): S12.09c: what one suggested pathway says, as plain text lines (no DOM, so test/pathway-view.test.js can run it). Server text is never HTML.
 - `patients.js` (104 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
 - `problems.js` (86 lines): S4.02d: add and correct problems. $, api, show come from app.js; charted and loadProblems from patients.js. PROTOTYPE. Synthetic data only.
@@ -194,7 +195,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `limits.js` (7 lines): S12.16: the size limit of one file on the Import tab, in bytes. Only POST /api/import/stage may carry a body this large; every other
 
 ### `src/pathways/`
-- `questionnaire.js` (65 lines): S12.10a: a suggested pathway as an SDC Questionnaire, and a filled one as a QuestionnaireResponse. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `questionnaire.js` (81 lines): S12.10a: a suggested pathway as an SDC Questionnaire, and a filled one as a QuestionnaireResponse. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/seed/`
 - `synthetic.js` (71 lines): S3.01 (E3.0): seeded SYNTHETIC diabetes and hypertension patients, written through the resource store.
@@ -255,6 +256,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `chart-export.check.py` (64 lines)
 - `complaints.check.py` (79 lines)
 - `forms.check.py` (83 lines)
+- `pathway-fill.check.py` (94 lines)
 - `pathways.check.py` (80 lines)
 
 ### `test/browser/__pycache__/`

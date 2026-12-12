@@ -88,3 +88,18 @@ test('viewer, lab and admin are refused; bad answers, versions, pathways and out
   const audit = await pool.query("SELECT username, outcome FROM emr.audit_log WHERE action = 'pathway.fill' AND outcome = 'refused'");
   assert.strictEqual(audit.rows.length, 6);
 });
+
+test('S12.10d3: a step code is stored in the saved response; an ICD step code is 422 and nothing is stored', { skip }, async () => {
+  const code = { system: 'http://loinc.org', code: '8310-5' };
+  const pathway = (c) => ({ status: 'ok', pathways: [{ ...fever, steps: [{ id: 'measure', label: 'Measure', code: c }] }] });
+  const send = () => call('doctor', '/patients/p2/pathway-form/save', body({ measure: 'completed' }));
+  answer = pathway(code);
+  const r = await send();
+  assert.strictEqual(r.status, 201);
+  const row = (await pool.query("SELECT json FROM emr.resource WHERE type = 'QuestionnaireResponse' AND id = $1", [r.body.responseId])).rows[0];
+  assert.deepStrictEqual(row.json.item[0].extension[0].valueCoding, code);
+  const before = await counts();
+  answer = pathway({ system: 'http://hl7.org/fhir/sid/icd-10', code: 'R50.9' });
+  assert.strictEqual((await send()).status, 422);
+  assert.deepStrictEqual(await counts(), before);
+});
