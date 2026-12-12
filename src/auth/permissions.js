@@ -99,4 +99,7 @@ const canExportChart = (role) => role === 'doctor';
 // S8.12c3 (E7.1): staging a FHIR Bundle for import. Doctor only. Staging creates no record; accepting an item (S8.12d) is a separate step. Deny by default.
 const canImportChart = (role) => role === 'doctor';
 
-module.exports = { canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S12.10b: filling a suggested pathway and saving the answers. Doctor and nurse. Deny by default.
+const canFillPathway = (role) => role === 'doctor' || role === 'nurse';
+
+module.exports = { canFillPathway, canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

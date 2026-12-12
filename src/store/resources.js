@@ -114,6 +114,31 @@ async function createAll(client, user, resources, { also } = {}) {
   }
 }
 
+// S12.10b: a new version of `resource` and the new records `others` (its Provenance), all or none. Same checks as amend and createAll.
+async function amendAndCreate(client, user, resource, others, { expectedVersion } = {}) {
+  [resource, ...others].forEach(plain);
+  const type = resource.resourceType, cur = typeof resource.id === 'string' ? await current(client, type, resource.id) : null;
+  await authorize(client, user, 'amend', type, { id: resource.id, patientId: cur ? cur.patient_id : patientIdOf(resource) });
+  for (const r of others) await authorize(client, user, 'create', r.resourceType, { id: r.id, patientId: patientIdOf(r) });
+  const pid = shape(resource), pids = others.map(shape);
+  if (!cur) throw new NotFoundError(`${type}/${resource.id} does not exist`);
+  if (cur.status === 'entered-in-error') throw new ConflictError(`${type}/${resource.id} was entered in error and cannot be amended; create a new record`);
+  if (expectedVersion !== cur.version) throw new ConflictError(`${type}/${resource.id} is at version ${cur.version}, not ${expectedVersion}`);
+  if (pid !== cur.patient_id || pids.some((p) => p !== cur.patient_id)) throw new ValidationError('a record cannot be moved to another patient');
+  try {
+    await client.query('BEGIN');
+    await patientMustExist(client, type, pid);
+    const row = await insertRow(client, user, type, resource.id, cur.version + 1, pid, 'active', stamp(resource, cur.version + 1));
+    for (const [i, r] of others.entries()) await insertRow(client, user, r.resourceType, r.id, 1, pids[i], 'active', stamp(r, 1));
+    await client.query('COMMIT');
+    return row;
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (lostRace(e) !== e || e.code === '23505') throw new ConflictError(`${type}/${resource.id} was changed by someone else; read it again`);
+    throw e;
+  }
+}
+
 // A new version of an existing resource. `expectedVersion` (optional) guards against overwriting someone else's change.
 async function amend(client, user, resource, { expectedVersion } = {}) {
   plain(resource);
@@ -151,4 +176,4 @@ async function history(client, user, type, id) {
     'SELECT type, id, version, patient_id, status, json, recorded_at, recorded_by FROM emr.resource WHERE type = $1 AND id = $2 ORDER BY version', [type, id])).rows;
 }
 
-module.exports = { create, createAll, amend, markEnteredInError, get, history, patientIdOf, ValidationError, NotFoundError, ConflictError };
+module.exports = { create, createAll, amend, amendAndCreate, markEnteredInError, get, history, patientIdOf, ValidationError, NotFoundError, ConflictError };
