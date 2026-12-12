@@ -1,5 +1,5 @@
 # Context engine in the EMR: design note (S14.01)
-> PROTOTYPE. Synthetic data only. Not for clinical use. Written 2026-12-13. Decisions D-14a to D-14f are in `program/stages/S14-context-engine.md`; this note adds what the code says and what still needs the owner.
+> PROTOTYPE. Synthetic data only. Not for clinical use. Written 2026-12-13. Decisions D-14a to D-14f are in `program/stages/S14-context-engine.md`; this note adds what the code says and what the owner decided.
 
 ## 1. Boundary with VCF
 | Job | Who does it (after S14.12, setting `engine=local`) |
@@ -46,8 +46,8 @@ The matcher reads items `{ type, concepts: ["system|code"], date }` and complete
 
 The element writer (S14.04) and pathway save (S14.09) add it. Existing records are not changed. The feed's de-identifier keeps no Encounter reference on clinical rows (`src/feed/deidentify.js`), so S14.11 means "tables unchanged"; grouping analytics by encounter would be a new row.
 
-## 6. Open points for the owner (recommended answer first)
-| ID | Question | Recommended |
+## 6. Owner decisions (2026-12-13: all recommended answers accepted)
+| ID | Question | Decided |
 |---|---|---|
 | O-1 | D-14a changes your 2026-12-10 rule "only VCF suggests to the EMR". Agreed? | Yes, with `engine=vcf` kept as the way back |
 | O-2 | Parity needs more than the four vendored files. Also vendor VCF's context resolver and relation-set converter? | Yes, vendor both with their dependencies; no second copy of the rules |
@@ -56,4 +56,4 @@ The element writer (S14.04) and pathway save (S14.09) add it. Existing records a
 | O-5 | VCF's context ignores medications, so a medication element would be asked even when recorded. | Keep VCF's behaviour and do not offer medication elements as inputs until a relation needs them |
 | O-6 | Blood pressure has no value type. | Use the existing vitals BP entry for this element; add components to the element format later if needed |
 
-Until these are answered, S14.02 and S14.03 can be built without waiting: they do not depend on them.
+These apply to S14.04 onwards. O-2 extends D-14b and the S14.06 vendoring list.

@@ -28,9 +28,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S11 User guide (ON HOLD) | 0 / 1 | [stages/S11-user-guide.md](stages/S11-user-guide.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
-| S14 Context engine in the EMR: elements and pathways build the encounter | 0 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
+| S14 Context engine in the EMR: elements and pathways build the encounter | 1 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 
-**Next: `do next`** = S14.02 (S14.01 note written; answer O-1 to O-6 in `docs/CONTEXT_ENGINE.md`). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
+**Next: `do next`** = S14.02 (S14.01 done; O-1 to O-6 decided). (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -214,7 +214,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 
 ## S14. Context engine in the EMR
 > Added 2026-12-13 (owner idea, planned by me). Details, decisions D-14a to D-14f and limits: `stages/S14-context-engine.md`. Do in order; it comes after the open S12 rows. Changes the 2026-12-10 note "only VCF suggests to the EMR" (recommended, tell me to change). Owner 2026-12-13: build S12.10b to d first, then S14 in order; S14.09 then builds on the saved pathway form of S12.10 instead of replacing it.
-- [~] **S14.01** [EMR] `docs/CONTEXT_ENGINE.md` written 2026-12-13. Ticks when the owner answers its open points O-1 to O-6. S14.02 and S14.03 do not depend on them
+- [x] **S14.01** [EMR] `docs/CONTEXT_ENGINE.md`; owner accepted all recommended answers to O-1 to O-6 (2026-12-13)
 - [ ] **S14.02** [EMR] Content loader from a Marketplace folder, checksum-verified, pinned copy. Done when: a changed file is refused
 - [ ] **S14.03** [EMR] Element field spec (pure): five value types to FHIR value and input. Done when: each type right, implausible value refused
 - [ ] **S14.04** [EMR] Element writer: captured value to Observation, Condition, Procedure or MedicationStatement with Encounter, coding[0], Provenance. Done when: database test, wrong-system code refused
@@ -251,4 +251,4 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 | 2026-12-13 | S12.10d2 | trajectory step code allowed (SNOMED CT or LOINC); Market `f229454`, 290 pass 0 fail |
 | 2026-12-13 | S12.10d3 | step codes in the pathway form and saved answers; 10/10, browser 30/30; coded step seen with a fake VCF only |
 | 2026-12-13 | S12.10d4 | uncoded pathway steps listed read only on the Coding tab; 43/43, browser 34/34; S12.10 done |
-| 2026-12-13 | S14.01 | design note `docs/CONTEXT_ENGINE.md`; open points O-1 to O-6 for the owner |
+| 2026-12-13 | S14.01 | design note `docs/CONTEXT_ENGINE.md`; owner accepted O-1 to O-6; S14.01 done |

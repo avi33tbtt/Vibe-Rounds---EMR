@@ -20,3 +20,5 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none) and D-06 (VCC signals S6 before the visual explorer S8, reversing VCC V-017) are programme decisions, also Confirmed; they have no E- number.
 
 Owner 2026-12-10: only VCF suggests to the EMR. This replaces the VCC signals parts above and in PLAN.md (rows S6.21, S6.22).
+
+Owner 2026-12-13: the EMR also works out what to ask (D-14a to D-14f, `program/stages/S14-context-engine.md`; answers in `docs/CONTEXT_ENGINE.md` section 6). This changes "only VCF suggests to the EMR"; the setting `engine=vcf` is the way back. The EMR is still the only writer (E-10).
