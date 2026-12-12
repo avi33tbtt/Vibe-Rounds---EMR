@@ -102,4 +102,7 @@ const canImportChart = (role) => role === 'doctor';
 // S12.10b: filling a suggested pathway and saving the answers. Doctor and nurse. Deny by default.
 const canFillPathway = (role) => role === 'doctor' || role === 'nurse';
 
-module.exports = { canFillPathway, canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S14.07: what to capture in an encounter. The roles that record it.
+const canReadContext = (role) => role === 'doctor' || role === 'nurse';
+
+module.exports = { canReadContext, canFillPathway, canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

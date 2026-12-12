@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (289 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (305 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (24 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -112,8 +112,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (266 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (1098 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (287 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER_ARCHIVE.md` (1100 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -124,6 +124,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S13-ckd-installable-diseases.md` (36 lines): Stage S13: CKD everywhere, installable diseases, a generator with every disease
 - `S14-context-engine.md` (48 lines): Stage S14: Context engine in the EMR (contextual elements and pathways build the encounter)
 - `S15-contextual-emr-core.md` (33 lines): Stage S15: EMR core as contextual elements and pathways
+- `S16-S17-followup-authoring.md` (28 lines): Stages S16 (intelligent follow-up) and S17 (authoring)
 - `S2-emr-core.md` (18 lines): Stage S2: EMR core and terminology
 - `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
 - `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
@@ -169,21 +170,22 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `install-content.js` (17 lines): S14.02: npm run content:install -- <Marketplace folder> [target folder]. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `live-smoke.js` (85 lines): S12.14c: smoke test for the live EMR + VCF pair. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `loopback-only.js` (9 lines): S8.13b: preloaded (node -r) by the stack for the two analytics apps, which listen on every network address when no host is given.
-- `serve.js` (65 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (66 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `s13-e2e.py` (43 lines)
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
-- `guard.js` (114 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `guard.js` (123 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
 - `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
-- `permissions.js` (105 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+- `permissions.js` (108 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
 - `throttle.js` (27 lines): Security finding 2 (docs/SECURITY_REVIEW_S8_14.md): limit on failed sign-ins, in memory, per address and user name.
 
 ### `src/context/`
 - `builder.js` (14 lines): S14.05: the patient's current resources -> the facts the engine reads. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `content.js` (108 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `engine.js` (63 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (57 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
@@ -259,7 +261,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 98 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js` ...
+- 99 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
@@ -296,10 +298,19 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `vendor/vcf/src/forms/`
 - `schema.js` (323 lines): VCF contracts (T-010): vcf/concept/1, vcf/form/1, vcf/package/1. Pure, no dependencies, no clock, no randomness.
 
+### `vendor/vcf/src/market/`
+- `install.js` (113 lines): S5.16a: what the Marketplace offers VCF, and installing one item. PROTOTYPE. Synthetic data only.
+- `to-slice.js` (183 lines): S5.16c1: turns an installed Marketplace relation set (vibe-encyclopedia-relation-set/1) into a connectome slice (connectome-slice/1)
+
 ### `vendor/vcf/src/runtime/`
 - `context.js` (412 lines): VCF context resolver (T-061): FHIR Bundle -> the facts the suggestion runtime (T-062) needs. Pure: no clock, no randomness, input never mutated.
 
 ### `vendor/vcf/src/terminology/`
 - `triggers.js` (80 lines): VCF trigger normaliser (T-021, F-023): FHIR Condition -> trigger set of concept ids.
+
+### `vendor/vcf/vendor/vcc/`
+- `matcher.js` (269 lines): VENDORED FILE. DO NOT EDIT BY HAND.
+- `slice.js` (310 lines): VENDORED FILE. DO NOT EDIT BY HAND.
+- `when.js` (165 lines): VENDORED FILE. DO NOT EDIT BY HAND.
 
 <!-- FILEMAP:END -->

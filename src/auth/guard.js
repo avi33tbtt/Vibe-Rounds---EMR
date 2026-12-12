@@ -5,7 +5,7 @@
 // Note for callers: write the check on the connection you use for the audit, but do not put it inside a transaction
 // you may roll back, or a refusal's row is rolled back with it (use a separate connection or call it before BEGIN).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
-const { canFillPathway, can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart, canImportChart } = require('./permissions');
+const { canReadContext, canFillPathway, can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart, canImportChart } = require('./permissions');
 
 class ForbiddenError extends Error {
   constructor(m) { super(m); this.name = 'ForbiddenError'; this.code = 'FORBIDDEN'; }
@@ -67,6 +67,15 @@ async function authorizePathwayFill(client, user, patientId) {
   return true;
 }
 
+// Same for the encounter's context (S14.07): context.read, one audit row per call.
+async function authorizeContext(client, user, patientId) {
+  const signedIn = !!(user && typeof user.role === 'string');
+  const ok = signedIn && canReadContext(user.role);
+  await write(client, user, 'context.read', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
+  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not context.read` : 'not signed in');
+  return true;
+}
+
 // Same for downloading a case as a Bundle file (S5.08a): case.export, one audit row per call.
 async function authorizeCaseExport(client, user, patientId) {
   const signedIn = !!(user && typeof user.role === 'string');
@@ -111,4 +120,4 @@ async function auditAuth(client, user, action, outcome, reason, typedName) {
   await write(client, who, action, null, {}, outcome, reason);
 }
 
-module.exports = { authorizePathwayFill, auditAuth, authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
+module.exports = { authorizeContext, authorizePathwayFill, auditAuth, authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
