@@ -126,9 +126,17 @@
       </div>
       <div id="pathways" hidden>
         <h4>Suggested pathways</h4>
-        <p class="note-meta">A pathway is named here with the reason and its steps as text. The EMR does not open or run pathways yet.</p>
+        <p class="note-meta">A pathway is named here with the reason and its steps. "Fill pathway" records the status of each step; the EMR does not run or order anything.</p>
         <p id="pathwayStatus" role="status"></p>
         <ul id="pathwayRows" class="notes"></ul>
+        <div id="pathwayFill" hidden>
+          <h5 id="pathwayFillTitle"></h5>
+          <p id="pathwayFillStatus" role="status"></p>
+          <div id="pathwayFields"></div>
+          <ul id="pathwaySummary"></ul>
+          <p><button type="button" id="pathwayReview" hidden>Review answers</button> <button type="button" id="pathwaySave" class="btn-primary" hidden>Save answers</button> <button type="button" id="pathwayClose">Close pathway</button></p>
+          <ul id="pathwaySaved" class="notes"></ul>
+        </div>
       </div>
       <h4>Allergies</h4>
       <p id="allergyStatus" role="status"></p>
@@ -504,6 +512,7 @@
 <script src="/problems.js"></script>
 <script src="/forms.js"></script>
 <script src="/pathways.js"></script>
+<script src="/pathway-fill.js"></script>
 <script src="/allergies.js"></script>
 <script src="/medications.js"></script>
 <script src="/procedures.js"></script>

@@ -8,14 +8,14 @@ function pathwayView(x, demoAnswer) {
     meta: `Pathway ${x.pathwayName || x.pathwayId}, version ${x.pathwayVersion} · review state: ${x.reviewState || 'not given'}${x.demo || demoAnswer ? ' · DEMO' : ''}`,
     why: typeof x.reason === 'string' && x.reason ? x.reason : '',
     text: x.text || '',
-    stepsHeading: steps === null ? 'Steps: not given by this forms service.' : steps.length ? 'Steps (text only, the EMR does not run them):' : 'Steps: this pathway lists none.',
+    stepsHeading: steps === null ? 'Steps: not given by this forms service.' : steps.length ? 'Steps:' : 'Steps: this pathway lists none.',
     steps: steps || []
   };
 }
 if (typeof module !== 'undefined') module.exports = { pathwayView };
 // S5.14b: pathways VCF recommends, in the chart beside Forms. $ and charted come from app.js and patients.js. Server text goes in with textContent only.
 // PROTOTYPE. Synthetic data only. Not for clinical use. Doctor and nurse only, because forms.js asks VCF only for them and hands the answer on in the
-// `suggestions` event: viewer and lab get no block and nothing is asked. There is no button: the EMR does not run pathways, it only names them.
+// `suggestions` event: viewer and lab get no block and nothing is asked. "Fill pathway" (S12.10c, pathway-fill.js) records step statuses; nothing is run or ordered.
 // "unavailable", "insufficient-context" and an answer without a `pathways` list (an older VCF) are said in words; they must never look like "no pathway".
 if (typeof document !== 'undefined') {
   document.addEventListener('chart', () => {
@@ -24,7 +24,7 @@ if (typeof document !== 'undefined') {
     $('pathways').hidden = true;
   });
 
-  document.addEventListener('suggestions', ({ detail: { mine, r } }) => {
+  document.addEventListener('suggestions', ({ detail: { patient, mine, r } }) => {
     if (mine !== charted || r.status === 401) return;       // only the newest chart draws; forms.js handles an ended session
     const say = (t) => { $('pathwayStatus').textContent = t; };
     $('pathways').hidden = false;
@@ -43,6 +43,12 @@ if (typeof document !== 'undefined') {
       if (v.why) li.append(para('note-meta', 'Why suggested: ' + v.why));
       li.append(para('note-meta', v.stepsHeading));
       if (v.steps.length) { const ol = document.createElement('ol'); ol.className = 'pathway-steps'; for (const t of v.steps) { const s = document.createElement('li'); s.textContent = t; ol.append(s); } li.append(ol); }
+      const fill = document.createElement('button');
+      fill.type = 'button';
+      fill.textContent = 'Fill pathway';
+      fill.setAttribute('aria-label', `Fill pathway ${x.pathwayName || x.pathwayId}`);
+      fill.addEventListener('click', () => openPathway(patient, x.pathwayId));
+      if (v.steps.length) li.append(fill);
       return li;
     }));
     say(b.pathways.length ? `${b.pathways.length} suggested pathway(s).` : 'No pathways suggested.');

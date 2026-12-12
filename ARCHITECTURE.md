@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (6 lines)
 - `package.json` (22 lines)
-- `ARCHITECTURE.md` (274 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (278 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (22 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -135,8 +135,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `gen_filemap.py` (63 lines)
 
 ### `public/`
-- `app.css` (73 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
-- `index.html` (522 lines): VibeRounds EMR
+- `app.css` (75 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
+- `index.html` (531 lines): VibeRounds EMR
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `chart-export.js` (45 lines): S8.12b (E7.1): "Download chart (FHIR)" button on an opened chart, doctor only. Saves exactly what GET /api/patients/:id/fhir-export returns. PROTOTYPE. Synthetic data onl
@@ -154,7 +154,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `needs-coding.js` (184 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
 - `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
-- `pathways.js` (50 lines): S12.09c: what one suggested pathway says, as plain text lines (no DOM, so test/pathway-view.test.js can run it). Server text is never HTML.
+- `pathways.js` (56 lines): S12.09c: what one suggested pathway says, as plain text lines (no DOM, so test/pathway-view.test.js can run it). Server text is never HTML.
 - `patients.js` (104 lines): S4.01d, S4.02c: search, register, open the chart with its problem list. $, api and show come from app.js. Server text goes in with textContent only. PROTOTYPE. Synthetic 
 - `problems.js` (86 lines): S4.02d: add and correct problems. $, api, show come from app.js; charted and loadProblems from patients.js. PROTOTYPE. Synthetic data only.
 - `procedures.js` (111 lines): S4.06b: procedure list, record and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
@@ -217,6 +217,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `notes.js` (97 lines): S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `pathway-forms.js` (115 lines): S12.10b: fill a suggested pathway as a form and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `patients.js` (86 lines): S4.01b (E4.1): search and register patients. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `problems.js` (83 lines): S4.02b (E4.2): SNOMED CT search and problem list writes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `procedures.js` (105 lines): S4.06a (E4.6): procedure search and Procedure routes. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -248,7 +249,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 93 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `live-smoke.test.js`, `login-throttle.test.js` ...
+- 94 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js`, `integration-contract.test.js`, `live-smoke.test.js`, `login-throttle.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)

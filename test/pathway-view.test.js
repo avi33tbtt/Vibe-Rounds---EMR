@@ -14,7 +14,7 @@ test('a DM2 pathway shows its name, why it was suggested and its numbered steps'
   assert.strictEqual(v.why, dm.reason);
   assert.strictEqual(v.text, dm.text);
   assert.deepStrictEqual(v.steps, ['1. Documentation', '2. Recheck the temperature (within 6 hours)', '3. Once (within 1 hour)']);
-  assert.match(v.stepsHeading, /^Steps \(text only/);
+  assert.match(v.stepsHeading, /^Steps:$/);
 });
 
 test('steps null, missing or empty are said in words, never as an empty list; a missing reason is left out', () => {
