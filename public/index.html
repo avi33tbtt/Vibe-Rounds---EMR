@@ -260,6 +260,16 @@
         </table>
       </div>
       <p id="encounterError" class="error" role="alert"></p>
+      <div id="workspace" hidden>
+        <h4 id="workspaceTitle"></h4>
+        <p class="note-meta">Elements the installed content asks for in this encounter, and pathways it suggests. A suggestion is not an order or a diagnosis.</p>
+        <p id="workspaceStatus" role="status"></p>
+        <h5>To capture</h5>
+        <ul id="workspaceElements" class="notes"></ul>
+        <h5>Suggested pathways</h5>
+        <ul id="workspacePathways" class="notes"></ul>
+        <p><button type="button" id="workspaceClose">Close workspace</button></p>
+      </div>
       <details id="addEncounter" hidden>
         <summary>Start an encounter</summary>
         <form id="encounterForm">
@@ -522,6 +532,8 @@
 <script src="/procedures.js"></script>
 <script src="/immunizations.js"></script>
 <script src="/notes.js"></script>
+<script src="/context-view.js"></script>
+<script src="/context.js"></script>
 <script src="/encounters.js"></script>
 <script src="/vitals.js"></script>
 <script src="/lab-orders.js"></script>

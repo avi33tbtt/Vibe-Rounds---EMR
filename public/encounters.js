@@ -51,6 +51,9 @@ function encounterActions(patient, x) {
   const controls = () => buttons;
   if (x.status === 'in-progress') {
     const finish = make('Finish', 'Finish'), cancel = make('Cancel', 'Cancel');
+    const workspace = make('Workspace', 'Open workspace');
+    workspace.addEventListener('click', () => openWorkspace(patient, x));
+    buttons.push(workspace);
     finish.addEventListener('click', () => writeEncounter(patient, url + '/status', { status: 'finished', expectedVersion: x.version }, controls()));
     cancel.addEventListener('click', () => {
       if (confirm(`Cancel this encounter (${name})? A cancelled encounter has no end time.`)) writeEncounter(patient, url + '/status', { status: 'cancelled', expectedVersion: x.version }, controls());
