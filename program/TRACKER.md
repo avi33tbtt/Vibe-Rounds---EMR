@@ -30,7 +30,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 6 / 13 | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
-| S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 9 | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
+| S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 10 | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 | S17 Authoring process | 0 / 3 | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 
 **Next: `do next`** = S14.07 (S14.06 done). Order: S14.07, S14.08, S17.01, S17.02, S14.09, S16, then S14.10 to S14.13, S17.03, S15. (last `run tests` 2026-12-13; S12.15 built `[~]` 2026-12-13, nothing buildable is left without your decisions) (or S12.09d or S12.14d; S12.06c2 (the DM2 pack) is built `[~]`, so S12.06 and S12.06c tick after `run tests`; S12.11 is built except an HTN relation; S12.06c needs your decision on fault 3). S12.08 was split into a to d on 2026-12-12; S12.08 is done (a to d). S12.06a and S12.06b are done. Every S13 row is now built; the `[~]` rows (S13.06 with its sub-rows, S13.06b, S13.06c, and the `a` to `e` sub-rows of S13.07 to S13.10) wait for it. S13.11 is done. S13.10 is done (10a still `[~]`, tick after `run tests`). S13.09 is done (09a and 09b still `[~]`, tick after `run tests`). S13.08 is done (08b to 08e still `[~]`, tick after `run tests`). S13.07 is done (07a and 07b still `[~]`, tick after `run tests`). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
@@ -253,6 +253,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 - [ ] **S16.07** [EMR] Patient timeline across encounters. Done when: two encounters show in order, entered-in-error left out
 - [ ] **S16.08** [EMR] Data consistency: same reading twice asks to confirm; a correction keeps history. Done when: database test
 - [ ] **S16.09** [Case, Cohort] Engine-recorded data is counted by the installed disease modules. Done when: a synthetic encounter changes the expected counts
+- [ ] **S16.10** [EMR] Demo stories end to end. Fever: record fever, temperature asked, high value entered, 6 hourly monitoring offered, added or skipped, due then overdue, chart shown. Snake bite: recorded, pathway offered, added, data recorded. Done when: a browser check walks both at 1280 and 390 and the owner accepts the demo
 
 ## S17. Authoring
 > Added 2026-12-13. One clear route from a clinical need to installed content. Start after S14.08.

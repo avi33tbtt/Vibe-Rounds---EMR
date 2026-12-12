@@ -8,6 +8,8 @@
 - Encounters add up to a clean longitudinal record, good enough for Case and Cohort analytics.
 - A clear way to author content; the Marketplace manages it after that.
 
+**Goal (owner 2026-12-13):** the demo experience is complete enough that productising is mainly wider content coverage. S16.10 is the test of this.
+
 ## What is missing (checked 2026-12-13)
 | Need | Today |
 |---|---|
