@@ -26,7 +26,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 1 / 19 | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 5 / 13 | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
-**Next row: S13.07** (owner 2026-12-12: do S13 one by one). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
+**Next row: S13.07b** (owner 2026-12-12: do S13 one by one). S13.06, S13.06b and S13.06c with their sub-rows are built (`[~]`), tick after `run tests`.
 
 Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the owner signing the Marketplace release; the `[~]` rows S8.15a to g wait for that run) (S8.12 is done except S8.12b, which waits for its browser check; S8.04c, S8.05, S8.06 and S8.07a wait for tests, apart from the one drawn-picture look done today; S8.09 is yours; S5.12c and S5.12d wait for your decision on the relation format; S7.10c waits for your review answers; S7.09e waits for your decision, see S8.11b). S0.02 waits for your OpenRouter key run.
 
@@ -176,7 +176,10 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
   - [~] **S13.06c2** [Case] `market-active.js` `ensureDefaults` (called first in `server.js` `main()`) seeds the four built-in profiles and the pathway each runs; `active()` reports `seeded`; `disease-profile.js` and `template-routes.js` leave seeded built-in files out. Case `8feca5b`; `test/market-builtins.test.js` 3/3 (seeding once, remove CKD also gone in a new process, install again from a temp Marketplace, damaged list); `npm test` 1479 pass, 0 fail, 54 skipped; real `server.js` with PostgreSQL: CKD gone from templates and generator after remove and after restart; fixed the stale `disease-profile.js` selftest. Decision made (tell me to change): "disease pathways" are the four a built-in profile runs; `diabetes.json` and `hypertension.json` stay plain built-in templates
   - [~] **S13.06c3** [Case] `disease-profile.js` `usable()` gates the `ckd-*`, `dm2-*`, `htn-*`, `dm2-htn-*` analytics on their profile; hidden ones are not listed and cannot run, pathways (built-in, installed or saved) that name one are left out with a message, `slice-check.js` suggests only profiles in use. Case `9b173cd`; `test/market-builtins.test.js` 5/5; `npm test` 1481 pass, 0 fail, 54 skipped; real `server.js` catalog checked. Removing DM2 or HTN also hides the combined DM2 and HTN analytic and pathway. Not seen in a browser
   - [~] **S13.06c4** [Case] Marketplace card says built in, and to press Sync to install a removed item again. Case `362bb78`; `market-ui.check.py` 54/54 (includes remove CKD, restart: gone, install again, restart: back, on the real `server.js` with PostgreSQL at 1200 and 375 wide), `market-use.check.py` 26/26, `npm test` 1481 pass, 0 fail. Fixed: both checks had stopped working since the Content-Security-Policy (S8.15g4b) blocked `wait_for_function`; they now poll, the policy is unchanged
-- [ ] **S13.07** [Market, Cohort] Heart failure, Cohort, install first then use
+- [ ] **S13.07** [Market, Cohort] Heart failure: Cohort module with generator, published in the Marketplace only. Sized 2026-12-12: two repos and more than size S, so split into a to c; tick when all are done. Done when: a clean app shows no heart failure; after install, generated patients fill its analytics
+  - [~] **S13.07a** [Cohort] Generator support: `generator.typical.<lab>` (median, spread) makes any lab of a module, with plausible ranges for NT-proBNP, ejection fraction and sodium. Cohort `88b73f7`; `synthetic-disease.js --selftest` 28 checks, `npm test` passes, `node --test` 86 pass, 0 fail, 21 skipped. Existing modules declare no new scale, so their data is unchanged
+  - [ ] **S13.07b** [Market] Write the heart failure module (demo codes and numbers, `status: demo`) and publish it under `fhir/cohort/modules/` with manifest and catalog entries. It has no app checkout as source, so `import-fhir.js` must keep a Marketplace-authored file. Done when: the module passes the Cohort validator, checks and Marketplace tests pass, and a second import keeps it
+  - [ ] **S13.07c** [Cohort] Dashboard playbook ids in `index.html`; check on a clean app: no heart failure; install from the Marketplace; generated patients fill its analytics; remove: gone. Done when: the check passes (with PostgreSQL)
 - [ ] **S13.08** [Market, Case] Heart failure, Case
 - [ ] **S13.09** [Market, Cohort] COPD, Cohort
 - [ ] **S13.10** [Market, Case] COPD, Case
@@ -200,7 +203,7 @@ Owner 2026-12-10: only VCF suggests to the EMR. The connectome only shows conten
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-12 | S13.07a | S13.07 split into a to c; a built: the generator makes new labs from a module's own scale; Cohort `88b73f7` |
 | 2026-12-12 | S13.06c4 | Case card shows built-ins; remove, restart, install again checked in a browser; S13.06c built; Case `362bb78` |
 | 2026-12-12 | S13.06c3 | a removed disease hides its analytics, pathways and case-file suggestion; Case `9b173cd`, `npm test` 0 fail |
 | 2026-12-12 | S13.06c2 | server start seeds the built-in diseases in the Case app; remove CKD stays gone after restart; Case `8feca5b`, `npm test` 0 fail |
-| 2026-12-12 | S13.06c | split into c1 to c4; c1 built: `seedDefaults` in the Case install list; Case `47eb7d7`, market tests 35/35 |
