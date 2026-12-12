@@ -12,7 +12,8 @@
     "feed:rebuild": "node scripts/feed-rebuild.js",
     "start": "node scripts/serve.js",
     "stack": "node scripts/stack.js",
-    "stack:e2e": "node --test test/stack-e2e.test.js"
+    "stack:e2e": "node --test test/stack-e2e.test.js",
+    "smoke:live": "node scripts/live-smoke.js"
   },
   "dependencies": {
     "express": "^5.3.0",
