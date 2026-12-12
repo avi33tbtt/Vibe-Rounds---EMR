@@ -79,8 +79,9 @@ test('a pack pathway that is not a trajectory is left alone', () => {
   const m = market();
   const pack = JSON.stringify({ parts: { pathways: [{ id: 'old', version: '0.1.0', checksum: sha('x') }] } });
   put(m.from, m.pack.path, pack);
-  m.list([{ ...m.pack, checksum: sha(pack) }, { id: 'old', version: '0.1.0', kind: 'pathway', path: 'artefacts/old/0.1.0.json' }]);
-  assert.strictEqual(installContent(m.from, m.to).entries.length, 3);
+  put(m.from, 'artefacts/old/0.1.0.json', '{}');
+  m.list([{ ...m.pack, checksum: sha(pack) }, { id: 'old', version: '0.1.0', kind: 'pathway', path: 'artefacts/old/0.1.0.json', checksum: sha('{}') }]);
+  assert.strictEqual(installContent(m.from, m.to).entries.length, 4);
 });
 
 test('a folder holding other files is not overwritten', () => {

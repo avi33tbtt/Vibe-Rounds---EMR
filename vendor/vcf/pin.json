@@ -7,6 +7,11 @@
     "src/forms/schema.js": "sha256:d521652b1244158e6e79687a6012cce8aed0c1ce7da0f3c4d9c02ccfaf1df409",
     "src/terminology/triggers.js": "sha256:a98a2b481f79b67917599edd47aae78925ddf6444a9e76adc83b8985860646fd",
     "mappings/item-kind-system.json": "sha256:0b1bc217b405c10de3b5d465c8f3f43a7576b5697889d090f25bcec8ccf08a5a",
-    "LICENSE": "sha256:35f8fd121b39d15fa5357a3835079762951b05b4bb6099b79937a26d7f68cfc5"
+    "LICENSE": "sha256:35f8fd121b39d15fa5357a3835079762951b05b4bb6099b79937a26d7f68cfc5",
+    "vendor/vcc/matcher.js": "sha256:a8b0c98e4d12134b557b0d664ff4fb1b9932137eb999da9ae8ac6792ac356002",
+    "vendor/vcc/slice.js": "sha256:c36efcde31bc0d8eb4a00ebfffbcc64314e816e360342bc4646a79bc7fb02b61",
+    "vendor/vcc/when.js": "sha256:599260fa76b636d8a5e8bd60ac0aefb9a073b19300fe9d0f12c273b156849c38",
+    "src/market/to-slice.js": "sha256:d85379c28dd38bb355914c6207794edd3cfb56087eef96541a2ad1da2a3cf694",
+    "src/market/install.js": "sha256:66463e556ea61ee65e07c8744c710fdd387723511021957a6ae4a95b697b77e5"
   }
 }

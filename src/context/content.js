@@ -45,7 +45,7 @@ function verified(root, entry) {
 function collect(from) {
   const items = new Map();                                 // "type|id|version" -> item
   const add = (type, e, buf) => items.set([type, e.id, e.version].join('|'),
-    { type, id: e.id, version: e.version, status: e.status, path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
+    { type, id: e.id, version: e.version, status: e.status, ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
 
   for (const e of entriesOf(from, 'encyclopedia/index.json', 'vibe-encyclopedia/1')) {
     if (TYPES.includes(e.type)) add(e.type, e, verified(from, e));
@@ -58,6 +58,8 @@ function collect(from) {
     const item = items.get([type, e.id, e.version].join('|'));
     if (!item || item.path !== e.path || item.checksum !== e.checksum) fail('install-list.json and the encyclopedia index disagree: ' + e.id);
   }
+  // Older-format pathways: the engine needs only their name and version, to say which one a relation points at.
+  for (const e of installList.filter((x) => x.kind === 'pathway' && String(x.path).startsWith('artefacts/'))) add('pathway', e, verified(from, e));
   for (const e of installList.filter((x) => x.kind === 'pack')) {
     add('pack', e, verified(from, e));
     const parts = items.get(['pack', e.id, e.version].join('|')).json.parts || {};

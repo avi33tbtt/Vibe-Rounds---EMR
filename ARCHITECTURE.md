@@ -17,7 +17,7 @@ FHIR R4 EMR, Node >= 22, Express 5, PostgreSQL (`pg`). System of record. Records
 | VCF client | `src/vcf/` | `bundle.js` builds one patient's Bundle (permission-checked first), `client.js` loopback calls to VCF `/suggest /prefill /extract` |
 | Feed | `src/feed/` | `project.js` + `deidentify.js` + `schema.js` + `grants.js` + `rebuild.js`: `emr.outbox` -> `public.fhir_*_emr` |
 | DB | `migrations/`, `src/db/migrate.js` | Numbered SQL, applied in order, a changed applied file is refused |
-| Vendored | `vendor/` | Copied from Case app with commit + checksum in `vendor-pin.json` (`case-schema.js`, `case-map.js`, `ui-tokens.css`); `vendor/vcf/` = VCF's context resolver, whole files, pinned in `vendor/vcf/pin.json` |
+| Vendored | `vendor/` | Copied from Case app with commit + checksum in `vendor-pin.json` (`case-schema.js`, `case-map.js`, `ui-tokens.css`); `vendor/vcf/` = VCF's context resolver, relation converter and matcher, whole files, pinned in `vendor/vcf/pin.json` |
 | Contracts | `contracts/` | `coding-rules.json`, `integration.md`, four synthetic patient fixture Bundles |
 
 ## Data model (schema `emr`, private)
@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (288 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (289 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (24 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -113,7 +113,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (266 lines): Tracker MAIN (task list: only work still to do)
-- `TRACKER_ARCHIVE.md` (1097 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1098 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -182,7 +182,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `throttle.js` (27 lines): Security finding 2 (docs/SECURITY_REVIEW_S8_14.md): limit on failed sign-ins, in memory, per address and user name.
 
 ### `src/context/`
-- `content.js` (106 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `builder.js` (14 lines): S14.05: the patient's current resources -> the facts the engine reads. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `content.js` (108 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (57 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
@@ -258,7 +259,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 97 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-content.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js`, `import-view.test.js` ...
+- 98 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-field.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js`, `import-roundtrip-db.test.js`, `import-stage-convert.test.js`, `import-stage-db.test.js`, `import-staging-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (64 lines)
@@ -285,5 +286,20 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `case-map.js` (75 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-map.test.js fails if the block changes.
 - `case-schema.js` (46 lines): VENDORED. Do not edit between the BEGIN and END lines; a test (test/vendor-schema.test.js) fails if the block changes.
 - `vendor-pin.json` (25 lines)
+
+### `vendor/vcf/`
+- `pin.json` (17 lines)
+
+### `vendor/vcf/mappings/`
+- `item-kind-system.json` (11 lines)
+
+### `vendor/vcf/src/forms/`
+- `schema.js` (323 lines): VCF contracts (T-010): vcf/concept/1, vcf/form/1, vcf/package/1. Pure, no dependencies, no clock, no randomness.
+
+### `vendor/vcf/src/runtime/`
+- `context.js` (412 lines): VCF context resolver (T-061): FHIR Bundle -> the facts the suggestion runtime (T-062) needs. Pure: no clock, no randomness, input never mutated.
+
+### `vendor/vcf/src/terminology/`
+- `triggers.js` (80 lines): VCF trigger normaliser (T-021, F-023): FHIR Condition -> trigger set of concept ids.
 
 <!-- FILEMAP:END -->
