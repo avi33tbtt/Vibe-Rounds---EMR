@@ -42,6 +42,7 @@ test('elements that are not inputs say why', () => {
   for (const kind of ['composite', 'derived', 'medication']) assert.strictEqual(fieldFor(element({ kind })).input, 'none');
   assert.match(fieldFor(element({ anchor: { codes: [] }, value: { valueType: 'text' } })).reason, /missing a code/);
   assert.match(fieldFor(element({})).reason, /no value type/);
-  assert.strictEqual(fieldFor(element({ kind: 'condition' })).input, 'presence');
+  assert.strictEqual(fieldFor(element({ kind: 'condition', id: 'core.fever' })).input, 'presence');
+  assert.match(fieldFor(element({ kind: 'condition', id: 'dm.type-2-diabetes' })).reason, /Problems/);
   assert.strictEqual(toValue(fieldFor(element({ kind: 'composite' })), '1').ok, false);
 });

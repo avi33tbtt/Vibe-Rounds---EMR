@@ -2,7 +2,7 @@
 // S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   fieldFor(element)        -> { id, version, name, input, ... }; input 'none' carries the reason in words
 //   toValue(field, raw, env) -> { ok: true, value: {value...} } or { ok: false, error }
-// 'presence' is a condition element: it has no value, and what recording it writes is for the writer (S14.04).
+// 'presence' is a symptom element: it has no value, and the writer (S14.04) records it as a complaint.
 const { withOffset } = require('../server/clock');
 const { validDate } = require('../store/validate');
 
@@ -11,6 +11,8 @@ const INPUTS = { quantity: 'number', coded: 'select', boolean: 'yes-no', text: '
 const UNIT_LABELS = { Cel: '°C' };
 const NUMBER = /^-?\d+(\.\d+)?$/;
 const MAX_TEXT = 1000;
+// The element format does not tell a symptom from a diagnosis, so the symptoms are named here (owner 2026-12-13).
+const SYMPTOMS = new Set(['core.fever', 'snake.bite']);
 
 const none = (base, reason) => ({ ...base, input: 'none', reason });
 
@@ -23,7 +25,7 @@ function fieldFor(el) {
   if (!code) return none(base, 'missing a code, so it cannot be saved');
   const v = el.value;
   if (!v) {
-    if (el.kind === 'condition') return { ...base, input: 'presence' };
+    if (el.kind === 'condition') return SYMPTOMS.has(el.id) ? { ...base, input: 'presence' } : none(base, 'a diagnosis: record it in Problems');
     // Blood pressure is the one observation without a value type today (O-6).
     return none(base, el.kind === 'observation' ? 'no value type; record it with the existing screen' : 'record it with the existing screen');
   }

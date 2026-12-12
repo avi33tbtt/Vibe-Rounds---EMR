@@ -133,4 +133,4 @@ function vitalRoutes(pool) {
   };
 }
 
-module.exports = { vitalRoutes, RANGE };
+module.exports = { vitalRoutes, encounterRef, RANGE };

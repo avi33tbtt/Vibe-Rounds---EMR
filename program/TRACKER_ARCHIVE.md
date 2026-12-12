@@ -1094,3 +1094,4 @@ Log lines moved from main (2026-12-11):
 | 2026-12-12 | S13.07b | heart failure Cohort module published in the Marketplace only; Market `14efc56`, 298 tests 0 fail |
 | 2026-12-13 | S12.10d2 | trajectory step code allowed (SNOMED CT or LOINC); Market `f229454`, 290 pass 0 fail |
 | 2026-12-13 | S12.10d3 | step codes in the pathway form and saved answers; 10/10, browser 30/30; coded step seen with a fake VCF only |
+| 2026-12-13 | S12.10d4 | uncoded pathway steps listed read only on the Coding tab; 43/43, browser 34/34; S12.10 done |
