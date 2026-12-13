@@ -1,10 +1,11 @@
 # Programme: VibeRounds FHIR stack
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08.
 
-Read in this order, every session: `STACK_ARCHITECTURE.md`, then `TRACKER.md` (main, open rows only, about 16 KB). Then **only** the named repo's `ARCHITECTURE.md` and the files its "Where to look" table points to. `MASTER_PLAN.md` only when a decision is in question. **Never read `TRACKER_ARCHIVE.md`** (finished rows and the full log, about 340 KB) unless the owner asks.
+Read in this order, every session: `STACK_ARCHITECTURE.md`, then `TRACKER.md` (index only, about 5 KB), then only the one stage file it names under Next (`tracker/Sxx.md`). Then **only** the named repo's `ARCHITECTURE.md` and the files its "Where to look" table points to. `MASTER_PLAN.md` only when a decision is in question. **Never read `TRACKER_ARCHIVE.md`** (finished rows and the full log, about 340 KB) unless the owner asks.
 
 ## Tracker files
-- `TRACKER.md` (main): progress table, next row, rows still to do or waiting for tests, recent log (4 lines).
+- `TRACKER.md` (index): progress table with a link to each stage file, the Next row, recent log (5 lines).
+- `tracker/Sxx.md`: the open rows of one stage. `tracker/LATER.md`: not scheduled items and found issues (read only when asked).
 - `TRACKER_ARCHIVE.md`: finished rows (full text), long text of shortened rows, full log. Touch it only in a batch: after about 5 rows are `[x]`, or at a stage end. Move the `[x]` rows (and their `[x]` sub-rows) from main to the archive in that one commit, add their log lines, and keep the main log to the last 4 lines.
 - When a row turns `[x]` between batches, shorten its main line to one line (id, repo, result, commit).
 
