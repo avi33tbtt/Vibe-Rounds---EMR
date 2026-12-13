@@ -9,8 +9,9 @@
 //   never from the browser. A pathway the engine does not suggest now is 404, another version is 409, a bad answer or an unusable pathway is 422.
 //   Content or engine down, or not able to judge: 200 with that status and a reason, nothing stored. An unknown, entered-in-error or closed
 //   encounter is 404. The saved response carries the Encounter; only answers saved in this encounter are listed or replaced. A change is a new
-//   version of the same QuestionnaireResponse (never an overwrite) and each save adds one Provenance. No Observation: a step status is not a
-//   measurement (recording an element in a step is S14.09c). The same Questionnaire and response builders as S12.10 are used, unchanged.
+//   version of the same QuestionnaireResponse (never an overwrite) and each save adds one Provenance. No Observation for a status alone: a step status is not a
+//   measurement. S14.09c: body may carry `values` { <step id>: { elementId, value, effective? } }; each is recorded through the S14.04 writer
+//   (prepareElement) in the same transaction as the response, so all is saved or nothing; the step is then completed. 422 BAD_VALUE otherwise. The same Questionnaire and response builders as S12.10 are used, unchanged.
 //   env EMR_CONTENT_DIR, EMR_CONTEXT_DEMO=1 as in context.js.
 const crypto = require('node:crypto');
 const path = require('node:path');
@@ -21,12 +22,14 @@ const { loadInstalled } = require('../context/content');
 const { buildContext } = require('../context/builder');
 const { evaluate } = require('../context/engine');
 const { enginePathwayInput } = require('../pathways/engine-steps');
+const { prepareElement } = require('../context/writer');
 const { pathwayQuestionnaire, pathwayResponse, PathwayError } = require('../pathways/questionnaire');
 const { savedResponses, answersOf, saveBody } = require('./pathway-forms');
 const S = require('../store/resources');
 
 const PATHWAY_ID = /^[A-Za-z0-9.-]{1,64}$/;
 const DEFAULT_DIR = path.join(__dirname, '..', '..', 'content', 'installed');
+const VALUE_KEYS = ['elementId', 'value', 'effective'];
 const fail = (res, status, code, error) => res.status(status).json({ code, error });
 
 function encounterPathwayFormRoutes(pool, opts = {}) {
@@ -43,11 +46,22 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
     return encounter.patient_id;
   }
 
+  // S14.09c: `values` = { <step id>: { elementId, value, effective? } }. Checks the shape only; the steps are checked against the pathway later.
+  function valuesOf(v) {
+    if (v === undefined) return {};
+    const bad = (m) => { throw new S.ValidationError(m); };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) bad('values must be an object of step id to { elementId, value, effective? }');
+    for (const x of Object.values(v)) {
+      if (!x || typeof x !== 'object' || Array.isArray(x) || Object.keys(x).some((k) => !VALUE_KEYS.includes(k)) || typeof x.elementId !== 'string' || !PATHWAY_ID.test(x.elementId)) bad('each value must be { elementId, value, effective? }');
+    }
+    return v;
+  }
+
   // Asks the engine which pathways it suggests for this patient. Sends the reply itself and returns null when there is no form to use.
   async function formFor(req, res, patientId, pathwayId) {
     const bundle = await buildPatientBundle(pool, req.user, patientId);
-    let out;
-    try { out = evaluate(buildContext(bundle, { patientId, asOf: clinicDate() }), loadInstalled(dir), { demo }); } catch (e) {
+    let out, content;
+    try { content = loadInstalled(dir); out = evaluate(buildContext(bundle, { patientId, asOf: clinicDate() }), content, { demo }); } catch (e) {
       logger.error('context unavailable: ' + e.message);       // the detail can name server paths, so it stays in the log
       res.json({ status: 'unavailable', reason: 'the content or the engine is not available' }); return null;
     }
@@ -55,7 +69,7 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
     const entry = out.pathways.find((p) => p.id === pathwayId);
     if (!entry) { fail(res, 404, 'NOT_FOUND', 'this pathway is not suggested for this encounter now'); return null; }
     try {
-      return { patientId, pathway: entry, questionnaire: pathwayQuestionnaire(enginePathwayInput(entry)) };
+      return { patientId, content, pathway: entry, questionnaire: pathwayQuestionnaire(enginePathwayInput(entry)) };
     } catch (e) {
       if (!(e instanceof PathwayError)) throw e;
       fail(res, 422, 'PATHWAY_UNUSABLE', e.message); return null;
@@ -75,11 +89,31 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
 
     api.post('/encounters/:id/pathway-form/save', async (req, res) => {
       const patientId = await openEncounter(req);
-      const { pathwayId, pathwayVersion, answers, replaces } = saveBody(req.body);
+      const { values: rawValues, ...rest } = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : { _: 1 };
+      const { pathwayId, pathwayVersion, answers: given, replaces } = saveBody(rest);
+      const values = valuesOf(rawValues);
       const f = await formFor(req, res, patientId, pathwayId);
       if (!f) return;
       const encounterId = req.params.id;
       if (f.pathway.version !== pathwayVersion) throw new S.ConflictError(`the pathway is now version ${f.pathway.version}; open the form again`);
+      // S14.09c: a step that records an element is completed by that value. Every check is done here, before anything is written.
+      const answers = { ...given }, prepared = [];
+      const client = await pool.connect();
+      try {
+        for (const [stepId, v] of Object.entries(values)) {
+          const step = (f.pathway.steps || []).find((st) => st.id === stepId);
+          if (!step) return fail(res, 422, 'BAD_VALUE', `"${stepId}" is not a step of this pathway`);
+          if (!step.elements.some((e) => e.id === v.elementId)) return fail(res, 422, 'BAD_VALUE', `step ${stepId} does not record ${v.elementId}`);
+          if (answers[stepId] !== undefined && answers[stepId] !== 'completed') return fail(res, 422, 'BAD_VALUE', `step ${stepId} records a value, so it is completed, not ${answers[stepId]}`);
+          const item = f.content.find((c) => c.type === 'encyclopedia-element' && c.id === v.elementId);
+          if (!item) return fail(res, 422, 'BAD_VALUE', `${v.elementId} is not installed`);
+          answers[stepId] = 'completed';
+          try {
+            prepared.push(await prepareElement(client, req.user, { patientId, encounterId: req.params.id, element: item.json, value: v.value, effective: v.effective }));
+          } catch (e) { if (e instanceof S.ValidationError) return fail(res, 422, 'BAD_VALUE', e.message); throw e; }
+        }
+      } finally { client.release(); }
+      const extra = prepared.flatMap((x) => x.resources);
       let response;
       try {
         response = pathwayResponse(f.questionnaire, answers, { patientId, authored: new Date().toISOString() });
@@ -92,7 +126,7 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
         old = (await savedResponses(pool, patientId, f.questionnaire.id, encounterId)).find((x) => x.responseId === replaces.responseId);
         if (!old) return fail(res, 404, 'NOT_FOUND', 'this encounter has no saved answers of this pathway with that id');
         if (old.version !== replaces.version) throw new S.ConflictError(`the saved answers are at version ${old.version}; open the form again`);
-        if (answersOf(old.item) === answersOf(response.item)) return res.json({ status: 'unchanged', responseId: old.responseId, version: old.version });
+        if (!prepared.length && answersOf(old.item) === answersOf(response.item)) return res.json({ status: 'unchanged', responseId: old.responseId, version: old.version });
       }
       const qr = { ...response, id: old ? old.responseId : crypto.randomUUID(), status: old ? 'amended' : 'completed', encounter: { reference: 'Encounter/' + encounterId } };
       const provenance = { resourceType: 'Provenance', id: crypto.randomUUID(), recorded: qr.authored,
@@ -100,10 +134,10 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
         agent: [{ who: { display: req.user.username } }] };
       const db = await pool.connect();                              // one connection: the write is one transaction
       try {
-        if (old) await S.amendAndCreate(db, req.user, qr, [provenance], { expectedVersion: old.version });
-        else await S.createAll(db, req.user, [qr, provenance]);
+        if (old) await S.amendAndCreate(db, req.user, qr, [provenance, ...extra], { expectedVersion: old.version });
+        else await S.createAll(db, req.user, [qr, provenance, ...extra]);
       } finally { db.release(); }
-      res.status(201).json({ status: 'saved', responseId: qr.id, version: old ? old.version + 1 : 1, provenanceId: provenance.id });
+      res.status(201).json({ status: 'saved', responseId: qr.id, version: old ? old.version + 1 : 1, provenanceId: provenance.id, observations: prepared.map((x) => x.id) });
     });
   };
 }

@@ -129,3 +129,40 @@ test('refusals store nothing: roles, bad body, bad answer, wrong version, unknow
   const audit = await pool.query("SELECT count(*) AS n FROM emr.audit_log WHERE action = 'pathway.fill' AND outcome = 'refused'");
   assert.ok(Number(audit.rows[0].n) >= 7);
 });
+
+// S14.09c: a step that names an element records its value in the same save, all or none.
+test('S14.09c: the recheck temperature is saved with the step; a bad value stores nothing', { skip }, async () => {
+  const TEMP = 'core.body-temperature';
+  const before = await counts();
+  const bad = [
+    [{ recheck: { elementId: TEMP, value: 'warm' } }, 422, 'not a number'],
+    [{ recheck: { elementId: TEMP, value: '99' } }, 422, 'outside the plausible range'],
+    [{ recheck: { elementId: 'core.fever', value: true } }, 422, 'the step does not record that element'],
+    [{ nosuch: { elementId: TEMP, value: '38' } }, 422, 'not a step'],
+    [{ recheck: { elementId: 'no.such-element', value: '38' } }, 422, 'element not installed'],
+    [{ recheck: { elementId: TEMP, value: '38', extra: 1 } }, 400, 'unknown field in a value'],
+  ];
+  for (const [values, status, why] of bad) {
+    assert.strictEqual((await call(base, 'nurse', SAVE(), body({ measure: 'completed' }, { values }))).status, status, why);
+    assert.deepStrictEqual(await counts(), before, why + ': nothing stored');
+  }
+  assert.strictEqual((await call(base, 'nurse', SAVE(), body({ recheck: 'not-done' }, { values: { recheck: { elementId: TEMP, value: '38.4' } } }))).status, 422, 'a step with a value is completed');
+  assert.strictEqual((await call(base, 'viewer', SAVE(), body({}, { values: { recheck: { elementId: TEMP, value: '38.4' } } }))).status, 403);
+  assert.deepStrictEqual(await counts(), before);
+
+  const ok = await call(base, 'nurse', SAVE(), body({ measure: 'completed' }, { values: { recheck: { elementId: TEMP, value: '38.4' } } }));
+  assert.deepStrictEqual([ok.status, ok.body.version, ok.body.observations.length], [201, 1, 1]);
+  const [qr, prov, obs] = await counts();
+  assert.deepStrictEqual([qr, prov, obs], [before[0] + 1, before[1] + 2, before[2] + 1], 'response, two Provenance, one Observation');
+  const saved = (await pool.query("SELECT json FROM emr.resource WHERE type = 'QuestionnaireResponse' AND id = $1", [ok.body.responseId])).rows[0].json;
+  const answer = (id) => saved.item.find((i) => i.linkId === 'step.' + id).answer[0].valueCoding.code;
+  assert.deepStrictEqual([answer('measure'), answer('recheck')], ['completed', 'completed']);
+  const o = (await pool.query("SELECT json FROM emr.resource WHERE type = 'Observation' AND id = $1", [ok.body.observations[0]])).rows[0].json;
+  assert.strictEqual(o.encounter.reference, `Encounter/${enc}`);
+  assert.strictEqual(o.valueQuantity.value, 38.4);
+
+  // a later change that records another value is a new version of the same response and one more Observation
+  const again = await call(base, 'doctor', SAVE(), body({}, { replaces: { responseId: ok.body.responseId, version: 1 }, values: { recheck: { elementId: TEMP, value: '37.2' } } }));
+  assert.deepStrictEqual([again.status, again.body.version, again.body.responseId], [201, 2, ok.body.responseId]);
+  assert.deepStrictEqual(await counts(), [before[0] + 2, before[1] + 4, before[2] + 2]);
+});

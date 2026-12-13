@@ -18,7 +18,8 @@ const OBS_CATEGORY = 'http://terminology.hl7.org/CodeSystem/observation-category
 // The element format has no observation category, so the vital signs are named here; other LOINC measurements are laboratory results.
 const VITAL_SIGNS = new Set(['core.body-temperature', 'core.body-height', 'core.body-weight', 'core.body-mass-index']);
 
-async function writeElement(client, user, { patientId, encounterId, element, value, effective } = {}) {
+// S14.09c: checks everything and builds the records, but writes nothing, so a caller can store them in the same transaction as other records.
+async function prepareElement(client, user, { patientId, encounterId, element, value, effective } = {}) {
   await authorize(client, user, 'create', 'Observation', { patientId });
   if (user.role !== 'doctor' && user.role !== 'nurse') throw new ForbiddenError('only a doctor or a nurse records elements');
   const field = fieldFor(element);
@@ -50,8 +51,13 @@ async function writeElement(client, user, { patientId, encounterId, element, val
   const provenance = { resourceType: 'Provenance', id: crypto.randomUUID(), recorded: now,
     target: [{ reference: subject }, { reference: 'Observation/' + observation.id }],
     policy: [`urn:vibe-rounds:element:${field.id}:${field.version}`], agent: [{ who: { display: user.username } }] };
-  await S.createAll(client, user, [observation, provenance]);   // the coding rules are checked here
-  return { id: observation.id, provenanceId: provenance.id };
+  return { resources: [observation, provenance], id: observation.id, provenanceId: provenance.id };
 }
 
-module.exports = { writeElement };
+async function writeElement(client, user, args = {}) {
+  const prepared = await prepareElement(client, user, args);
+  await S.createAll(client, user, prepared.resources);   // the coding rules are checked here
+  return { id: prepared.id, provenanceId: prepared.provenanceId };
+}
+
+module.exports = { writeElement, prepareElement };
