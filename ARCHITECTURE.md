@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (317 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (321 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (24 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -112,7 +112,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (54 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (294 lines): Tracker MAIN (task list: only work still to do)
+- `TRACKER.md` (295 lines): Tracker MAIN (task list: only work still to do)
 - `TRACKER_ARCHIVE.md` (1100 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -172,7 +172,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `install-content.js` (17 lines): S14.02: npm run content:install -- <Marketplace folder> [target folder]. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `live-smoke.js` (85 lines): S12.14c: smoke test for the live EMR + VCF pair. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `loopback-only.js` (9 lines): S8.13b: preloaded (node -r) by the stack for the two analytics apps, which listen on every network address when no host is given.
-- `serve.js` (66 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (67 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `s13-e2e.py` (43 lines)
@@ -208,6 +208,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `limits.js` (7 lines): S12.16: the size limit of one file on the Import tab, in bytes. Only POST /api/import/stage may carry a body this large; every other
 
 ### `src/pathways/`
+- `engine-steps.js` (17 lines): S14.09a: an engine pathway (one entry of `evaluate(...).pathways`) in the shape the pathway form already takes (S12.10a), so the same
 - `questionnaire.js` (81 lines): S12.10a: a suggested pathway as an SDC Questionnaire, and a filled one as a QuestionnaireResponse. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/seed/`
@@ -232,7 +233,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `notes.js` (97 lines): S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `pathway-forms.js` (115 lines): S12.10b: fill a suggested pathway as a form and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `pathway-forms.js` (117 lines): S12.10b: fill a suggested pathway as a form and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `patients.js` (86 lines): S4.01b (E4.1): search and register patients. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `problems.js` (83 lines): S4.02b (E4.2): SNOMED CT search and problem list writes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `procedures.js` (105 lines): S4.06a (E4.6): procedure search and Procedure routes. PROTOTYPE. Synthetic data only. Not for clinical use.

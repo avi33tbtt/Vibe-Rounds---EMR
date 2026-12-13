@@ -30,11 +30,13 @@ function saveBody(b) {
   return b;
 }
 
-async function savedResponses(pool, patientId, questionnaireId) {
+// S14.09b: `encounterId` (optional) keeps only the answers saved in that encounter; without it every answer of the patient counts, as before.
+async function savedResponses(pool, patientId, questionnaireId, encounterId = null) {
   const r = await pool.query(
     `SELECT r.id, r.version, r.json FROM emr.current c JOIN emr.resource r ON (r.type, r.id, r.version) = (c.type, c.id, c.version)
       WHERE r.patient_id = $1 AND r.type = 'QuestionnaireResponse' AND r.status <> 'entered-in-error' AND r.json->>'questionnaire' = $2
-      ORDER BY r.json->>'authored', r.id`, [patientId, 'Questionnaire/' + questionnaireId]);
+        AND ($3::text IS NULL OR r.json->'encounter'->>'reference' = $3)
+      ORDER BY r.json->>'authored', r.id`, [patientId, 'Questionnaire/' + questionnaireId, encounterId ? 'Encounter/' + encounterId : null]);
   return r.rows.map((x) => ({ responseId: x.id, version: x.version, authored: x.json.authored, item: x.json.item }));
 }
 
@@ -112,4 +114,4 @@ function pathwayFormRoutes(pool, opts = {}) {
   };
 }
 
-module.exports = { pathwayFormRoutes };
+module.exports = { pathwayFormRoutes, savedResponses, answersOf, saveBody };
