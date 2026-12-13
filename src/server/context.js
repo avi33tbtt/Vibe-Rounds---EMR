@@ -71,7 +71,9 @@ function contextRoutes(pool, opts = {}) {
       const item = content.find((c) => c.type === 'encyclopedia-element' && c.id === wanted.id && c.version === wanted.version);
       const client = await pool.connect();
       let saved;
-      try { saved = await writeElement(client, req.user, { patientId, encounterId: req.params.id, element: item.json, value: body.value, effective: body.effective }); } finally { client.release(); }
+      try { saved = await writeElement(client, req.user, { patientId, encounterId: req.params.id, element: item.json, value: body.value, effective: body.effective }); }
+      catch (e) { if (e instanceof S.ValidationError) return res.status(422).json({ error: { code: 'BAD_VALUE', message: e.message } }); throw e; }   // a bad value is 422, as the header says
+      finally { client.release(); }
       // The record changed, so the checklist is worked out again from the saved data.
       const fresh = await buildPatientBundle(pool, req.user, patientId);
       const context = evaluate(buildContext(fresh, { patientId, asOf: clinicDate() }), content, { demo });

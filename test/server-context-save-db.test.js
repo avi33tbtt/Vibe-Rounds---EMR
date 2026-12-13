@@ -80,7 +80,7 @@ test('save one element: asked, saved, refused', { skip }, async () => {
     assert.strictEqual((await save(who, { elementId: 'core.body-temperature', value: 38.6 })).status, status, String(who));
   }
   assert.strictEqual((await call(base, 'doctor', '/encounters/nope/elements', { elementId: 'core.body-temperature', value: 38.6 })).status, 404);
-  assert.strictEqual((await save('doctor', { elementId: 'core.body-temperature', value: 38.6, extra: 1 })).status, 422);
+  assert.strictEqual((await save('doctor', { elementId: 'core.body-temperature', value: 38.6, extra: 1 })).status, 400);   // an unknown body field is a bad body, like the other routes
   assert.strictEqual((await save('doctor', { elementId: 'core.body-temperature', value: 'warm' })).status, 422);
   assert.strictEqual((await save('doctor', { elementId: 'core.body-temperature', value: 99 })).status, 422);
   assert.strictEqual(await count(), before, 'nothing stored on refusal');

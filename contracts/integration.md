@@ -114,7 +114,7 @@ Request body: the same Bundle as 2.1. Response `200`:
 ```json
 {
  "demo": true,
- "form": { "id": "hba1c", "version": 1, "status": "draft (demo)" },
+ "form": { "id": "hba1c", "version": 1, "status": "released" },
  "asOf": "2026-12-08",
  "patientId": "pt-dm2-a",
  "status": "ok",
@@ -146,7 +146,7 @@ Request body: the same Bundle as 2.1. Response `200`:
 
 - Show each prefilled value with `source.date` and `source.ageDays`. `response` is `in-progress`; the person confirms or changes every value.
 
-**More prefill examples** (same request shape; real VCF answers at VCF commit `9778812`, checked by `test/vcf-real-contract.test.js`, which ignores `response.authored`, the time VCF made the answer). Blood pressure for `pt-htn-b` (`formId=blood-pressure`): one panel Observation gives both values, and `source.date` keeps the offset it was recorded with:
+**More prefill examples** (same request shape; real VCF answers at VCF commit `9778812` (form `status` is `released` since the owner released the three forms, S5.02; rechecked against VCF `ea946c6` on 2026-12-14), checked by `test/vcf-real-contract.test.js`, which ignores `response.authored`, the time VCF made the answer). Blood pressure for `pt-htn-b` (`formId=blood-pressure`): one panel Observation gives both values, and `source.date` keeps the offset it was recorded with:
 
 <!-- example: prefill-bp-response -->
 ```json
@@ -155,7 +155,7 @@ Request body: the same Bundle as 2.1. Response `200`:
  "form": {
   "id": "blood-pressure",
   "version": 1,
-  "status": "draft (demo)"
+  "status": "released"
  },
  "asOf": "2026-12-08",
  "patientId": "pt-htn-b",
@@ -241,7 +241,7 @@ Body temperature for `pt-fever-d` (`formId=body-temperature`):
  "form": {
   "id": "body-temperature",
   "version": 1,
-  "status": "draft (demo)"
+  "status": "released"
  },
  "asOf": "2026-12-08",
  "patientId": "pt-fever-d",

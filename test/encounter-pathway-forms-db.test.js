@@ -104,9 +104,11 @@ test('another encounter does not see or replace these answers', { skip }, async 
   const mine = (await call(base, 'doctor', FORM())).body.saved[0];
   const other = (await call(base, 'doctor', `/patients/${pid}/encounters`, { class: 'AMB' }));
   const enc2 = (other.body.encounter || other.body).id;
-  // the second encounter has no fever of its own, so the engine suggests nothing there
-  assert.strictEqual((await call(base, 'doctor', `/encounters/${enc2}/pathway-form?pathwayId=${PATHWAY}`)).status, 404);
-  assert.ok(mine.responseId);
+  // the fever is on the patient's record, so the engine suggests the pathway in the second encounter too; the answers saved in the first are not shown there
+  const form2 = await call(base, 'doctor', `/encounters/${enc2}/pathway-form?pathwayId=${PATHWAY}`);
+  assert.deepStrictEqual([form2.status, form2.body.saved], [200, []]);
+  const replace = await call(base, 'doctor', `/encounters/${enc2}/pathway-form/save`, body({ measure: 'completed' }, { replaces: { responseId: mine.responseId, version: mine.version } }));
+  assert.strictEqual(replace.status, 404, 'answers of another encounter cannot be replaced');
 });
 
 test('refusals store nothing: roles, bad body, bad answer, wrong version, unknown encounter, content down', { skip }, async () => {
@@ -127,7 +129,7 @@ test('refusals store nothing: roles, bad body, bad answer, wrong version, unknow
   assert.deepStrictEqual([down.status, down.body.status], [200, 'unavailable']);
   assert.deepStrictEqual(await counts(), before);
   const audit = await pool.query("SELECT count(*) AS n FROM emr.audit_log WHERE action = 'pathway.fill' AND outcome = 'refused'");
-  assert.ok(Number(audit.rows[0].n) >= 7);
+  assert.ok(Number(audit.rows[0].n) >= 6);   // viewer, lab and admin, each on the form and the save
 });
 
 // S14.09c: a step that names an element records its value in the same save, all or none.
