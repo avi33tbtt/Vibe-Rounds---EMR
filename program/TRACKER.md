@@ -16,9 +16,9 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S2 EMR core and terminology | 6 / 6 | none (stage done) | [stages/S2-emr-core.md](stages/S2-emr-core.md) |
 | S3 Feed to the two analytics apps | 11 / 11 | [tracker/S3.md](tracker/S3.md) | [stages/S3-feed-analytics.md](stages/S3-feed-analytics.md) |
 | S4 EMR clinical screens | 8 / 8 | [tracker/S4.md](tracker/S4.md) | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
-| S5 Forms from VCF | 15 / 17 | [tracker/S5.md](tracker/S5.md) | [stages/S5-vcf.md](stages/S5-vcf.md) |
+| S5 Forms from VCF | 15 / 18 | [tracker/S5.md](tracker/S5.md) | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 23 / 23 | [tracker/S6.md](tracker/S6.md) | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 10 / 12 | [tracker/S7.md](tracker/S7.md) | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 10 / 13 | [tracker/S7.md](tracker/S7.md) | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 8 / 15 | [tracker/S8.md](tracker/S8.md) | [stages/S8-release.md](stages/S8-release.md) |
 | S9 EMR ease of use and FHIR profiles (ON HOLD) | 0 / 2 | [tracker/S9.md](tracker/S9.md) | [stages/S9-emr-ease-profiles.md](stages/S9-emr-ease-profiles.md) |
 | S10 Real terminology across the whole ecosystem (ON HOLD) | 0 / 3 | [tracker/S10.md](tracker/S10.md) | [stages/S10-real-terminology.md](stages/S10-real-terminology.md) |
@@ -30,7 +30,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 10 | [tracker/S16.md](tracker/S16.md) | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 | S17 Authoring process | 0 / 3 | [tracker/S17.md](tracker/S17.md) | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 
-**Next: `do next`** = **S14.09c** (file `tracker/S14.md`). Order: S14.09, S16, S14.10 to S14.13, S17.03, S15.
+**Next: `do next`** = **S14.09c** (file `tracker/S14.md`). Order: S14.09, S5.18, S7.13, S16, S14.10 to S14.13, S17.03, S15.
 - Waiting for `run tests` (need PostgreSQL, not available in Claude's sandbox): S14.08a to c, S14.09b, S12.06c2 (so S12.06 and S12.06c), S13.06 with sub-rows, S13.06b, S13.06c, sub-rows of S13.07 to S13.10, S8.15a to g.
 - Waiting for the owner: S17.02 (follow `docs/AUTHORING.md`), S0.02 (OpenRouter key run), S8.09, S7.10c, S12.06c (fault 3), S8.15h (final run on all repos and signing the Marketplace release).
 - Nothing buildable is left in S12 without owner decisions (S12.09d, S12.14d, S12.11 HTN relation).
@@ -39,9 +39,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-13 | S14.08c | browser check written for the workspace; not run (no PostgreSQL here) |
-| 2026-12-13 | S17.01 | authoring audit in Market `docs/AUTHORING_AUDIT.md`; recommended route: Marketplace-first by file |
 | 2026-12-13 | S17.02 | Market `docs/AUTHORING.md`; route tried on a scratch copy; waits for the owner to follow it |
 | 2026-12-13 | S14.09a | S14.09 split into a to d; engine pathways carry steps; tests pass |
 | 2026-12-14 | S14.09b | engine pathway-form routes built (get and save, Encounter linked); database test written, not run (no PostgreSQL here) |
 | 2026-12-14 | tracker | archive batch and split by stage (`tracker/Sxx.md`); finished rows moved; `npm test` 216 pass, 280 skipped (database), no `[~]` ticked |
+| 2026-12-14 | S5.18, S7.13 | rows added: forms made from the element library; no code changed |

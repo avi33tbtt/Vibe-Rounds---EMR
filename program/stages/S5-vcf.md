@@ -18,3 +18,15 @@ Status is ticked in `../TRACKER.md`, not here.
 | S5.06 | EMR | E5.1 suggest and prefill proxy | contract test passes |
 | S5.07 | EMR | E5.2 fill, extract, review, save with Provenance | end-to-end passes |
 | S5.09 | VCF | Read relationships from connectome slices | same suggestions as before |
+
+## Forms from the element library (S5.18, added 2026-12-14)
+| Thing | Holds | Does not hold |
+|---|---|---|
+| Element (Marketplace) | code, value type, unit, plausible range | layout |
+| Form (Marketplace `form`, or a list of ids) | element ids, labels, order, required | codes |
+| SDC Questionnaire (VCF) | made from the two above | anything typed by hand |
+| Pathway (Marketplace) | steps naming elements or forms | codes of its own for an element |
+
+- One meaning, one place: a wrong code or unit is fixed in the element (new version), never in a form.
+- A made form is a draft, whatever its elements say; release stays as today.
+- Blood pressure waits for S7.13. Vitals and clinical elements grow with S15.02.
