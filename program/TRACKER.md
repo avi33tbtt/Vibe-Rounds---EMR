@@ -31,7 +31,7 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S17 Authoring process | 0 / 3 | [tracker/S17.md](tracker/S17.md) | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 
 **Next: `do next`** = **S14.09d** (file `tracker/S14.md`). Order: S14.09, S5.18, S7.13, S16, S14.10 to S14.13, S17.03, S15.
-- Waiting for a browser check or another repo's own tests: S14.08b and c, S12.06c2 (so S12.06 and S12.06c), S13.06 with sub-rows, S13.06b, S13.06c, sub-rows of S13.07 to S13.10, S8.15a to g.
+- Waiting for a browser check (not run in Claude's sandbox) or an owner decision: S14.08b and c, S12.06c2 (so S12.06 and S12.06c), S13.06 with sub-rows, S13.06b, S13.06c, sub-rows of S13.07 to S13.10, S8.15a to g.
 - Waiting for the owner: S17.02 (follow `docs/AUTHORING.md`), S0.02 (OpenRouter key run), S8.09, S7.10c, S12.06c (fault 3), S8.15h (final run on all repos and signing the Marketplace release).
 - Nothing buildable is left in S12 without owner decisions (S12.09d, S12.14d, S12.11 HTN relation).
 - Not scheduled items and found issues: `tracker/LATER.md`.
@@ -39,8 +39,8 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-14 | S14.09b | engine pathway-form routes built (get and save, Encounter linked); database test written, not run (no PostgreSQL here) |
 | 2026-12-14 | tracker | archive batch and split by stage (`tracker/Sxx.md`); finished rows moved; `npm test` 216 pass, 280 skipped (database), no `[~]` ticked |
 | 2026-12-14 | S5.18, S7.13 | rows added: forms made from the element library; no code changed |
 | 2026-12-14 | S14.09c | element values saved with a pathway step in one transaction (`values`); database test written, not run (no PostgreSQL here) |
 | 2026-12-14 | run tests | EMR `npm test` with PostgreSQL 16 and all five repos: 496 pass, 1 fail (stack e2e, fixed the same day in VCC `fae69e8`: 497 of 497); S14.08a, S14.09b, S14.09c ticked; 3 test fixes, 1 route fix, contract status examples updated |
+| 2026-12-14 | run tests (other repos) | VCF 40/40, VCC 38, Market 290 pass, Case 1682 pass 1 open (Cohort pin drift, your decision), Cohort passes after a market-copy sync; S13.06.3c, S13.08b to d, S12.05, S12.11b, S12.12b ticked; browser checks not run |
