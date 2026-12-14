@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: the CI job `hapi` must be green once: it closes W10 / S19.04 and unblocks W11, W12, W14 and S27.03d. If it failed, fix it first. S27.03a to c done (`src/interop/adapter.js`; mock sources and our EMR). W157 / S27.02 done (`registry/`, `src/interop/registry.js`; `verified: false` until checked against running servers). W10 / S19.04 is built but not run: it waits for its first green CI job `hapi` (Claude's sandbox cannot run HAPI), and W11, W12, W14 need that running server, so they wait too. W43 / S19.09 done (all of a to f: a backend client and an app launched from a chart each get a token and read only within their scopes and role; an app reads only the patient the person chose or the chart had open; a backend client and a standalone app each get a token and read within their scopes and role; an app reads only the patient the person chose or the chart had open; design and what is not claimed in `docs/SMART_DESIGN.md`). W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W11 / S19.05 (Case and Cohort connectors give the same counts from our EMR and from HAPI; runs in CI, since HAPI runs there and not in Claude's sandbox; split first). W10 / S19.04 done: CI job `hapi` green (`f29b06e`). Also open: S27.03d, W12, W14 (all need HAPI, so CI). W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -41,7 +41,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 3 / 11 | [plan/M2.md](plan/M2.md) |
+| M2 | Connect any FHIR EMR | 4 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W10 | S19.04 `[x]`: first CI runs of `hapi` failed (HAPI refused the Synthea transaction over identifier references); loader fixed to create placeholders; job green at `f29b06e`, 600 entries loaded and read back |
 | 2026-12-14 | W158 | S27.03c2 `[x]` (Cohort `ce23f09`), so S27.03c done; only d (HAPI and our EMR give the same output) is left |
 | 2026-12-14 | W158 | S27.03c split into c1 and c2; c1 `[x]` (Case `801be24`): a canonical patient read through the connector's own sign-in, pinned adapter copy; Case 1633 pass / 0 fail / 54 skipped |
-| 2026-12-14 | W158 | S27.03b `[x]`: the adapter reads all four fixture patients from our EMR with the same clinical content; a role refused some types gets an incomplete read, said in words |
