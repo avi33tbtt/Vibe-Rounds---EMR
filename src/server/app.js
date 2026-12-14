@@ -26,7 +26,9 @@ const hostName = (h) => { const m = typeof h === 'string' && /^(\[[0-9a-f:.]+\]|
 const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 
 // allowedHosts: a list of host names the server answers to (no ports), or null for no check (used on a host whose name is not known in advance).
-function createApp({ pool, routes, logger = console, secureCookie = false, throttle = makeThrottle(), allowedHosts = LOOPBACK_HOSTS } = {}) {
+// S19.09c: `openRoutes(app)` adds the few routes that are served without a session (SMART discovery and token endpoint; they run before the session gate).
+// `bearerAuth(authorizationHeader)` resolves a SMART access token to a user-like object or null; it is used on /api/fhir only, every other route keeps the session cookie alone.
+function createApp({ pool, routes, logger = console, secureCookie = false, throttle = makeThrottle(), allowedHosts = LOOPBACK_HOSTS, openRoutes, bearerAuth } = {}) {
   if (!pool) throw new Error('createApp needs a pool');
   const cookieOptions = { httpOnly: true, sameSite: 'strict', path: '/', secure: secureCookie };
   const app = express();
@@ -49,6 +51,8 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   const root = path.join(__dirname, '..', '..');
   app.get('/ui-tokens.css', (req, res) => res.sendFile(path.join(root, 'vendor', 'ui-tokens.css')));
   app.use(express.static(path.join(root, 'public')));
+
+  if (openRoutes) openRoutes(app);
 
   const api = express.Router();
   api.use((req, res, next) => {
@@ -82,6 +86,16 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
 
   // Everything below needs a session
   api.use(async (req, res, next) => {
+    const auth = req.headers.authorization;
+    if (bearerAuth && auth && (req.path === '/fhir' || req.path.startsWith('/fhir/'))) {   // a bearer token is honoured on the FHIR layer only; a bad one is never replaced by the cookie
+      const u = await bearerAuth(auth);
+      if (!u) {
+        res.set({ 'WWW-Authenticate': 'Bearer realm="fhir", error="invalid_token"', 'Content-Type': 'application/fhir+json; charset=utf-8' });
+        return res.status(401).send(JSON.stringify({ resourceType: 'OperationOutcome', issue: [{ severity: 'error', code: 'security', diagnostics: 'the access token is missing, expired or not valid' }] }));
+      }
+      req.user = u;
+      return next();
+    }
     req.user = await A.checkSession(pool, tokenOf(req));
     if (!req.user) return fail(res, 401, 'AUTH_REQUIRED', 'sign in required');
     next();

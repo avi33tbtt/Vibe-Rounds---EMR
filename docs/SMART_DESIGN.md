@@ -43,7 +43,16 @@ The FHIR base is `/api/fhir`, so the document is `/api/fhir/.well-known/smart-co
 ## 6. Not claimed
 No ONC or other certification. No dynamic client registration, no UDAP, no refresh or offline tokens, no `id_token` and OpenID Connect profile (`openid` and `fhirUser` are accepted only when S19.09d adds them, today they parse but nothing issues an id token), no granular scopes, no write scopes, no token introspection or revocation endpoints (a short life is the control), no jwks_uri. Real deployments need HTTPS (`EMR_PUBLIC_URL` with `https`); over plain http only loopback addresses are accepted by the client registry.
 
-## 7. Open points for the owner (none blocks S19.09c)
+## 7. Open points for the owner: answered 2026-12-14 (D-19g, the proposed answers accepted)
 1. App access token life: 15 minutes proposed; longer needs refresh tokens (not built).
 2. Whether the consent screen may be skipped for a client the owner marks `trusted`: proposed **no** (every launch shows consent) until a clinician and the owner say otherwise.
-3. `EMR_PUBLIC_URL` must be set for any non-loopback host; the server refuses to start SMART without it.
+3. `EMR_PUBLIC_URL` must be set for any non-loopback host; the server refuses to start SMART without it (S19.09c: SMART is switched off and the EMR starts, with a warning naming the setting).
+
+## 8. What S19.09c built (2026-12-14)
+- `POST /api/fhir/auth/token` (form encoded, `client_credentials`, `private_key_jwt`) and `GET /api/fhir/.well-known/smart-configuration`, both served without a session through `openRoutes`; the discovery body lists only `client_credentials`.
+- Checks on an assertion (`src/smart/jwt.js`): RS384 or ES384 only, `kid` registered with the same algorithm, signature, `iss` = `sub` = client id, `aud` = the token endpoint, `exp` within 5 minutes (30 s skew), `jti` never used before (`emr.smart_jti`). Every failure is a bare `invalid_client`; the reason goes to the server log only.
+- Scope: the request may only ask for what the client file registered (wildcards cover the six types), `system/` only; anything else is `invalid_scope` in words. A token lives 300 s; only its SHA-256 is stored (`emr.smart_token`).
+- Bearer is honoured on `/api/fhir` only and a bad bearer is never replaced by a cookie. The client file is read at every call, so switching a client off or lowering its role acts at once (a token is not a copy of the rights).
+- `guard.authorize`: role first, then scope; `r` for a read, `s` for a search; read only. Every other `authorize*` function treats a SMART client as not signed in. Audit actor is `client:<id>` with the client's role; reasons `scope-not-granted`, `bad-client`, `bad-scope`, `bad-request`, `bad-token`, `throttled`.
+- Token endpoint throttle: 8 attempts per 15 minutes per address and client id (in memory, cleared by a success).
+- Not yet: authorization code, launch, consent, patient context (S19.09d, e), the test app (f).

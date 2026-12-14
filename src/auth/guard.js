@@ -5,6 +5,7 @@
 // Note for callers: write the check on the connection you use for the audit, but do not put it inside a transaction
 // you may roll back, or a refusal's row is rolled back with it (use a separate connection or call it before BEGIN).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
+const { allows } = require('../smart/scopes');
 const { canMarketAdmin, canReadContext, canFillPathway, can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart, canImportChart } = require('./permissions');
 
 class ForbiddenError extends Error {
@@ -23,17 +24,21 @@ async function write(client, user, action, type, ref, outcome, reason) {
 }
 
 // Resolves true when allowed; throws ForbiddenError when refused. Both outcomes are written first.
+// S19.09c: a SMART client (user.smart = { context, scopes }) is held to its role AND its scopes, read only; ref.interaction 'search' needs the s scope, otherwise r is needed.
+// Every other authorize* function below treats such a client as not signed in: a bearer token reaches /api/fhir only.
 async function authorize(client, user, action, type, ref = {}) {
   const signedIn = !!(user && typeof user.role === 'string');
-  const ok = signedIn && can(user.role, action, type);
-  await write(client, user, action, type, ref, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
-  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not ${action} ${type}` : 'not signed in');
+  const roleOk = signedIn && can(user.role, action, type);
+  const scopeOk = !user || !user.smart || (action === 'read' && allows(user.smart.scopes, user.smart.context, type, ref.interaction === 'search' ? 'search' : 'read'));
+  const ok = roleOk && scopeOk;
+  await write(client, user, action, type, ref, ok ? 'allowed' : 'refused', ok ? null : (!signedIn ? 'not-signed-in' : !roleOk ? 'role-not-permitted' : 'scope-not-granted'));
+  if (!ok) throw new ForbiddenError(!signedIn ? 'not signed in' : !roleOk ? `${user.role} may not ${action} ${type}` : `the token's scopes do not allow ${ref.interaction === 'search' ? 'searching' : action} ${type}`);
   return true;
 }
 
 // Same for administration permissions: users.manage, audit.read, feed.status.
 async function authorizeAdmin(client, user, permission) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canAdmin(user.role, permission);
   await write(client, user, permission, null, {}, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not ${permission}` : 'not signed in');
@@ -42,7 +47,7 @@ async function authorizeAdmin(client, user, permission) {
 
 // Same for the coding permissions (S4.07b): coding.formulary.read, coding.queue.read, coding.review.
 async function authorizeCoding(client, user, permission) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canCoding(user.role, permission);
   await write(client, user, permission, null, {}, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not ${permission}` : 'not signed in');
@@ -51,7 +56,7 @@ async function authorizeCoding(client, user, permission) {
 
 // Same for saving a reviewed form (S5.07d2): forms.save.
 async function authorizeFormSave(client, user, patientId) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canSaveForm(user.role);
   await write(client, user, 'forms.save', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not forms.save` : 'not signed in');
@@ -60,7 +65,7 @@ async function authorizeFormSave(client, user, patientId) {
 
 // Same for filling a suggested pathway (S12.10b): pathway.fill, one audit row per call.
 async function authorizePathwayFill(client, user, patientId) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canFillPathway(user.role);
   await write(client, user, 'pathway.fill', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not pathway.fill` : 'not signed in');
@@ -69,7 +74,7 @@ async function authorizePathwayFill(client, user, patientId) {
 
 // Same for the encounter's context (S14.07): context.read, one audit row per call.
 async function authorizeContext(client, user, patientId) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canReadContext(user.role);
   await write(client, user, 'context.read', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not context.read` : 'not signed in');
@@ -78,7 +83,7 @@ async function authorizeContext(client, user, patientId) {
 
 // Same for downloading a case as a Bundle file (S5.08a): case.export, one audit row per call.
 async function authorizeCaseExport(client, user, patientId) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canExportCase(user.role);
   await write(client, user, 'case.export', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not case.export` : 'not signed in');
@@ -87,7 +92,7 @@ async function authorizeCaseExport(client, user, patientId) {
 
 // Same for downloading a whole chart as a Bundle file (S8.12a): chart.export, doctor only, one audit row per call.
 async function authorizeChartExport(client, user, patientId) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canExportChart(user.role);
   await write(client, user, 'chart.export', null, { patientId }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not chart.export` : 'not signed in');
@@ -96,7 +101,7 @@ async function authorizeChartExport(client, user, patientId) {
 
 // Same for staging a Bundle for import (S8.12c3): chart.import, doctor only, one audit row per call. The Bundle's patient is not an EMR patient yet, so no patient id.
 async function authorizeChartImport(client, user) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && canImportChart(user.role);
   await write(client, user, 'chart.import', null, {}, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not chart.import` : 'not signed in');
@@ -107,7 +112,7 @@ async function authorizeChartImport(client, user) {
 // the item key (if any) in resource_id. The row is written before any lookup, so a role that may not ask learns nothing about the Marketplace.
 const MARKET_OPS = Object.freeze(['items', 'sync', 'install', 'uninstall']);
 async function authorizeMarket(client, user, op, key) {
-  const signedIn = !!(user && typeof user.role === 'string');
+  const signedIn = !!(user && typeof user.role === 'string') && !user.smart;
   const ok = signedIn && MARKET_OPS.includes(op) && canMarketAdmin(user.role);
   await write(client, user, 'market.' + op, null, { id: typeof key === 'string' ? key : null }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
   if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not market:admin` : 'not signed in');

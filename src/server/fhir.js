@@ -3,7 +3,7 @@
 //   GET /api/fhir/metadata        the CapabilityStatement (signed in; it holds no patient data)
 //   GET /api/fhir/:Type/:id       read of one record, the six types of D-19b
 //   GET /api/fhir/:Type?...       search (S19.03c): patient, _id (Patient), code, _count, _offset; a Bundle of type searchset, latest versions, entered in error left out
-// The base is /api/fhir (not /fhir): every route sits behind the session gate of createApp; SMART on FHIR (S19.09) changes login later.
+// The base is /api/fhir (not /fhir): every route sits behind the session gate of createApp; SMART on FHIR (S19.09c) adds a bearer token for this base only; scopes are checked in guard.authorize.
 // A read goes through store.get: permission check and audit row first (so a refused role learns nothing about existence), then the latest version.
 // A record entered in error is not returned (410 Gone). Errors are FHIR OperationOutcome. Nothing is stored or changed. 
 const express = require('express');
@@ -18,10 +18,11 @@ const outcome = (code, text) => ({ resourceType: 'OperationOutcome', issue: [{ s
 const FHIR_JSON = 'application/fhir+json; charset=utf-8';
 const STATUS = { ForbiddenError: [403, 'forbidden'], NotFoundError: [404, 'not-found'], ValidationError: [400, 'invalid'], ConflictError: [409, 'conflict'] };
 
-const fhirRoutes = (pool) => (api) => {
+// `smart` (optional): { tokenUrl } of the SMART token endpoint, so the CapabilityStatement says so (S19.09c).
+const fhirRoutes = (pool, { smart } = {}) => (api) => {
   const r = express.Router();
   r.get('/metadata', (req, res) => {
-    res.set('Content-Type', FHIR_JSON).send(JSON.stringify(capabilityStatement()));
+    res.set('Content-Type', FHIR_JSON).send(JSON.stringify(capabilityStatement({ smart })));
   });
   r.get('/:type/:id', async (req, res) => {
     const { type, id } = req.params;
@@ -36,7 +37,7 @@ const fhirRoutes = (pool) => (api) => {
     if (!TYPE_SET.has(type)) return res.status(404).set('Content-Type', FHIR_JSON).send(JSON.stringify(outcome('not-supported', `${String(type).slice(0, 40)} is not served here`)));
     const p = parseSearch(type, req.query);
     if (!p.ok) return res.status(400).set('Content-Type', FHIR_JSON).send(JSON.stringify({ resourceType: 'OperationOutcome', issue: p.problems.map((d) => ({ severity: 'error', code: 'not-supported', diagnostics: d })) }));
-    await authorize(pool, req.user, 'read', type, { patientId: p.patient || undefined });   // role first; one audit row per search
+    await authorize(pool, req.user, 'read', type, { patientId: p.patient || undefined, interaction: 'search' });   // role first; one audit row per search
     const where = ["c.type = $1", "c.status <> 'entered-in-error'"], args = [type];
     if (p.patient) { args.push(p.patient); where.push(`c.patient_id = $${args.length}`); }
     if (p.id) { args.push(p.id); where.push(`c.id = $${args.length}`); }

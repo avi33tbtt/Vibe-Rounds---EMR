@@ -8,7 +8,8 @@ const { searchParamsOf } = require('./search');
 const SP_TYPE = { patient: 'reference', _id: 'token', code: 'token' };
 
 // `types` is a list of {type, interactions: ['read', ...]}; the default is what is built now.
-function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interactions: ['read', 'search-type'] })) } = {}) {
+// `smart` (optional) is { tokenUrl }: the instance also accepts a SMART bearer token (S19.09c) and says where to get one.
+function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interactions: ['read', 'search-type'] })), smart } = {}) {
   return {
     resourceType: 'CapabilityStatement',
     status: 'draft',
@@ -16,7 +17,9 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
     date: DATE,
     publisher: 'Vibe Rounds (prototype)',
     kind: 'instance',
-    description: 'PROTOTYPE. Synthetic data only. Not for clinical use. Reads over the EMR resource store; every call needs a signed-in session, is permission checked and audited. No SMART on FHIR yet.',
+    description: 'PROTOTYPE. Synthetic data only. Not for clinical use. Reads over the EMR resource store; every call is permission checked and audited. ' + (smart
+        ? 'A call needs a signed-in session or a SMART Backend Services access token (read only; the token\'s scopes and the client\'s role both apply). No app launch yet.'
+        : 'Every call needs a signed-in session. No SMART on FHIR yet.'),
     software: { name: 'Vibe Rounds EMR (FHIR edition)', version: '0.0.0' },
     implementation: { description: 'Vibe Rounds EMR prototype' },
     fhirVersion: FHIR_VERSION,
@@ -24,7 +27,11 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
     rest: [{
       mode: 'server',
       documentation: 'Identified records. A signed-in session cookie is required; the role decides which types can be read. Records entered in error are not returned (410).',
-      security: { description: 'Session cookie (HttpOnly). SMART on FHIR is not built (S19.09).' },
+      security: smart
+        ? { cors: false, description: 'Session cookie (HttpOnly) or a SMART Backend Services bearer token (client_credentials, signed JWT, system/ scopes, read only).',
+            service: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/restful-security-service', code: 'SMART-on-FHIR' }] }],
+            extension: [{ url: 'http://fhir-registry.smarthealthit.org/StructureDefinition/oauth-uris', extension: [{ url: 'token', valueUri: smart.tokenUrl }] }] }
+        : { description: 'Session cookie (HttpOnly). SMART on FHIR is not built (S19.09).' },
       resource: types.map(({ type, interactions }) => ({
         type,
         interaction: interactions.map((code) => ({ code })),

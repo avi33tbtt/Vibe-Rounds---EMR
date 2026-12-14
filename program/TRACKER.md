@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W43 / S19.09c (token store, backend client token endpoint, bearer on `/api/fhir`; design in `docs/SMART_DESIGN.md`). S19.09a and S19.09b done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W43 / S19.09d (authorization code with PKCE S256, standalone launch, EMR sign-in then consent screen, patient context; design in `docs/SMART_DESIGN.md`). S19.09a, b and c done (a backend client gets a token and reads within its scopes and role). W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -81,6 +81,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W43 | S19.09c `[x]`: backend client gets a 5 minute opaque token (`POST /api/fhir/auth/token`, private_key_jwt RS384 or ES384, `jti` replay refused, scopes inside the client file, read only); bearer works on `/api/fhir` only; scope and role both apply (`scope-not-granted` and `role-not-permitted` audited with `client:<id>`); discovery and CapabilityStatement say SMART; 3 owner points of the design note accepted as proposed (D-19g); 4 + 16 new tests, planted faults caught; EMR 551 pass / 0 fail / 30 skipped (clones not set) on PostgreSQL 16 |
 | 2026-12-14 | W166 | S34.08d4 `[x]`, so S34.08 `[x]` (Cohort `24fb77d`, Marketplace `2ea3f2c`): `ckd` split into body and rule pack, `dm2-htn` to schema 2 with no pack; Marketplace imports again; tests pass in both repos; tracker only here |
 | 2026-12-14 | W166 | S34.08d3 `[x]` (Cohort `4bef3a8`, Marketplace `ef957c6`): `dm2` and `htn` split into body and rule pack; tests pass in both repos; tracker only here |
 | 2026-12-14 | W166 | S34.08d2 `[x]` (Cohort `794ba7c`): tests and checks read a built-in as the joined profile (`readBuiltin`); no file split yet; tracker only here |
