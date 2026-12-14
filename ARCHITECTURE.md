@@ -44,7 +44,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | FHIR read layer and CapabilityStatement (S19.03a to d; read and search of six types, session, permission, audit) | `src/fhir/capability.js`, `src/fhir/search.js`, `src/server/fhir.js`, `test/fhir-capability.test.js`, `test/server-fhir-db.test.js`, `test/fhir-validator-db.test.js` |
 | Connector comparison, our EMR and HAPI (S19.05; CI job `hapi`) | `scripts/compare-sources.js`, `test/compare-sources.test.js` |
 | VCF reads a HAPI fever patient, same cards as with prefetch (S19.06b; CI job `hapi`) | `scripts/vcf-hapi.js`, `test/vcf-hapi.test.js` |
-| Capability tier check (S19.08a; tier 1 read only; CI job `hapi`) | `docs/FHIR_TIERS.md`, `src/interop/tier1.js`, `scripts/tier-check.js`, `test/tier1.test.js` |
+| Capability tier check (S19.08a; tier 1 read only; CI job `hapi`) | `docs/FHIR_TIERS.md`, `src/interop/tier1.js`, `scripts/tier-check.js`, `test/tier1.test.js`, `test/tier1-emr-db.test.js` (our EMR, S19.08b) |
 | FHIR source registry (S27.02; one config per source, closed schema, no credentials) | `registry/`, `src/interop/registry.js`, `test/interop-registry.test.js` |
 | Source adapter (S27.03a; discovery and canonical patient read, auth passed in by the caller) | `src/interop/adapter.js`, `test/interop-adapter.test.js`, `test/interop-adapter-emr-db.test.js` |
 | SMART on FHIR (S19.09a, b; scopes, client registry, discovery body; endpoints come in S19.09c) | `docs/SMART_DESIGN.md`, `src/smart/scopes.js`, `src/smart/clients.js`, `src/smart/discovery.js`, `test/smart-registry.test.js` |
@@ -71,7 +71,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (457 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (458 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (52 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -99,6 +99,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
 - `DECISION_S8_15g.md` (38 lines): S8.15g: decisions for the owner before the `v0.1.0-demo` tags
 - `FHIR_CONNECT_ASSESSMENT.md` (40 lines): FHIR connection assessment (S19.01, W01)
+- `FHIR_TIERS.md` (18 lines): FHIR capability tiers (S19.08)
 - `INTEROP_DESIGN.md` (58 lines): Interoperability layer: design note (S27.01, W156)
 - `KNOWN-LIMITS.md` (30 lines): Known limits (EMR, v0.1.0-demo candidate)
 - `PACKAGE_V2_DESIGN.md` (120 lines): Package format v2: design note (S28.00 / W95, S25.01 / W72, S25.02 / W73)
@@ -272,6 +273,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `serve.js` (78 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `smart-test-app.js` (76 lines): S19.09f (W43): a small SMART test app. It is launched from the EMR ("Open app" in a chart), takes the patient from the launch, and then tries four reads, two inside and t
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
+- `tier-check.js` (30 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `vcf-hapi.js` (115 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `s13-e2e.py` (43 lines)
@@ -323,6 +325,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `src/interop/`
 - `adapter.js` (89 lines): S27.03a (W158): the source adapter: capability discovery and one canonical read of one patient from any source described in registry/. PROTOTYPE. Synthetic data only. Not
 - `registry.js` (89 lines): S27.02 (W157): the registry of FHIR sources: one version-controlled JSON config per source in a folder (registry/). Pure apart from reading that folder.
+- `tier1.js` (52 lines): S19.08a (W14): tier 1 check, read only: can a FHIR server feed recommendations and analytics? PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/pathways/`
 - `engine-steps.js` (17 lines): S14.09a: an engine pathway (one entry of `evaluate(...).pathways`) in the shape the pathway form already takes (S12.10a), so the same
@@ -393,7 +396,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 125 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js` ...
+- 126 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)

@@ -4,7 +4,7 @@
 
 | Tier | What a FHIR server offers | Check | State |
 |---|---|---|---|
-| 1 | Read only: recommendations (VCF) and analytics (Case, Cohort) | `node scripts/tier-check.js --tier 1 --base <FHIR base> [--patient <id>] [--token <bearer>]` | built (S19.08a) |
+| 1 | Read only: recommendations (VCF) and analytics (Case, Cohort) | `node scripts/tier-check.js --tier 1 --base <FHIR base> [--patient <id>] [--token <bearer>]` | built (S19.08a, S19.08b) |
 | 2 | Tier 1 plus SDC forms | not built (after S20.04) | S19.08c |
 | 3 | Tier 2 plus write-back | not built; no FHIR write exists in our EMR yet | S19.08d |
 
@@ -14,5 +14,5 @@
 3. For each of the other five types, `GET [Type]?patient=[id]` returns a `Bundle` of type `searchset` whose entries are all of that type.
 4. `GET Patient/no-such-patient-x9` answers 404.
 
-A server that needs sign-in: pass `--token` (a bearer token). Our EMR uses SMART Backend Services (`docs/SMART_DESIGN.md`); its own tier 1 run is S19.08b.
+A server that needs sign-in: pass `--token` (a bearer token). Our EMR uses SMART Backend Services (`docs/SMART_DESIGN.md`); its own tier 1 run is `test/tier1-emr-db.test.js` (S19.08b, needs `EMR_TEST_ADMIN_URL`).
 The check is `src/interop/tier1.js` (no dependencies); `test/tier1.test.js` runs it against mock servers.

@@ -97,5 +97,5 @@ async function main(apps) {
   process.exit(problems.length ? 1 : 0);
 }
 
-module.exports = { compare, expected, differences };
+module.exports = { compare, expected, differences, startEmr };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

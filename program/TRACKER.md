@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W14 / S19.08b (our EMR passes the tier 1 check). S19.08a built, not run in CI (tier 1 check, docs, job `hapi`). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W14 / S19.08c (tier 2 check, SDC forms; waits for S20.04, so check S20.04 first, else take the next row). S19.08a, b built, not run (tier 1 check for HAPI in job `hapi`, for our EMR a database test). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W14 | S19.08b `[~]`: our EMR tier 1 check as a database test (SMART token; no-token run must fail); not run here (no PostgreSQL); `startEmr` exported from compare-sources |
 | 2026-12-14 | W14 | S19.08 split a to d; a `[~]`: tier 1 check (`scripts/tier-check.js`, 4 mock-server tests pass), docs, step in CI job `hapi`; owner chose to keep the feed (D-19h) |
 | 2026-12-14 | W13 | S19.07 `[!]`: D-19c condition met (S19.05 done); keeping or retiring the feed is the owner's call; impact and 3 options written in `tracker/S19.md`; nothing deleted |
-| 2026-12-14 | W12 | S19.06b `[~]`: `scripts/vcf-hapi.js` and a step in CI job `hapi`; real VCF and a mock HAPI give 1 card either way; check patient is a fever with no temperature (date-proof); relation must be activated in VCF's slices folder |
