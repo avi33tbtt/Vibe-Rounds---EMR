@@ -158,7 +158,10 @@ async function main(args) {
   if (!args[0] || !hapiBase) throw new Error('usage: HAPI_BASE=http://localhost:8090/fhir node scripts/vcf-hapi.js <VCF folder>');
   const { problems, cards, populated, tier2, tier3 } = await run(path.resolve(args[0]), hapiBase);
   console.log(`VCF, fever patient ${PATIENT}: ${cards} card(s) with prefetch; read from HAPI: ${problems.length ? 'PROBLEMS' : 'same cards'}; $populate ${POP_FORM} for ${POP_PATIENT}: ${populated ? 'same filled form from a bundle and from HAPI' : 'see problems'}; tier 2 against HAPI: ${tier2 ? 'PASSED (extract written, read back, resend unchanged)' : 'NOT PASSED'}; tier 3 against HAPI: ${tier3 ? 'PASSED (direct transaction written, read back, resend unchanged, broken entry refused whole)' : 'NOT PASSED'}`);
-  for (const p of problems) console.error('PROBLEM', p);
+  for (const p of problems) {
+    console.error('PROBLEM', p);
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=vcf-hapi::${String(p).replace(/[\r\n%]+/g, ' ').slice(0, 600)}`);   // an annotation, readable without the job log
+  }
   process.exit(problems.length ? 1 : 0);
 }
 
