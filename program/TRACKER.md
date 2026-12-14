@@ -2,13 +2,14 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: T11 (test stop: run the tests for the M10 build rows and fix failures; M10 rows W73, W74 `[~]`, W75 are still open in `plan/M10.md`). W166, W167 and W168 (S34.08 to S34.10) done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: M2 first open row, W156 / S27.01 (interoperability design note), per `ORDER.md`. T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-14 | T11 | test stop done: EMR 543 pass / 0 fail / 0 skipped on PostgreSQL 16 (TZ=UTC, VCF, VCC, Case, Cohort, Market clones set); Marketplace 321 pass; Cohort, VCF, VCC, Case `npm test` exit 0; no fixes needed; W73, W74, W75, S25.02, S25.03 ticked; W171 and W172 stay unblocked; tracker only |
 | 2026-12-14 | W171, W172 | S34.13 and S34.14 unblocked by the owner (`[!]` to `[ ]`); built when their turn comes; their conditions stay in the rows (licensed `Loinc.csv` never committed, labels unreviewed until a named clinician reviews them, verify \`$translate\` first); tracker only |
 | 2026-12-14 | W168 | S34.10 `[x]` (Cohort `6785f9e`): a disease-profile package imports into `disease-modules/` after the loader's checks; an unreviewed non-demo package is refused; tests pass; tracker only here |
 | 2026-12-14 | W167 | S34.09 `[x]` (Cohort `5657fc5`): a profile exports as a package in format v2 (manifest, checksums, `dataEgress`, drafts only); the Marketplace's checkers accept the files; also fixed the installed `dm2-htn` read after d4; tracker only here |

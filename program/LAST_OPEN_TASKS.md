@@ -27,8 +27,8 @@ Rows waiting for G1: W95, W72 (the review levels part), W08 (S18.05, what is ins
 
 | # | Point | Where it came from | Done when |
 |---|---|---|---|
-| G2 | Run the VCF, Case and Cohort readers and the VCF installer against a v2 copy of the Marketplace | W73 `[~]` | their tests pass with a v2 copy; W73 ticked |
-| G3 | Run the EMR server routes and browser pages with `publisher` (needs PostgreSQL); make `public/pathways.js` and `public/pathway-fill.js` send `publisher` when a result carries one | W74 `[~]` | `npm test` passes with a database, a two-publisher browser check passes |
+| G2 | Run the VCF, Case and Cohort readers and the VCF installer against a v2 copy of the Marketplace | W73 | DONE at T11 2026-12-14: VCF, VCC, Case and Cohort suites pass against the current Marketplace; W73 ticked |
+| G3 | Server routes now run on PostgreSQL (T11, 543 pass). Still open: browser pages; make `public/pathways.js` and `public/pathway-fill.js` send `publisher` when a result carries one | W74 `[x]` | a two-publisher browser check passes (npm test with a database already passes) |
 | G4 | The three VCF forms with install-list status `reviewed` have no reviewer record; show them as draft in the EMR (Q6) | F4 in `docs/PACKAGE_V2_DESIGN.md` | S25.07 shows them as draft with a technical "released" mark |
 | G5 | The private signing key and who holds it (Q4); a real `release.json` signature | W76 | the owner generates the key; `trusted-keys.json` updated by the owner |
 | G6 | A terminology record's own `publisher` field names the code-system owner, which collides in name with the package `publisher`; rename in a later version if it ever matters | W73 finding | decided, or accepted as it is |
