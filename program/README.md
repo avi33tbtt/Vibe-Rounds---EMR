@@ -1,6 +1,8 @@
 # Programme: VibeRounds FHIR stack
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08.
 
+> **MANDATORY RULE: size every task before building; split anything M or bigger.** Never start an M (or bigger) task in one go: it can exhaust the free-plan session limit midway and lose the work. Split it into S sub-rows first, build only the first, deliver, and stop. See "Split before building" below.
+
 Read in this order, every session: `TRACKER.md` (small index), then only the one `plan/Mx.md` it names under NEXT, then only the stage file in that row (`tracker/Sxx.md`, that row only). Then **only** the named repo's `ARCHITECTURE.md` and the files its "Where to look" table points to. `STACK_ARCHITECTURE.md` only when the row crosses two apps; `MASTER_PLAN.md` only when a decision is in question. **Never read `TRACKER_ARCHIVE.md`** unless the owner asks.
 
 ## Tracker files
@@ -33,6 +35,8 @@ Size every row before writing code:
 |---|---|---|
 | S | about 150 changed source lines and 80 test lines at most, one module or screen | build it |
 | M or bigger | over that, or more than one module, or the row names several tasks (for example "T-062, T-063, T-064") | **split first** |
+
+Treat a task as M or bigger if any of these is true: it touches more than one module, screen or repo; it adds an endpoint plus a UI plus tests; it needs a new migration plus code; its row text lists several tasks or uses "and" between separate deliverables; or you cannot say its "done when" in one sentence. When unsure, split. A task that is too big is never "just tried": splitting costs little, running out of limit mid-task loses everything.
 
 To split: add sub-rows (`S6.10a`, `S6.10b`) in the stage file, each size S with its own "done when". Then build only the first one. If splitting used much of the session, deliver just the updated tracker and stop. Tick the parent row only when all its sub-rows are done.
 If a task turns out bigger while building, stop, deliver what is complete, and add the rest as a sub-row.

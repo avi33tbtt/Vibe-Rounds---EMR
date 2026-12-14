@@ -8,7 +8,7 @@
 
 ## 0. Protocol ("do next")
 1. Clone this repo and only the repos the task names (`git clone --depth 1`). If a clone fails, stop.
-2. Read sections 0 to 5 and the one task. Do the first unticked task in section 9 only. Sizes: S or M; split anything bigger.
+2. Read sections 0 to 5 and the one task. Do the first unticked task in section 9 only. Sizes: only S is built in one go (see `program/README.md`, "Split before building"); split anything M or bigger into S sub-rows first, build the first, and stop.
 3. Run the task's "Done when" check. Never tick a failed or unrun check.
 4. Deliver a zip of changed files only, tick the task, add a log line, ask "Run tests, or do next?".
 5. Other repos are edited only by their own plans (section 8). Reused code goes to `vendor/` with repo, path and commit.

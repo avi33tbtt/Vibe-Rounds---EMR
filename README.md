@@ -4,6 +4,9 @@
 
 A FHIR R4 (4.0.1) EMR that is the system of record for the VibeRounds FHIR stack. It records coded data (SNOMED CT, LOINC, RxNorm: demo and draft codes only), takes form suggestions from VCF, exports and imports charts as FHIR Bundles (import only through a doctor's review step), and feeds the Case and Cohort analytics apps with a de-identified copy.
 
+## Working with Claude (free plan limits)
+Every task is sized before building. Anything medium (M) or bigger is split into small (S) sub-rows first, and only the first is built per chat. Read [`program/README.md`](program/README.md) ("Split before building") before starting any task.
+
 ## Status
 A working prototype (programme stages S1 to S8). Read [`docs/KNOWN-LIMITS.md`](docs/KNOWN-LIMITS.md) before relying on anything. Task order is in [`program/TRACKER.md`](program/TRACKER.md) (finished rows: `program/TRACKER_ARCHIVE.md`); the layout is in [`ARCHITECTURE.md`](ARCHITECTURE.md); the design is in [`PLAN.md`](PLAN.md); the security review is in [`docs/SECURITY_REVIEW_S8_14.md`](docs/SECURITY_REVIEW_S8_14.md).
 
