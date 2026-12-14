@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: S20.05e [EMR] (EMR calls VCF through CDS Hooks; size it first). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT: S20.05e2 [EMR] (CDS Hooks method in the VCF client). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -87,6 +87,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-15 | W20 | S20.05e split e1 to e3; e1: VCF `e4eb890`, the CDS Hooks answer says status, reason, gaps and suppressed; NEXT S20.05e2 |
 | 2026-12-15 | W20 | S20.05c `[x]`: VCF CDS Hooks gives one card per activated pathway (steps and reason as data, no action); changed self-tests pass; VCF `1b4c29d`; NEXT S20.05e, d waits for the owner |
 | 2026-12-15 | W20 | S20.05b: VCF `2351ac3`, `encounter-start` service with the same cards as `patient-view`; `npm test` 43 of 43; NEXT S20.05c |
-| 2026-12-15 | W20 | S20.05 split a to h; a `[x]` (VCF `dad3792`, CI `b6a7756`): CDS Hooks cards carry `com.viberounds.recommendation`; W158 / S27.03 `[x]` (CI `2ae66c0`); NEXT S20.05b |
