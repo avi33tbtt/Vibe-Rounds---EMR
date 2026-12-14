@@ -1,0 +1,49 @@
+# SMART on FHIR for the EMR: design note (S19.09a, W43)
+
+> **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-14. Decision D-19e: bearer token now, SMART Backend Services for server to server, SMART launch because the owner kept it in S19.09. Standard: SMART App Launch 2.x (permission-v2 scopes) with the Backend Services profile. No certification is claimed.
+
+## 1. What is built and what this adds
+Today the FHIR read layer (`/api/fhir`, S19.03) sits behind the EMR's own session cookie (`SameSite=Strict`). Nothing outside a signed-in browser can call it. SMART adds two doors to the same layer, with the same permission and audit rules:
+1. **Backend client** (a server, no person): `client_credentials` with a signed JWT (private key). Gets `system/` scopes.
+2. **App** (a person in front of it): authorization code with PKCE S256, started from the EMR (EHR launch) or by the app (standalone launch). Gets `patient/` or `user/` scopes.
+
+## 2. Rules (they decide every later row)
+- **Never more than the person or the role.** Effective access = the client's registered `role` ceiling, and for an app also the signed-in user's own role, and the granted scopes, and the patient context. The least of these wins. A scope never adds a permission the role lacks (a lab client with `system/Condition.rs` still reads no Condition).
+- **Read only.** Scopes are `r` and `s` only. `c`, `u`, `d`, SMART v1 scopes, granular scopes, `offline_access` are refused with a reason (`invalid_scope`), never dropped silently. See `src/smart/scopes.js`.
+- **Clients exist only as reviewed files** in a folder (one JSON per client, public keys only, `enabled` false until reviewed, `reviewed_by` named). No dynamic registration, no client secret stored, no key URL fetched (the server makes no outbound call). See `src/smart/clients.js`.
+- **Tokens are opaque.** 32 random bytes; only the SHA-256 is stored (the pattern of sessions). Backend access token 5 minutes; app access token 15 minutes; authorization code 60 seconds, single use, bound to client, redirect URI and PKCE challenge. No refresh tokens in v0.
+- **Backend authentication:** `private_key_jwt`, algorithms RS384 and ES384 only. Checks: `iss` = `sub` = client_id, `aud` = the token endpoint URL, `exp` within 5 minutes, `jti` never seen before (stored until expiry), `kid` in the client's keys. Any failure is `invalid_client` with no detail.
+- **PKCE S256 is required** for every app, public or confidential. `plain` is refused. Redirect URIs match exactly.
+- **`aud` must be the FHIR base** of this server (`EMR_PUBLIC_URL` plus `/api/fhir`), so a token for another server is not accepted and ours is not usable elsewhere.
+- **Patient context:** a `patient/` token carries one patient id. Read of another patient's record, or a search without or with another `patient`, is refused. Chosen by the EHR launch, or by the user in a picker (standalone, `launch/patient`).
+- **Audit:** every token issued or refused, and every read or search by a client, is written with the client id (`client:<id>`) as the actor, and the user id when there is one. The audit row is written before the answer (fail closed), as today.
+- **Bearer is accepted on `/api/fhir` only.** Every other `/api` route keeps the session cookie alone. A bearer token cannot sign in, change a record, or reach the admin routes.
+- **Throttle** on the token endpoint (the existing throttle, keyed by client and address).
+
+## 3. Flows
+**Backend:** client signs a JWT, `POST /api/fhir/auth/token` (`grant_type=client_credentials`, `client_assertion_type=...jwt-bearer`, `scope=system/Observation.rs`) gives `{access_token, token_type: Bearer, expires_in, scope}`; then `GET /api/fhir/Observation?patient=...` with `Authorization: Bearer`.
+
+**Standalone app:** the app reads `/.well-known/smart-configuration`, redirects the browser to `authorize` with `response_type=code`, `client_id`, `redirect_uri`, `scope`, `state`, `aud`, `code_challenge`, `code_challenge_method=S256`. The EMR needs a user. Because the session cookie is `SameSite=Strict` it is **not sent** on a navigation from another site, so the authorize page shows the EMR sign-in first (a same-site step), then the consent screen (client name, scopes in words, patient chosen), then redirects with `code` and `state`. The app swaps the code at the token endpoint.
+
+**EHR launch:** in an opened chart the doctor presses "Open app". The EMR makes a one-time `launch` id bound to user, patient and client (valid 5 minutes), and opens the app's registered `launch_uri` with `iss` and `launch`. The app sends the browser to `authorize` with that `launch` (scope `launch`); the patient is taken from it, not asked.
+
+## 4. Where the well-known file lives
+The FHIR base is `/api/fhir`, so the document is `/api/fhir/.well-known/smart-configuration`. It, the token endpoint and the authorize page are the only routes served without a session; `createApp` gets an `openRoutes` hook that runs before the session gate. The document lists only what is built (`src/smart/discovery.js`), so it never points at a missing endpoint.
+
+## 5. Row split
+| Row | Content | Needs |
+|---|---|---|
+| S19.09a | This note | none |
+| S19.09b | Scope parser, client registry, discovery body (pure modules, tests) | S19.09a |
+| S19.09c | Token store (migration), backend client token endpoint, bearer on `/api/fhir`, scope and role enforcement, audit, well-known route, CapabilityStatement `security` | S19.09b |
+| S19.09d | Authorization code with PKCE, standalone launch, consent screen, patient context, `patient/` and `user/` enforcement | S19.09c |
+| S19.09e | EHR launch: "Open app" in a chart, launch id, `iss` and `launch` | S19.09d |
+| S19.09f | Test app (a small page and script) that launches from the EMR and reads only within its scopes; a backend client reads and is refused outside its scopes. Done-when of S19.09 | S19.09e |
+
+## 6. Not claimed
+No ONC or other certification. No dynamic client registration, no UDAP, no refresh or offline tokens, no `id_token` and OpenID Connect profile (`openid` and `fhirUser` are accepted only when S19.09d adds them, today they parse but nothing issues an id token), no granular scopes, no write scopes, no token introspection or revocation endpoints (a short life is the control), no jwks_uri. Real deployments need HTTPS (`EMR_PUBLIC_URL` with `https`); over plain http only loopback addresses are accepted by the client registry.
+
+## 7. Open points for the owner (none blocks S19.09c)
+1. App access token life: 15 minutes proposed; longer needs refresh tokens (not built).
+2. Whether the consent screen may be skipped for a client the owner marks `trusted`: proposed **no** (every launch shows consent) until a clinician and the owner say otherwise.
+3. `EMR_PUBLIC_URL` must be set for any non-loopback host; the server refuses to start SMART without it.

@@ -42,6 +42,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | FHIR read layer and CapabilityStatement (S19.03a to d; read and search of six types, session, permission, audit) | `src/fhir/capability.js`, `src/fhir/search.js`, `src/server/fhir.js`, `test/fhir-capability.test.js`, `test/server-fhir-db.test.js`, `test/fhir-validator-db.test.js` |
+| SMART on FHIR (S19.09a, b; scopes, client registry, discovery body; endpoints come in S19.09c) | `docs/SMART_DESIGN.md`, `src/smart/scopes.js`, `src/smart/clients.js`, `src/smart/discovery.js`, `test/smart-registry.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | staged import (S8.12c: checker, staging store, table) | `src/import/check-bundle.js`, `src/store/import-staging.js`, `src/server/import-stage.js`, `migrations/0009_import_staging.sql`, `test/import-*.test.js` (accept all: `acceptAll` in `import-staging.js`, `test/import-accept-all.test.js`) |
 | the whole stack with one command (S8.13) | `scripts/stack.js`, `scripts/loopback-only.js`, `test/stack.test.js`, `test/stack-e2e.test.js` (`npm run stack:e2e`); HTTPS: `scripts/tls-proxy.js`, `test/stack-https.test.js` |
@@ -312,6 +313,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `fhir.js` (src/server, 71 lines): S19.03a, S19.03b (W09): `GET /api/fhir/metadata`, `GET /api/fhir/:Type/:id` and `GET /api/fhir/:Type?...` search (Patient, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance); permission and audit through the store; OperationOutcome errors; 410 for entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `capability.js` (src/fhir, 38 lines): S19.03a (W09): the CapabilityStatement builder; states only what is built. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `search.js` (src/fhir, 39 lines): S19.03c (W09): FHIR search parameter parser (patient, _id, code, _count, _offset); refuses unknown or repeated parameters in words. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `scopes.js` (src/smart, 45 lines): S19.09b (W43): SMART v2 scope parser; refuses what is not supported with a reason. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `clients.js` (src/smart, 94 lines): S19.09b (W43): SMART client registry: one reviewed JSON file per client, public keys only. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `discovery.js` (src/smart, 31 lines): S19.09b (W43): body of smart-configuration, lists only what is built. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `host.js` (13 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.
