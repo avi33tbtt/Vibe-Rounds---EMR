@@ -1,6 +1,7 @@
 'use strict';
 // S25.05c: what the release signature of a Marketplace source says. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   releaseSignature(source, lists, trustedFile) -> { state: 'verified'|'unsigned'|'tampered'|'not-trusted'|'unchecked', words }
+//   releaseSignature(source, lists, trustedFile) -> { state: 'verified'|'unsigned'|'tampered'|'not-trusted'|'unchecked', words, publisher? }
+// A trusted key names the publisher it belongs to: { keyId, publisher, publicKeyPem, status }. verified carries that publisher (S25.06a).
 // It only reports. Refusing by mode (demo/testing, regular) is S25.06. The trusted keys are the EMR's own file, never the source's:
 // a publisher cannot declare itself trusted. A signature shows who published the files, not that the content is safe or reviewed.
 const fs = require('node:fs');
@@ -35,7 +36,9 @@ function releaseSignature(source, lists, trustedFile) {
   const key = keys.keys.find((k) => k && k.keyId === sig.keyId && k.status === 'active');
   if (!key) return say('not-trusted');
   try {
-    return say(crypto.verify(null, release, crypto.createPublicKey(key.publicKeyPem), Buffer.from(sig.signature, 'base64')) ? 'verified' : 'tampered');
+    if (!crypto.verify(null, release, crypto.createPublicKey(key.publicKeyPem), Buffer.from(sig.signature, 'base64'))) return say('tampered');
+    if (key.publisher && key.publisher !== body.publisher) return say('not-trusted');   // one publisher cannot sign for another
+    return { ...say('verified'), ...(key.publisher ? { publisher: key.publisher } : {}) };
   } catch { return say('tampered'); }
 }
 

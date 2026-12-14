@@ -64,7 +64,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (403 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (409 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (50 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -124,7 +124,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (87 lines): Tracker (small index; read this first)
+- `TRACKER.md` (89 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1261 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
@@ -178,7 +178,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `gen_filemap.py` (63 lines)
 
 ### `program/tracker/`
-- `LATER.md` (23 lines): Tracker: later, not scheduled (read only when asked)
+- `LATER.md` (25 lines): Tracker: later, not scheduled (read only when asked)
 - `PARKED.md` (135 lines): Parked rows (not deleted)
 - `S0.md` (11 lines): Tracker S0 (open rows only)
 - `S12.md` (19 lines): Tracker S12 (open rows only)
@@ -194,7 +194,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
 - `S24.md` (10 lines): Tracker S24 (open rows only)
-- `S25.md` (25 lines): Tracker S25 (open rows only)
+- `S25.md` (27 lines): Tracker S25 (open rows only)
 - `S26.md` (8 lines): Tracker S26 (open rows only)
 - `S27.md` (19 lines): Tracker S27 (open rows only)
 - `S28.md` (16 lines): Tracker S28 (open rows only)
@@ -266,7 +266,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `content.js` (117 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `engine.js` (111 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `market-install.js` (84 lines): S18.01: install or uninstall ONE item of the Marketplace content in the EMR's installed folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market-install.js` (87 lines): S18.01: install or uninstall ONE item of the Marketplace content in the EMR's installed folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market-signature.js` (45 lines): S25.05c: what the release signature of a Marketplace source says. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `market-sync.js` (90 lines): S18.02: bring the Marketplace into a verified cache. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (63 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
@@ -311,7 +312,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `import-stage.js` (73 lines): S8.12c3 (E7.1): POST /api/import/stage. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-orders.js` (93 lines): S4.05a (E4.5): laboratory test search and lab orders (ServiceRequest). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
-- `market.js` (77 lines): S18.03: the Marketplace routes of the EMR. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market.js` (80 lines): S18.03: the Marketplace routes of the EMR. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `notes.js` (97 lines): S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `pathway-forms.js` (117 lines): S12.10b: fill a suggested pathway as a form and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.

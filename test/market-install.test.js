@@ -26,6 +26,7 @@ function market() {
 const keys = (m) => offered(m.from, m.to).map((i) => i.key);
 const KEY = { e1: 'encyclopedia-element|e1|0.1.0', e2: 'encyclopedia-element|e2|0.1.0', r1: 'relation-set|r1|0.1.0', p1: 'pack|p1|0.1.0' };
 const who = { by: 'admin', at: '2026-12-14T10:00:00.000Z' };
+const demo = { ...who, policy: { mode: 'demo', minLevel: 'reviewed' } };   // the drafts here install in demo mode only (S25.06a)
 const refused = (fn, pattern) => assert.throws(fn, (e) => e instanceof ContentError && pattern.test(e.message));
 
 test('offered lists everything with what is installed, and an empty folder is fine', () => {
@@ -36,7 +37,7 @@ test('offered lists everything with what is installed, and an empty folder is fi
 
 test('installs one item only, reads it back, and records who and when', () => {
   const m = market();
-  assert.deepStrictEqual(installOne(m.from, m.to, KEY.e2, who), { status: 'installed', added: [KEY.e2], replaced: [] });
+  assert.deepStrictEqual(installOne(m.from, m.to, KEY.e2, demo), { status: 'installed', added: [KEY.e2], replaced: [] });
   assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.id), ['e2']);
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(m.to, 'installed.json'))).history, [{ op: 'install', key: KEY.e2, ...who }]);
   assert.strictEqual(offered(m.from, m.to).find((i) => i.key === KEY.e2).installed, true);
@@ -45,62 +46,62 @@ test('installs one item only, reads it back, and records who and when', () => {
 
 test('a pack brings its parts; the same install again changes nothing', () => {
   const m = market();
-  assert.deepStrictEqual(installOne(m.from, m.to, KEY.p1, who).added.sort(), [KEY.e1, KEY.p1].sort());
-  assert.strictEqual(installOne(m.from, m.to, KEY.p1, who).status, 'unchanged');
+  assert.deepStrictEqual(installOne(m.from, m.to, KEY.p1, demo).added.sort(), [KEY.e1, KEY.p1].sort());
+  assert.strictEqual(installOne(m.from, m.to, KEY.p1, demo).status, 'unchanged');
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(m.to, 'installed.json'))).history.length, 1, 'a no-op is not logged');
 });
 
 test('uninstall removes the item and its file; unknown and not-installed are refused', () => {
   const m = market();
-  installOne(m.from, m.to, KEY.e1, who); installOne(m.from, m.to, KEY.e2, who);
-  assert.deepStrictEqual(uninstallOne(m.to, KEY.e1, who), { status: 'uninstalled', key: KEY.e1 });
+  installOne(m.from, m.to, KEY.e1, demo); installOne(m.from, m.to, KEY.e2, demo);
+  assert.deepStrictEqual(uninstallOne(m.to, KEY.e1, demo), { status: 'uninstalled', key: KEY.e1 });
   assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.id), ['e2']);
   assert.ok(!fs.existsSync(path.join(m.to, 'encyclopedia/encyclopedia-element/e1/0.1.0.json')));
-  refused(() => uninstallOne(m.to, KEY.e1, who), /not installed/);
-  refused(() => installOne(m.from, m.to, 'encyclopedia-element|nope|1', who), /not offered/);
-  uninstallOne(m.to, KEY.e2, who);
+  refused(() => uninstallOne(m.to, KEY.e1, demo), /not installed/);
+  refused(() => installOne(m.from, m.to, 'encyclopedia-element|nope|1', demo), /not offered/);
+  uninstallOne(m.to, KEY.e2, demo);
   assert.deepStrictEqual(loadInstalled(m.to), [], 'the last item can go: an empty install is valid');
 });
 
 test('a part of an installed pack stays until the pack goes', () => {
   const m = market();
-  installOne(m.from, m.to, KEY.p1, who);
-  refused(() => uninstallOne(m.to, KEY.e1, who), /part of an installed pack \(pack\|p1\|0\.1\.0\)/);
-  uninstallOne(m.to, KEY.p1, who);
-  uninstallOne(m.to, KEY.e1, who);
+  installOne(m.from, m.to, KEY.p1, demo);
+  refused(() => uninstallOne(m.to, KEY.e1, demo), /part of an installed pack \(pack\|p1\|0\.1\.0\)/);
+  uninstallOne(m.to, KEY.p1, demo);
+  uninstallOne(m.to, KEY.e1, demo);
   assert.deepStrictEqual(loadInstalled(m.to), []);
 });
 
 test('a newer version of an id replaces the older one', () => {
   const m = market();
-  installOne(m.from, m.to, KEY.e1, who);
+  installOne(m.from, m.to, KEY.e1, demo);
   const text = JSON.stringify({ n: 99 }), rel = 'encyclopedia/encyclopedia-element/e1/0.2.0.json';
   put(m.from, rel, text);
   const idx = JSON.parse(fs.readFileSync(path.join(m.from, 'encyclopedia/index.json')));
   idx.entries.push({ id: 'e1', version: '0.2.0', status: 'draft', path: rel, checksum: sha(text), type: 'encyclopedia-element' });
   put(m.from, 'encyclopedia/index.json', JSON.stringify(idx));
   assert.strictEqual(offered(m.from, m.to).find((i) => i.key === 'encyclopedia-element|e1|0.2.0').installedVersion, '0.1.0');
-  const r = installOne(m.from, m.to, 'encyclopedia-element|e1|0.2.0', who);
+  const r = installOne(m.from, m.to, 'encyclopedia-element|e1|0.2.0', demo);
   assert.deepStrictEqual([r.added, r.replaced], [['encyclopedia-element|e1|0.2.0'], [KEY.e1]]);
   assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.version), ['0.2.0']);
 });
 
 test('a fault changes nothing: a changed Marketplace file, and an altered installed copy', () => {
   const m = market();
-  installOne(m.from, m.to, KEY.e1, who);
+  installOne(m.from, m.to, KEY.e1, demo);
   const before = fs.readFileSync(path.join(m.to, 'installed.json'), 'utf8');
   fs.appendFileSync(path.join(m.from, 'encyclopedia/encyclopedia-element/e2/0.1.0.json'), ' ');
-  refused(() => installOne(m.from, m.to, KEY.e1, who), /checksum does not match/);
+  refused(() => installOne(m.from, m.to, KEY.e1, demo), /checksum does not match/);
   assert.strictEqual(fs.readFileSync(path.join(m.to, 'installed.json'), 'utf8'), before);
   fs.appendFileSync(path.join(m.to, 'encyclopedia/encyclopedia-element/e1/0.1.0.json'), ' ');
-  refused(() => uninstallOne(m.to, KEY.e1, who), /checksum does not match/);
+  refused(() => uninstallOne(m.to, KEY.e1, demo), /checksum does not match/);
   assert.ok(fs.existsSync(path.join(m.to, 'encyclopedia/encyclopedia-element/e1/0.1.0.json')), 'an altered folder is refused, not repaired or emptied');
 });
 
 test('a folder that holds something else is never overwritten', () => {
   const m = market();
   put(m.to, 'mine.txt', 'keep');
-  refused(() => installOne(m.from, m.to, KEY.e1, who), /not empty/);
+  refused(() => installOne(m.from, m.to, KEY.e1, demo), /not empty/);
   assert.strictEqual(fs.readFileSync(path.join(m.to, 'mine.txt'), 'utf8'), 'keep');
 });
 
@@ -126,7 +127,7 @@ test('two publishers offer the same id and version: distinct keys, the key witho
 
 test('both publishers install side by side, each in its own folder, and read back', () => {
   const m = twoPublishers();
-  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who); installOne(m.from, m.to, K.old, who);
+  installOne(m.from, m.to, K.a, demo); installOne(m.from, m.to, K.b, demo); installOne(m.from, m.to, K.old, demo);
   const got = loadInstalled(m.to);
   assert.strictEqual(got.length, 3);
   assert.deepStrictEqual(got.map((e) => e.json.by).sort(), ['a', 'b', 'old']);
@@ -137,19 +138,19 @@ test('both publishers install side by side, each in its own folder, and read bac
 
 test('a newer version replaces the same publisher only; the other publisher and unknown stay', () => {
   const m = twoPublishers();
-  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who); installOne(m.from, m.to, K.old, who);
-  const r = installOne(m.from, m.to, K.b2, who);
+  installOne(m.from, m.to, K.a, demo); installOne(m.from, m.to, K.b, demo); installOne(m.from, m.to, K.old, demo);
+  const r = installOne(m.from, m.to, K.b2, demo);
   assert.deepStrictEqual(r, { status: 'installed', added: [K.b2], replaced: [K.b] });
   assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.json.by).sort(), ['a', 'b2', 'old']);
 });
 
 test('uninstall removes one publisher only; an unknown key and a wrong publisher are refused in words', () => {
   const m = twoPublishers();
-  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who);
-  uninstallOne(m.to, K.a, who);
+  installOne(m.from, m.to, K.a, demo); installOne(m.from, m.to, K.b, demo);
+  uninstallOne(m.to, K.a, demo);
   assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.json.by), ['b']);
-  refused(() => installOne(m.from, m.to, 'encyclopedia-element|ckd.stage|0.1.0|lab-c', who), /not offered/);
-  refused(() => uninstallOne(m.to, K.a, who), /not installed/);
+  refused(() => installOne(m.from, m.to, 'encyclopedia-element|ckd.stage|0.1.0|lab-c', demo), /not offered/);
+  refused(() => uninstallOne(m.to, K.a, demo), /not installed/);
 });
 
 test('a pack brings the parts of its own publisher, not another publisher\'s part with the same id', () => {
@@ -158,7 +159,13 @@ test('a pack brings the parts of its own publisher, not another publisher\'s par
   put(m.from, 'packs/p/pack.json', text);
   const list = { format: 'vibe-market-install-list/1', entries: [{ id: 'p', kind: 'pack', version: '0.1.0', status: 'draft', publisher: 'lab-b', path: 'packs/p/pack.json', checksum: sha(text) }] };
   put(m.from, 'install-list.json', JSON.stringify(list));
-  const r = installOne(m.from, m.to, 'pack|p|0.1.0|lab-b', who);
+  const r = installOne(m.from, m.to, 'pack|p|0.1.0|lab-b', demo);
   assert.deepStrictEqual(r.added.sort(), [K.b, 'pack|p|0.1.0|lab-b'].sort());
   assert.deepStrictEqual(loadInstalled(m.to).filter((e) => e.type === 'encyclopedia-element').map((e) => e.json.by), ['b']);
+});
+
+test('S25.06a: without demo mode a draft is refused in words and nothing is written', () => {
+  const m = market();
+  refused(() => installOne(m.from, m.to, KEY.p1, { ...who, signature: { state: 'unsigned', words: 'Not signed.' } }), /Regular mode/);
+  assert.strictEqual(fs.existsSync(m.to), false);
 });

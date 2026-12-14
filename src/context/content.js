@@ -52,7 +52,7 @@ const storedPath = (x) => (publisherOf(x) && !String(x.path).startsWith('publish
 function collect(from) {
   const items = new Map();                                 // key -> item
   const add = (type, e, buf) => items.set(keyOf({ type, id: e.id, version: e.version, publisher: e.publisher }),
-    { type, id: e.id, version: e.version, ...(publisherOf(e) ? { publisher: e.publisher } : {}), status: e.status, ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
+    { type, id: e.id, version: e.version, ...(publisherOf(e) ? { publisher: e.publisher } : {}), status: e.status, ...(e.origin ? { origin: e.origin } : {}), ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
 
   for (const e of entriesOf(from, 'encyclopedia/index.json', 'vibe-encyclopedia/1')) {
     if (TYPES.includes(e.type)) add(e.type, e, verified(from, e));

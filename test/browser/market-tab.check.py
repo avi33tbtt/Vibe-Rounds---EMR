@@ -26,7 +26,7 @@ try:
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); base = f'http://127.0.0.1:{port}'
     srv = subprocess.Popen(['node', 'scripts/serve.js'], cwd=root, stdout=subprocess.DEVNULL,
         env=dict(os.environ, EMR_DATABASE_URL=url, PORT=str(port), HOST='127.0.0.1', EMR_DOCTOR_USER='doc', EMR_DOCTOR_PASSWORD=PW,
-                 EMR_MARKET_SOURCE=market, EMR_MARKET_CACHE_DIR=tmp + '/cache', EMR_CONTENT_DIR=tmp + '/installed'))
+                 EMR_MARKET_SOURCE=market, EMR_MARKET_MODE='demo', EMR_MARKET_CACHE_DIR=tmp + '/cache', EMR_CONTENT_DIR=tmp + '/installed'))
     for _ in range(150):
         try: urllib.request.urlopen(base + '/market.js'); break
         except Exception: time.sleep(0.1)

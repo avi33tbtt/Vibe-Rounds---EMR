@@ -42,7 +42,7 @@ test.before(async () => {
   const c = await pool.connect(); await migrate(c); c.release();
   for (const role of ROLES) await A.createUser(pool, { username: role, password: PW, role });
   const { marketRoutes } = require('../src/server/market');
-  srv = createApp({ pool, routes: (api) => marketRoutes(pool, { cacheDir: cache, installedDir: installed, source: from, logger: { error() {} } })(api), logger: { error() {} } }).listen(0, '127.0.0.1');
+  srv = createApp({ pool, routes: (api) => marketRoutes(pool, { cacheDir: cache, installedDir: installed, source: from, mode: 'demo', logger: { error() {} } })(api), logger: { error() {} } }).listen(0, '127.0.0.1');
   await new Promise((r) => srv.once('listening', r));
   base = `http://127.0.0.1:${srv.address().port}/api`;
 });

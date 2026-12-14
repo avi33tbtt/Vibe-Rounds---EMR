@@ -9,13 +9,15 @@
 // A refusal says why in words: a failed check or an unknown key is 409 with the message of the check; a bad body is 400; a Marketplace that
 // cannot be read is 502. Nothing is changed on a refusal (the sync and install modules replace whole folders in one rename).
 // Calls run one at a time, so two admins cannot write the cache or the installed folder together.
-// env EMR_MARKET_CACHE_DIR (default content/market-cache), EMR_CONTENT_DIR (installed content, default content/installed), EMR_MARKET_SOURCE and EMR_MARKET_PULL, EMR_TRUSTED_KEYS (market-sync.js).
+// env EMR_MARKET_CACHE_DIR (default content/market-cache), EMR_CONTENT_DIR (installed content, default content/installed), EMR_MARKET_SOURCE and EMR_MARKET_PULL, EMR_TRUSTED_KEYS (market-sync.js),
+// EMR_MARKET_MODE (regular, the default, or demo) and EMR_MARKET_MIN_LEVEL (market-policy.js).
 const path = require('node:path');
 const { authorizeMarket } = require('../auth/guard');
 const S = require('../store/resources');
 const { syncMarket, currentMarket } = require('../context/market-sync');
 const { ContentError } = require('../context/content');
 const { offered, installOne, uninstallOne } = require('../context/market-install');
+const { policyFrom } = require('../context/market-policy');
 
 const KEY = /^[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._+-]{1,64}(\|[a-z0-9][a-z0-9-]{1,31})?$/;   // S25.03: an optional fourth part, the publisher
 const ROOT = path.join(__dirname, '..', '..', 'content');
@@ -30,6 +32,7 @@ function marketRoutes(pool, opts = {}) {
   const cacheDir = opts.cacheDir || process.env.EMR_MARKET_CACHE_DIR || path.join(ROOT, 'market-cache');
   const installedDir = opts.installedDir || process.env.EMR_CONTENT_DIR || path.join(ROOT, 'installed');
   const logger = opts.logger || console;
+  const policy = policyFrom({ mode: opts.mode, minLevel: opts.minLevel });
   let queue = Promise.resolve();
   const one = (fn) => { const run = queue.then(fn, fn); queue = run.catch(() => {}); return run; };
   // A failed check is the admin's answer, in words (409). Anything else from the sync (network, disk) is 502 with its message.
@@ -69,7 +72,7 @@ function marketRoutes(pool, opts = {}) {
     change('install', (key, user) => {
       const cur = cached();
       if (!cur) throw new S.ConflictError('the Marketplace has not been synced yet; sync first');
-      return installOne(cur.dir, installedDir, key, { by: user.username });
+      return installOne(cur.dir, installedDir, key, { by: user.username, policy, signature: cur.state.signature || null });
     });
     change('uninstall', (key, user) => uninstallOne(installedDir, key, { by: user.username }));
   };

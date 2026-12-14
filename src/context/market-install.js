@@ -1,7 +1,8 @@
 'use strict';
 // S18.01: install or uninstall ONE item of the Marketplace content in the EMR's installed folder. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   offered(from, to)                          -> [{ key, type, id, version, status, draft, title, path, checksum, installed, installedVersion }]
-//   installOne(from, to, key, { by, at })      -> { status: 'installed' | 'unchanged', added: [key], replaced: [key] }   a pack brings its parts
+//   installOne(from, to, key, { by, at, policy, signature })  -> { status: 'installed' | 'unchanged', added: [key], replaced: [key] }   a pack brings its parts
+//     S25.06a: every item and part must pass market-policy.js; without a policy it is regular mode
 //   uninstallOne(to, key, { by, at })          -> { status: 'uninstalled', key }
 // key = "<type>|<id>|<version>". Everything is verified first and the folder is replaced in one rename, so any fault changes nothing (ContentError).
 // Installing a newer version of an id replaces the older one. An item named by an installed pack is not uninstalled until the pack is (D-18a).
@@ -9,6 +10,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { collect, loadInstalled, ContentError, keyOf, storedPath, publisherOf } = require('./content');
+const { policyFrom, refusal } = require('./market-policy');
 
 const RECORD = 'installed.json', FORMAT = 'emr-installed-content/1', HISTORY_MAX = 200;
 const fail = (m) => { throw new ContentError(m); };
@@ -49,7 +51,7 @@ function offered(from, to) {
   });
 }
 
-function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString() } = {}) {
+function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString(), policy = policyFrom(), signature = null } = {}) {
   const items = collect(from), item = items.find((i) => keyOf(i) === key);
   if (!item) fail('not offered by the Marketplace: ' + key);
   const wanted = [item];
@@ -59,6 +61,7 @@ function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString
       if (p && !wanted.includes(p)) wanted.push(p);       // a part collect() leaves out (a Case app pathway) is not the EMR's
     }
   }
+  for (const w of wanted) { const why = refusal(w, signature, policy); if (why) fail(why); }   // all or nothing: one refused part refuses the pack
   const { entries, history } = current(to);
   const todo = wanted.filter((w) => !entries.some((e) => keyOf(e) === keyOf(w) && e.checksum === w.checksum));
   if (!todo.length) return { status: 'unchanged', added: [], replaced: [] };
