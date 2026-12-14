@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W12 / S19.06 (VCF honours CDS Hooks `fhirServer` when prefetch is missing; a HAPI fever patient gets the same suggestion; split first). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W12 / S19.06b (VCF gives a HAPI fever patient the same suggestion as our EMR, in CI job `hapi`). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W12 | S19.06 split a, b; a `[x]` (VCF `5090339`): missing CDS Hooks prefetch read from a listed `fhirServer` only; 42 of 42; not yet run against HAPI |
 | 2026-12-14 | W11 | S19.05 `[x]`: Case and Cohort connectors read the same 22 records from our EMR and HAPI (CI, `460d6c4`); fixed: our EMR refused their `_include`; fixtures hold no MedicationRequest |
 | 2026-12-14 | W10 | S19.04 `[x]`: first CI runs of `hapi` failed (HAPI refused the Synthea transaction over identifier references); loader fixed to create placeholders; job green at `f29b06e`, 600 entries loaded and read back |
-| 2026-12-14 | W158 | S27.03c2 `[x]` (Cohort `ce23f09`), so S27.03c done; only d (HAPI and our EMR give the same output) is left |
