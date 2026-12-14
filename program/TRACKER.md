@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W166 (S34.08, Cohort: split each profile into body and rule pack; follow Cohort `docs/PACKAGE_MAPPING.md`; split first; its three questions are open, the proposed answers apply unless the owner says otherwise). W165 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W166 / S34.08b (Marketplace carries the Cohort rule pack as a second file; size it and split first if needed). S34.08a done. W165 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W166 | S34.08 split; S34.08a done in Cohort (`f0a1b70`): version 2 body + rule pack loads to the same profile; npm test and test:market pass; no module split yet; the three mapping questions taken as proposed |
 | 2026-12-14 | W165 | `[x]` S34.07: Cohort profile to v2 mapping note (`baa2a96`), docs only |
 | 2026-12-14 | W101 | `[x]` S28.03: VCF validates and exports a v2 package (`92c11ee`); 41/41 VCF modules pass |
 | 2026-12-14 | W100 | `[x]` S28.02: the EMR declares no runtime capabilities yet and refuses, in words, a package that needs one |
