@@ -2,7 +2,7 @@
 // S14.08b: the wording of the encounter workspace (public/context-view.js). No database, no browser. Synthetic data only.
 const test = require('node:test');
 const assert = require('node:assert');
-const { elementView, pathwayLine, valueFor, problemText, summaryText } = require('../public/context-view.js');
+const { elementView, pathwayLine, stepFields, valueFor, problemText, summaryText } = require('../public/context-view.js');
 
 const temp = { id: 'core.body-temperature', version: '0.1.0', name: 'Body temperature', because: ['core.fever'], missing: ['core.body-temperature'], draft: true,
   field: { input: 'number', unit: 'Cel', unitLabel: '°C', range: { low: 25, high: 45 } } };
@@ -48,4 +48,20 @@ test('the summary and pathway line are plain text', () => {
   assert.strictEqual(summaryText({ elements: [], pathways: [], gaps: [] }), 'No element is asked for now; no pathway suggested.');
   assert.match(summaryText({ elements: [1], pathways: [1, 2], gaps: [1], demo: true }), /^1 element\(s\) to capture; 2 suggested pathway\(s\)\. 1 relation\(s\) could not be judged for lack of data\. DEMO/);
   assert.deepStrictEqual(pathwayLine({ id: 'p', name: '<b>Fever</b>', version: '1', because: ['core.fever'] }), { title: '<b>Fever</b>', meta: 'p 1', why: 'Asked because of: core.fever.' });
+});
+
+test('S14.09d: a step records a value field only for an element that can be typed', () => {
+  const pathway = { steps: [
+    { id: 'chart-temp', elements: [{ id: 'core.body-temperature', name: 'Body temperature', field: temp.field }] },
+    { id: 'review', elements: [] },
+    { id: 'gap', elements: [{ id: 'core.missing', name: 'core.missing', field: null }] },
+    { id: 'dx', elements: [{ id: 'core.dx', name: 'Dx', field: { input: 'none', reason: 'a diagnosis: record it in Problems' } }] },
+    { id: 'sym', elements: [{ id: 'core.fever', name: 'Fever', field: { input: 'presence' } }] },
+    { id: 'second', elements: [{ id: 'core.dx', name: 'Dx', field: { input: 'none' } }, { id: 'core.pulse', name: 'Pulse', field: { input: 'number', unit: '/min' } }] }
+  ] };
+  const f = stepFields(pathway);
+  assert.deepStrictEqual(Object.keys(f), ['chart-temp', 'second']);
+  assert.deepStrictEqual([f['chart-temp'].id, f['chart-temp'].unit, f.second.id], ['core.body-temperature', '°C', 'core.pulse']);
+  assert.deepStrictEqual(stepFields({ steps: null }), {}, 'an older-format pathway has no fields');
+  assert.deepStrictEqual(stepFields(undefined), {});
 });

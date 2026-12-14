@@ -10,6 +10,7 @@
   function close() {
     asked++;
     open = null;
+    if (window.closePathway) window.closePathway();     // S14.09d: the pathway form lives inside the workspace while it is open
     $('workspace').hidden = true;
     for (const id of ['workspaceElements', 'workspacePathways']) $(id).replaceChildren();
     $('workspaceTitle').textContent = '';
@@ -53,6 +54,13 @@
       const l = pathwayLine(p), li = el('li');
       li.append(el('p', '', l.title), el('p', 'note-meta', l.meta));
       if (l.why) li.append(el('p', 'note-meta', l.why));
+      if (Array.isArray(p.steps) && p.steps.length) {       // S14.09d: a pathway without steps (older format) has nothing to fill
+        const b = el('button', 'btn-primary', 'Fill pathway');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Fill pathway: ' + l.title);
+        b.addEventListener('click', () => window.openPathway(open.patient, p.id, undefined, { encounter: open.encounter, fields: stepFields(p) }));
+        li.append(el('br'), b);
+      }
       return li;
     }) : [el('li', 'note-meta', 'No pathway suggested.')]));
     say(summaryText(c));
@@ -91,7 +99,17 @@
     say('Saved ' + v.title + '. ' + $('workspaceStatus').textContent);
   }
 
+  // S14.09d: read the checklist again after a pathway save (a value in a step is a new record), leaving the open pathway form as it is.
+  async function refresh() {
+    const mine = asked, chart = charted, o = open;
+    if (!o) return;
+    const r = await api(url(o) + '/context');
+    if (mine !== asked || chart !== charted || problemText(r.status, r.body) || r.body.status !== 'ok') return;
+    draw(r.body);
+  }
+
   document.addEventListener('chart', close);
   $('workspaceClose').addEventListener('click', close);
   window.openWorkspace = load;
+  window.refreshWorkspace = refresh;
 })();

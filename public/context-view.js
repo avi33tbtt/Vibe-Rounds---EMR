@@ -26,6 +26,17 @@ function pathwayLine(p) {
   return { title: p.name || p.id, meta: `${p.id} ${p.version || ''}${p.draft ? ' · DRAFT, not reviewed' : ''}`.trim(), why: because.trim() };
 }
 
+// S14.09d: the value field of each step of a suggested pathway: step id -> the view of the first element the step records that can be typed.
+// A step whose elements cannot be entered here (or is not recorded by an element) gets no field, so it is answered with the choice only.
+function stepFields(p) {
+  const out = {};
+  for (const st of p && Array.isArray(p.steps) ? p.steps : []) {
+    const v = (st.elements || []).map(elementView).find((e) => e.input !== 'none' && e.input !== 'presence');
+    if (v) out[st.id] = v;
+  }
+  return out;
+}
+
 // The typed input of one element as the value the route takes, or an error in words.
 function valueFor(view, raw) {
   const r = typeof raw === 'string' ? raw.trim() : raw;
@@ -56,4 +67,4 @@ function summaryText(c) {
   return `${n ? `${n} element(s) to capture` : 'No element is asked for now'}; ${p ? `${p} suggested pathway(s)` : 'no pathway suggested'}.${g ? ` ${g} relation(s) could not be judged for lack of data.` : ''}${c.demo ? ' DEMO: draft content is shown.' : ''}`;
 }
 
-if (typeof module !== 'undefined') module.exports = { elementView, pathwayLine, valueFor, problemText, summaryText };
+if (typeof module !== 'undefined') module.exports = { elementView, pathwayLine, stepFields, valueFor, problemText, summaryText };
