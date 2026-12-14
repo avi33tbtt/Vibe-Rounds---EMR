@@ -18,7 +18,7 @@ A server that needs sign-in: pass `--token` (a bearer token). Our EMR uses SMART
 The check is `src/interop/tier1.js` (no dependencies); `test/tier1.test.js` runs it against mock servers.
 
 ## Tier 2 checks (all must pass; **this writes**)
-Tier 2 writes Observations for the patient (default `pt-fever-d`): use a synthetic or throwaway server. VCF must list the server in `VCF_FHIR_SERVERS`; `--token` is the bearer VCF gives the server (our EMR: a SMART token with `system/Observation.c` and `system/*.rs`-type read scopes are not needed by VCF for the write, but VCF reads the patient with the same token, so it needs read scopes too).
+Tier 2 writes Observations for the patient (default `pt-fever-d`): use a synthetic or throwaway server. VCF must list the server in `VCF_FHIR_SERVERS`; `--token` is the bearer token VCF uses for both its reads (`$populate`) and its write (`$extract`). On our EMR that means a SMART token with read scopes for what `$populate` reads and `system/Observation.c` for the write; the script uses the same `--token` for its own reads and hands it to VCF.
 1. Every tier 1 check passes (otherwise VCF is not called).
 2. `$populate`: `POST [VCF]/Questionnaire/body-temperature/$populate` with `subject` and `fhirServer` answers 200 and fills at least one answer.
 3. `$extract writes`: `$extract` of that response with `fhirServer` answers 200, returns a `transaction` Bundle and a `transaction-response` in which every entry is 2xx.
