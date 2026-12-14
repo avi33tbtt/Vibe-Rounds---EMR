@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W166 / S34.08d4 (Cohort and Marketplace: split `ckd`; `dm2-htn` only changes to schema version 2 with no pack; Marketplace imports again, needs the Case and Cohort checkouts; restore `fhir/vcf` after `import-fhir.js`, see `tracker/LATER.md`). S34.08d is split into d1 to d4; d1, d2 and d3 done. S34.08a, S34.08b and S34.08c done. W165 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W167 / S34.09 (Cohort: export a profile as a package in format v2: manifest, checksum, `dataEgress` declaration; needs S34.08 and W101, both done). W166 / S34.08 is done (a to d4). Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -40,7 +40,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 6 / 13 | [plan/M10.md](plan/M10.md) |
+| M10 | Package format v2 and trust core | 7 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W166 | S34.08d4 `[x]`, so S34.08 `[x]` (Cohort `24fb77d`, Marketplace `2ea3f2c`): `ckd` split into body and rule pack, `dm2-htn` to schema 2 with no pack; Marketplace imports again; tests pass in both repos; tracker only here |
 | 2026-12-14 | W166 | S34.08d3 `[x]` (Cohort `4bef3a8`, Marketplace `ef957c6`): `dm2` and `htn` split into body and rule pack; tests pass in both repos; tracker only here |
 | 2026-12-14 | W166 | S34.08d2 `[x]` (Cohort `794ba7c`): tests and checks read a built-in as the joined profile (`readBuiltin`); no file split yet; tracker only here |
 | 2026-12-14 | W166 | S34.08d split into d1 to d4; S34.08d1 `[x]` (Cohort `9d0aa23`): seeding reads the pack; no file split yet; tracker only here |
