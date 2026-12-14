@@ -3,7 +3,7 @@
 > Part of `../TRACKER.md`. Taken out of the stage files on 2026-12-14 (owner: sort the tracker, FHIR-native direction, decision E-11). Full row text kept below. To revive a row, move it back into its stage file. Read only when asked.
 
 ## S8.12 (from S8)
-**Why parked:** superseded: with FHIR-native storage nothing is exported to be re-imported; Bundle import/export by profile is S21.05
+**Why parked:** split: the export half became S19.03 (FHIR read API), the import half S21.05; this row is kept for its text
 
 - [ ] **S8.12** [EMR] E7.1 FHIR export and staged import (plan: identified, permission-gated, audited export; import only through a review staging step). Sized 2026-12-11: four jobs, split into a to d; tick when all are done. Done when: round trip
   - (finished sub-rows S8.12a, S8.12c, S8.12d and rows S8.13, S8.14 are in TRACKER_ARCHIVE.md, batch 2026-12-11 b)
@@ -50,7 +50,7 @@
   - [~] **S12.13c** [Market] BUILT 2026-12-13, Market `ced7d10`: `packs/snake-bite` (draft): relation set `snake.wbct-relations`, draft form `snake-wbct` 0.1.0 (from the encyclopedia, so the pack stays draft), pathway and Case profile `snake-bite` (the generator carrier), elements `snake.bite` and `snake.whole-blood-clotting-time`; no Cohort module or Case analytic spec (said in provenance); `cases/rules.json` and 4 generated cases as of 2026-12-13; install list 54 entries. `check-pack.js --all` with the EMR import step (`EMR_DIR`) passes ckd, dm2, fever, htn, snake-bite; 2 new tests in `test/check-pack.test.js`; Market suite 319 tests, 288 pass, 0 fail, 31 skipped (needs CCIS); relation, dependency, governance, coding-coverage checks pass. Also changed: the relation window of S12.13b is 3 days (the case generator needs at least 3); case onset is 60 days ago because the old-result outcome needs the bite to be older than the result (demo values, tell me to change). The encyclopedia form end is accepted by the checker (the earlier worry did not happen). Made only by the pack route; the one shared code change is the registration in `import-fhir.js` from S12.13a (same as fever). Codes unverified; CI not seen running. S12.13 and S12.13a to c tick after `run tests`
 
 ## S12.14 (from S12)
-**Why parked:** connecting the two Render apps is redone as the recommender contract S20.05
+**Why parked:** S12.14a and S12.14b (https address allow-list, optional token) are reused by S19.06; the Render settings (S12.14d) are done when S19.06 needs them
 
 - [ ] **S12.14** [EMR, VCF] Connect the two Render apps and add a live smoke-test script
   - Sized 2026-12-12: VCF is "no auth, no TLS, loopback" and the EMR refuses any non-loopback VCF address, so two public Render apps need a remote https address, a sign-in between them and a smoke script, across two repos. Split into a to d; tick S12.14 when all are done. Decisions made (tell me to change): sign-in is one shared bearer token (`EMR_VCF_TOKEN` on the EMR, `VCF_API_TOKEN` on VCF); remote VCF address only over https and only for a host in `EMR_VCF_ALLOWED_HOSTS`
@@ -60,7 +60,7 @@
   - [ ] **S12.14d** [Owner] Set the Render environment variables (EMR: `EMR_VCF_URL`, `EMR_VCF_ALLOWED_HOSTS`, `EMR_VCF_TOKEN`; VCF: `VCF_API_TOKEN`, `VCF_ALLOWED_HOSTS`), then run the smoke script Checklist prepared 2026-12-12: `docs/S12_14d_CHECKLIST.md` (token, variables, VCF steps, smoke command, failure table). Waiting for you
 
 ## S12.17 (from S12)
-**Why parked:** superseded: FHIR-native store takes Bundles directly (S21.05)
+**Why parked:** import half is S21.05; kept for its text
 
 - [ ] **S12.17** [EMR] Outside-file converter: transaction, searchset or batch Bundle to `collection`; `urn:uuid` references to `Type/id`; several Patients: choose one; nothing guessed silently. Sized 2026-12-12: converter, route and screen are over size S. Split into a to c; tick when all are done. Decisions made while sizing (tell me to change): one new file `src/import/convert-bundle.js`; a Bundle that names several Patients is never guessed: the answer is the list to choose from; an id that is not usable gets a stable new one (`imp-` and 16 hex), or the `urn:uuid` of its fullUrl
   - (finished rows S12.17b are in TRACKER_ARCHIVE.md, batch 2026-12-12 b)
@@ -68,13 +68,13 @@
   - (finished sub-row S12.17a is in TRACKER_ARCHIVE.md, batch 2026-12-14)
 
 ## S12.19 (from S12)
-**Why parked:** superseded with S12.17; fixtures reused by S21.05
+**Why parked:** the sample files (big Synthea patient, HAPI-style example, a bad file) are the fixtures for S19.04 and S21.05
 
 - [ ] **S12.19** [EMR] 3 outside sample files as test fixtures (big Synthea patient, HAPI-style example, a bad file) with their source in a README. Split 2026-12-12 into a and b (the HAPI file was not attached yet); tick when both are done
   - (finished sub-rows S12.19a, S12.19b are in TRACKER_ARCHIVE.md, batch 2026-12-14)
 
 ## S14.11 (from S14)
-**Why parked:** superseded: the derived feed is retired in S19.10
+**Why parked:** needed only while the `fhir_*` feed lives; skip if S19.07 retires the feed (D-19c)
 
 - [ ] **S14.11** [EMR] Feed parity for encounter-built data. Done when: real-PostgreSQL test passes
 
@@ -84,7 +84,7 @@
 - [ ] **S14.12** [EMR] `engine` setting local or vcf, parity on the live demo. Done when: both give the same suggestions
 
 ## S16.09 (from S16)
-**Why parked:** superseded: Case and Cohort read the shared store (S19.10)
+**Why parked:** covered by S19.05 (Case and Cohort ingest) once the feed is retired; revive if the owner keeps the feed
 
 - [ ] **S16.09** [Case, Cohort] Engine-recorded data is counted by the installed disease modules. Done when: a synthetic encounter changes the expected counts
 

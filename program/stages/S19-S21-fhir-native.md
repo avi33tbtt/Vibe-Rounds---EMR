@@ -1,22 +1,23 @@
-# S19 to S21: FHIR-native direction (owner 2026-12-14)
+# S19 to S21: connect any FHIR EMR (owner 2026-12-14)
 
-> **PROTOTYPE. Synthetic data only. Not for clinical use.** Decision E-11.
+> **PROTOTYPE. Synthetic data only. Not for clinical use.** Decision E-12 (replaces E-11, the shared-database plan, the same day).
 
-## The layers (bottom to top)
-1. **Shared PostgreSQL, FHIR R4 resources.** One database for the EMR, Case and Cohort (S19).
-2. **Basic EMR** on top: patient, encounter, problems, allergies, vitals, labs, medications, orders. The EMR is the only writer of clinical records (E-10).
-3. **FHIR SDC** contextual elements, forms and pathways: Questionnaire, QuestionnaireResponse with extraction, PlanDefinition, ActivityDefinition, ValueSet (S20).
-4. **VCF** recommends elements and pathways from the patient's FHIR context, returned in a standard shape (S20.05).
-5. **Marketplace** is the repository of those installable definitions, including profile packs (S18, S20, S21).
-6. **Connectome** is the easy way to browse the Marketplace (S8.04 to S8.09).
+## Idea
+The ecosystem is defined by standards at its edges: FHIR for data, SNOMED CT, LOINC and RxNorm for codes, SDC for forms, CDS Hooks for recommendations, SMART on FHIR for login. VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source. Our EMR is one such source and the reference other EMR makers can copy. It keeps its own model and storage; nothing is migrated.
 
-## Why this order
-- Storage first (S19): forms, pathways and profiles all read and write it. A seam (S19.03) keeps the 506 tests as the behavior spec while the data layer changes one domain at a time.
-- Definitions second (S20): installing and recommending need a known shape for an installable item.
-- Profile packs last (S21): ABDM and US Core are validation and terminology on data the EMR already holds. They need what a profile requires to be captured (ABHA number, for example).
+## Capability tiers (decision D-19a)
+1. **Read-only:** the EMR serves FHIR reads. VCF recommends, Case and Cohort ingest.
+2. **Plus SDC forms:** VCF serves Questionnaires (`$populate`, `$extract`); capture happens in the EMR using them.
+3. **Plus write-back:** extracted resources and accepted pathways are written to the EMR.
 
-## Kept as they are
-Marketplace repo and its checker, VCF and VCC as separate repos, the S18.01 install engine (S18.02 to S18.05 continue on today's format and are repointed by S20.06), the context engine (S14), S15 and S16 (resume after S20, on the new store).
+## Proof
+A stock HAPI server loaded with synthetic patients must give the same suggestions (S19.06, S20.05) and the same analytics counts (S19.05) as our EMR. If HAPI passes tier 1 and our EMR passes tier 3 (S19.08), "any FHIR EMR" is shown, not claimed.
+
+## What this does not remove
+Real EMRs use local codes, miss fields and support FHIR unevenly, so each needs a mapping and a check; the tier test kit tells a vendor where it stands. A profile (ABDM, US Core) states what must be captured; capturing it is the EMR's job.
+
+## Order
+S19 (connection) then S20 (standard shapes) then S21 (profile packs). The Marketplace tab (S18) is independent and goes before S19.03. S14, S15, S16, S17 are EMR features and resume after S20; they are the "our code helps them" reference.
 
 ## Parked
-Rows that the direction makes unnecessary are in `tracker/PARKED.md` with the reason; nothing was deleted.
+`tracker/PARKED.md` (reasons updated for E-12).

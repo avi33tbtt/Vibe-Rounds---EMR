@@ -12,11 +12,12 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 | E-04 | Vital signs: LOINC first, SNOMED CT as a second coding | Confirmed |
 | E-05 | Drug allergies use RxNorm ingredient; food and environmental allergies use SNOMED CT | Confirmed |
 | E-06 | ICD is never entered or stored by the EMR | Confirmed (D-07) |
-| E-07 | One database: private schema `emr` plus the analytics `fhir_*` tables as a derived feed | Confirmed; to be replaced by E-11 when S19.10 is done |
-| E-08 | The feed is de-identified | Confirmed; becomes a view or role rule in D-19c (S19.02) |
+| E-07 | One database: private schema `emr` plus the analytics `fhir_*` tables as a derived feed | Confirmed; stays until D-19c (S19.02) decides the feed's fate |
+| E-08 | The feed is de-identified | Confirmed |
 | E-09 | UI follows the case and cohort apps | Owner |
 | E-10 | The EMR is the only writer of clinical records; VCF and VCC return suggestions and files | Assumed |
-| E-11 | Direction: one PostgreSQL with FHIR R4 resources shared by the EMR, Case and Cohort; basic EMR on top; FHIR SDC contextual elements, forms and pathways on top; VCF recommends; Marketplace is the repository; Connectome browses it. Details (table shape, schemas, roles) are open until D-19a to f | Owner 2026-12-14 (direction); details Assumed |
+| E-11 | Shared PostgreSQL with FHIR resources for EMR, Case and Cohort | Withdrawn 2026-12-14, replaced by E-12 |
+| E-12 | Connect any FHIR EMR: the EMR keeps its own model and storage; VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source (FHIR, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART); our EMR is one source and the reference; proof is a stock HAPI server (S19.04). Details D-19a to f open | Owner 2026-12-14 (direction); details Assumed |
 
 D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none) and D-06 (VCC signals S6 before the visual explorer S8, reversing VCC V-017) are programme decisions, also Confirmed; they have no E- number.
 

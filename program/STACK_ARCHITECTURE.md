@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Updated 2026-12-10.
 
-> **Direction 2026-12-14 (E-11):** the target stack is one shared PostgreSQL with FHIR R4 resources (EMR, Case, Cohort), SDC definitions from the Marketplace, VCF as recommender, Connectome as browser. See `stages/S19-S21-fhir-native.md`. The data-flow text below describes today until S19.10 is done.
+> **Direction 2026-12-14 (E-12):** the ecosystem connects any FHIR EMR through standards (FHIR, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART); each repo keeps its own storage; our EMR is one source and the reference. See `stages/S19-S21-fhir-native.md`. The data-flow text below describes today until S19 changes it.
 
 ## Token-saving rule
 1. Read this file and `program/TRACKER.md` (main). Nothing else yet.
