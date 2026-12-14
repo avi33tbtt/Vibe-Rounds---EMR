@@ -72,3 +72,48 @@ test('errors are OperationOutcome: unknown id 404, bad id 400, a type not served
   assert.strictEqual((await gone.json()).issue[0].code, 'deleted');
   assert.strictEqual((await get(null, '/Patient/pt-fever-d')).status, 401);
 });
+
+const search = (who, p) => get(who, p);
+const names = (b) => b.entry.map((e) => e.resource);
+
+test('search: patient filter returns that patient only, a searchset with a total; entered in error is left out', { skip }, async () => {
+  const r = await search('doctor', '/AllergyIntolerance?patient=pt-fever-d');
+  assert.strictEqual(r.status, 200); assert.match(r.headers.get('content-type'), /^application\/fhir\+json/); assert.strictEqual(r.headers.get('cache-control'), 'no-store');
+  const b = await r.json(); assert.strictEqual(b.resourceType, 'Bundle'); assert.strictEqual(b.type, 'searchset');
+  assert.deepStrictEqual(names(b).map((x) => x.id), [allergyId]); assert.strictEqual(b.total, 1);   // the wrong entry is not in
+  assert.ok(!names(b).some((x) => x.id === wrongId));
+  assert.deepStrictEqual(b.entry[0].search, { mode: 'match' }); assert.strictEqual(b.entry[0].fullUrl, 'AllergyIntolerance/' + allergyId);
+  const none = await (await search('doctor', '/AllergyIntolerance?patient=pt-dm2-a')).json(); assert.ok(names(none).every((x) => x.patient.reference === 'Patient/pt-dm2-a') && !names(none).some((x) => x.id === allergyId), 'no record of another patient');
+  const pref = await (await search('doctor', '/AllergyIntolerance?patient=Patient/pt-fever-d')).json(); assert.strictEqual(pref.total, 1);
+});
+
+test('search: code (any system, system|code, wrong system), Patient by _id', { skip }, async () => {
+  const hit = async (q) => (await (await search('doctor', '/AllergyIntolerance?patient=pt-fever-d&code=' + encodeURIComponent(q))).json()).total;
+  assert.strictEqual(await hit('91936005'), 1); assert.strictEqual(await hit(SNOMED + '|91936005'), 1);
+  assert.strictEqual(await hit('http://loinc.org|91936005'), 0, 'right code, wrong system'); assert.strictEqual(await hit('|91936005'), 0, 'the code has a system'); assert.strictEqual(await hit('1'), 0);
+  const p = await (await search('doctor', '/Patient?_id=pt-fever-d')).json(); assert.deepStrictEqual(names(p).map((x) => x.id), ['pt-fever-d']);
+});
+
+test('search: paging with _count and the next link; an unknown or repeated parameter is refused in words', { skip }, async () => {
+  const all = await (await search('doctor', '/Patient?_count=100')).json(); assert.ok(all.total >= 4);
+  const first = await (await search('doctor', '/Patient?_count=2')).json();
+  assert.strictEqual(first.entry.length, 2); assert.strictEqual(first.total, all.total);
+  const next = first.link.find((l) => l.relation === 'next'); assert.ok(next, 'next link'); assert.match(next.url, /^Patient\?_count=2&_offset=2$/);
+  const second = await (await search('doctor', '/' + next.url)).json();
+  assert.deepStrictEqual([...names(first), ...names(second)].map((x) => x.id), names(all).slice(0, names(first).length + names(second).length).map((x) => x.id), 'pages follow the same order');
+  const last = await (await search('doctor', `/Patient?_count=100&_offset=${all.total - 1}`)).json(); assert.ok(!last.link.some((l) => l.relation === 'next'));
+  for (const q of ['/Patient?name=x', '/Condition?_count=0', '/Condition?patient=a&patient=b', '/Condition?patient=bad%20id']) {
+    const x = await search('doctor', q); assert.strictEqual(x.status, 400, q); const o = await x.json(); assert.strictEqual(o.resourceType, 'OperationOutcome'); assert.ok(o.issue[0].diagnostics.length > 5);
+  }
+  assert.strictEqual((await search('doctor', '/Procedure?patient=x')).status, 404);
+});
+
+test('search: permission first and audited; lab may search Patient but not Condition; nobody signed in gets 401', { skip }, async () => {
+  assert.strictEqual((await search('lab', '/Patient?_id=pt-fever-d')).status, 200);
+  const x = await search('lab', '/Condition?patient=pt-fever-d'); assert.strictEqual(x.status, 403);
+  assert.strictEqual((await search('admin', '/Patient')).status, 403);
+  assert.strictEqual((await search(null, '/Patient')).status, 401);
+  const rows = await reads();
+  assert.ok(rows.some((r) => r.role === 'lab' && r.outcome === 'refused' && r.resource_type === 'Condition'));
+  assert.ok(rows.some((r) => r.role === 'doctor' && r.outcome === 'allowed' && r.resource_type === 'AllergyIntolerance'));
+});

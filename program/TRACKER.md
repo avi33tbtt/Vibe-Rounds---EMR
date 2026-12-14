@@ -2,13 +2,14 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W09 / S19.03c (search per type, then S19.03d validator samples); S19.03a (CapabilityStatement) and S19.03b (read) done in this repo. W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: M2 next open row, W43 / S19.09 (SMART on FHIR; size M or bigger, split first). W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-14 | W09 | S19.03c done: search per type (`patient`, `_id`, `code`, `_count`, `_offset`; searchset Bundle; unknown parameters refused in words; CapabilityStatement lists search); S19.03d built not run: validator test written, sandbox cannot fetch the R4 core package; EMR 553 pass on PostgreSQL 16 |
 | 2026-12-14 | W09 | S19.03 split a to d; a and b done: `GET /api/fhir/metadata` and `GET /api/fhir/:Type/:id` (six D-19b types; permission and audit through the store; OperationOutcome; 410 entered in error); base `/api/fhir`; 5 new tests, EMR 548 pass on PostgreSQL 16; c search and d validator open |
 | 2026-12-14 | W156 | S27.01 done: `docs/INTEROP_DESIGN.md` (four parts, what exists vs not built, D-26f and D-26g confirmed, what is not claimed); docs only; two owner points, none blocking |
 | 2026-12-14 | T11 | test stop done: EMR 543 pass / 0 fail / 0 skipped on PostgreSQL 16 (TZ=UTC, VCF, VCC, Case, Cohort, Market clones set); Marketplace 321 pass; Cohort, VCF, VCC, Case `npm test` exit 0; no fixes needed; W73, W74, W75, S25.02, S25.03 ticked; W171 and W172 stay unblocked; tracker only |
