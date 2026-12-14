@@ -19,7 +19,8 @@ function marketGroups(items) {
       if (i.installed) marks.push('Installed');
       if (newer) marks.push(`Newer version (installed: ${i.installedVersion})`);
       if (i.draft) marks.push('Draft');
-      return { key: i.key, title: i.title || i.id, id: i.id, version: i.version, marks, installed: !!i.installed, canInstall: !i.installed, canUninstall: !!i.installed };
+      if (i.unsupported) marks.push(`Not supported: ${i.unsupported}`);
+      return { key: i.key, title: i.title || i.id, id: i.id, version: i.version, marks, installed: !!i.installed, canInstall: !i.installed && !i.unsupported, canUninstall: !!i.installed };
     }),
   }));
 }

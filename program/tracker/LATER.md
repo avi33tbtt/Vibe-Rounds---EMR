@@ -23,3 +23,4 @@
 - Fixed 2026-12-14 (S0.12a): VCF sample dates had aged out of the 7 day window; the checks now move them to today (`scripts/fixture-dates.js`, VCF `104e73b`). VCF 40/40.
 
 - Found 2026-12-14: `test/feed-project-db.test.js` (feed rows equal vendored mapResource, `onset_date`) fails when the machine timezone is Asia/Kathmandu (+05:45), also without the S25.05c change; passes with TZ=UTC. Check how date-only values are read into the feed.
+- Found 2026-12-14: `npm run content:install` (`installContent`) installs drafts and unsigned content without the S25.06 trust policy. It needs a local shell; decide whether it should follow `EMR_MARKET_MODE`.

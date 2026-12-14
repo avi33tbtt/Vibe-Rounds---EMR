@@ -7,7 +7,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const TYPES = ['encyclopedia-element', 'relation-set', 'trajectory-definition'];
+const { unsupported, NEW_TYPES } = require('./market-capabilities');
+
+// The new v2 types are read so the tab can say why they cannot be installed (S28.02); they are never installed.
+const TYPES = ['encyclopedia-element', 'relation-set', 'trajectory-definition', ...NEW_TYPES];
 const PACK_PARTS = { elements: 'encyclopedia-element', relations: 'relation-set', pathways: 'trajectory-definition' };
 const RECORD = 'installed.json';
 const MAX_BYTES = 1000000;
@@ -52,7 +55,7 @@ const storedPath = (x) => (publisherOf(x) && !String(x.path).startsWith('publish
 function collect(from) {
   const items = new Map();                                 // key -> item
   const add = (type, e, buf) => items.set(keyOf({ type, id: e.id, version: e.version, publisher: e.publisher }),
-    { type, id: e.id, version: e.version, ...(publisherOf(e) ? { publisher: e.publisher } : {}), status: e.status, ...(e.origin ? { origin: e.origin } : {}), ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
+    { type, id: e.id, version: e.version, ...(publisherOf(e) ? { publisher: e.publisher } : {}), status: e.status, ...(e.origin ? { origin: e.origin } : {}), ...(e.runtime !== undefined ? { runtime: e.runtime } : {}), ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
 
   for (const e of entriesOf(from, 'encyclopedia/index.json', 'vibe-encyclopedia/1')) {
     if (TYPES.includes(e.type)) add(e.type, e, verified(from, e));
@@ -86,7 +89,7 @@ function collect(from) {
 }
 
 function installContent(from, to) {
-  const items = collect(from);                             // everything is checked before anything is written
+  const items = collect(from).filter((i) => !unsupported(i));   // everything is checked before anything is written; S28.02: what the EMR cannot run is left out
   if (fs.existsSync(to) && !fs.existsSync(path.join(to, RECORD)) && fs.readdirSync(to).length) fail('target folder is not empty and holds no installed content: ' + to);
   const tmp = to + '.new', old = to + '.old';
   fs.rmSync(tmp, { recursive: true, force: true });

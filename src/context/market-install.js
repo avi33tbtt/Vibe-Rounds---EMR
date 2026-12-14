@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { collect, loadInstalled, ContentError, keyOf, storedPath, publisherOf } = require('./content');
 const { policyFrom, refusal } = require('./market-policy');
+const { unsupported } = require('./market-capabilities');
 
 const RECORD = 'installed.json', FORMAT = 'emr-installed-content/1', HISTORY_MAX = 200;
 const fail = (m) => { throw new ContentError(m); };
@@ -46,7 +47,7 @@ function offered(from, to) {
   const have = current(to).entries;
   return collect(from).map((i) => {
     const mine = have.find((e) => sameId(e, i));
-    return { key: keyOf(i), type: i.type, id: i.id, version: i.version, ...(publisherOf(i) ? { publisher: i.publisher } : {}), status: i.status, draft: i.status === 'draft', title: i.title || i.id, path: i.path, checksum: i.checksum,
+    return { key: keyOf(i), type: i.type, id: i.id, version: i.version, ...(publisherOf(i) ? { publisher: i.publisher } : {}), status: i.status, draft: i.status === 'draft', title: i.title || i.id, path: i.path, checksum: i.checksum, ...(unsupported(i) ? { unsupported: unsupported(i) } : {}),
       installed: !!mine && keyOf(mine) === keyOf(i) && mine.checksum === i.checksum, installedVersion: mine ? mine.version : null };
   });
 }
@@ -61,6 +62,7 @@ function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString
       if (p && !wanted.includes(p)) wanted.push(p);       // a part collect() leaves out (a Case app pathway) is not the EMR's
     }
   }
+  for (const w of wanted) { const why = unsupported(w); if (why) fail(why); }   // S28.02, in every mode
   for (const w of wanted) { const why = refusal(w, signature, policy); if (why) fail(why); }   // all or nothing: one refused part refuses the pack
   const { entries, history } = current(to);
   const todo = wanted.filter((w) => !entries.some((e) => keyOf(e) === keyOf(w) && e.checksum === w.checksum));

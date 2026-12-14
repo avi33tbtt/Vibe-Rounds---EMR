@@ -42,7 +42,7 @@ function marketRow(row, type) {
     $('marketAskText').textContent = confirmText(marketAsk.op, marketAsk.row);
     $('marketAsk').hidden = false; $('marketYes').focus();
   });
-  act.append(b);
+  if (row.canInstall || row.canUninstall) act.append(b);
   return tr;
 }
 
