@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W166 / S34.08c (Cohort `market-install.js` installs body and pack together or neither; size it and split first if needed). S34.08a and S34.08b done. W165 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W166 / S34.08d (Cohort: split the built-in modules into body and pack; seeding and the parity test read the pack; each gives the same joined profile as before; size it and split first if needed). S34.08a, S34.08b and S34.08c done. W165 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W166 | S34.08c `[x]` (Cohort `ce1ce4b`): install keeps body and pack together or neither; loader reads the installed pack; S34.08a pushed with it (`591416c`); tracker only here |
 | 2026-12-14 | W166 | S34.08b `[x]` (Marketplace `451d5bf`): the rule pack is carried as a second file, role `disease-rules`; importer and rules-pack builder read it; tracker only here |
 | 2026-12-14 | W166 | S34.08 split; S34.08a done in Cohort (`f0a1b70`): version 2 body + rule pack loads to the same profile; npm test and test:market pass; no module split yet; the three mapping questions taken as proposed |
 | 2026-12-14 | W165 | `[x]` S34.07: Cohort profile to v2 mapping note (`baa2a96`), docs only |
