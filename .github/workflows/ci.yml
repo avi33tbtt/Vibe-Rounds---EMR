@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: PostgreSQL 16 client tools, the same version as the server (the backup test uses pg_dump and pg_restore)
+        run: echo /usr/lib/postgresql/16/bin >> "$GITHUB_PATH"
       - name: Install
         run: npm ci
       - name: Tests
