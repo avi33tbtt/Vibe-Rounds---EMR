@@ -44,7 +44,7 @@ async function startEmr(dir, { scopes = ['Patient', ...TYPES].map((t) => `system
   const server = createApp({ pool, openRoutes: smart.openRoutes, bearerAuth: smart.bearerAuth, logger: { error() {} }, routes: (api) => fhirRoutes(pool, { smart: smart.info, ...(elements ? { elements: () => elements } : {}) })(api) }).listen(port, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const connection = { baseUrl: `${origin}/api/fhir`, auth: { type: 'private_key_jwt', clientId: 'compare', privateKey: key.privateKey.export({ type: 'pkcs8', format: 'pem' }), kid: key.kid, alg: key.alg, scope: scopes.join(' ') } };
-  return { connection, close: async () => { server.closeAllConnections(); server.close(); await pool.end(); await db.close(); } };
+  return { connection, pool, close: async () => { server.closeAllConnections(); server.close(); await pool.end(); await db.close(); } };
 }
 
 // Runs one app's connector against one source. Returns { keys, errors }.

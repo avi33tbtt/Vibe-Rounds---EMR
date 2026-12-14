@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Read only: recommendations (VCF) and analytics (Case, Cohort) | `node scripts/tier-check.js --tier 1 --base <FHIR base> [--patient <id>] [--token <bearer>]` | built (S19.08a, S19.08b) |
 | 2 | Tier 1 plus SDC forms through VCF (`$populate`, `$extract` that writes) | `node scripts/tier-check.js --tier 2 --base <FHIR base> --vcf <VCF address> [--patient <id>] [--token <bearer>] [--vcf-token <token>]` | check built (S20.04d4a); real runs: S20.04d4b (HAPI, CI job `hapi`, not run yet), S20.04d4c (our EMR with a real VCF and a SMART token: passes, `test/tier2-emr-db.test.js`); S19.08c |
-| 3 | Tier 2 plus write-back by any client (D-19j) | `node scripts/tier-check.js --tier 3 ...` (same options as tier 2) | check built (S19.08d1, mock servers only); real runs: our EMR S19.08d2, HAPI S19.08d3 |
+| 3 | Tier 2 plus write-back by any client (D-19j) | `node scripts/tier-check.js --tier 3 ...` (same options as tier 2) | check built (S19.08d1); real runs: our EMR passes (S19.08d2, `test/tier3-emr-db.test.js`), HAPI S19.08d3 |
 
 ## Tier 1 checks (all must pass; nothing is written)
 1. `GET [base]/metadata` is a CapabilityStatement, FHIR R4 (4.0.x), and states `read` and `search-type` for Patient, Encounter, Condition, Observation, MedicationRequest and AllergyIntolerance (D-19b).
