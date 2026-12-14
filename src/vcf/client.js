@@ -12,7 +12,7 @@
 //     422 not-final) is not an outage. It comes back as { status: 'refused', httpStatus, error } so the screen can say why. Any other failure is 'unavailable'.
 //   - suggestByHook (S20.05e2): the same question asked through CDS Hooks patient-view, with the prefetch cut from the same Bundle; the answer has the shape of
 //     /suggest, rebuilt from the data VCF puts on the answer and each card. An answer or card without that data is 'unavailable', never a shorter list.
-//     A hook carries no asOf: VCF judges by its own date and says which in `asOf`.
+//     S20.05e3b: a hook has no date of its own, so the clinic date (or o.asOf) goes in extension[...].asOf; an answer judged on another date is 'unavailable'.
 //   - questionnaire (S5.07e2a) is a GET with no body: { status: 'ok', formStatus, questionnaire }; refusals as for extract.
 // Nothing is written to the record here. PROTOTYPE. Synthetic data only. Not for clinical use.
 const crypto = require('node:crypto');
@@ -81,12 +81,12 @@ function fromCards(j) {
 }
 
 // The prefetch VCF's discovery asks for, cut from the Bundle that /suggest would get.
-function hookRequest(bundle, patientId) {
+function hookRequest(bundle, patientId, asOf) {
   const of = (type) => bundle.entry.filter((e) => e && e.resource && e.resource.resourceType === type);
   const patient = of('Patient').map((e) => e.resource).find((r) => r.id === patientId);
   if (!patient) throw new VcfRequestError('the Bundle does not hold the patient in the address');
   const set = (type) => ({ resourceType: 'Bundle', type: 'searchset', entry: of(type) });
-  return { hook: 'patient-view', hookInstance: crypto.randomUUID(), context: { userId: 'Practitioner/emr', patientId },
+  return { hook: 'patient-view', hookInstance: crypto.randomUUID(), context: { userId: 'Practitioner/emr', patientId }, extension: { [EXT]: { asOf } },
     prefetch: { patient, conditions: set('Condition'), observations: set('Observation'), responses: set('QuestionnaireResponse') } };
 }
 
@@ -171,8 +171,9 @@ function createVcfClient(opts = {}) {
       return post('/suggest', { asOf, patientId }, bundle);
     },
     suggestByHook(bundle, o) {
-      const { patientId } = common(bundle, o);
-      return post('/cds-services/vcf-form-suggestions', {}, hookRequest(bundle, patientId), false, fromCards);
+      const { asOf, patientId } = common(bundle, o);
+      const read = (j) => { const r = fromCards(j); return r && r.asOf !== asOf ? { status: 'unavailable', reason: 'VCF did not judge by the date this EMR sent' } : r; };
+      return post('/cds-services/vcf-form-suggestions', {}, hookRequest(bundle, patientId, asOf), false, read);
     },
     prefill(bundle, o) {
       const { asOf, patientId } = common(bundle, o);

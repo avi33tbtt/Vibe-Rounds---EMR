@@ -1,6 +1,6 @@
 'use strict';
 // S5.06c (E5.1): ask VCF for form suggestions and prefilled forms for one patient. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   POST /api/patients/:id/suggest
+//   POST /api/patients/:id/suggest        (S20.05e3b: asked through CDS Hooks patient-view; same answer shape)
 //   POST /api/patients/:id/prefill?formId=hba1c&version=1
 //   POST /api/patients/:id/extract?formId=hba1c&version=1   (S5.07b; body: a completed QuestionnaireResponse about that patient)
 // The browser never calls VCF. The server builds the patient's Bundle (src/vcf/bundle.js: permission checked for all four types first,
@@ -79,7 +79,7 @@ function vcfRoutes(pool, opts = {}) {
         throw e;
       }
     };
-    api.post('/patients/:id/suggest', run(() => (bundle, patientId) => client.suggest(bundle, { patientId })));
+    api.post('/patients/:id/suggest', run(() => (bundle, patientId) => client.suggestByHook(bundle, { patientId })));
     api.post('/patients/:id/extract', async (req, res) => {
       const { formId, version } = req.query;
       if (typeof formId !== 'string' || !FORM_ID.test(formId)) throw new S.ValidationError('formId must be 1 to 64 letters, digits, ".", "_" or "-"');

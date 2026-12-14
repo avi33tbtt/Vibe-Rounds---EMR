@@ -32,7 +32,7 @@ test('S5.08c: the exported file, posted straight to VCF, gives the EMR\'s own /s
     const u = new URL(process.env.EMR_TEST_ADMIN_URL); u.pathname = '/' + db.dbName;
     pool = new Pool({ connectionString: u.toString() });
     const real = createVcfClient({ baseUrl: vcf.baseUrl });
-    const client = { suggest: (b, o) => real.suggest(b, { ...o, asOf: ASOF }) };
+    const client = { suggestByHook: (b, o) => real.suggestByHook(b, { ...o, asOf: ASOF }) };
     srv = createApp({ pool, routes: (api) => vcfRoutes(pool, { client })(api), logger: { error() {} } }).listen(0, '127.0.0.1');
     await new Promise((r) => srv.once('listening', r));
     const base = `http://127.0.0.1:${srv.address().port}/api`;

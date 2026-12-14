@@ -24,7 +24,7 @@ async function setup() {
   const pool = new Pool({ connectionString: u.toString() });
   const real = createVcfClient({ baseUrl: vcf.baseUrl });
   const client = {   // the real client, with the fixtures' date
-    suggest: (b, o) => real.suggest(b, { ...o, asOf: ASOF }),
+    suggestByHook: (b, o) => real.suggestByHook(b, { ...o, asOf: ASOF }),
     prefill: (b, o) => real.prefill(b, { ...o, asOf: ASOF }),
     extract: (r, o) => real.extract(r, o),
     questionnaire: (o) => real.questionnaire(o),

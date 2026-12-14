@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: S20.05e3b [EMR] (send the clinic date with `suggestByHook` and use it in the suggest route). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -87,6 +87,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-15 | W20 | S20.05e3b: the suggest route asks VCF through CDS Hooks with the clinic date; 72 related tests pass; NEXT S20.05e4 |
 | 2026-12-15 | W20 | S20.05e3 split a, b; a: VCF `55d22c8`, CDS Hooks takes the caller's date; NEXT S20.05e3b |
 | 2026-12-15 | W20 | S20.05e2: EMR `suggestByHook` gives the same result as `/suggest` with a real VCF (`1efe122`); not wired; NEXT S20.05e3 |
-| 2026-12-15 | W20 | S20.05e split e1 to e3; e1: VCF `e4eb890`, the CDS Hooks answer says status, reason, gaps and suppressed; NEXT S20.05e2 |

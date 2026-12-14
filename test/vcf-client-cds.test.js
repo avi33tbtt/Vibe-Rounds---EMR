@@ -26,11 +26,12 @@ const top = { [X]: { status: 'insufficient-context', reason: 'why', asOf: '2026-
 
 test('asks patient-view with the prefetch cut from the Bundle, and keeps insufficient-context', async () => {
   await mock(200, { cards: [], extension: top }, async (client, seen) => {
-    const r = await client.suggestByHook(bundle('pt-fever-d'), { patientId: 'pt-fever-d' });
+    const r = await client.suggestByHook(bundle('pt-fever-d'), { patientId: 'pt-fever-d', asOf: '2026-12-15' });
     assert.deepStrictEqual([r.status, r.reason, r.suggestions, r.pathways], ['insufficient-context', 'why', [], []]);
     const { url, body } = seen();
     assert.strictEqual(url.split('?')[0], '/cds-services/vcf-form-suggestions');
     assert.deepStrictEqual([body.hook, body.context.patientId, body.prefetch.patient.id], ['patient-view', 'pt-fever-d', 'pt-fever-d']);
+    assert.deepStrictEqual(body.extension[X], { asOf: '2026-12-15' });
     assert.ok(body.prefetch.observations.entry.every((e) => e.resource.resourceType === 'Observation'));
   });
 });
@@ -43,6 +44,13 @@ test('an answer or a card without the data is unavailable, never a shorter list;
       assert.strictEqual(r.status, 'unavailable', JSON.stringify(answer));
     });
   }
+});
+
+test('an answer judged on another date than the one sent is unavailable', async () => {
+  await mock(200, { cards: [], extension: top }, async (client) => {
+    const r = await client.suggestByHook(bundle('pt-fever-d'), { patientId: 'pt-fever-d', asOf: '2026-12-08' });
+    assert.deepStrictEqual([r.status, /date/.test(r.reason)], ['unavailable', true]);
+  });
 });
 
 test('a Bundle without that patient is refused before anything is sent', () => {
@@ -59,7 +67,7 @@ test('a real VCF gives the same result through CDS Hooks as through /suggest', {
       [noTemp.entry.find((e) => e.resource.resourceType === 'Patient').resource.id, noTemp]];
     const forms = [];
     for (const [id, records] of cases) {
-      const hook = await client.suggestByHook(records, { patientId: id });
+      const hook = await client.suggestByHook(records, { patientId: id, asOf: '2026-12-08' });
       assert.notStrictEqual(hook.status, 'unavailable', hook.reason);
       assert.deepStrictEqual(hook, await client.suggest(records, { patientId: id, asOf: hook.asOf }), id);
       forms.push(...hook.suggestions.map((x) => x.formId));

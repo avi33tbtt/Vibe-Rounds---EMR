@@ -20,6 +20,11 @@ const doc = fs.readFileSync(path.join(__dirname, '..', 'contracts', 'integration
 const ex = Object.fromEntries([...doc.matchAll(/<!-- example: ([\w-]+) -->\n```json\n([\s\S]*?)\n```/g)].map((m) => [m[1], JSON.parse(m[2])]));
 const dir = path.join(__dirname, '..', 'contracts', 'fixtures');
 const fixtures = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')).bundles.map((b) => JSON.parse(fs.readFileSync(path.join(dir, b.file), 'utf8')));
+// The /suggest example as VCF's CDS Hooks answer: what a card list carries for the same result.
+const X = 'com.viberounds.recommendation';
+const asCards = (r, asOf) => ({ cards: (r.suggestions || []).map(({ format, ...data }) => ({ extension: { [X]: { kind: 'form', ...data } } })),
+  extension: { [X]: { status: r.status, ...(r.reason === undefined ? {} : { reason: r.reason }), asOf, demo: r.demo, gaps: r.gaps || [], suppressed: r.suppressed || [], skipped: r.skipped || [] } } });
+const expected = () => ({ ...ex['suggest-response'], asOf: '2026-12-09', pathways: [] });
 let admin, pool, srv, base, dbName, fake, answer, seen; const cookies = {};
 
 test.before(async () => {
@@ -56,7 +61,7 @@ test.before(async () => {
   }
 });
 test.after(async () => { if (skip) return; srv.close(); fake.closeAllConnections(); fake.close(); await pool.end(); await admin.query('DROP DATABASE ' + dbName); await admin.end(); });
-test.beforeEach(() => { seen = []; answer = { body: ex['suggest-response'] }; });
+test.beforeEach(() => { seen = []; answer = { body: asCards(ex['suggest-response'], '2026-12-09') }; });
 
 const call = async (who, url) => {
   const r = await fetch(base + url, { method: 'POST', headers: { 'content-type': 'application/json', ...(who ? { cookie: cookies[who] } : {}) } });
@@ -65,17 +70,19 @@ const call = async (who, url) => {
 const count = async () => Number((await pool.query('SELECT count(*) FROM emr.resource')).rows[0].count);
 const audits = async () => (await pool.query("SELECT username, action, resource_type, outcome FROM emr.audit_log WHERE action = 'read' ORDER BY id")).rows;
 
-test('suggest: the patient\'s Bundle goes to VCF with asOf and patientId; VCF\'s answer comes back unchanged; nothing is stored', { skip }, async () => {
+test('suggest: the patient\'s records go to VCF as a patient-view call with the clinic date; the answer comes back in the /suggest shape; nothing is stored', { skip }, async () => {
   const before = await count();
   const r = await call('doctor', '/patients/pt-dm2-a/suggest');
   assert.strictEqual(r.status, 200);
-  assert.deepStrictEqual(r.body, ex['suggest-response']);                      // demo and reviewState as VCF wrote them
+  assert.deepStrictEqual(r.body, expected());                                   // demo and reviewState as VCF wrote them
   assert.strictEqual(seen.length, 1);
-  assert.strictEqual(seen[0].path, '/suggest');
-  assert.deepStrictEqual(seen[0].query, { asOf: '2026-12-09', patientId: 'pt-dm2-a' });
-  const types = [...new Set(seen[0].body.entry.map((e) => e.resource.resourceType))];
-  assert.deepStrictEqual(types, ['Patient', 'Condition', 'Observation']);       // that patient's fixture has no QuestionnaireResponse
-  assert.ok(seen[0].body.entry.every((e) => e.resource.id === 'pt-dm2-a' || JSON.stringify(e.resource).includes('Patient/pt-dm2-a')));
+  assert.strictEqual(seen[0].path, '/cds-services/vcf-form-suggestions');
+  const { context, extension, prefetch } = seen[0].body;
+  assert.deepStrictEqual([context.patientId, extension[X].asOf, prefetch.patient.id], ['pt-dm2-a', '2026-12-09', 'pt-dm2-a']);
+  assert.ok(prefetch.conditions.entry.length && prefetch.observations.entry.length);
+  assert.strictEqual(prefetch.responses.entry.length, 0);                       // that patient's fixture has no QuestionnaireResponse
+  const sent = [...prefetch.conditions.entry, ...prefetch.observations.entry];
+  assert.ok(sent.every((e) => e.resource.subject.reference === 'Patient/pt-dm2-a'));
   assert.strictEqual(await count(), before);
 });
 
@@ -110,8 +117,9 @@ test('VCF unavailable: still 200, status unavailable with a reason, never an emp
     assert.strictEqual(r.body.status, 'unavailable');
     assert.ok(r.body.reason.length > 5);
   }
-  answer = { body: { status: 'insufficient-context', reason: 'no valid date', demo: true } };
-  assert.deepStrictEqual((await call('doctor', '/patients/pt-fever-d/suggest')).body, answer.body);   // passes through, not "unavailable"
+  answer = { body: asCards({ status: 'insufficient-context', reason: 'no valid date', demo: true }, '2026-12-09') };
+  const thin = (await call('doctor', '/patients/pt-fever-d/suggest')).body;       // passes through, not "unavailable"
+  assert.deepStrictEqual([thin.status, thin.reason, thin.suggestions], ['insufficient-context', 'no valid date', []]);
 });
 
 test('bad input: unknown, bad or entered-in-error patient, and a bad form id or version, send nothing', { skip }, async () => {
