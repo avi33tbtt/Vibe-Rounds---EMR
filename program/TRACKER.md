@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W101 (S28.03, VCF validates and exports a package in format v2). W100 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W165 (S34.07, Cohort: design note mapping a Cohort disease profile to package format v2; docs only; `tracker/S34.md`). W101 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -40,7 +40,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 4 / 13 | [plan/M10.md](plan/M10.md) |
+| M10 | Package format v2 and trust core | 5 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W101 | `[x]` S28.03: VCF validates and exports a v2 package (`92c11ee`); 41/41 VCF modules pass |
 | 2026-12-14 | W100 | `[x]` S28.02: the EMR declares no runtime capabilities yet and refuses, in words, a package that needs one |
 | 2026-12-14 | W99 | `[x]` S28.01: undefined capability or app fails both Marketplace checkers (`f7dbee7`) |
 | 2026-12-14 | W77 | `[x]` S25.06b: sync refuses a tampered source and keeps the earlier snapshot |
