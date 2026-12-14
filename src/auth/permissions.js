@@ -105,4 +105,8 @@ const canFillPathway = (role) => role === 'doctor' || role === 'nurse';
 // S14.07: what to capture in an encounter. The roles that record it.
 const canReadContext = (role) => role === 'doctor' || role === 'nurse';
 
-module.exports = { canReadContext, canFillPathway, canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };
+// S18.03: the Marketplace tab (items, sync, install, uninstall). Permission `market:admin`: admin only. Doctor, nurse, lab and viewer are refused. Deny by default.
+const MARKET_PERMISSIONS = Object.freeze(['market:admin']);
+const canMarketAdmin = (role) => role === 'admin';
+
+module.exports = { canMarketAdmin, MARKET_PERMISSIONS, canReadContext, canFillPathway, canSaveForm, canExportCase, canExportChart, canImportChart, ROLES, ACTIONS, TYPES, ADMIN_PERMISSIONS, CODING_PERMISSIONS, can, canAdmin, canCoding };

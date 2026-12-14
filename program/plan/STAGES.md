@@ -4,7 +4,7 @@
 | Stage | Done / total | Open rows | Design note |
 |---|---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 9 / 12 (1 parked) | [tracker/S0.md](../tracker/S0.md) | [stages/S0-baseline.md](../stages/S0-baseline.md) |
-| S18 Marketplace tab: sync, install, uninstall | 1 / 5 | [tracker/S18.md](../tracker/S18.md) | [stages/S18-marketplace-tab.md](../stages/S18-marketplace-tab.md) |
+| S18 Marketplace tab: sync, install, uninstall | 2 / 5 | [tracker/S18.md](../tracker/S18.md) | [stages/S18-marketplace-tab.md](../stages/S18-marketplace-tab.md) |
 | S19 Connect any FHIR EMR: read API, ingest, tiers, HAPI test (NEW) | 2 / 10 | [tracker/S19.md](../tracker/S19.md) | [stages/S19-S21-fhir-native.md](../stages/S19-S21-fhir-native.md) |
 | S20 Forms, pathways, recommender in standard shapes (SDC, CDS Hooks); Marketplace tab (NEW) | 0 / 7 | [tracker/S20.md](../tracker/S20.md) | [stages/S19-S21-fhir-native.md](../stages/S19-S21-fhir-native.md) |
 | S21 FHIR profile packs: ABDM first, US Core second (NEW, replaces S9) | 0 / 5 | [tracker/S21.md](../tracker/S21.md) | [stages/S19-S21-fhir-native.md](../stages/S19-S21-fhir-native.md) |

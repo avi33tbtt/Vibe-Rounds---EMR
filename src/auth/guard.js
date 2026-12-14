@@ -5,7 +5,7 @@
 // Note for callers: write the check on the connection you use for the audit, but do not put it inside a transaction
 // you may roll back, or a refusal's row is rolled back with it (use a separate connection or call it before BEGIN).
 // PROTOTYPE. Synthetic data only. Not for clinical use.
-const { canReadContext, canFillPathway, can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart, canImportChart } = require('./permissions');
+const { canMarketAdmin, canReadContext, canFillPathway, can, canAdmin, canCoding, canSaveForm, canExportCase, canExportChart, canImportChart } = require('./permissions');
 
 class ForbiddenError extends Error {
   constructor(m) { super(m); this.name = 'ForbiddenError'; this.code = 'FORBIDDEN'; }
@@ -103,6 +103,17 @@ async function authorizeChartImport(client, user) {
   return true;
 }
 
+// Same for the Marketplace tab (S18.03): permission market:admin, admin only. One audit row per call, action market.items | market.sync | market.install | market.uninstall,
+// the item key (if any) in resource_id. The row is written before any lookup, so a role that may not ask learns nothing about the Marketplace.
+const MARKET_OPS = Object.freeze(['items', 'sync', 'install', 'uninstall']);
+async function authorizeMarket(client, user, op, key) {
+  const signedIn = !!(user && typeof user.role === 'string');
+  const ok = signedIn && MARKET_OPS.includes(op) && canMarketAdmin(user.role);
+  await write(client, user, 'market.' + op, null, { id: typeof key === 'string' ? key : null }, ok ? 'allowed' : 'refused', ok ? null : (signedIn ? 'role-not-permitted' : 'not-signed-in'));
+  if (!ok) throw new ForbiddenError(signedIn ? `${user.role} may not market:admin` : 'not signed in');
+  return true;
+}
+
 // The audit log is read through the same check, so reading it is itself audited. Newest first, at most 500 rows.
 async function readAudit(client, user, { limit = 100, patientId, userId } = {}) {
   await authorizeAdmin(client, user, 'audit.read');
@@ -120,4 +131,4 @@ async function auditAuth(client, user, action, outcome, reason, typedName) {
   await write(client, who, action, null, {}, outcome, reason);
 }
 
-module.exports = { authorizeContext, authorizePathwayFill, auditAuth, authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };
+module.exports = { authorizeMarket, authorizeContext, authorizePathwayFill, auditAuth, authorizeFormSave, authorizeCaseExport, authorizeChartExport, authorizeChartImport, authorize, authorizeAdmin, authorizeCoding, readAudit, ForbiddenError };

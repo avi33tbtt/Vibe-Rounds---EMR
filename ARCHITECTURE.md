@@ -46,6 +46,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | the whole stack with one command (S8.13) | `scripts/stack.js`, `scripts/loopback-only.js`, `test/stack.test.js`, `test/stack-e2e.test.js` (`npm run stack:e2e`); HTTPS: `scripts/tls-proxy.js`, `test/stack-https.test.js` |
 | live smoke test of the EMR + VCF pair (S12.14c) | `scripts/live-smoke.js` (`npm run smoke:live`, env `SMOKE_EMR_URL`, `SMOKE_USER`, `SMOKE_PASSWORD`), `test/live-smoke.test.js` |
 | backup and restore (S8.14a) | `scripts/backup.js`, `test/backup-db.test.js` |
+| Marketplace routes (S18.03): `GET /api/market/items`, `POST /api/market/sync\|install\|uninstall`, permission `market:admin` (admin only), audited | `src/server/market.js`, `src/auth/guard.js` (`authorizeMarket`), `src/auth/permissions.js` (`canMarketAdmin`), `test/server-market-db.test.js` |
 | Marketplace cache (S18.02) | `src/context/market-sync.js`, `src/context/market-install.js`, `vendor/vcc-market/*`, `test/market-sync.test.js`, `test/market-install.test.js` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
@@ -63,7 +64,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (378 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (403 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (49 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -111,6 +112,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `0010_audit_sign_in.sql` (6 lines): S8.15g1 (security finding 3): the audit log also records sign-ins, failed sign-ins, throttled attempts and sign-outs.
 
 ### `program/`
+- `ACCEPTANCE.md` (186 lines): Cross-repo acceptance scenarios (skeleton)
 - `AUDIT_2026-12-14.md` (28 lines): Tracker audit, 2026-12-14 (all pending rows)
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
 - `CONTRACTS.md` (19 lines): Contract register (E-14)
@@ -118,16 +120,16 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `FHIR_STACK_PLAN.md` (28 lines): FHIR stack: the whole plan on one page
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
 - `ORDER.md` (30 lines): Work order (E-14)
-- `README.md` (59 lines): Programme: VibeRounds FHIR stack
+- `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (57 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1257 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (59 lines): Tracker (small index; read this first)
+- `TRACKER_ARCHIVE.md` (1261 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (16 lines): M0: Reconcile: one repo map, one contract register, one order
 - `M1.md` (19 lines): M1: Trusted base and Marketplace tab
-- `M10.md` (15 lines): M10: Package format v2 and trust core
-- `M11.md` (21 lines): M11: Interoperability v0 and Demo 1: one package, two FHIR systems
+- `M10.md` (19 lines): M10: Package format v2 and trust core
+- `M11.md` (22 lines): M11: Interoperability v0 and Demo 1: one package, two FHIR systems
 - `M12.md` (12 lines): M12: Signals and deterministic rules (Scenario A)
 - `M13.md` (16 lines): M13: EMR submission inbox and CIP minimum viable
 - `M14.md` (12 lines): M14: PHR minimum viable
@@ -136,13 +138,13 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `M17.md` (14 lines): M17: Agentic and hybrid packages, cross-app validation
 - `M2.md` (17 lines): M2: Connect any FHIR EMR
 - `M3.md` (16 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
-- `M4.md` (21 lines): M4: FHIR Studio: elements, forms, pathways, rules
+- `M4.md` (22 lines): M4: FHIR Studio: elements, forms, pathways, rules
 - `M5.md` (17 lines): M5: Studio analytics
 - `M6.md` (18 lines): M6: Profile packs and EMR features
-- `M7.md` (13 lines): M7: Content review, Connectome and owner checks
+- `M7.md` (14 lines): M7: Content review, Connectome and owner checks
 - `M8.md` (11 lines): M8: Release
-- `M9.md` (18 lines): M9: Product: publishers, trust, standard library
-- `STAGES.md` (38 lines): Stage index (read only when asked)
+- `M9.md` (25 lines): M9: Product: publishers, trust, standard library
+- `STAGES.md` (39 lines): Stage index (read only when asked)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -162,6 +164,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S25-product-library.md` (15 lines): Stage S25: Product: publishers, trust, standard library
 - `S26-S33-ecosystem.md` (34 lines): Stages S26 to S33: ecosystem consolidation (CIP, PHR, interoperability layer, rules and agentic packages, CIO)
 - `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
+- `S34-case-cohort-rows.md` (13 lines): Stage S34: Case app and Cohort app open rows, tracked here
 - `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
 - `S5-vcf.md` (32 lines): Stage S5: Forms from VCF
 - `S6-vcc.md` (32 lines): Stage S6: Signals from VCC-FHIR
@@ -199,6 +202,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S31.md` (14 lines): Tracker S31 (open rows only)
 - `S32.md` (12 lines): Tracker S32 (open rows only)
 - `S33.md` (13 lines): Tracker S33 (open rows only)
+- `S34.md` (29 lines): Tracker S34 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
 - `S6.md` (6 lines): Tracker S6 (open rows only)
@@ -240,7 +244,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `install-content.js` (17 lines): S14.02: npm run content:install -- <Marketplace folder> [target folder]. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `live-smoke.js` (85 lines): S12.14c: smoke test for the live EMR + VCF pair. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `loopback-only.js` (9 lines): S8.13b: preloaded (node -r) by the stack for the two analytics apps, which listen on every network address when no host is given.
-- `serve.js` (67 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `serve.js` (68 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `s13-e2e.py` (43 lines)
@@ -248,9 +252,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
-- `guard.js` (123 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
+- `guard.js` (134 lines): S2.02c: the one place that asks the permission matrix and writes the audit row. Every call goes through here.
 - `password.js` (36 lines): S2.02b: password hashing with scrypt from node:crypto (no dependency).
-- `permissions.js` (108 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
+- `permissions.js` (112 lines): S2.02a (E1.2): who may do what. Pure data and one function, no database, no network.
 - `throttle.js` (27 lines): Security finding 2 (docs/SECURITY_REVIEW_S8_14.md): limit on failed sign-ins, in memory, per address and user name.
 
 ### `src/context/`
