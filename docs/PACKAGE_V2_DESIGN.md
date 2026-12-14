@@ -116,3 +116,5 @@ The owner replied "do next and push. name - Vibe Rounds". Read as follows; corre
 What stays open: a **named clinical reviewer** (person, role, body) for D-26k, and then W08. If "Vibe Rounds" was meant as the reviewer name, say so; a person's name and role are still needed.
 
 Next: W73 / S25.02 in the Marketplace repo (P1 to P3, old items still read), then the small VCC row for the three new types (E5).
+
+**Added 2026-12-14 (owner):** an `ai-draft` goes above draft only when clinicians review it; who counts as a clinician and how many is not yet planned, so the policy number is 0 = unclear and every ai-draft stays draft until that plan is decided. Recorded as D-26n; the plan is task G1 in `program/LAST_OPEN_TASKS.md`.

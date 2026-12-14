@@ -2,7 +2,9 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W76 (S25.05) signing: `release.json` over the four lists and its signature, tampered or unsigned flagged (Marketplace, EMR); needs the owner's private key for a real signature (Q4), so build the checker and tests with a test key first. Open: W74 `[~]` (engine ambiguity), W73 `[~]` (VCF, Case, Cohort readers), Q10 / D-26k (a named clinical reviewer; closes W95, W72, decides W08).**
+**NEXT: W76 (S25.05) signing: `release.json` over the four lists and its signature, tampered or unsigned flagged (Marketplace, EMR); build the checker and tests with a test key first (the real key is G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+
+**Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## How to read (keeps context small)
 1. This file.
@@ -54,6 +56,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W75 | S25.04b / D-26n: governance policy file in the Marketplace (`14a9e93`), default 0 = unclear; an ai-draft stays draft until governance is planned; `program/LAST_OPEN_TASKS.md` created with G1 (governance plan) and G2 to G7; 306 Marketplace tests pass |
 | 2026-12-14 | W74 | owner chose publisher-aware: engine evaluates per publisher (results carry `publisher`; broken content of one publisher is left out in words), `pick` helper, routes accept optional `publisher` and answer 409 AMBIGUOUS for a same-id clash; 6 new engine tests, 11/11 with the VCF parity test; no-publisher content gives the same answer as before; EMR suite 13 DB tests fail before and after (no PostgreSQL) |
 | 2026-12-14 | W75 | S25.04 done in the Marketplace (2bf8bdd): review-record rule (named reviewer with role, date not in the future, scope; draft carries none; ai-draft refused above draft; passing technicalCheck never makes reviewed); 301 tests pass; live content all draft and passes |
 | 2026-12-14 | W74 | S25.03 built: Marketplace fb8145b (install-list checker per publisher) and EMR (key with optional publisher, sameId per publisher, stored path publishers/<id>/..., pack parts by publisher); 5 new EMR tests pass; EMR suite 225 pass, the same 13 DB-dependent tests fail before and after (no PostgreSQL here); engine still finds content by type and id (open) |

@@ -39,6 +39,7 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 | D-26k | Clinical reviewers: at least one named reviewer is needed for anything to become `reviewed` (S5.02, S7.10c, S25.14); until then all content stays draft and S25.15 cannot release | Open |
 | D-26l | LLM and agents are advisory only; no patient data goes to an external LLM without the consent step of the Case app policy CD-11, extended to the new apps | Adopted on owner go-ahead 2026-12-14 |
 | D-26m | Agent workflows run only in the CIO and are advisory; apps run deterministic packages; Marketplace distributes agent packages but only a runtime declaring `agent-exec` may run them | Adopted on owner go-ahead 2026-12-14 |
+| D-26n | An `ai-draft` item goes above `draft` only after named clinicians review it under a governance policy (refines D-25d). Who counts as a clinician and how many are needed is not planned yet, so `governance-policy.json` stays at 0 = unclear and every ai-draft stays draft until the plan (task G1 in `program/LAST_OPEN_TASKS.md`) is decided and the file is set | Adopted on owner instruction 2026-12-14; G1 open |
 
 D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none) and D-06 (VCC signals S6 before the visual explorer S8, reversing VCC V-017) are programme decisions, also Confirmed; they have no E- number.
 
