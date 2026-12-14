@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W08 (S18.05, owner answer) in `plan/M1.md`; it is the only M1 row left apart from W04. Claude builds on with the first `[ ]` row of M10 (W73, S25.02).** (W07 is built; its browser check at 1280 and 390 is still open and comes with T01.) (M0 has only owner-answer rows left: W15, W72, W95, W96.)
+**NEXT: owner answers to Q1 to Q10 in `docs/PACKAGE_V2_DESIGN.md` (they close W95 and W72 and unblock M10), then W73 (S25.02). W08 (S18.05) is also an owner answer and depends on Q10.** (W07 is built; its browser check at 1280 and 390 is still open and comes with T01.) (M0 has only owner-answer rows left: W15, W72, W95, W96.)
 
 ## How to read (keeps context small)
 1. This file.
@@ -54,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W95, W72, W73 | design note only: `docs/PACKAGE_V2_DESIGN.md` (evidence from real readers, proposal P1 to P7, owner questions Q1 to Q10); no code changed; W95 and W72 stay `[ ]` until answered |
 | 2026-12-14 | T01, W05, W07 | `[x]` test stop M1: EMR 522 pass 0 fail 0 skipped on PostgreSQL 16 with all clones; Marketplace 321 pass (CI green); VCC 38 selftests; new `test/browser/market-tab.check.py` 25 ok at 1280 and 390 px; Marketplace tab and sync ticked; W04 stays `[~]` (S0.12b open) |
 | 2026-12-14 | S0.14, W98 | `[x]` already fixed in VCC `0248061`; re-checked: 38 VCC selftests, 0 failed with a real Marketplace clone (`06ead6c`); no code change |
-| 2026-12-14 | S0.13, W97 | `[x]` Marketplace CI green on `06ead6c`, `check-market.js` ran; earlier red not reproducible; Tests step now annotates failures (Marketplace repo commit `06ead6c`) |
