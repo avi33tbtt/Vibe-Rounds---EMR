@@ -1,6 +1,6 @@
 'use strict';
 // S19.08d1 (W14): tier 3 check: tier 2 plus write-back by any client, not only through VCF. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   checkTier3({ base, vcf, patientId, token, vcfToken, fetch, vcfFetch, asOf, runId, now, tier2 }) -> { passed, checks: [{ name, ok, detail }] }
+//   checkTier3({ base, vcf, patientId, formId, token, vcfToken, fetch, vcfFetch, asOf, runId, now, tier2 }) -> { passed, checks: [{ name, ok, detail }] }
 // Tier 3 (D-19a: "adds write-back"; defined in D-19j) = tier 2, and the server at `base`, for a write the check makes itself (a body temperature Observation, LOINC 8310-5, Cel):
 //   capability   the CapabilityStatement states the `transaction` interaction;
 //   write        a transaction Bundle (one PUT Observation/<own id>) is answered 2xx per entry;
@@ -15,8 +15,8 @@ const bad = (name, detail) => ({ name, ok: false, detail });
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const is2xx = (e) => isObj(e) && isObj(e.response) && /^2\d\d\b/.test(String(e.response.status));
 
-async function checkTier3({ base, vcf, patientId = 'pt-fever-d', token, vcfToken, fetch: f = fetch, vcfFetch = f, asOf, runId, now = () => new Date(), tier2 = checkTier2 }) {
-  const t2 = await tier2({ base, vcf, patientId, token, vcfToken, fetch: f, vcfFetch, asOf });
+async function checkTier3({ base, vcf, patientId = 'pt-fever-d', formId, token, vcfToken, fetch: f = fetch, vcfFetch = f, asOf, runId, now = () => new Date(), tier2 = checkTier2 }) {
+  const t2 = await tier2({ base, vcf, patientId, formId, token, vcfToken, fetch: f, vcfFetch, asOf });
   const checks = t2.checks.map((c) => ({ ...c, name: 'tier 2: ' + c.name }));
   if (!t2.passed) return { passed: false, checks: [...checks, bad('tier 2', 'not met, so the write checks were not run')] };
   const run = async (name, fn) => { try { const c = await fn(); checks.push(c); return c; } catch (e) { const c = bad(name, `could not be done: ${e.message}`); checks.push(c); return c; } };

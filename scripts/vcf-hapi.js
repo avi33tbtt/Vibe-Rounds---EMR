@@ -8,13 +8,14 @@
 // S20.04b (W19): then SDC `Questionnaire/body-temperature/$populate` for the fixture patient WITH a temperature (pt-fever-d), twice:
 //   the patient's Bundle sent as `bundle`; and no bundle, `fhirServer` = HAPI_BASE + `subject` (VCF reads the patient from HAPI).
 // The two filled forms must have the same items and at least one value (asOf is fixed, so the answer does not change with the date).
-// S20.04d4b (W19): then the tier 2 check (src/interop/tier2.js) against HAPI: tier 1, $populate read from HAPI, $extract WRITTEN to HAPI (PUT, own id), the Observation read back, and a resend.
+// S19.08d3 (W14): the check run is now tier 3 (src/interop/tier3.js), which runs tier 2 first and then writes its own Observations directly: transaction stated, write, read back, resend, all or none.
+// S20.04d4b (W19): the tier 2 part: the tier 2 check (src/interop/tier2.js) against HAPI: tier 1, $populate read from HAPI, $extract WRITTEN to HAPI (PUT, own id), the Observation read back, and a resend.
 // It writes one Observation (vcf-<hash>-<n>) for pt-fever-d into HAPI; sending the same response again changes nothing. (The id comes from the response, whose time is part of it, so a new run makes a new Observation.)
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const os = require('node:os');
-const { checkTier2 } = require('../src/interop/tier2');
+const { checkTier3 } = require('../src/interop/tier3');
 const { spawn } = require('node:child_process');
 
 const FIX = path.join(__dirname, '..', 'contracts', 'fixtures', 'pt-fever-d.json');
@@ -85,6 +86,13 @@ function tier2Problems(result) {
   return result.passed && !failed.length ? [] : failed.length ? failed : ['tier 2 did not pass'];
 }
 
+// S19.08d3: the same for a tier 3 result (whose tier 2 checks are named 'tier 2: ...'): failed checks as problems in words.
+function tier3Problems(result) {
+  if (!result || !Array.isArray(result.checks) || !result.checks.length) return ['the tier 3 check returned no checks'];
+  const failed = result.checks.filter((c) => !c.ok).map((c) => /^tier 2: /.test(c.name) ? `tier 2, ${c.name.slice(8)}: ${c.detail}` : `tier 3, ${c.name}: ${c.detail}`);
+  return result.passed && !failed.length ? [] : failed.length ? failed : ['tier 3 did not pass'];
+}
+
 async function freePort() {
   const s = http.createServer();
   await new Promise((r) => s.listen(0, '127.0.0.1', r));
@@ -137,21 +145,22 @@ async function run(vcfDir, hapiBase) {
     if (popHapi.status !== 200) problems.push(`$populate reading from HAPI answered ${popHapi.status}: ${JSON.stringify(popHapi.json).slice(0, 200)}`);
     if (popBundle.status === 200 && popHapi.status === 200) problems.push(...comparePopulate(popBundle.json, popHapi.json));
     const populatedOk = popBundle.status === 200 && !problems.length;
-    // S20.04d4b: tier 2 against HAPI (writes one Observation; a resend changes nothing)
-    const t2 = await checkTier2({ base: hapiBase, vcf: `http://127.0.0.1:${vcf.port}`, patientId: POP_PATIENT, formId: POP_FORM, asOf: POP_ASOF });
-    problems.push(...tier2Problems(t2));
-    return { problems, cards: ((withPrefetch.json || {}).cards || []).length, populated: populatedOk, tier2: t2.passed };
+    // S19.08d3: tier 3 against HAPI: tier 2 first (S20.04d4b: $populate from HAPI, $extract written, read back, resend), then a direct transaction write (writes Observations; a resend changes nothing)
+    const t3 = await checkTier3({ base: hapiBase, vcf: `http://127.0.0.1:${vcf.port}`, patientId: POP_PATIENT, formId: POP_FORM, asOf: POP_ASOF });
+    problems.push(...tier3Problems(t3));
+    const tier2 = !t3.checks.some((c) => !c.ok && /^tier 2/.test(c.name));
+    return { problems, cards: ((withPrefetch.json || {}).cards || []).length, populated: populatedOk, tier2, tier3: t3.passed };
   } finally { vcf.stop(); }
 }
 
 async function main(args) {
   const hapiBase = process.env.HAPI_BASE;
   if (!args[0] || !hapiBase) throw new Error('usage: HAPI_BASE=http://localhost:8090/fhir node scripts/vcf-hapi.js <VCF folder>');
-  const { problems, cards, populated, tier2 } = await run(path.resolve(args[0]), hapiBase);
-  console.log(`VCF, fever patient ${PATIENT}: ${cards} card(s) with prefetch; read from HAPI: ${problems.length ? 'PROBLEMS' : 'same cards'}; $populate ${POP_FORM} for ${POP_PATIENT}: ${populated ? 'same filled form from a bundle and from HAPI' : 'see problems'}; tier 2 against HAPI: ${tier2 ? 'PASSED (extract written, read back, resend unchanged)' : 'NOT PASSED'}`);
+  const { problems, cards, populated, tier2, tier3 } = await run(path.resolve(args[0]), hapiBase);
+  console.log(`VCF, fever patient ${PATIENT}: ${cards} card(s) with prefetch; read from HAPI: ${problems.length ? 'PROBLEMS' : 'same cards'}; $populate ${POP_FORM} for ${POP_PATIENT}: ${populated ? 'same filled form from a bundle and from HAPI' : 'see problems'}; tier 2 against HAPI: ${tier2 ? 'PASSED (extract written, read back, resend unchanged)' : 'NOT PASSED'}; tier 3 against HAPI: ${tier3 ? 'PASSED (direct transaction written, read back, resend unchanged, broken entry refused whole)' : 'NOT PASSED'}`);
   for (const p of problems) console.error('PROBLEM', p);
   process.exit(problems.length ? 1 : 0);
 }
 
-module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, populateBody, comparePopulate, tier2Problems, run, startVcf };
+module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, populateBody, comparePopulate, tier2Problems, tier3Problems, run, startVcf };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

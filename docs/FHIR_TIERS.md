@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Read only: recommendations (VCF) and analytics (Case, Cohort) | `node scripts/tier-check.js --tier 1 --base <FHIR base> [--patient <id>] [--token <bearer>]` | built (S19.08a, S19.08b) |
 | 2 | Tier 1 plus SDC forms through VCF (`$populate`, `$extract` that writes) | `node scripts/tier-check.js --tier 2 --base <FHIR base> --vcf <VCF address> [--patient <id>] [--token <bearer>] [--vcf-token <token>]` | check built (S20.04d4a); real runs: S20.04d4b (HAPI, CI job `hapi`, not run yet), S20.04d4c (our EMR with a real VCF and a SMART token: passes, `test/tier2-emr-db.test.js`); S19.08c |
-| 3 | Tier 2 plus write-back by any client (D-19j) | `node scripts/tier-check.js --tier 3 ...` (same options as tier 2) | check built (S19.08d1); real runs: our EMR passes (S19.08d2, `test/tier3-emr-db.test.js`), HAPI S19.08d3 |
+| 3 | Tier 2 plus write-back by any client (D-19j) | `node scripts/tier-check.js --tier 3 ...` (same options as tier 2) | check built (S19.08d1); real runs: our EMR passes (S19.08d2, `test/tier3-emr-db.test.js`), HAPI S19.08d3 (built: `scripts/vcf-hapi.js` runs tier 3 in CI job `hapi`; not run on real HAPI yet) |
 
 ## Tier 1 checks (all must pass; nothing is written)
 1. `GET [base]/metadata` is a CapabilityStatement, FHIR R4 (4.0.x), and states `read` and `search-type` for Patient, Encounter, Condition, Observation, MedicationRequest and AllergyIntolerance (D-19b).
@@ -35,3 +35,4 @@ Tier 3 is tier 2 and then a write the check makes itself, without VCF (D-19j). S
 5. `resend`: the same Bundle again is accepted; a search by patient finds that id once, with the same value.
 6. `all or none`: a transaction of one good new Observation and one broken entry (a non-numeric value) is refused (not 2xx), and the good one is not stored.
 The check is `src/interop/tier3.js`; `test/tier3.test.js` runs it against mock servers (no VCF, no database).
+HAPI: `scripts/vcf-hapi.js` runs this check (tier 2 first) after its own steps. Stock HAPI may accept a transaction with a broken entry or store part of it; if the first real run shows that, tier 3 stays unmet for HAPI and the finding is written here (the check is not weakened).
