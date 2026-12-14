@@ -9,6 +9,7 @@
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-15 | W173 | S34.16a `[~]` (owner asked): Cohort `882b4b3`, Data format selector (Default / ABDM) replaces the ABDM checkbox and second patient count; S34.16b to d planned so disease modules work in both formats; NEXT stays S20.04d |
 | 2026-12-15 | W19 | S20.04c `[~]`: VCF `a9c8b3d`, `$extract` can return a transaction Bundle (PUT, deterministic ids) and write it to a listed FHIR server only when `fhirServer` is given; VCF selftests pass (loopback write and read back); not run against HAPI; NEXT S20.04d [EMR] |
 | EMR (this tracker) | [Vibe-Rounds---EMR](https://github.com/avi33tbtt/Vibe-Rounds---EMR) | Active: system of record, programme hub |
 | Marketplace | [Vibe-Rounds---Marketplace](https://github.com/avi33tbtt/Vibe-Rounds---Marketplace) | Active: shared content |
