@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W76, sub-row S25.05b (Marketplace: `release.json` check in `check-market.js` and CI; how it is kept current). S25.05a done. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W76, sub-row S25.05c (EMR: sync flags an unsigned or tampered source in words; refusal by mode is S25.06). S25.05a and b done. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W76 | S25.05b done in the Marketplace (`c5e6225`): market check verifies the release signature, `require` on release tags; 339 pass, 0 fail, 4 skipped (with CCIS); live content has no signature yet, so a release tag fails until the owner signs (G5) |
 | 2026-12-14 | W76 | S25.05 split; S25.05a done in the Marketplace (`b1df1e1`): `release.json` sign and check, 5 new tests, 311 pass, 0 fail, 31 skipped (need CCIS or EMR checkout); nothing signed yet; repo links added to the tracker |
 | 2026-12-14 | W75 | S25.04b / D-26n: governance policy file in the Marketplace (`14a9e93`), default 0 = unclear; an ai-draft stays draft until governance is planned; `program/LAST_OPEN_TASKS.md` created with G1 (governance plan) and G2 to G7; 306 Marketplace tests pass |
 | 2026-12-14 | W74 | owner chose publisher-aware: engine evaluates per publisher (results carry `publisher`; broken content of one publisher is left out in words), `pick` helper, routes accept optional `publisher` and answer 409 AMBIGUOUS for a same-id clash; 6 new engine tests, 11/11 with the VCF parity test; no-publisher content gives the same answer as before; EMR suite 13 DB tests fail before and after (no PostgreSQL) |
