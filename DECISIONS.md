@@ -18,6 +18,7 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 | E-10 | The EMR is the only writer of clinical records; VCF and VCC return suggestions and files | Assumed |
 | E-11 | Shared PostgreSQL with FHIR resources for EMR, Case and Cohort | Withdrawn 2026-12-14, replaced by E-12 |
 | E-12 | Connect any FHIR EMR: the EMR keeps its own storage (it already stores FHIR R4 resources, versioned, in PostgreSQL); VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source (FHIR, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART); our EMR is one source and the reference; proof is a stock HAPI server (S19.04). Details: D-19a to f below | Owner |
+| E-13 | Productization: the Marketplace is open (anyone publishes: person, lab, hospital, government); each EMR admin chooses what to trust; AI fills the Marketplace with drafts, clinicians review, the reviewed set becomes the Vibe Rounds standard library; items can be linked (pathway to its Case and Cohort analytics); the Connectome shows one, several or all publishers. Plan: `program/plan/M9.md`, proposed D-25a to h in `program/stages/S25-product-library.md` | Owner |
 | D-19a | Capability tiers: 1 read-only (recommendations, analytics); 2 adds SDC forms; 3 adds write-back | Owner 2026-12-14 |
 | D-19b | FHIR R4; every connected EMR serves at least Patient, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance | Owner 2026-12-14 |
 | D-19c | The `fhir_*` feed stays until S19.05 passes against our EMR and HAPI; then decide (S19.07) | Owner 2026-12-14 |
