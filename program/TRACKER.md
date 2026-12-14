@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W05 (S18.02) in `plan/M1.md`.**
+**NEXT: W05 (S18.02) in `plan/M1.md`, `[!]` blocked: owner choice needed (see `tracker/S18.md`).**
 
 ## How to read (keeps context small)
 1. This file.
@@ -36,6 +36,6 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S18.02 | first check failed: a VCC snapshot of the Marketplace lacks `encyclopedia/index.json` and `install-list.json`; row `[!]`, no code changed |
 | 2026-12-14 | S0.12a, W04 | existing browser checks run in CI, green; `CI` fixed (ubuntu-24.04); S0.12b (VCC graph, Import tab checks) open |
 | 2026-12-14 | plan | work list split into `plan/M1.md` to `M8.md` (W01 to W71); W04 set to `[~]`; no code changed |
-| 2026-12-14 | S22 to S24 | full FHIR stack plan: Studio, analytics, release (W44 to W71); plan only, no code changed |
