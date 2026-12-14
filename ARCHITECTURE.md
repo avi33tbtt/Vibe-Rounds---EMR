@@ -65,7 +65,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
 - `ARCHITECTURE.md` (403 lines): EMR architecture (read this instead of the repo)
-- `DECISIONS.md` (49 lines): Decisions
+- `DECISIONS.md` (50 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
 - `README.md` (70 lines): VibeRounds EMR (FHIR edition)
@@ -93,6 +93,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISION_S8_15g.md` (38 lines): S8.15g: decisions for the owner before the `v0.1.0-demo` tags
 - `FHIR_CONNECT_ASSESSMENT.md` (40 lines): FHIR connection assessment (S19.01, W01)
 - `KNOWN-LIMITS.md` (29 lines): Known limits (EMR, v0.1.0-demo candidate)
+- `PACKAGE_V2_DESIGN.md` (120 lines): Package format v2: design note (S28.00 / W95, S25.01 / W72, S25.02 / W73)
 - `REVIEW_S5_02.md` (33 lines): S5.02 review sheet: the three demo forms and relationships
 - `REVIEW_S7_10c.md` (89 lines): S7.10c review sheet: the diabetes and hypertension slice
 - `S12_14d_CHECKLIST.md` (44 lines): S12.14d: connect the live EMR and VCF (owner checklist)
@@ -118,15 +119,16 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `CONTRACTS.md` (19 lines): Contract register (E-14)
 - `ECOSYSTEM_PLAN.md` (541 lines): Vibe Rounds ecosystem: consolidated audit, target architecture and re-sequenced tracker proposal
 - `FHIR_STACK_PLAN.md` (28 lines): FHIR stack: the whole plan on one page
+- `LAST_OPEN_TASKS.md` (35 lines): Last open tasks
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (59 lines): Tracker (small index; read this first)
+- `TRACKER.md` (87 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1261 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
-- `M0.md` (16 lines): M0: Reconcile: one repo map, one contract register, one order
+- `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
 - `M1.md` (19 lines): M1: Trusted base and Marketplace tab
 - `M10.md` (19 lines): M10: Package format v2 and trust core
 - `M11.md` (22 lines): M11: Interoperability v0 and Demo 1: one package, two FHIR systems
@@ -192,7 +194,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
 - `S24.md` (10 lines): Tracker S24 (open rows only)
-- `S25.md` (22 lines): Tracker S25 (open rows only)
+- `S25.md` (25 lines): Tracker S25 (open rows only)
 - `S26.md` (8 lines): Tracker S26 (open rows only)
 - `S27.md` (19 lines): Tracker S27 (open rows only)
 - `S28.md` (16 lines): Tracker S28 (open rows only)
@@ -210,8 +212,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S8.md` (17 lines): Tracker S8 (open rows only)
 
 ### `public/`
-- `app.css` (75 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
-- `index.html` (552 lines): VibeRounds EMR
+- `app.css` (80 lines): S4.01c: shell layout, in the case app's look. Colours come from ui-tokens.css.
+- `index.html` (571 lines): VibeRounds EMR
 - `allergies.js` (125 lines): S4.03b: allergy list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `app.js` (37 lines): S4.01c: sign in, show the shell, sign out. Server text goes in with textContent only. PROTOTYPE. Synthetic data only.
 - `chart-export.js` (45 lines): S8.12b (E7.1): "Download chart (FHIR)" button on an opened chart, doctor only. Saves exactly what GET /api/patients/:id/fhir-export returns. PROTOTYPE. Synthetic data onl
@@ -228,6 +230,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `import.js` (178 lines): S8.12e: Import screen. Doctor only (the server enforces it; hiding the tab is only tidiness). $, api, show come from app.js; selectTab from coding.js.
 - `lab-orders.js` (104 lines): S4.05d: lab orders list, order, cancel, entered in error. $, api, show, charted come from app.js and patients.js.
 - `lab-results.js` (121 lines): S4.05e1 to e3: lab results list, enter, entered in error, acknowledge. $, api, show, charted come from app.js and patients.js.
+- `market-view.js` (55 lines): S18.04: the wording of the Marketplace tab as plain data (no DOM, so test/market-view.test.js can run it). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market.js` (93 lines): S18.04: Marketplace tab (admin only; the server enforces it, hiding the tab is only tidiness). $, api, show come from app.js; selectTab from coding.js.
 - `medications.js` (110 lines): S4.03d: medication list, add and correct. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only.
 - `needs-coding.js` (206 lines): S4.07i1: Needs coding queue (Coding tab). S4.07i2b: only a doctor sees Decide (propose, save a new code, reject; coding.review). S4.07i2c: Approve on a proposed element, 
 - `notes.js` (91 lines): S4.06f1: note list only. $, api, show, charted come from app.js and patients.js. Server text goes in with textContent only, never as HTML.
@@ -259,11 +263,11 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/context/`
 - `builder.js` (14 lines): S14.05: the patient's current resources -> the facts the engine reads. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `content.js` (108 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `engine.js` (80 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `content.js` (117 lines): S14.02: reads elements, relation sets, trajectories and packs from a Marketplace folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `engine.js` (111 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `market-install.js` (84 lines): S18.01: install or uninstall ONE item of the Marketplace content in the EMR's installed folder. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `market-sync.js` (82 lines): S18.02: bring the Marketplace into a verified cache. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market-sync.js` (90 lines): S18.02: bring the Marketplace into a verified cache. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (63 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
 ### `src/db/`
@@ -296,8 +300,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
 - `coding-queue.js` (152 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `complaints.js` (72 lines): S4.08a: complaints (what the patient reports). PROTOTYPE. Synthetic data only. Not for clinical use.
-- `context.js` (85 lines): S14.07: GET /api/encounters/:id/context -> what to capture and which pathway to suggest. Writes nothing. PROTOTYPE. Synthetic data only.
-- `encounter-pathway-forms.js` (145 lines): S14.09b: fill a pathway the engine suggests, inside an open encounter, and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `context.js` (89 lines): S14.07: GET /api/encounters/:id/context -> what to capture and which pathway to suggest. Writes nothing. PROTOTYPE. Synthetic data only.
+- `encounter-pathway-forms.js` (154 lines): S14.09b: fill a pathway the engine suggests, inside an open encounter, and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `fhir-export.js` (26 lines): S8.12a (E7.1): FHIR export of one patient's whole chart. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -307,6 +311,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `import-stage.js` (73 lines): S8.12c3 (E7.1): POST /api/import/stage. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-orders.js` (93 lines): S4.05a (E4.5): laboratory test search and lab orders (ServiceRequest). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `lab-results.js` (155 lines): S4.05b (E4.5): laboratory results (Observation, category laboratory, basedOn an order). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market.js` (77 lines): S18.03: the Marketplace routes of the EMR. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `medications.js` (94 lines): S4.03c (E4.3): medication list and writes (MedicationStatement), and the RxNorm search. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `notes.js` (97 lines): S4.06e (E4.6): clinical notes as DocumentReference: list, add, replace, entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `pathway-forms.js` (117 lines): S12.10b: fill a suggested pathway as a form and save the answers. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -341,7 +346,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 106 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js` ...
+- 108 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)
@@ -349,6 +354,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `context.check.py` (98 lines)
 - `encounter-pathway-fill.check.py` (108 lines)
 - `forms.check.py` (88 lines)
+- `market-tab.check.py` (97 lines)
 - `pathway-fill.check.py` (102 lines)
 - `pathways.check.py` (85 lines)
 

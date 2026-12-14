@@ -9,6 +9,18 @@ const crypto = require('node:crypto');
 const { syncMarket, currentMarket } = require('../src/context/market-sync');
 const { offered } = require('../src/context/market-install');
 
+// S25.05c: sign a test Marketplace with a throwaway key; the trusted list sits outside the source.
+function sign(m) {
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+  if (!fs.existsSync(path.join(m.from, 'refresh.json'))) put(m.from, 'refresh.json', '{"refresh":[]}');
+  const files = ['index.json', 'install-list.json', 'encyclopedia/index.json', 'fhir/manifest.json', 'refresh.json'].map((p) => ({ path: p, sha256: hex(fs.readFileSync(path.join(m.from, p))) }));
+  const text = JSON.stringify({ format: 'vibe-market-release/1', publisher: 'vibe-rounds', files });
+  put(m.from, 'release.json', text);
+  put(m.from, 'release.sig.json', JSON.stringify({ algorithm: 'ed25519', keyId: 'test', signature: crypto.sign(null, Buffer.from(text), privateKey).toString('base64') }));
+  put(m.root, 'trusted.json', JSON.stringify({ keys: [{ keyId: 'test', status: 'active', publicKeyPem: publicKey.export({ type: 'spki', format: 'pem' }) }] }));
+  return path.join(m.root, 'trusted.json');
+}
+
 const hex = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const put = (root, rel, text) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), text); };
 
@@ -58,4 +70,25 @@ test('first check: a snapshot without the two lists stops and says so', async ()
   fs.unlinkSync(path.join(m.from, 'install-list.json'));
   await assert.rejects(syncMarket({ cacheDir: m.cache, source: m.from, now: at(0) }), (e) => e.code === 'missing-lists' && /install-list\.json/.test(e.message));
   assert.strictEqual(currentMarket(m.cache), null);
+});
+
+test('S25.05c: unsigned, verified, unchecked, not trusted and tampered are each said in words', async () => {
+  const m = market();
+  const sync = (n, trustedKeys) => syncMarket({ cacheDir: m.cache, source: m.from, trustedKeys, now: at(n) });
+  put(m.from, 'refresh.json', '{"refresh":[]}');      // present from the start, so signing later adds only the signature files
+  const a = await sync(0);
+  assert.strictEqual(a.signature.state, 'unsigned');
+  assert.match(a.signature.words, /not signed/);
+  const trusted = sign(m);
+  const b = await sync(1, trusted);
+  assert.strictEqual(b.status, 'up-to-date');
+  assert.strictEqual(b.signature.state, 'verified');
+  assert.strictEqual(currentMarket(m.cache).state.signature.state, 'verified', 'the stored answer follows');
+  assert.strictEqual((await sync(2)).signature.state, 'unchecked');
+  put(m.root, 'other.json', '{"keys":[]}');
+  assert.strictEqual((await sync(3, path.join(m.root, 'other.json'))).signature.state, 'not-trusted');
+  fs.appendFileSync(path.join(m.from, 'install-list.json'), '\n');   // a list changes after signing
+  const c = await sync(4, trusted);
+  assert.strictEqual(c.signature.state, 'tampered');
+  assert.match(c.signature.words, /differ from what was signed/);
 });

@@ -29,7 +29,7 @@ function marketStatusLine(body) {
   if (!body || body.status === 'not-synced') return 'The Marketplace has not been synced yet. Press Sync to read it.';
   const s = body.synced || {};
   const n = Array.isArray(body.items) ? body.items.length : 0;
-  return `${n} item${n === 1 ? '' : 's'} offered${s.fetchedAt ? ', last synced ' + s.fetchedAt : ''}.`;
+  return `${n} item${n === 1 ? '' : 's'} offered${s.fetchedAt ? ', last synced ' + s.fetchedAt : ''}.${s.signature ? ' ' + s.signature.words : ''}`;
 }
 
 // -> the text for a finished sync

@@ -8,12 +8,14 @@
 //   2. FIRST CHECK: the VCC snapshot does not carry encyclopedia/index.json or install-list.json (the manifest lists neither), but the EMR
 //      reads both. They are read from the local clone, every file they name is checked against its own sha256, and content.js cross-checks the
 //      two lists. If a file is missing, or the source is not a local clone, this says so and stops: it never guesses.
+//   S25.05c: every result also says what the release signature of the source says (market-signature.js). It flags; it does not refuse (S25.06).
 //   The two list files themselves carry no checksum in the Marketplace, so their sha256 goes into the state file and a change is reported as 'updated'.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const vccSync = require('../../vendor/vcc-market/sync');
 const { collect, ContentError } = require('./content');
+const { releaseSignature } = require('./market-signature');
 
 const FORMAT = 'emr-market-cache/1', LISTS = ['encyclopedia/index.json', 'install-list.json'];
 const SAFE = /^(?!\/)(?!.*(^|\/)\.\.(\/|$))[A-Za-z0-9._\-\/]+$/;
@@ -59,7 +61,13 @@ async function syncMarket(opts) {
   }
   const fingerprint = sha([...files].map(([p, b]) => p + '\t' + sha(b)).sort().join('\n') + '\n' + vcc.fingerprint);
   const counts = { ...vcc.counts, content: files.size };
-  if (previous && previous.state.fingerprint === fingerprint) return { status: 'up-to-date', dir: previous.dir, fingerprint, counts, previous: previous.state.current };
+  const signature = releaseSignature(dir, new Map(lists), opts.trustedKeys || process.env.EMR_TRUSTED_KEYS || null);
+  if (previous && previous.state.fingerprint === fingerprint) {
+    // Same content, but a source can be signed (or a key added) later: keep the stored answer current.
+    fs.writeFileSync(stateFile(cacheDir) + '.new', JSON.stringify({ ...previous.state, signature }, null, 2) + '\n');
+    fs.renameSync(stateFile(cacheDir) + '.new', stateFile(cacheDir));
+    return { status: 'up-to-date', dir: previous.dir, fingerprint, counts, previous: previous.state.current, signature };
+  }
 
   const root = path.join(cacheDir, 'content');
   fs.mkdirSync(root, { recursive: true });
@@ -74,9 +82,9 @@ async function syncMarket(opts) {
     fs.renameSync(tmp, path.join(root, name));
   } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); throw e; }
   const next = stateFile(cacheDir) + '.new';
-  fs.writeFileSync(next, JSON.stringify({ format: FORMAT, current: name, fingerprint, vccSnapshot: vcc.snapshot, source: dir, fetchedAt: now.toISOString(), counts, previous: previous ? previous.state.current : null }, null, 2) + '\n');
+  fs.writeFileSync(next, JSON.stringify({ format: FORMAT, current: name, fingerprint, vccSnapshot: vcc.snapshot, source: dir, signature, fetchedAt: now.toISOString(), counts, previous: previous ? previous.state.current : null }, null, 2) + '\n');
   fs.renameSync(next, stateFile(cacheDir));
-  return { status: previous ? 'updated' : 'first', dir: path.join(root, name), fingerprint, counts, previous: previous ? previous.state.current : null };
+  return { status: previous ? 'updated' : 'first', dir: path.join(root, name), fingerprint, counts, previous: previous ? previous.state.current : null, signature };
 }
 
 module.exports = { syncMarket, currentMarket, FORMAT, LISTS };

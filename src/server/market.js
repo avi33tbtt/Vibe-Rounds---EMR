@@ -1,7 +1,7 @@
 'use strict';
 // S18.03: the Marketplace routes of the EMR. PROTOTYPE. Synthetic data only. Not for clinical use.
 //   GET  /api/market/items       -> { status: 'ok' | 'not-synced', synced, items: [{ key, type, id, version, status, draft, title, installed, installedVersion }] }
-//   POST /api/market/sync        -> { status: 'first' | 'updated' | 'up-to-date', counts, previous }
+//   POST /api/market/sync        -> { status: 'first' | 'updated' | 'up-to-date', counts, previous, signature: { state, words } }
 //   POST /api/market/install     body { key } -> { status: 'installed' | 'unchanged', added, replaced }
 //   POST /api/market/uninstall   body { key } -> { status: 'uninstalled', key }
 // Permission market:admin (admin only). Doctor, nurse, lab, viewer and a signed-out caller are refused 403 / 401 BEFORE any lookup, and every
@@ -9,7 +9,7 @@
 // A refusal says why in words: a failed check or an unknown key is 409 with the message of the check; a bad body is 400; a Marketplace that
 // cannot be read is 502. Nothing is changed on a refusal (the sync and install modules replace whole folders in one rename).
 // Calls run one at a time, so two admins cannot write the cache or the installed folder together.
-// env EMR_MARKET_CACHE_DIR (default content/market-cache), EMR_CONTENT_DIR (installed content, default content/installed), EMR_MARKET_SOURCE and EMR_MARKET_PULL (market-sync.js).
+// env EMR_MARKET_CACHE_DIR (default content/market-cache), EMR_CONTENT_DIR (installed content, default content/installed), EMR_MARKET_SOURCE and EMR_MARKET_PULL, EMR_TRUSTED_KEYS (market-sync.js).
 const path = require('node:path');
 const { authorizeMarket } = require('../auth/guard');
 const S = require('../store/resources');
@@ -45,7 +45,7 @@ function marketRoutes(pool, opts = {}) {
         const cur = cached();
         if (!cur) return { status: 'not-synced', synced: null, items: [] };
         try {
-          return { status: 'ok', synced: { current: cur.state.current, fetchedAt: cur.state.fetchedAt, counts: cur.state.counts }, items: offered(cur.dir, installedDir) };
+          return { status: 'ok', synced: { current: cur.state.current, fetchedAt: cur.state.fetchedAt, counts: cur.state.counts, signature: cur.state.signature || null }, items: offered(cur.dir, installedDir) };
         } catch (e) { return refuse(e); }
       });
       res.json(out);
@@ -58,7 +58,7 @@ function marketRoutes(pool, opts = {}) {
         logger.error('market sync failed:', e.message);
         return res.status(502).json({ code: 'MARKET_UNAVAILABLE', error: 'the Marketplace could not be read: ' + e.message });
       }
-      res.json({ status: r.status, counts: r.counts, previous: r.previous });
+      res.json({ status: r.status, counts: r.counts, previous: r.previous, signature: r.signature });
     });
     const change = (op, run) => api.post('/market/' + op, async (req, res) => {
       // Permission first (a refused role learns nothing, not even whether its body was well formed), then the body.
