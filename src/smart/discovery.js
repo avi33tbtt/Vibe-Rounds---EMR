@@ -3,13 +3,13 @@
 // It lists only what is built: `built` names the features. The route that serves it is mounted with the token endpoint (S19.09c), so it never points at an endpoint that does not exist.
 // features: 'backend' (client_credentials with private_key_jwt), 'standalone' (authorization code, PKCE S256), 'ehr-launch', 'patient-context'.
 const FEATURES = Object.freeze(['backend', 'standalone', 'ehr-launch', 'patient-context']);
-const { FHIR_TYPES } = require('../fhir/capability');
+const { SERVED_TYPES } = require('../fhir/capability');
 
 function smartConfiguration({ base, built }) {
   if (typeof base !== 'string' || !/^https?:\/\/[^/?#]+(\/[^?#]*)?$/.test(base) || base.endsWith('/')) throw new Error('base must be the FHIR base URL without a trailing slash');
   const has = (f) => { if (!FEATURES.includes(f)) throw new Error('unknown feature ' + f); return built.includes(f); };
   const app = has('standalone') || has('ehr-launch');
-  const scopes = ['system/*.rs', ...FHIR_TYPES.flatMap((t) => [`patient/${t}.rs`, `user/${t}.rs`])];
+  const scopes = ['system/*.rs', ...SERVED_TYPES.flatMap((t) => [`patient/${t}.rs`, `user/${t}.rs`])];
   const capabilities = ['permission-v2', ...(has('backend') ? ['client-confidential-asymmetric'] : []), ...(has('ehr-launch') ? ['launch-ehr'] : []),
     ...(has('standalone') ? ['launch-standalone'] : []), ...(has('patient-context') && has('ehr-launch') ? ['context-ehr-patient'] : []),
     ...(has('patient-context') && has('standalone') ? ['context-standalone-patient'] : []), ...(app ? ['client-public', 'client-confidential-asymmetric'] : [])];

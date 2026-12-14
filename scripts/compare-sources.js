@@ -27,7 +27,7 @@ function expected() {
 
 const listen = (server, port = 0) => new Promise((r, j) => { server.once('error', j); server.listen(port, '127.0.0.1', () => r(server.address().port)); });
 
-async function startEmr(dir, { scopes = ['Patient', ...TYPES].map((t) => `system/${t}.rs`) } = {}) {   // `scopes`: what the one client may do (S20.04d4c adds system/Observation.c)
+async function startEmr(dir, { scopes = ['Patient', ...TYPES].map((t) => `system/${t}.rs`), elements } = {}) {   // `scopes`: what the one client may do; `elements`: installed element files for the $extract write (default: EMR_CONTENT_DIR) (S20.04d4c)
   const { Pool } = require('pg');
   const { createApp } = require('../src/server/app');
   const { fhirRoutes } = require('../src/server/fhir');
@@ -41,7 +41,7 @@ async function startEmr(dir, { scopes = ['Patient', ...TYPES].map((t) => `system
   const origin = `http://127.0.0.1:${port}`;
   const smart = createSmart({ pool, publicUrl: origin, clientsDir: dir });
   if (smart.problems.length) throw new Error(smart.problems.join('; '));
-  const server = createApp({ pool, openRoutes: smart.openRoutes, bearerAuth: smart.bearerAuth, logger: { error() {} }, routes: (api) => fhirRoutes(pool, { smart: smart.info })(api) }).listen(port, '127.0.0.1');
+  const server = createApp({ pool, openRoutes: smart.openRoutes, bearerAuth: smart.bearerAuth, logger: { error() {} }, routes: (api) => fhirRoutes(pool, { smart: smart.info, ...(elements ? { elements: () => elements } : {}) })(api) }).listen(port, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
   const connection = { baseUrl: `${origin}/api/fhir`, auth: { type: 'private_key_jwt', clientId: 'compare', privateKey: key.privateKey.export({ type: 'pkcs8', format: 'pem' }), kid: key.kid, alg: key.alg, scope: scopes.join(' ') } };
   return { connection, close: async () => { server.closeAllConnections(); server.close(); await pool.end(); await db.close(); } };

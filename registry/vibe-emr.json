@@ -39,6 +39,10 @@
       "AllergyIntolerance": [
         "read",
         "search-type"
+      ],
+      "QuestionnaireResponse": [
+        "read",
+        "search-type"
       ]
     }
   },

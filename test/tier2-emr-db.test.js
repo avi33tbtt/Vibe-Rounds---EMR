@@ -15,7 +15,9 @@ const { startVcf } = require('../scripts/vcf-hapi');
 const { checkTier2 } = require('../src/interop/tier2');
 
 const skip = skipReason() || (process.env.EMR_VCF_DIR ? false : 'EMR_VCF_DIR is not set: no VCF to run against');
-const READ = ['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance'].map((t) => `system/${t}.rs`);
+const READ = ['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance', 'QuestionnaireResponse'].map((t) => `system/${t}.rs`);   // VCF $populate reads the forms too (S20.04d4c2)
+// The one installed element the write needs: body temperature, as VCF's form extracts it (LOINC 8310-5, Cel).
+const elements = [{ id: 'core.body-temperature', version: '0.1.0', name: 'Body temperature', kind: 'observation', anchor: { codes: [{ system: 'http://loinc.org', code: '8310-5', version: 'demo-1' }] }, value: { valueType: 'quantity', unit: 'Cel', plausibleRange: { low: 25, high: 45 } } }];
 let dir, emr, vcf, token;
 
 async function tokenFor(auth, tokenUrl) {
@@ -29,13 +31,13 @@ const withToken = (t) => (url, init = {}) => fetch(url, { ...init, headers: { ..
 test.before(async () => {
   if (skip) return;
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tier2-'));
-  emr = await startEmr(dir, { scopes: [...READ, 'system/Observation.c'] });
+  emr = await startEmr(dir, { scopes: [...READ, 'system/Observation.c'], elements });
   token = await tokenFor(emr.connection.auth, `${emr.connection.baseUrl}/auth/token`);
   vcf = await startVcf(process.env.EMR_VCF_DIR, emr.connection.baseUrl);
 });
 test.after(async () => { if (vcf) vcf.stop(); if (emr) await emr.close(); if (dir) fs.rmSync(dir, { recursive: true, force: true }); });
 
-test('our EMR passes every tier 2 check with a real VCF and a SMART token', { skip, todo: 'S20.04d4c2: our EMR serves no QuestionnaireResponse, which VCF $populate reads (found 2026-12-15)' }, async () => {
+test('our EMR passes every tier 2 check with a real VCF and a SMART token', { skip }, async () => {
   const r = await checkTier2({ base: emr.connection.baseUrl, vcf: `http://127.0.0.1:${vcf.port}`, token, fetch: withToken(token), asOf: '2026-12-15' });
   assert.deepStrictEqual(r.checks.filter((c) => !c.ok), [], 'no check fails: ' + JSON.stringify(r.checks));
   assert.strictEqual(r.passed, true);

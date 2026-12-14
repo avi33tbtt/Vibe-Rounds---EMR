@@ -11,7 +11,7 @@
 //   The encounter is the patient's one active encounter (none or several: 409). The reply is a transaction-response Bundle: 201 for a new record, 200 for one already stored with the same content.
 const express = require('express');
 const S = require('../store/resources');
-const { capabilityStatement, FHIR_TYPES } = require('../fhir/capability');
+const { capabilityStatement, SERVED_TYPES } = require('../fhir/capability');
 const { parseSearch, CODE_PATH } = require('../fhir/search');
 const { authorize } = require('../auth/guard');
 const path = require('node:path');
@@ -19,7 +19,7 @@ const { checkExtractTransaction } = require('../fhir/extract-transaction');
 const { prepareExtracted } = require('../context/extract-writer');
 const { loadInstalled } = require('../context/content');
 
-const TYPE_SET = new Set(FHIR_TYPES);
+const TYPE_SET = new Set(SERVED_TYPES);
 const ID = /^[A-Za-z0-9.-]{1,64}$/;
 const outcome = (code, text) => ({ resourceType: 'OperationOutcome', issue: [{ severity: 'error', code, diagnostics: text }] });
 const FHIR_JSON = 'application/fhir+json; charset=utf-8';

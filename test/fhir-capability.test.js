@@ -10,7 +10,7 @@ test('R4 server statement with the six D-19b types, read and search, nothing mor
   assert.strictEqual(c.kind, 'instance'); assert.strictEqual(c.status, 'draft'); assert.strictEqual(c.experimental, true);
   assert.deepStrictEqual(FHIR_TYPES, ['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance']);
   const res = c.rest[0].resource;
-  assert.deepStrictEqual(res.map((x) => x.type), FHIR_TYPES);
+  assert.deepStrictEqual(res.map((x) => x.type), [...FHIR_TYPES, 'QuestionnaireResponse']);   // S20.04d4c2: the six of D-19b, then the one extra for tier 2
   for (const x of res) assert.deepStrictEqual(x.interaction, [{ code: 'read' }, { code: 'search-type' }], x.type + ' claims read and search only');
   const sp = (t) => res.find((x) => x.type === t).searchParam.map((s) => s.name + ':' + s.type);
   assert.deepStrictEqual(sp('Patient'), ['_id:token']); assert.deepStrictEqual(sp('Encounter'), ['patient:reference']);

@@ -1,15 +1,18 @@
 'use strict';
 // S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
-// It states only what is built. Today: read and search of the six types of D-19b (search parameters from search.js). SMART (S19.09) and write are not claimed, so they are not listed.
+// It states only what is built. Today: read and search of the six types of D-19b, and of QuestionnaireResponse (S20.04d4c2) (search parameters from search.js). SMART (S19.09) and write are not claimed, so they are not listed.
 const FHIR_VERSION = '4.0.1';
-const FHIR_TYPES = Object.freeze(['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance']);   // D-19b
+const FHIR_TYPES = Object.freeze(['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance']);   // D-19b: the tier 1 baseline (the adapter and tier 1 check use this list)
+// S20.04d4c2: also served, read and search only, because VCF $populate reads QuestionnaireResponse (tier 2). Not part of tier 1.
+const FHIR_EXTRA_TYPES = Object.freeze(['QuestionnaireResponse']);
+const SERVED_TYPES = Object.freeze([...FHIR_TYPES, ...FHIR_EXTRA_TYPES]);
 const DATE = '2026-12-14';
 const { searchParamsOf, includesOf } = require('./search');
 const SP_TYPE = { patient: 'reference', _id: 'token', code: 'token' };
 
 // `types` is a list of {type, interactions: ['read', ...]}; the default is what is built now.
 // `smart` (optional) is { tokenUrl }: the instance also accepts a SMART bearer token (S19.09c) and says where to get one.
-function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interactions: ['read', 'search-type'] })), smart } = {}) {
+function capabilityStatement({ types = SERVED_TYPES.map((t) => ({ type: t, interactions: ['read', 'search-type'] })), smart } = {}) {
   return {
     resourceType: 'CapabilityStatement',
     status: 'draft',
@@ -44,4 +47,4 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
   };
 }
 
-module.exports = { capabilityStatement, FHIR_TYPES, FHIR_VERSION };
+module.exports = { capabilityStatement, FHIR_TYPES, FHIR_EXTRA_TYPES, SERVED_TYPES, FHIR_VERSION };
