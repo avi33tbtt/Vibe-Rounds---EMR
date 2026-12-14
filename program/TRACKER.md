@@ -18,7 +18,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 | W | Row | Task | Who | Done when |
 |---|---|---|---|---|
 | [x] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | DONE: `docs/FHIR_CONNECT_ASSESSMENT.md` |
-| [ ] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | answers in `DECISIONS.md` |
+| [x] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | DONE: D-19a to f in `DECISIONS.md` |
 | [ ] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | no `[~]` without a reason; no `[x]` in stage files |
 | [ ] W04 | S0.12 | Browser checks in CI (headless Chromium) | C | checks run on push; browser `[~]` rows ticked or fixed |
 ### Phase 2. Marketplace tab (today's format, no rework)
@@ -32,6 +32,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 | W | Row | Task | Who | Done when |
 |---|---|---|---|---|
 | [ ] W09 | S19.03 | EMR FHIR read and search layer over the existing FHIR store, and CapabilityStatement | C | validator accepts samples; database test |
+| [ ] W43 | S19.09 | SMART on FHIR login and app launch (D-19e; split first) | C | test app launches and reads within its scopes; backend client gets a token |
 | [ ] W10 | S19.04 | Stock HAPI server loaded with synthetic patients | C | one command starts it, a read returns patients |
 | [ ] W11 | S19.05 | Prove the existing Case and Cohort FHIR-server connectors against HAPI and our EMR | C | same counts from our EMR and HAPI |
 | [ ] W12 | S19.06 | VCF honours CDS Hooks `fhirServer` when prefetch is missing | C | HAPI fever patient gets the same suggestion |
@@ -88,7 +89,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 |---|---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 8 / 12 (1 parked) | [tracker/S0.md](tracker/S0.md) | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S18 Marketplace tab: sync, install, uninstall | 1 / 5 | [tracker/S18.md](tracker/S18.md) | [stages/S18-marketplace-tab.md](stages/S18-marketplace-tab.md) |
-| S19 Connect any FHIR EMR: read API, ingest, tiers, HAPI test (NEW) | 1 / 9 | [tracker/S19.md](tracker/S19.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
+| S19 Connect any FHIR EMR: read API, ingest, tiers, HAPI test (NEW) | 2 / 10 | [tracker/S19.md](tracker/S19.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S20 Forms, pathways, recommender in standard shapes (SDC, CDS Hooks); Marketplace tab (NEW) | 0 / 7 | [tracker/S20.md](tracker/S20.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S21 FHIR profile packs: ABDM first, US Core second (NEW, replaces S9) | 0 / 5 | [tracker/S21.md](tracker/S21.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 8 / 13 (2 parked) | [tracker/S14.md](tracker/S14.md) | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
@@ -109,6 +110,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S19.02, W02 | owner answered D-19a to f; full SMART on FHIR chosen, new row S19.09 (W43, after W09); no code changed |
 | 2026-12-14 | S19.01, W01 | assessment written (`docs/FHIR_CONNECT_ASSESSMENT.md`): EMR already stores FHIR resources; Case and Cohort already connect to any FHIR server; VCF takes a pushed Bundle; W09, W11, W12, W19, W20 reworded; no code changed |
 | 2026-12-14 | S19.00 | audit of all 101 open rows (`AUDIT_2026-12-14.md`); direction changed to E-12 (connect any FHIR EMR): S19 to S21 rewritten, S0.11 tick pass and S0.12 browser checks in CI added; no code changed |
 | 2026-12-14 | S19.00 | tracker sorted: 11 rows and stages S9, S10, S11 parked (`tracker/PARKED.md`), S5.18 and S7.13 moved to S20, new stages S19 to S21 for the FHIR-native direction (E-11); no code changed |
