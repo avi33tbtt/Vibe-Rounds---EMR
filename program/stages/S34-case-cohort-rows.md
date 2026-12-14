@@ -9,5 +9,5 @@
 **Rules.**
 - `../README.md` overrides the protocol in the Case and Cohort trackers for these rows (as it does for every programme row): size S, split first, no full test runs outside test stops, zip per repo.
 - Work on a row happens in its own repo; the tick happens here. The Case and Cohort trackers are not edited by this stage.
-- Cohort Z rows are locked in the Cohort tracker until the owner says "unlock Z"; they are `[!]` here for the same reason. P5d and P5e are `[!]` for the reasons in `../tracker/S34.md`.
+- Cohort Z rows were locked in the Cohort tracker; the owner said "unlock Z" on 2026-12-14, so they are `[ ]` here and are built only when their turn comes. The Cohort tracker still shows them LOCKED until its own commit says otherwise. P5d and P5e stay `[!]` for the reasons in `../tracker/S34.md`.
 - Nothing is dropped: if a row is finished in a repo's own tracker first, tick it here at the next batch.

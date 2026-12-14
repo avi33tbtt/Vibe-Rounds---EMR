@@ -54,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S34.07 to S34.12 | owner unlocked Z: Cohort Z0 to Z5 (W165 to W170) are `[ ]`, built in order when their turn comes; tracker only |
 | 2026-12-14 | S34, M4 M7 M9 M10 M11 | Case and Cohort open rows added as W159 to W172 (stage S34): Case J1d2 to J4, Cohort Z0 to Z5, P5d, P5e; plan and tracker only, no code changed |
 | 2026-12-14 | S26.05, W93 | `[x]` `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure and security suites, each with steps, pass criteria and rows; nothing run, nothing marked passed |
-| 2026-12-14 | S26, M0 | plan consolidated: milestones M0 and M10 to M17, stages S26 to S33 (W89 to W158), ORDER.md, CONTRACTS.md, ECOSYSTEM_PLAN.md, E-14, D-26a to m; docs only, no code changed; S26.01 to S26.04 done |
