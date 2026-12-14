@@ -87,6 +87,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-15 | W20 | S20.05c `[~]`: VCF CDS Hooks gives one card per activated pathway (steps and reason as data, no action); changed self-tests pass; VCF `1b4c29d`; NEXT S20.05e, d waits for the owner |
+| 2026-12-15 | W20 | S20.05c `[x]`: VCF CDS Hooks gives one card per activated pathway (steps and reason as data, no action); changed self-tests pass; VCF `1b4c29d`; NEXT S20.05e, d waits for the owner |
 | 2026-12-15 | W20 | S20.05b: VCF `2351ac3`, `encounter-start` service with the same cards as `patient-view`; `npm test` 43 of 43; NEXT S20.05c |
 | 2026-12-15 | W20 | S20.05 split a to h; a `[x]` (VCF `dad3792`, CI `b6a7756`): CDS Hooks cards carry `com.viberounds.recommendation`; W158 / S27.03 `[x]` (CI `2ae66c0`); NEXT S20.05b |
