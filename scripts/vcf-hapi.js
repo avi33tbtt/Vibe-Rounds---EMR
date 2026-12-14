@@ -5,6 +5,9 @@
 //   our EMR's way: the patient's data sent as prefetch (our EMR does not serve QuestionnaireResponse, so it cannot be the fhirServer yet);
 //   HAPI's way: no prefetch, fhirServer = HAPI_BASE, VCF reads Patient, Condition, Observation and QuestionnaireResponse from HAPI (S19.06a).
 // The two answers must have the same cards, and at least one card (an empty pair would prove nothing).
+// S20.04b (W19): then SDC `Questionnaire/body-temperature/$populate` for the fixture patient WITH a temperature (pt-fever-d), twice:
+//   the patient's Bundle sent as `bundle`; and no bundle, `fhirServer` = HAPI_BASE + `subject` (VCF reads the patient from HAPI).
+// The two filled forms must have the same items and at least one value (asOf is fixed, so the answer does not change with the date).
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -13,6 +16,7 @@ const { spawn } = require('node:child_process');
 
 const FIX = path.join(__dirname, '..', 'contracts', 'fixtures', 'pt-fever-d.json');
 const PATIENT = 'pt-fever-nt';   // the fever fixture without its temperature reading: VCF's rule is "fever and no temperature in 7 days", so the answer does not change with the date
+const POP_PATIENT = 'pt-fever-d', POP_ASOF = '2026-12-08', POP_FORM = 'body-temperature';
 const bundle = (entry) => ({ resourceType: 'Bundle', type: 'searchset', entry: entry.map((resource) => ({ resource })) });
 
 // The fixture's fever patient, kept as Patient and Condition only, under a new id (the same record is loaded into HAPI and sent as prefetch).
@@ -46,14 +50,30 @@ function compareCards(viaPrefetch, viaServer) {
   return problems;
 }
 
-const post = (port, body) => new Promise((resolve, reject) => {
+const post = (port, body, route = '/cds-services/vcf-form-suggestions') => new Promise((resolve, reject) => {
   const data = JSON.stringify(body);
-  const req = http.request({ host: '127.0.0.1', port, path: '/cds-services/vcf-form-suggestions', method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } }, (res) => {
+  const req = http.request({ host: '127.0.0.1', port, path: route, method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } }, (res) => {
     let text = ''; res.on('data', (d) => { text += d; });
     res.on('end', () => { try { resolve({ status: res.statusCode, json: JSON.parse(text) }); } catch { reject(new Error(`VCF answer is not JSON (${res.statusCode})`)); } });
   });
   req.on('error', reject); req.end(data);
 });
+
+// $populate Parameters for the fever patient with a temperature: `extra` is the bundle, or the HAPI address.
+const populateBody = (extra) => ({ resourceType: 'Parameters', parameter: [{ name: 'subject', valueReference: { reference: `Patient/${POP_PATIENT}` } }, { name: 'asOf', valueDate: POP_ASOF }, ...extra] });
+const populateVia = (port, extra) => post(port, populateBody(extra), `/Questionnaire/${POP_FORM}/$populate`);
+
+// The filled forms, in a form that can be compared (authored is the call time, so it is left out); nothing filled is a problem of its own.
+function comparePopulate(viaBundle, viaServer) {
+  const pick = (o) => { const r = o && Array.isArray(o.parameter) && o.parameter.find((x) => x && x.name === 'response'); return r && r.resource; };
+  const a = pick(viaBundle), b = pick(viaServer);
+  if (!a || !b) return ['an answer has no response parameter'];
+  const problems = [];
+  const filled = (r) => (r.item || []).filter((i) => Array.isArray(i.answer) && i.answer.length).length;
+  if (!filled(a)) problems.push('the form populated from the bundle has no value (the fever patient has a temperature)');
+  if (JSON.stringify([a.item, a.subject]) !== JSON.stringify([b.item, b.subject])) problems.push(`the forms differ: ${filled(a)} filled item(s) from the bundle, ${filled(b)} read from HAPI`);
+  return problems;
+}
 
 async function freePort() {
   const s = http.createServer();
@@ -98,18 +118,26 @@ async function run(vcfDir, hapiBase) {
     if (withPrefetch.status !== 200) problems.push(`with prefetch VCF answered ${withPrefetch.status}`);
     if (fromHapi.status !== 200) problems.push(`reading from HAPI VCF answered ${fromHapi.status}: ${JSON.stringify(fromHapi.json).slice(0, 200)}`);
     if (!problems.length) problems.push(...compareCards(withPrefetch.json, fromHapi.json));
-    return { problems, cards: ((withPrefetch.json || {}).cards || []).length };
+    // S20.04b: $populate, bundle in the request against read from HAPI
+    const full = JSON.parse(fs.readFileSync(FIX, 'utf8'));
+    await loadIntoHapi(hapiBase, full);
+    const popBundle = await populateVia(vcf.port, [{ name: 'bundle', resource: full }]);
+    const popHapi = await populateVia(vcf.port, [{ name: 'fhirServer', valueUri: hapiBase }]);
+    if (popBundle.status !== 200) problems.push(`$populate with a bundle answered ${popBundle.status}: ${JSON.stringify(popBundle.json).slice(0, 200)}`);
+    if (popHapi.status !== 200) problems.push(`$populate reading from HAPI answered ${popHapi.status}: ${JSON.stringify(popHapi.json).slice(0, 200)}`);
+    if (popBundle.status === 200 && popHapi.status === 200) problems.push(...comparePopulate(popBundle.json, popHapi.json));
+    return { problems, cards: ((withPrefetch.json || {}).cards || []).length, populated: popBundle.status === 200 && !problems.length };
   } finally { vcf.stop(); }
 }
 
 async function main(args) {
   const hapiBase = process.env.HAPI_BASE;
   if (!args[0] || !hapiBase) throw new Error('usage: HAPI_BASE=http://localhost:8090/fhir node scripts/vcf-hapi.js <VCF folder>');
-  const { problems, cards } = await run(path.resolve(args[0]), hapiBase);
-  console.log(`VCF, fever patient ${PATIENT}: ${cards} card(s) with prefetch; read from HAPI: ${problems.length ? 'PROBLEMS' : 'same cards'}`);
+  const { problems, cards, populated } = await run(path.resolve(args[0]), hapiBase);
+  console.log(`VCF, fever patient ${PATIENT}: ${cards} card(s) with prefetch; read from HAPI: ${problems.length ? 'PROBLEMS' : 'same cards'}; $populate ${POP_FORM} for ${POP_PATIENT}: ${populated ? 'same filled form from a bundle and from HAPI' : 'see problems'}`);
   for (const p of problems) console.error('PROBLEM', p);
   process.exit(problems.length ? 1 : 0);
 }
 
-module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, run };
+module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, populateBody, comparePopulate, run };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

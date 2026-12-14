@@ -80,7 +80,7 @@ jobs:
         env:
           EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
           HAPI_BASE: http://localhost:8090/fhir
-      - name: VCF reads a HAPI fever patient (same cards as with prefetch)
+      - name: VCF reads a HAPI fever patient (same cards as with prefetch; $populate gives the same form from a bundle and from HAPI)
         run: node scripts/vcf-hapi.js apps/vcf
         env:
           HAPI_BASE: http://localhost:8090/fhir
