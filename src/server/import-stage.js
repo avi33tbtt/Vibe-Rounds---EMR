@@ -11,11 +11,12 @@
 //   GET  /api/import/batches/:id/items                    200 { batch: id, items: [{ entry, type, id, state, resource, decidedBy, decidedAt }] }; 404 no such batch
 //   POST /api/import/batches/:id/items/:entry/accept      200 { type, id, provenanceId }  the record is written under a NEW EMR id (S8.12d1)
 //   POST /api/import/batches/:id/items/:entry/reject      200 { type, id }                nothing is written
-//   All four: doctor only (`chart.import`, one audit row per call, refusals too, role checked first). An item already decided, or one that needs another
+//   POST /api/import/batches/:id/accept-all              200 { accepted, failed: [{ entry, type, id, error }], remaining }   S21.05a: accepts every staged item (Patient first); a failed item stays staged with its reason
+//   All of these: doctor only (`chart.import`, one audit row per call, refusals too, role checked first). An item already decided, or one that needs another
 //   item to be accepted first, gives 409 with the reason; no such item gives 404.
 // Staging creates NO record: nothing reaches the chart, the outbox or the feed. Accepting an item is S8.12d.
 const { authorizeChartImport } = require('../auth/guard');
-const { stage, items, batches, accept, reject } = require('../store/import-staging');
+const { stage, items, batches, accept, acceptAll, reject } = require('../store/import-staging');
 const { ValidationError, NotFoundError } = require('../store/resources');
 const { convertBundle } = require('../import/convert-bundle');
 const { splitLeftOut } = require('../import/left-out');
@@ -38,6 +39,11 @@ const importStageRoutes = (pool) => (api) => {
     const { batchId } = ids(req), it = await items(client, batchId);
     if (!it) throw new NotFoundError(`no staged batch ${batchId}`);
     return { batch: batchId, items: it };
+  }));
+  api.post('/import/batches/:id/accept-all', run(async (client, req) => {
+    const { batchId } = ids(req);
+    if (!(await items(client, batchId))) throw new NotFoundError(`no staged batch ${batchId}`);
+    return acceptAll(client, req.user, { batchId });
   }));
   api.post('/import/batches/:id/items/:entry/accept', run((client, req) => accept(client, req.user, ids(req))));
   api.post('/import/batches/:id/items/:entry/reject', run((client, req) => reject(client, req.user, ids(req))));

@@ -11,6 +11,9 @@
 //     is refused until that item is accepted. Each accepted item gets ONE Provenance (target: the new patient then the record; agent: the doctor; entity: the batch
 //     and entry it came from). The record, its Provenance and the item's decision are written together (a Patient is created first, then its Provenance
 //     and the decision together). The store checks (permission create, validation, coding rules, patient exists) run as for any new record.
+//   acceptAll(client, user, { batchId }, acceptOne = accept) -> { accepted: n, failed: [{ entry, type, id, error }], remaining: n }   S21.05a: accepts every still-staged item, the Patient first, then the rest
+//     in passes (an item that refers to one not yet accepted is tried again after it). Each item is its own accept(), so a failure leaves only that item staged; nothing is rolled back and a retry
+//     goes on where it stopped. An item that fails for another reason (validation, permission) is listed with its reason, never skipped silently.
 //   batches(client, { limit }) -> [{ id, sourcePatientId, entryCount, checksum, stagedBy, stagedAt, staged, accepted, rejected }] newest first (default 50, at most 200)
 //   items(client, batchId) -> [{ entry, type, id, state, resource, decidedBy, decidedAt }] by entry; null when there is no such batch
 // No permission check here (the route will use a guard, S8.12c3). Call on a connection that is not already inside a transaction.
@@ -116,6 +119,23 @@ async function accept(client, user, { batchId, entry } = {}) {
   return { type: it.resource_type, id, provenanceId: provenance.id };
 }
 
+async function acceptAll(client, user, { batchId } = {}, acceptOne = accept) {
+  const r = await client.query('SELECT entry, resource_type, resource_id FROM emr.import_item WHERE batch_id = $1 AND state = $2 ORDER BY (resource_type = $3) DESC, entry', [batchId, 'staged', 'Patient']);
+  const NEEDS_FIRST = /accept .* first/, why = new Map();      // entry -> why its last try failed (removed when it is accepted)
+  let todo = r.rows, accepted = 0;
+  for (let pass = 0; pass < 8 && todo.length; pass++) {
+    const waiting = [];
+    for (const it of todo) {
+      try { await acceptOne(client, user, { batchId, entry: it.entry }); accepted++; why.delete(it.entry); }
+      catch (e) { why.set(it.entry, e.message); if (e instanceof ConflictError && NEEDS_FIRST.test(e.message)) waiting.push(it); }
+    }
+    if (waiting.length === todo.length) break;                  // no progress: what is left cannot be accepted now
+    todo = waiting;
+  }
+  const failed = r.rows.filter((it) => why.has(it.entry)).map((it) => ({ entry: it.entry, type: it.resource_type, id: it.resource_id, error: why.get(it.entry) }));
+  return { accepted, failed, remaining: failed.length };
+}
+
 async function batches(client, { limit = 50 } = {}) {
   const n = Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200);
   const r = await client.query(
@@ -126,4 +146,4 @@ async function batches(client, { limit = 50 } = {}) {
     staged: +x.staged, accepted: +x.accepted, rejected: +x.rejected }));
 }
 
-module.exports = { stage, items, batches, accept, reject, newId };
+module.exports = { stage, items, batches, accept, acceptAll, reject, newId };

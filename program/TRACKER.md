@@ -40,6 +40,6 @@ The work is now productization, not only integration. The Marketplace is open: a
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S21.05a | `[~]` Import: Accept all (store, route, button); 3 tests pass with fakes; not run on PostgreSQL or in a browser |
 | 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |
 | 2026-12-14 | S18.02, W05 | `[~]` `market-sync.js` + vendored VCC `reader.js`/`sync.js`; the two list files are read from the local clone and verified; 3 tests pass |
-| 2026-12-14 | S0.12a, W04 | existing browser checks run in CI, green; `CI` fixed (ubuntu-24.04); S0.12b (VCC graph, Import tab checks) open |

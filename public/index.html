@@ -509,6 +509,10 @@
     <section id="batchItemsCard" class="card" aria-labelledby="batchItemsHeading" hidden>
       <h3 id="batchItemsHeading"></h3>
       <p id="itemsStatus" role="status"></p>
+      <p id="acceptAllBar" hidden>
+        <button type="button" id="acceptAllBtn">Accept all staged items</button>
+        <span id="acceptAllAsk" hidden><span id="acceptAllText"></span> <button type="button" id="acceptAllYes">Yes, accept all</button> <button type="button" id="acceptAllNo">Cancel</button></span>
+      </p>
       <div class="scroll">
         <table id="batchItems">
           <thead><tr><th>Type</th><th>Id</th><th>State</th><th><span class="sr-only">Action</span></th></tr></thead>

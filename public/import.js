@@ -66,7 +66,29 @@ async function loadItems(batchId) {
     return tr;
   }));
   $('itemsStatus').textContent = `${r.body.items.length} item(s).`;
+  const staged = r.body.items.filter((it) => it.state === 'staged' || it.state === 'pending').length;
+  $('acceptAllBar').hidden = staged === 0; $('acceptAllAsk').hidden = true; $('acceptAllBtn').hidden = false;
+  $('acceptAllText').textContent = `Write ${staged} staged item(s) to the chart under new ids, the Patient first?`;
 }
+
+// S21.05a: accept every staged item of the open batch. The confirmation is in the page (no dialog); items that cannot be accepted stay staged with a reason.
+function wireAcceptAll() {
+  $('acceptAllBtn').addEventListener('click', () => { $('acceptAllBtn').hidden = true; $('acceptAllAsk').hidden = false; });
+  $('acceptAllNo').addEventListener('click', () => { $('acceptAllAsk').hidden = true; $('acceptAllBtn').hidden = false; });
+  $('acceptAllYes').addEventListener('click', async () => {
+    const mine = importSession, batchId = openBatch;
+    if (!batchId) return;
+    $('acceptAllYes').disabled = true; $('itemsError').textContent = '';
+    const r = await api(`/import/batches/${encodeURIComponent(batchId)}/accept-all`, {});
+    $('acceptAllYes').disabled = false;
+    if (r.status === 401) return show(null, 'Your session ended. Sign in again.');
+    if (mine !== importSession) return;
+    await loadItems(batchId); loadBatches();
+    if (r.status !== 200) { $('itemsError').textContent = 'Not done: ' + r.body.error; return; }
+    $('itemsStatus').textContent = `${r.body.accepted} accepted.` + (r.body.remaining ? ` ${r.body.remaining} stayed staged: ` + r.body.failed.slice(0, 5).map((f) => `${f.type} ${f.id} (${f.error})`).join('; ') : '');
+  });
+}
+wireAcceptAll();
 
 async function decide(batchId, it, what, button) {
   const mine = importSession;
