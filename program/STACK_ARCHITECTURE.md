@@ -2,6 +2,8 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Updated 2026-12-10.
 
+> **Direction 2026-12-14 (E-11):** the target stack is one shared PostgreSQL with FHIR R4 resources (EMR, Case, Cohort), SDC definitions from the Marketplace, VCF as recommender, Connectome as browser. See `stages/S19-S21-fhir-native.md`. The data-flow text below describes today until S19.10 is done.
+
 ## Token-saving rule
 1. Read this file and `program/TRACKER.md` (main). Nothing else yet.
 2. The row names a repo tag (EMR, VCF, VCC, Case, Cohort, Market). Fetch **only that repo's `ARCHITECTURE.md`** (one file, no clone):
