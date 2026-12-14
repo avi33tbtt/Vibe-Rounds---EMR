@@ -44,9 +44,33 @@ async function send(base, tx, fetchImpl = fetch) {
   return entries.length;
 }
 
+// The Synthea patient Bundle points at practitioners, organizations and locations by identifier (Synthea ships them in separate files we do not hold).
+// A server refuses the whole transaction when one is missing, so a placeholder for each is created first (ifNoneExist: loading again adds nothing).
+const CONDITIONAL = /^(Practitioner|Organization|Location)\?identifier=([^|&]+)\|([^|&]+)$/;
+function placeholders(bundle) {
+  const found = new Map();
+  (function walk(o) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== 'object') return;
+    const m = typeof o.reference === 'string' && CONDITIONAL.exec(o.reference);
+    if (m) found.set(o.reference, m);
+    Object.values(o).forEach(walk);
+  })(bundle);
+  if (!found.size) return null;
+  return { resourceType: 'Bundle', type: 'transaction', entry: [...found.values()].map(([, type, system, value]) => {
+    const name = 'Synthetic placeholder ' + value;
+    return { resource: { resourceType: type, identifier: [{ system, value }], name: type === 'Practitioner' ? [{ text: name }] : name },
+      request: { method: 'POST', url: type, ifNoneExist: `identifier=${system}|${value}` } };
+  }) };
+}
+
 async function load(base, opts = {}) {
   const out = [];
-  for (const f of fixtureFiles(opts)) out.push({ file: path.basename(f), entries: await send(base, toTransaction(JSON.parse(fs.readFileSync(f, 'utf8'))), opts.fetch) });
+  for (const f of fixtureFiles(opts)) {
+    const tx = toTransaction(JSON.parse(fs.readFileSync(f, 'utf8'))), first = placeholders(tx);
+    if (first) await send(base, first, opts.fetch);
+    out.push({ file: path.basename(f), entries: await send(base, tx, opts.fetch) });
+  }
   return out;
 }
 
@@ -105,5 +129,5 @@ async function main(cmd) {
   if (!['up', 'load', 'verify', 'down', 'all'].includes(cmd)) { console.error('usage: node scripts/hapi.js up | load | verify | down | all [--small]'); process.exit(2); }
 }
 
-module.exports = { toTransaction, fixtureFiles, load, verify, send, SYNTHEA_FAMILY };
+module.exports = { placeholders, toTransaction, fixtureFiles, load, verify, send, SYNTHEA_FAMILY };
 if (require.main === module) main(process.argv[2] || 'all').catch((e) => { console.error(e.message); process.exit(1); });

@@ -4,7 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');
-const { toTransaction, fixtureFiles, load, verify, send } = require('../scripts/hapi');
+const { placeholders, toTransaction, fixtureFiles, load, verify, send } = require('../scripts/hapi');
 
 // store: type -> Map(id -> resource). `lose` names a resource type the mock silently drops (to prove that verify notices).
 function mock({ lose } = {}) {
@@ -17,6 +17,9 @@ function mock({ lose } = {}) {
       const out = (s, o) => { res.writeHead(s, { 'content-type': 'application/fhir+json' }); res.end(JSON.stringify(o)); };
       if (req.method === 'POST' && u.pathname === '/fhir') {
         const tx = JSON.parse(body); posts.push(tx);
+        // Like HAPI: a reference by identifier must match a resource already on the server, or the whole transaction is refused.
+        const missing = [...body.matchAll(/"reference":"(\w+)\?identifier=([^|"]+)\|([^"]+)"/g)].find(([, type, system, value]) => ![...(store.get(type) || new Map()).values()].some((r) => (r.identifier || []).some((i) => i.system === system && i.value === value)));
+        if (missing) return out(404, { resourceType: 'OperationOutcome', issue: [{ diagnostics: 'Invalid match URL' }] });
         return out(200, { resourceType: 'Bundle', type: 'transaction-response', entry: tx.entry.map((e) => { put({ ...e.resource, id: e.resource.id || (e.request.method === 'POST' ? undefined : e.resource.id) }); return { response: { status: '201 Created' } }; }) });
       }
       const m = /^\/fhir\/(\w+)(?:\/([\w.-]+))?$/.exec(u.pathname);
@@ -51,7 +54,7 @@ test('load sends every file once, and verify reads every patient back with the r
   const m = await mock();
   try {
     const done = await load(m.base); assert.deepStrictEqual(done.map((d) => d.file), fixtureFiles().map((x) => require('node:path').basename(x)));
-    assert.strictEqual(m.posts.length, 5); assert.ok(m.posts[4].entry.length >= 500, 'the Synthea transaction goes as it is');
+    assert.strictEqual(m.posts.length, 6); assert.strictEqual(m.posts[4].entry.length, 12, 'placeholders for the Synthea references go first'); assert.ok(m.posts[5].entry.length >= 500, 'the Synthea transaction goes as it is');
     assert.deepStrictEqual(await verify(m.base), []);
     assert.ok(m.store.get('Patient').has('pt-dm2-a') && m.store.get('Patient').has('pt-fever-d'));
   } finally { m.close(); }
@@ -73,4 +76,11 @@ test('a server that refuses, answers short, or answers 2xx for only some entries
   await assert.rejects(send('x', tx, fake(200, { resourceType: 'Bundle', entry: [{ response: { status: '200 OK' } }] })), /not fully applied \(1 of 2/);
   await assert.rejects(send('x', tx, fake(200, { resourceType: 'Bundle', entry: [{ response: { status: '200 OK' } }, { response: { status: '400 Bad Request' } }] })), /1 not 2xx/);
   assert.strictEqual(await send('x', tx, fake(200, { resourceType: 'Bundle', entry: [{ response: { status: '200 OK' } }, { response: { status: '201 Created' } }] })), 2);
+});
+
+test('a placeholder is made once per identifier reference, and a Bundle without any needs none', () => {
+  const ref = { reference: 'Practitioner?identifier=http://example.org|7' };
+  const p = placeholders({ entry: [{ resource: { a: ref, b: [ref], c: { reference: 'Patient/p1' } } }] });
+  assert.deepStrictEqual(p.entry.map((e) => e.request), [{ method: 'POST', url: 'Practitioner', ifNoneExist: 'identifier=http://example.org|7' }]);
+  assert.strictEqual(placeholders({ entry: [] }), null);
 });
