@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W13 / S19.07 (retire the `fhir_*` feed, if W02 says so). W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W14 / S19.08 (tier test kit for vendors). W13 / S19.07 is blocked on the owner (keep or retire the `fhir_*` feed; options in `tracker/S19.md`). W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W13 | S19.07 `[!]`: D-19c condition met (S19.05 done); keeping or retiring the feed is the owner's call; impact and 3 options written in `tracker/S19.md`; nothing deleted |
 | 2026-12-14 | W12 | S19.06b `[~]`: `scripts/vcf-hapi.js` and a step in CI job `hapi`; real VCF and a mock HAPI give 1 card either way; check patient is a fever with no temperature (date-proof); relation must be activated in VCF's slices folder |
 | 2026-12-14 | W12 | S19.06 split a, b; a `[x]` (VCF `5090339`): missing CDS Hooks prefetch read from a listed `fhirServer` only; 42 of 42; not yet run against HAPI |
-| 2026-12-14 | W11 | S19.05 `[x]`: Case and Cohort connectors read the same 22 records from our EMR and HAPI (CI, `460d6c4`); fixed: our EMR refused their `_include`; fixtures hold no MedicationRequest |
