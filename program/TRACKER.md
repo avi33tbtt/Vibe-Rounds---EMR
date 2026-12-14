@@ -19,7 +19,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 |---|---|---|---|---|
 | [x] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | DONE: `docs/FHIR_CONNECT_ASSESSMENT.md` |
 | [x] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | DONE: D-19a to f in `DECISIONS.md` |
-| [ ] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | no `[~]` without a reason; no `[x]` in stage files |
+| [x] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | DONE: 31 rows ticked, 14 open with a reason |
 | [ ] W04 | S0.12 | Browser checks in CI (headless Chromium) | C | checks run on push; browser `[~]` rows ticked or fixed |
 ### Phase 2. Marketplace tab (today's format, no rework)
 | W | Row | Task | Who | Done when |
@@ -74,7 +74,7 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 | [ ] W36 | S7.10c, S7.10 | Clinical review of the encyclopedia slice, then finish 8.1 to 8.4 | O then C | named reviewer sets status |
 | [ ] W37 | S5.02 | Review the two draft relation sets (fever, HbA1c) and write HTN blood pressure | O then C | reviewer named or kept draft |
 | [ ] W38 | S12.12, S12.11 | Fever pack (pick the generator carrier), HTN pack | O then C | pack checker passes |
-| [ ] W39 | S7.07 | Publish released VCF forms under `fhir/` | C | catalog lists them |
+| [x] W39 | S7.07 | Publish released VCF forms under `fhir/` | C | catalog lists them |
 ### Phase 8. Connectome and owner checks
 | W | Row | Task | Who | Done when |
 |---|---|---|---|---|
@@ -87,12 +87,12 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 ## Stage files (row detail; work order is the list above)
 | Stage | Done / total | Open rows | Design note |
 |---|---|---|---|
-| S0 Baseline: prove what exists, decide what is open | 8 / 12 (1 parked) | [tracker/S0.md](tracker/S0.md) | [stages/S0-baseline.md](stages/S0-baseline.md) |
+| S0 Baseline: prove what exists, decide what is open | 9 / 12 (1 parked) | [tracker/S0.md](tracker/S0.md) | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S18 Marketplace tab: sync, install, uninstall | 1 / 5 | [tracker/S18.md](tracker/S18.md) | [stages/S18-marketplace-tab.md](stages/S18-marketplace-tab.md) |
 | S19 Connect any FHIR EMR: read API, ingest, tiers, HAPI test (NEW) | 2 / 10 | [tracker/S19.md](tracker/S19.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S20 Forms, pathways, recommender in standard shapes (SDC, CDS Hooks); Marketplace tab (NEW) | 0 / 7 | [tracker/S20.md](tracker/S20.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S21 FHIR profile packs: ABDM first, US Core second (NEW, replaces S9) | 0 / 5 | [tracker/S21.md](tracker/S21.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
-| S14 Context engine in the EMR: elements and pathways build the encounter | 8 / 13 (2 parked) | [tracker/S14.md](tracker/S14.md) | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
+| S14 Context engine in the EMR: elements and pathways build the encounter | 9 / 13 (2 parked) | [tracker/S14.md](tracker/S14.md) | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [tracker/S15.md](tracker/S15.md) | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
 | S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 10 (1 parked, 1 moved to S20) | [tracker/S16.md](tracker/S16.md) | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
 | S17 Authoring process | 0 / 3 | [tracker/S17.md](tracker/S17.md) | [stages/S16-S17-followup-authoring.md](stages/S16-S17-followup-authoring.md) |
@@ -102,22 +102,16 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 | S4 EMR clinical screens | 8 / 8 | [tracker/S4.md](tracker/S4.md) | [stages/S4-emr-screens.md](stages/S4-emr-screens.md) |
 | S5 Forms from VCF | 15 / 17 (2 moved to S20) | [tracker/S5.md](tracker/S5.md) | [stages/S5-vcf.md](stages/S5-vcf.md) |
 | S6 Signals from VCC-FHIR | 23 / 23 | [tracker/S6.md](tracker/S6.md) | [stages/S6-vcc.md](stages/S6-vcc.md) |
-| S7 Marketplace: pathways, encyclopedia, analytics modules | 10 / 12 (1 moved to S20) | [tracker/S7.md](tracker/S7.md) | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
+| S7 Marketplace: pathways, encyclopedia, analytics modules | 11 / 12 (1 moved to S20) | [tracker/S7.md](tracker/S7.md) | [stages/S7-marketplace.md](stages/S7-marketplace.md) |
 | S8 Visual Connectome explorer, interoperability, hardening, release | 8 / 15 (2 parked) | [tracker/S8.md](tracker/S8.md) | [stages/S8-release.md](stages/S8-release.md) |
-| S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 (5 parked) | [tracker/S12.md](tracker/S12.md) | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
-| S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [tracker/S13.md](tracker/S13.md) | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
+| S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 5 / 19 (5 parked) | [tracker/S12.md](tracker/S12.md) | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
+| S13 CKD everywhere, installable diseases, generator with every disease | 13 / 13 | [tracker/S13.md](tracker/S13.md) | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S0.11, W03 | 31 `[~]` rows ticked, 14 left with a reason, finished rows archived; EMR 506/506 (TZ=UTC); VCF 39/40 (a test fixture aged out, `tracker/LATER.md`); W39 ticked |
 | 2026-12-14 | S19.02, W02 | owner answered D-19a to f; full SMART on FHIR chosen, new row S19.09 (W43, after W09); no code changed |
 | 2026-12-14 | S19.01, W01 | assessment written (`docs/FHIR_CONNECT_ASSESSMENT.md`): EMR already stores FHIR resources; Case and Cohort already connect to any FHIR server; VCF takes a pushed Bundle; W09, W11, W12, W19, W20 reworded; no code changed |
 | 2026-12-14 | S19.00 | audit of all 101 open rows (`AUDIT_2026-12-14.md`); direction changed to E-12 (connect any FHIR EMR): S19 to S21 rewritten, S0.11 tick pass and S0.12 browser checks in CI added; no code changed |
 | 2026-12-14 | S19.00 | tracker sorted: 11 rows and stages S9, S10, S11 parked (`tracker/PARKED.md`), S5.18 and S7.13 moved to S20, new stages S19 to S21 for the FHIR-native direction (E-11); no code changed |
-| 2026-12-14 | S18.01 | new stage S18 (Marketplace tab, 5 rows); install and uninstall of one item built, 8 unit tests pass, smoke on the real Marketplace; VCC `31c2b5c`: self-tests read counts from the manifest |
-| 2026-12-14 | S14.09d, S14.09 | "Fill pathway" in the workspace with a value field per step; unit test and browser check (1280, 390) passed; EMR `npm test` all five repos run; VCC `bfe89e5` updated Marketplace counts and coverage doc |
-| 2026-12-14 | tracker | archive batch and split by stage (`tracker/Sxx.md`); finished rows moved; `npm test` 216 pass, 280 skipped (database), no `[~]` ticked |
-| 2026-12-14 | S5.18, S7.13 | rows added: forms made from the element library; no code changed |
-| 2026-12-14 | S14.09c | element values saved with a pathway step in one transaction (`values`); database test written, not run (no PostgreSQL here) |
-| 2026-12-14 | run tests | EMR `npm test` with PostgreSQL 16 and all five repos: 496 pass, 1 fail (stack e2e, fixed the same day in VCC `fae69e8`: 497 of 497); S14.08a, S14.09b, S14.09c ticked; 3 test fixes, 1 route fix, contract status examples updated |
-| 2026-12-14 | run tests (other repos) | VCF 40/40, VCC 38, Market 290 pass, Case 1682 pass 1 open (Cohort pin drift, your decision), Cohort passes after a market-copy sync; S13.06.3c, S13.08b to d, S12.05, S12.11b, S12.12b ticked; browser checks not run |
