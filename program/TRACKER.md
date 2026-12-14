@@ -2,21 +2,13 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W157 / S27.02 (registry v0: one version-controlled source config per FHIR source, for our EMR and HAPI; schema checked; a malformed config refused). W10 / S19.04 is built but not run: it waits for its first green CI job `hapi` (Claude's sandbox cannot run HAPI), and W11, W12, W14 need that running server, so they wait too. W43 / S19.09 done (all of a to f: a backend client and an app launched from a chart each get a token and read only within their scopes and role; an app reads only the patient the person chose or the chart had open; a backend client and a standalone app each get a token and read within their scopes and role; an app reads only the patient the person chose or the chart had open; design and what is not claimed in `docs/SMART_DESIGN.md`). W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W158 / S27.03 (adapter interface over the existing connectors: capability discovery and one canonical read result from our EMR and HAPI; its done-when needs a running HAPI, so it waits for the `hapi` job or a machine with Docker; check that first). W157 / S27.02 done (`registry/`, `src/interop/registry.js`; `verified: false` until checked against running servers). W10 / S19.04 is built but not run: it waits for its first green CI job `hapi` (Claude's sandbox cannot run HAPI), and W11, W12, W14 need that running server, so they wait too. W43 / S19.09 done (all of a to f: a backend client and an app launched from a chart each get a token and read only within their scopes and role; an app reads only the patient the person chose or the chart had open; a backend client and a standalone app each get a token and read within their scopes and role; an app reads only the patient the person chose or the chart had open; design and what is not claimed in `docs/SMART_DESIGN.md`). W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
-| 2026-12-14 | W43 | S19.09 split a to f; a design note (`docs/SMART_DESIGN.md`) and b pure modules done (`src/smart/scopes.js`, `clients.js`, `discovery.js`; 7 tests); no route or endpoint yet, c builds them; three owner points, none blocking |
-| 2026-12-14 | W09 | S19.03c done: search per type (`patient`, `_id`, `code`, `_count`, `_offset`; searchset Bundle; unknown parameters refused in words; CapabilityStatement lists search); S19.03d built not run: validator test written, sandbox cannot fetch the R4 core package; EMR 553 pass on PostgreSQL 16 |
-| 2026-12-14 | W09 | S19.03 split a to d; a and b done: `GET /api/fhir/metadata` and `GET /api/fhir/:Type/:id` (six D-19b types; permission and audit through the store; OperationOutcome; 410 entered in error); base `/api/fhir`; 5 new tests, EMR 548 pass on PostgreSQL 16; c search and d validator open |
-| 2026-12-14 | W156 | S27.01 done: `docs/INTEROP_DESIGN.md` (four parts, what exists vs not built, D-26f and D-26g confirmed, what is not claimed); docs only; two owner points, none blocking |
-| 2026-12-14 | T11 | test stop done: EMR 543 pass / 0 fail / 0 skipped on PostgreSQL 16 (TZ=UTC, VCF, VCC, Case, Cohort, Market clones set); Marketplace 321 pass; Cohort, VCF, VCC, Case `npm test` exit 0; no fixes needed; W73, W74, W75, S25.02, S25.03 ticked; W171 and W172 stay unblocked; tracker only |
-| 2026-12-14 | W171, W172 | S34.13 and S34.14 unblocked by the owner (`[!]` to `[ ]`); built when their turn comes; their conditions stay in the rows (licensed `Loinc.csv` never committed, labels unreviewed until a named clinician reviews them, verify \`$translate\` first); tracker only |
-| 2026-12-14 | W168 | S34.10 `[x]` (Cohort `6785f9e`): a disease-profile package imports into `disease-modules/` after the loader's checks; an unreviewed non-demo package is refused; tests pass; tracker only here |
-| 2026-12-14 | W167 | S34.09 `[x]` (Cohort `5657fc5`): a profile exports as a package in format v2 (manifest, checksums, `dataEgress`, drafts only); the Marketplace's checkers accept the files; also fixed the installed `dm2-htn` read after d4; tracker only here |
 | EMR (this tracker) | [Vibe-Rounds---EMR](https://github.com/avi33tbtt/Vibe-Rounds---EMR) | Active: system of record, programme hub |
 | Marketplace | [Vibe-Rounds---Marketplace](https://github.com/avi33tbtt/Vibe-Rounds---Marketplace) | Active: shared content |
 | VCF | [VibeRounds-Context-Forms---VCF](https://github.com/avi33tbtt/VibeRounds-Context-Forms---VCF) | Active: context forms, recommender |
@@ -49,7 +41,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
+| M2 | Connect any FHIR EMR | 3 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -81,4 +73,5 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W157 | S27.02 `[x]`: source registry v0 (`registry/vibe-emr.json`, `hapi.json`; closed schema in `src/interop/registry.js`; a malformed config or a written credential is refused; 4 tests); both `verified: false` until checked against running servers; S19.08 not needed |
 | 2026-12-14 | W10 | S19.04 `[~]` built, not run: `scripts/hapi.js` (`npm run hapi`: start the stock HAPI image with Docker, load the four fixtures of `contracts/fixtures` as PUT transactions and the real Synthea transaction Bundle, read every patient back; `npm run hapi:down`), CI job `hapi`, 5 offline tests against a mock FHIR server (nothing loaded, observations lost, Synthea missing, a refused or half applied transaction are each said in words); Claude's sandbox cannot run HAPI (no Docker, no Docker Hub, no Maven Central), so the done-when is checked by the first green `hapi` job; EMR 584 pass / 0 fail / 30 skipped (clones not set) |
