@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const path = require('node:path');
 const { loadSources } = require('../src/interop/registry');
-const { discover, readPatient } = require('../src/interop/adapter');
+const { discover, readPatient, FHIR_TYPES } = require('../src/interop/adapter');
 const { capabilityStatement } = require('../src/fhir/capability');
 const fixture = require('../contracts/fixtures/pt-fever-d.json');
 
@@ -72,4 +72,8 @@ test('a refused type, a missing capability and a link outside the source are sai
   assert.match(b.problems.join(), /outside the source/);
   assert.ok(!s.asked.some((u) => u.includes('elsewhere')));
   await assert.rejects(readPatient(sources.get('hapi'), '../x', s), /patient id/);
+});
+
+test('the adapter reads the same types the EMR serves', () => {
+  assert.deepStrictEqual(FHIR_TYPES, require('../src/fhir/capability').FHIR_TYPES);
 });

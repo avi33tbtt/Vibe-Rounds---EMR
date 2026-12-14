@@ -5,7 +5,8 @@
 // readPatient(config, patientId, { base, fetch }) -> { source_id, patient_id, complete, records: [{ resource, provenance }], problems: [words] }
 // Canonical: the six types of D-19b, sorted by type and id; codings untouched (original kept); the server's own meta.versionId and lastUpdated move to `provenance`.
 // Fail safe: anything missing, refused or odd is said in `problems` and `complete` is false; a partial read is never passed off as the whole chart.
-const { FHIR_TYPES } = require('../fhir/capability');
+// No dependencies: Case and Cohort hold a pinned byte copy of this file (D-26f).
+const FHIR_TYPES = Object.freeze(['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance']);   // D-19b; a test keeps it equal to the EMR's list
 
 const ID = /^[A-Za-z0-9.-]{1,64}$/;
 const MAX_PAGES = 50;
@@ -85,4 +86,4 @@ async function readPatient(config, patientId, { base, fetch: f = fetch }) {
   return { source_id: config.source_id, patient_id: patientId, complete, records: [...records.values()].sort((a, b) => (order(a) < order(b) ? -1 : 1)), problems };
 }
 
-module.exports = { discover, readPatient };
+module.exports = { discover, readPatient, FHIR_TYPES };
