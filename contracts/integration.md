@@ -20,6 +20,8 @@ Source of the rules: `PLAN.md` sections 4, 5 and 7. `test/integration-contract.t
 ## 2. EMR to VCF
 Send `Patient`, `Condition`, `Observation` and `QuestionnaireResponse` resources. These are identified inside the EMR (not the feed pseudonym).
 
+**Also through CDS Hooks (S20.05e2, not yet used by a route):** `suggestByHook` posts the same records as `patient-view` prefetch to `/cds-services/vcf-form-suggestions` and returns the shape of 2.1, rebuilt from `extension["com.viberounds.recommendation"]` on the answer and each card. A hook has no `asOf`.
+
 ### 2.1 `POST /suggest?asOf=2026-12-08&patientId=pt-dm2-a`
 Request body:
 

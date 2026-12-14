@@ -72,9 +72,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (467 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (468 lines): EMR architecture (read this instead of the repo)
 - `CLAUDE.md` (7 lines): Instructions for Claude
-- `DECISIONS.md` (52 lines): Decisions
+- `DECISIONS.md` (54 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
 - `README.md` (73 lines): VibeRounds EMR (FHIR edition)
@@ -86,7 +86,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
 - `coding-rules.json` (40 lines)
-- `integration.md` (486 lines): Integration contracts
+- `integration.md` (488 lines): Integration contracts
 
 ### `contracts/fixtures/`
 - `index.json` (28 lines)
@@ -102,7 +102,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
 - `DECISION_S8_15g.md` (38 lines): S8.15g: decisions for the owner before the `v0.1.0-demo` tags
 - `FHIR_CONNECT_ASSESSMENT.md` (40 lines): FHIR connection assessment (S19.01, W01)
-- `FHIR_TIERS.md` (27 lines): FHIR capability tiers (S19.08)
+- `FHIR_TIERS.md` (38 lines): FHIR capability tiers (S19.08)
 - `INTEROP_DESIGN.md` (58 lines): Interoperability layer: design note (S27.01, W156)
 - `KNOWN-LIMITS.md` (30 lines): Known limits (EMR, v0.1.0-demo candidate)
 - `PACKAGE_V2_DESIGN.md` (120 lines): Package format v2: design note (S28.00 / W95, S25.01 / W72, S25.02 / W73)
@@ -140,7 +140,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (66 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (86 lines): Tracker (small index; read this first)
+- `TRACKER.md` (92 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1311 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
@@ -204,8 +204,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S16.md` (14 lines): Tracker S16 (open rows only)
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (7 lines): Tracker S18 (open rows only)
-- `S19.md` (29 lines): Tracker S19 (open rows only)
-- `S20.md` (35 lines): Tracker S20 (open rows only)
+- `S19.md` (32 lines): Tracker S19 (open rows only)
+- `S20.md` (50 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
@@ -262,7 +262,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `registry/`
 - `hapi.json` (49 lines)
-- `vibe-emr.json` (50 lines)
+- `vibe-emr.json` (54 lines)
 - `README.md` (16 lines): FHIR source registry (S27.02)
 
 ### `scripts/`
@@ -277,9 +277,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `serve.js` (78 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `smart-test-app.js` (76 lines): S19.09f (W43): a small SMART test app. It is launched from the EMR ("Open app" in a chart), takes the patient from the launch, and then tries four reads, two inside and t
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
-- `tier-check.js` (35 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `tier-check.js` (39 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
-- `vcf-hapi.js` (157 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vcf-hapi.js` (169 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `s13-e2e.py` (43 lines)
 - `browser-checks.sh` (55 lines)
 
@@ -318,7 +318,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `schema.js` (22 lines): S3.02b (E3.1): create the analytics feed tables public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,
 
 ### `src/fhir/`
-- `capability.js` (47 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `capability.js` (50 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `extract-transaction.js` (60 lines): S20.04d1 (W19): checks the transaction Bundle that VCF `$extract` returns (VCF S20.04c) before our EMR writes anything. Pure: no database, no network, nothing stored.
 - `search.js` (44 lines): S19.03c (W09): FHIR search parameters for the read layer. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 
@@ -333,6 +333,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `registry.js` (89 lines): S27.02 (W157): the registry of FHIR sources: one version-controlled JSON config per source in a folder (registry/). Pure apart from reading that folder.
 - `tier1.js` (52 lines): S19.08a (W14): tier 1 check, read only: can a FHIR server feed recommendations and analytics? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `tier2.js` (83 lines): S20.04d4a (W14 / S19.08c): tier 2 check: tier 1 plus SDC forms through VCF. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `tier3.js` (71 lines): S19.08d1 (W14): tier 3 check: tier 2 plus write-back by any client, not only through VCF. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/pathways/`
 - `engine-steps.js` (17 lines): S14.09a: an engine pathway (one entry of `evaluate(...).pathways`) in the shape the pathway form already takes (S12.10a), so the same
@@ -397,13 +398,13 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/vcf/`
 - `bundle.js` (38 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
-- `client.js` (164 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
+- `client.js` (204 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 
 ### `terminology/`
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 133 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-canonical.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `extract-transaction.test.js`, `extract-writer-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-transaction-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js` ...
+- 138 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-canonical.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `extract-transaction.test.js`, `extract-writer-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-questionnaire-response-db.test.js`, `fhir-transaction-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)

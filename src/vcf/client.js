@@ -10,8 +10,12 @@
 //     It never gives an empty result that looks normal. A 200 answer, including status 'insufficient-context', passes through unchanged.
 //   - /extract only (S5.07a): a refusal VCF means (400, 404, 413, 415, 422 with the contract's { error: { code, message } } body, for example
 //     422 not-final) is not an outage. It comes back as { status: 'refused', httpStatus, error } so the screen can say why. Any other failure is 'unavailable'.
+//   - suggestByHook (S20.05e2): the same question asked through CDS Hooks patient-view, with the prefetch cut from the same Bundle; the answer has the shape of
+//     /suggest, rebuilt from the data VCF puts on the answer and each card. An answer or card without that data is 'unavailable', never a shorter list.
+//     A hook carries no asOf: VCF judges by its own date and says which in `asOf`.
 //   - questionnaire (S5.07e2a) is a GET with no body: { status: 'ok', formStatus, questionnaire }; refusals as for extract.
 // Nothing is written to the record here. PROTOTYPE. Synthetic data only. Not for clinical use.
+const crypto = require('node:crypto');
 const http = require('node:http');
 const https = require('node:https');
 const { clinicDate } = require('../server/clock');
@@ -55,6 +59,37 @@ function remoteUrl(baseUrl, allowedHosts, label = 'VCF', ConfigError = VcfConfig
 const hostList = (v) => (Array.isArray(v) ? v : String(v || '').split(',')).map((h) => String(h).trim().toLowerCase()).filter(Boolean);
 const TOKEN = /^[\x21-\x7e]{16,200}$/;
 
+const EXT = 'com.viberounds.recommendation';
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+// VCF's CDS Hooks answer -> the /suggest answer, or null when anything needed is missing.
+function fromCards(j) {
+  const all = isObj(j) && isObj(j.extension) ? j.extension[EXT] : null;
+  if (!isObj(all) || !['ok', 'insufficient-context'].includes(all.status) || typeof all.demo !== 'boolean'
+    || !['gaps', 'suppressed', 'skipped'].every((k) => Array.isArray(all[k])) || !Array.isArray(j.cards)) return null;
+  const suggestions = []; const pathways = [];
+  for (const card of j.cards) {
+    const x = isObj(card) && isObj(card.extension) ? card.extension[EXT] : null;
+    if (!isObj(x) || typeof x.relationshipId !== 'string' || typeof x.text !== 'string' || typeof x.demo !== 'boolean') return null;
+    const { kind, ...data } = x;
+    if (kind === 'form' && typeof x.formId === 'string' && Number.isInteger(x.formVersion)) suggestions.push({ format: 'vcf/suggestion/1', ...data });
+    else if (kind === 'pathway' && typeof x.pathwayId === 'string') pathways.push(data);
+    else return null;                                             // a kind this EMR does not know is not silently dropped
+  }
+  const { status, reason, asOf, demo, gaps, suppressed, skipped } = all;
+  return { status, ...(reason === undefined ? {} : { reason }), asOf, demo, suggestions, pathways, suppressed, gaps, skipped };
+}
+
+// The prefetch VCF's discovery asks for, cut from the Bundle that /suggest would get.
+function hookRequest(bundle, patientId) {
+  const of = (type) => bundle.entry.filter((e) => e && e.resource && e.resource.resourceType === type);
+  const patient = of('Patient').map((e) => e.resource).find((r) => r.id === patientId);
+  if (!patient) throw new VcfRequestError('the Bundle does not hold the patient in the address');
+  const set = (type) => ({ resourceType: 'Bundle', type: 'searchset', entry: of(type) });
+  return { hook: 'patient-view', hookInstance: crypto.randomUUID(), context: { userId: 'Practitioner/emr', patientId },
+    prefetch: { patient, conditions: set('Condition'), observations: set('Observation'), responses: set('QuestionnaireResponse') } };
+}
+
 function realDay(s) {
   if (typeof s !== 'string' || !DAY.test(s)) return false;
   const d = new Date(s + 'T00:00:00Z');
@@ -72,7 +107,7 @@ function createVcfClient(opts = {}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1) throw new VcfConfigError('timeoutMs must be a positive whole number');
   const now = opts.now || (() => new Date());
 
-  function post(pathname, params, body, passRefusals) {
+  function post(pathname, params, body, passRefusals, read) {
     const get = body === undefined;                              // a GET carries no patient data at all
     const text = get ? '' : JSON.stringify(body);
     const bytes = Buffer.byteLength(text);
@@ -108,6 +143,7 @@ function createVcfClient(opts = {}) {
             if (!j || j.resourceType !== 'Questionnaire') return finish(unavailable('VCF answer is not a Questionnaire'));
             return finish({ status: 'ok', formStatus: String(res.headers['x-vcf-status'] || 'not given'), questionnaire: j });
           }
+          if (read) return finish(read(j) || unavailable('VCF answer does not carry the data this EMR needs'));
           if (!j || typeof j !== 'object' || Array.isArray(j) || typeof j.status !== 'string') return finish(unavailable('VCF answer has no status'));
           finish(j);
         });
@@ -133,6 +169,10 @@ function createVcfClient(opts = {}) {
     suggest(bundle, o) {
       const { asOf, patientId } = common(bundle, o);
       return post('/suggest', { asOf, patientId }, bundle);
+    },
+    suggestByHook(bundle, o) {
+      const { patientId } = common(bundle, o);
+      return post('/cds-services/vcf-form-suggestions', {}, hookRequest(bundle, patientId), false, fromCards);
     },
     prefill(bundle, o) {
       const { asOf, patientId } = common(bundle, o);
