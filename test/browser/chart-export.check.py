@@ -54,7 +54,9 @@ try:
             check(tag + 'no page error ' + str(errors), not errors); check(tag + 'no outside request', not outside)
             ctx.close()
             for user in ('nurse', 'viewer', 'lab'):
-                c2, p2, e2, o2 = session(user); open_chart(p2, pid)
+                c2, p2, e2, o2 = session(user)
+                if user == 'lab': check(tag + 'lab is refused the chart', p2.evaluate('async (id) => (await api("/patients/" + id + "/chart")).status', pid) == 403)
+                else: open_chart(p2, pid)
                 check(tag + user + ' does not see the button', not p2.is_visible('#exportChart') and not e2 and not o2)
                 c2.close()
         b.close()

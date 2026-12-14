@@ -5,6 +5,11 @@ import json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+def until(pg, js, arg=None, timeout=15000):   # polls: the page's Content-Security-Policy can make wait_for_function fail
+    for _ in range(timeout // 100):
+        if pg.evaluate(js, arg): return
+        pg.wait_for_timeout(100)
+    raise TimeoutError(js)
 admin = os.environ['EMR_TEST_ADMIN_URL']; market = os.environ['EMR_MARKET_DIR']; db = 'emr_epf_' + uuid.uuid4().hex[:8]; PW = 'correct horse battery'
 url = urlparse(admin)._replace(path='/' + db).geturl()
 tmp = tempfile.mkdtemp(prefix='emr-epf-'); content = os.path.join(tmp, 'installed')
@@ -38,7 +43,7 @@ try:
         def open_chart(pg, pid):
             pg.evaluate('async (id) => { const r = await api("/patients/" + id + "/chart"); open_(r.body.patient); }', pid)
             pg.wait_for_selector('#opened', state='visible')
-        def said(pg, el, part): pg.wait_for_function('a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
+        def said(pg, el, part): until(pg, 'a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
         def fits(pg): return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         shots = os.environ.get('EMR_SHOTS')
         for user, w in (('doc', 1280), ('nurse', 390), ('viewer', 1280)):
@@ -72,17 +77,17 @@ try:
                 box.fill('abc')
                 check(tag + 'typing a value completes its step', pg.eval_on_selector('select[data-link-id="step.recheck"]', 's => s.value') == 'completed')
                 pg.select_option('select[data-link-id="step.recheck"]', 'not-done'); pg.click('#pathwayReview')
-                pg.wait_for_function('() => document.getElementById("pathwayFillStatus").textContent.includes("is completed")', timeout=15000)
+                until(pg, '() => document.getElementById("pathwayFillStatus").textContent.includes("is completed")', timeout=15000)
                 check(tag + 'a value on a step answered not-done is refused in words, nothing to save', not pg.is_visible('#pathwaySave'))
                 pg.select_option('select[data-link-id="step.recheck"]', 'completed'); box.fill('99'); pg.click('#pathwayReview'); pg.click('#pathwaySave')
-                pg.wait_for_function('() => document.getElementById("pathwayFillStatus").textContent.includes("plausible")', timeout=15000)
+                until(pg, '() => document.getElementById("pathwayFillStatus").textContent.includes("plausible")', timeout=15000)
                 check(tag + 'an implausible value is refused by the server, nothing saved', 'Saved' not in pg.inner_text('#pathwayFillStatus') and pg.evaluate('async (id) => (await api("/patients/" + id + "/vitals")).body.vitals.length', pid) == 0)
                 box.fill('38.4'); pg.click('#pathwayReview')
                 check(tag + 'the review shows the value', 'value 38.4' in pg.inner_text('#pathwaySummary'))
                 pg.click('#pathwaySave'); said(pg, 'pathwayFillStatus', 'Saved, version 1')
                 check(tag + 'the saved answer is listed with the form still open', 'Recheck' in pg.inner_text('#pathwaySaved') or 'recheck' in pg.inner_text('#pathwaySaved').lower())
                 check(tag + 'the temperature is in the chart vitals', pg.evaluate('async (id) => (await api("/patients/" + id + "/vitals")).body.vitals.length', pid) == 1)
-                pg.wait_for_function('() => !document.querySelector("#workspaceElements li[data-element=\'core.body-temperature\']")', timeout=15000)
+                until(pg, '() => !document.querySelector("#workspaceElements li[data-element=\'core.body-temperature\']")', timeout=15000)
                 check(tag + 'the checklist no longer asks for the temperature', 'No element is asked' in pg.inner_text('#workspaceElements'))
                 check(tag + 'the form is still open after the checklist was read again', pg.is_visible('#pathwayFill'))
                 check(tag + 'no sideways scroll after saving', fits(pg))

@@ -1,0 +1,71 @@
+name: Browser checks
+
+# S0.12: headless Chromium over the EMR, VCF, Cohort and Case screens. The other repos are read at their current main.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+      EMR_VCF_DIR: ${{ github.workspace }}/vcf
+      EMR_MARKET_DIR: ${{ github.workspace }}/market
+      EMR_COHORT_DIR: ${{ github.workspace }}/cohort
+      EMR_CASE_DIR: ${{ github.workspace }}/case
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: emr
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Context-Forms---VCF
+          path: vcf
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---Marketplace
+          path: market
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Clinical-Analytics-App
+          path: cohort
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App
+          path: case
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          for d in emr cohort case; do (cd $d && npm ci); done
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+          npm install -g playwright@1.63.0
+          playwright_root=$(npm root -g)
+          echo "NODE_PATH=$playwright_root" >> "$GITHUB_ENV"
+          node "$playwright_root/playwright/cli.js" install chromium
+      - name: Browser checks
+        working-directory: emr
+        run: bash scripts/browser-checks.sh

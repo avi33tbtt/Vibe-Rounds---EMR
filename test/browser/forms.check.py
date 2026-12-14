@@ -4,6 +4,11 @@ import json, os, socket, subprocess, sys, time, urllib.request, uuid
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+def until(pg, js, arg=None, timeout=15000):   # polls: the page's Content-Security-Policy can make wait_for_function fail
+    for _ in range(timeout // 100):
+        if pg.evaluate(js, arg): return
+        pg.wait_for_timeout(100)
+    raise TimeoutError(js)
 admin = os.environ['EMR_TEST_ADMIN_URL']; vcfdir = os.environ['EMR_VCF_DIR']; db = 'emr_ui_' + uuid.uuid4().hex[:8]; PW = 'correct horse battery'
 url = urlparse(admin)._replace(path='/' + db).geturl()
 def node(code): subprocess.run(['node', '-e', code], cwd=root, check=True, env=dict(os.environ, DBURL=url, DB=db, PW=PW))
@@ -40,7 +45,7 @@ try:
             def open_chart(pg, pid):
                 pg.evaluate('async (id) => { const r = await api("/patients/" + id + "/chart"); open_(r.body.patient); }', pid)
                 pg.wait_for_selector('#opened', state='visible')
-            def said(pg, el, part): pg.wait_for_function('a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
+            def said(pg, el, part): until(pg, 'a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
             def fits(pg): return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
             ctx, pg, errors, outside = session('doc')
             pid = pg.evaluate('async (f) => (await api("/patients", { family: f, given: "Dev", gender: "male", birthDate: "1990-01-01" })).body.patient.id', f'Fever{w}')
@@ -71,7 +76,7 @@ try:
             check(tag + 'case Bundle downloaded, complaint inside as an Observation', data.get('resourceType') == 'Bundle' and any(e['resource']['resourceType'] == 'Observation' and any(c.get('code') == 'complaint' for k in e['resource'].get('category', []) for c in k.get('coding', [])) for e in data['entry']))
             check(tag + 'no sideways scroll', fits(pg))
             c2, p2, e2, o2 = session('nurse'); open_chart(p2, pid)
-            p2.wait_for_function('document.getElementById("formStatus").textContent !== ""', timeout=15000)
+            until(p2, 'document.getElementById("formStatus").textContent !== ""', timeout=15000)
             check(tag + 'nurse cannot save', p2.locator('#formSave:visible').count() == 0 and not e2 and not o2); c2.close()
             check(tag + 'no page error ' + str(errors), not errors); check(tag + 'no outside request', not outside)
             ctx.close()

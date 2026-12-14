@@ -5,6 +5,11 @@ import json, os, socket, subprocess, sys, time, urllib.request, uuid
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+def until(pg, js, arg=None, timeout=15000):   # polls: the page's Content-Security-Policy can make wait_for_function fail
+    for _ in range(timeout // 100):
+        if pg.evaluate(js, arg): return
+        pg.wait_for_timeout(100)
+    raise TimeoutError(js)
 admin = os.environ['EMR_TEST_ADMIN_URL']; vcfdir = os.environ['EMR_VCF_DIR']; market = os.environ['EMR_MARKET_DIR']; db = 'emr_ui_' + uuid.uuid4().hex[:8]; PW = 'correct horse battery'
 url = urlparse(admin)._replace(path='/' + db).geturl()
 def node(code): subprocess.run(['node', '-e', code], cwd=root, check=True, env=dict(os.environ, DBURL=url, DB=db, PW=PW))
@@ -39,7 +44,7 @@ try:
         def open_chart(pg, pid):
             pg.evaluate('async (id) => { const r = await api("/patients/" + id + "/chart"); open_(r.body.patient); }', pid)
             pg.wait_for_selector('#opened', state='visible')
-        def said(pg, el, part): pg.wait_for_function('a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
+        def said(pg, el, part): until(pg, 'a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
         def fits(pg): return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         # (user, width): doctor 1200 px and nurse 375 px see the pathway; viewer and lab never ask.
         for user, w in (('doc', 1200), ('nurse', 375), ('viewer', 1200), ('lab', 375)):

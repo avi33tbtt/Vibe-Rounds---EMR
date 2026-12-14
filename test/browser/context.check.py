@@ -5,6 +5,11 @@ import json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+def until(pg, js, arg=None, timeout=15000):   # polls: the page's Content-Security-Policy can make wait_for_function fail
+    for _ in range(timeout // 100):
+        if pg.evaluate(js, arg): return
+        pg.wait_for_timeout(100)
+    raise TimeoutError(js)
 admin = os.environ['EMR_TEST_ADMIN_URL']; market = os.environ['EMR_MARKET_DIR']; db = 'emr_ctx_' + uuid.uuid4().hex[:8]; PW = 'correct horse battery'
 url = urlparse(admin)._replace(path='/' + db).geturl()
 tmp = tempfile.mkdtemp(prefix='emr-ctx-'); content = os.path.join(tmp, 'installed')
@@ -38,7 +43,7 @@ try:
         def open_chart(pg, pid):
             pg.evaluate('async (id) => { const r = await api("/patients/" + id + "/chart"); open_(r.body.patient); }', pid)
             pg.wait_for_selector('#opened', state='visible')
-        def said(pg, el, part): pg.wait_for_function('a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
+        def said(pg, el, part): until(pg, 'a => document.getElementById(a[0]).textContent.includes(a[1])', arg=[el, part], timeout=15000)
         def fits(pg): return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         shots = os.environ.get('EMR_SHOTS')
         for user, w in (('doc', 1280), ('nurse', 390), ('viewer', 1280)):
@@ -68,7 +73,7 @@ try:
                 pg.click('li[data-element="core.body-temperature"] button')
                 check(tag + 'an empty value is refused in words', 'Enter a value' in temp.inner_text())
                 pg.fill('#ws-core-body-temperature', '99'); pg.click('li[data-element="core.body-temperature"] button')
-                pg.wait_for_function('() => document.querySelector("li[data-element] .error").textContent.includes("plausible")', timeout=15000)
+                until(pg, '() => document.querySelector("li[data-element] .error").textContent.includes("plausible")', timeout=15000)
                 check(tag + 'an implausible value is refused by the server, still listed', pg.locator('#workspaceElements li[data-element="core.body-temperature"]').count() == 1)
                 pg.fill('#ws-core-body-temperature', '38.6'); pg.click('li[data-element="core.body-temperature"] button')
                 said(pg, 'workspaceStatus', 'Saved Body temperature')
