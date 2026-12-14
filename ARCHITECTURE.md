@@ -76,7 +76,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `.github/workflows/`
 - `browser.yml` (71 lines)
-- `ci.yml` (55 lines)
+- `ci.yml` (83 lines)
 
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
@@ -134,7 +134,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (78 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1303 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1306 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -205,7 +205,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S24.md` (10 lines): Tracker S24 (open rows only)
 - `S25.md` (27 lines): Tracker S25 (open rows only)
 - `S26.md` (8 lines): Tracker S26 (open rows only)
-- `S27.md` (23 lines): Tracker S27 (open rows only)
+- `S27.md` (24 lines): Tracker S27 (open rows only)
 - `S28.md` (16 lines): Tracker S28 (open rows only)
 - `S29.md` (14 lines): Tracker S29 (open rows only)
 - `S3.md` (5 lines): Tracker S3 (open rows only)
@@ -261,7 +261,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `scripts/`
 - `backup.js` (59 lines): S8.14a (E7.3): back up and restore the stack's database with pg_dump and pg_restore. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
-- `hapi.js` (109 lines): S19.04 (W10): a stock HAPI FHIR test server, started with one command and loaded with synthetic patients. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `hapi.js` (133 lines): S19.04 (W10): a stock HAPI FHIR test server, started with one command and loaded with synthetic patients. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `install-content.js` (17 lines): S14.02: npm run content:install -- <Marketplace folder> [target folder]. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `live-smoke.js` (85 lines): S12.14c: smoke test for the live EMR + VCF pair. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `loopback-only.js` (9 lines): S8.13b: preloaded (node -r) by the stack for the two analytics apps, which listen on every network address when no host is given.
@@ -306,8 +306,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `schema.js` (22 lines): S3.02b (E3.1): create the analytics feed tables public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,
 
 ### `src/fhir/`
-- `capability.js` (45 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `search.js` (39 lines): S19.03c (W09): FHIR search parameters for the read layer. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `capability.js` (46 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `search.js` (44 lines): S19.03c (W09): FHIR search parameters for the read layer. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/import/`
 - `check-bundle.js` (58 lines): S8.12c1 (E7.1): checks a FHIR Bundle that someone wants to import. Pure: no database, no network, nothing stored. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -316,7 +316,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `limits.js` (7 lines): S12.16: the size limit of one file on the Import tab, in bytes. Only POST /api/import/stage may carry a body this large; every other
 
 ### `src/interop/`
-- `adapter.js` (88 lines): S27.03a (W158): the source adapter: capability discovery and one canonical read of one patient from any source described in registry/. PROTOTYPE. Synthetic data only. Not
+- `adapter.js` (89 lines): S27.03a (W158): the source adapter: capability discovery and one canonical read of one patient from any source described in registry/. PROTOTYPE. Synthetic data only. Not
 - `registry.js` (89 lines): S27.02 (W157): the registry of FHIR sources: one version-controlled JSON config per source in a folder (registry/). Pure apart from reading that folder.
 
 ### `src/pathways/`

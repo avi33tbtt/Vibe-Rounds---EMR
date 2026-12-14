@@ -36,10 +36,22 @@ jobs:
         env:
           EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
 
-  # S19.04 (W10): the stock HAPI test server, started with one command, loaded with synthetic patients and read back. Needs only Docker and Node (no npm install).
+  # S19.04 (W10): the stock HAPI test server, started with one command, loaded with synthetic patients and read back. The load needs only Docker and Node; the comparison after it needs PostgreSQL and the two apps.
   hapi:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,6 +59,22 @@ jobs:
           node-version: 22
       - name: Start HAPI, load the patients, read them back
         run: npm run hapi
+      # S19.05 (W11): the Case and Cohort connectors, as they are on their main branch, read the same records from our EMR and from HAPI.
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App
+          path: apps/case
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Clinical-Analytics-App
+          path: apps/cohort
+      - name: Install (EMR and both apps)
+        run: npm ci && npm ci --prefix apps/case && npm ci --prefix apps/cohort
+      - name: Compare what the connectors read from our EMR and from HAPI
+        run: node scripts/compare-sources.js apps/case apps/cohort
+        env:
+          EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+          HAPI_BASE: http://localhost:8090/fhir
       - name: Server log (when it failed)
         if: failure()
         run: docker logs vibe-hapi 2>&1 | tail -80

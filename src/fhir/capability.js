@@ -4,7 +4,7 @@
 const FHIR_VERSION = '4.0.1';
 const FHIR_TYPES = Object.freeze(['Patient', 'Encounter', 'Condition', 'Observation', 'MedicationRequest', 'AllergyIntolerance']);   // D-19b
 const DATE = '2026-12-14';
-const { searchParamsOf } = require('./search');
+const { searchParamsOf, includesOf } = require('./search');
 const SP_TYPE = { patient: 'reference', _id: 'token', code: 'token' };
 
 // `types` is a list of {type, interactions: ['read', ...]}; the default is what is built now.
@@ -36,6 +36,7 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
         type,
         interaction: interactions.map((code) => ({ code })),
         versioning: 'versioned',
+        searchInclude: interactions.includes('search-type') && includesOf(type).length ? includesOf(type) : undefined,
         searchParam: interactions.includes('search-type') ? searchParamsOf(type).map((name) => ({ name, type: SP_TYPE[name] })) : undefined,
       })),
     }],

@@ -9,11 +9,16 @@ const ID = /^[A-Za-z0-9.-]{1,64}$/;
 const CODE_PATH = Object.freeze({ Condition: 'code', Observation: 'code', AllergyIntolerance: 'code', MedicationRequest: 'medicationCodeableConcept' });
 const PARAMS = (type) => ['_count', '_offset', ...(type === 'Patient' ? ['_id'] : ['patient']), ...(CODE_PATH[type] ? ['code'] : [])];
 const searchParamsOf = (type) => PARAMS(type).filter((p) => p !== '_count' && p !== '_offset');
+// S19.05: the one `_include` accepted. The Case and Cohort connectors ask for it by default. Our EMR keeps the medication code inside MedicationRequest
+// (medicationCodeableConcept), so there is no Medication resource to add: the answer is the same with it or without it, and nothing is silently missing.
+const INCLUDES = Object.freeze({ MedicationRequest: ['MedicationRequest:medication'] });
+const includesOf = (type) => INCLUDES[type] || [];
 
 function parseSearch(type, query) {
   const problems = [], q = query || {}, allowed = new Set(PARAMS(type));
   for (const [k, v] of Object.entries(q)) {
-    if (!allowed.has(k)) problems.push(`the search parameter "${String(k).slice(0, 40)}" is not supported for ${type} (supported: ${PARAMS(type).join(', ')})`);
+    if (k === '_include' && includesOf(type).length) { if (!includesOf(type).includes(v)) problems.push(`"_include" for ${type} can only be ${includesOf(type).join(', ')}`); }
+    else if (!allowed.has(k)) problems.push(`the search parameter "${String(k).slice(0, 40)}" is not supported for ${type} (supported: ${PARAMS(type).join(', ')})`);
     else if (typeof v !== 'string') problems.push(`"${k}" must be given once, as a single value`);
   }
   if (problems.length) return { ok: false, problems };
@@ -36,4 +41,4 @@ function parseSearch(type, query) {
   return problems.length ? { ok: false, problems } : out;
 }
 
-module.exports = { parseSearch, searchParamsOf, CODE_PATH, DEFAULT_COUNT, MAX_COUNT };
+module.exports = { parseSearch, searchParamsOf, includesOf, CODE_PATH, DEFAULT_COUNT, MAX_COUNT };
