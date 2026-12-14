@@ -2,13 +2,14 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: M2 first open row, W156 / S27.01 (interoperability design note), per `ORDER.md`. T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: M2 next open row, W09 / S19.03 (EMR FHIR read and search layer; thin, see `docs/FHIR_CONNECT_ASSESSMENT.md`). W156 done (`docs/INTEROP_DESIGN.md`). T11 done: M10 W73 to W77 and S28.01 to S28.03 all `[x]`. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-14 | W156 | S27.01 done: `docs/INTEROP_DESIGN.md` (four parts, what exists vs not built, D-26f and D-26g confirmed, what is not claimed); docs only; two owner points, none blocking |
 | 2026-12-14 | T11 | test stop done: EMR 543 pass / 0 fail / 0 skipped on PostgreSQL 16 (TZ=UTC, VCF, VCC, Case, Cohort, Market clones set); Marketplace 321 pass; Cohort, VCF, VCC, Case `npm test` exit 0; no fixes needed; W73, W74, W75, S25.02, S25.03 ticked; W171 and W172 stay unblocked; tracker only |
 | 2026-12-14 | W171, W172 | S34.13 and S34.14 unblocked by the owner (`[!]` to `[ ]`); built when their turn comes; their conditions stay in the rows (licensed `Loinc.csv` never committed, labels unreviewed until a named clinician reviews them, verify \`$translate\` first); tracker only |
 | 2026-12-14 | W168 | S34.10 `[x]` (Cohort `6785f9e`): a disease-profile package imports into `disease-modules/` after the loader's checks; an unreviewed non-demo package is refused; tests pass; tracker only here |
