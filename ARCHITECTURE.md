@@ -41,6 +41,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | auth / permissions | `src/auth/*` (sign-in limit: `throttle.js`), `test/auth-db.test.js`, `test/server-auth-db.test.js`, `test/login-throttle.test.js` |
 | time / offsets | `src/server/clock.js`, `src/store/validate.js` |
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
+| FHIR read layer and CapabilityStatement (S19.03a, S19.03b; read of six types, session, permission, audit; search is S19.03c) | `src/fhir/capability.js`, `src/server/fhir.js`, `test/fhir-capability.test.js`, `test/server-fhir-db.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | staged import (S8.12c: checker, staging store, table) | `src/import/check-bundle.js`, `src/store/import-staging.js`, `src/server/import-stage.js`, `migrations/0009_import_staging.sql`, `test/import-*.test.js` (accept all: `acceptAll` in `import-staging.js`, `test/import-accept-all.test.js`) |
 | the whole stack with one command (S8.13) | `scripts/stack.js`, `scripts/loopback-only.js`, `test/stack.test.js`, `test/stack-e2e.test.js` (`npm run stack:e2e`); HTTPS: `scripts/tls-proxy.js`, `test/stack-https.test.js` |
@@ -308,6 +309,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `fhir-export.js` (26 lines): S8.12a (E7.1): FHIR export of one patient's whole chart. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `fhir.js` (src/server, 40 lines): S19.03a, S19.03b (W09): `GET /api/fhir/metadata` and `GET /api/fhir/:Type/:id` (Patient, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance); permission and audit through the store; OperationOutcome errors; 410 for entered in error. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `capability.js` (src/fhir, 35 lines): S19.03a (W09): the CapabilityStatement builder; states only what is built. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `host.js` (13 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.
