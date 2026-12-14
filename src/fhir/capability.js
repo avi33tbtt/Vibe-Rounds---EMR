@@ -17,8 +17,8 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
     date: DATE,
     publisher: 'Vibe Rounds (prototype)',
     kind: 'instance',
-    description: 'PROTOTYPE. Synthetic data only. Not for clinical use. Reads over the EMR resource store; every call is permission checked and audited. ' + (smart
-        ? 'A call needs a signed-in session or a SMART Backend Services access token (read only; the token\'s scopes and the client\'s role both apply). No app launch yet.'
+    description: 'PROTOTYPE. Synthetic data only. Not for clinical use. Reads over the EMR resource store, and one write: a transaction Bundle of Observation PUT entries (POST /api/fhir). Every call is permission checked and audited. ' + (smart
+        ? 'A call needs a signed-in session or a SMART Backend Services access token (reads need r or s scopes; the one write needs the scope system/Observation.c; the token\'s scopes and the client\'s role both apply). No app launch yet.'
         : 'Every call needs a signed-in session. No SMART on FHIR yet.'),
     software: { name: 'Vibe Rounds EMR (FHIR edition)', version: '0.0.0' },
     implementation: { description: 'Vibe Rounds EMR prototype' },
@@ -26,10 +26,10 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
     format: ['application/fhir+json', 'json'],
     rest: [{
       mode: 'server',
-      interaction: [{ code: 'transaction', documentation: 'POST /api/fhir: a transaction Bundle of Observation PUT entries (VCF $extract), signed-in doctor or nurse, all or none (S20.04d3a). Not batch; no other type.' }],
+      interaction: [{ code: 'transaction', documentation: 'POST /api/fhir: a transaction Bundle of Observation PUT entries (VCF $extract), doctor or nurse (a signed-in session, or a token with system/Observation.c), all or none. Not batch; no other type. Each PUT is part of the transaction only: a stand-alone update (PUT Observation/<id>) is not built, so `update` is not claimed.' }],
       documentation: 'Identified records. A signed-in session cookie is required; the role decides which types can be read. Records entered in error are not returned (410).',
       security: smart
-        ? { cors: false, description: 'Session cookie (HttpOnly) or a SMART Backend Services bearer token (client_credentials, signed JWT, system/ scopes, read only).',
+        ? { cors: false, description: 'Session cookie (HttpOnly) or a SMART Backend Services bearer token (client_credentials, signed JWT, system/ scopes: r and s to read and search, and system/Observation.c alone to send the $extract transaction; no other write).',
             service: [{ coding: [{ system: 'http://terminology.hl7.org/CodeSystem/restful-security-service', code: 'SMART-on-FHIR' }] }],
             extension: [{ url: 'http://fhir-registry.smarthealthit.org/StructureDefinition/oauth-uris', extension: [{ url: 'token', valueUri: smart.tokenUrl }] }] }
         : { description: 'Session cookie (HttpOnly). SMART on FHIR is not built (S19.09).' },

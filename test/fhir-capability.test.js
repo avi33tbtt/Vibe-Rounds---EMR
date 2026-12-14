@@ -20,6 +20,16 @@ test('R4 server statement with the six D-19b types, read and search, nothing mor
   assert.match(c.description, /Synthetic data only/);
 });
 
+test('the one write is stated, and only that: transaction, no update; the write scope is named only with SMART', () => {
+  for (const smart of [undefined, { tokenUrl: 'http://x/api/fhir/auth/token' }]) {
+    const c = capabilityStatement({ smart }), rest = c.rest[0];
+    assert.deepStrictEqual(rest.interaction.map((i) => i.code), ['transaction']);
+    assert.ok(!JSON.stringify(c).includes('"update"') && !JSON.stringify(c).includes('"create"'), 'no update or create interaction is claimed');
+    assert.match(rest.interaction[0].documentation, /not claimed/);
+    assert.strictEqual(/system\/Observation\.c/.test(JSON.stringify(rest.security)) && /system\/Observation\.c/.test(c.description), !!smart, 'the write scope is named exactly when bearer tokens are accepted');
+  }
+});
+
 const { parseSearch } = require('../src/fhir/search');
 test('parseSearch: supported parameters, defaults, and refusals in words', () => {
   assert.deepStrictEqual(parseSearch('Condition', { patient: 'Patient/pt-1', code: 'http://snomed.info/sct|44054006', _count: '5' }),
