@@ -43,7 +43,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | FHIR read layer and CapabilityStatement (S19.03a to d; read and search of six types, session, permission, audit) | `src/fhir/capability.js`, `src/fhir/search.js`, `src/server/fhir.js`, `test/fhir-capability.test.js`, `test/server-fhir-db.test.js`, `test/fhir-validator-db.test.js` |
 | FHIR source registry (S27.02; one config per source, closed schema, no credentials) | `registry/`, `src/interop/registry.js`, `test/interop-registry.test.js` |
-| Source adapter (S27.03a; discovery and canonical patient read, auth passed in by the caller) | `src/interop/adapter.js`, `test/interop-adapter.test.js` |
+| Source adapter (S27.03a; discovery and canonical patient read, auth passed in by the caller) | `src/interop/adapter.js`, `test/interop-adapter.test.js`, `test/interop-adapter-emr-db.test.js` |
 | SMART on FHIR (S19.09a, b; scopes, client registry, discovery body; endpoints come in S19.09c) | `docs/SMART_DESIGN.md`, `src/smart/scopes.js`, `src/smart/clients.js`, `src/smart/discovery.js`, `test/smart-registry.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
 | staged import (S8.12c: checker, staging store, table) | `src/import/check-bundle.js`, `src/store/import-staging.js`, `src/server/import-stage.js`, `migrations/0009_import_staging.sql`, `test/import-*.test.js` (accept all: `acceptAll` in `import-staging.js`, `test/import-accept-all.test.js`) |
@@ -68,7 +68,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (452 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (453 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (51 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -134,7 +134,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (78 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1302 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1303 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -388,7 +388,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 122 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js` ...
+- 123 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)
