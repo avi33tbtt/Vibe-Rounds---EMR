@@ -11,6 +11,7 @@
 | S22 FHIR Studio inside VCF | 0 / 13 | [tracker/S22.md](../tracker/S22.md) | [stages/S22-studio.md](../stages/S22-studio.md) |
 | S23 Studio analytics (NEW) | 0 / 10 | [tracker/S23.md](../tracker/S23.md) | [stages/S23-S24-analytics-release.md](../stages/S23-S24-analytics-release.md) |
 | S24 Release (NEW) | 0 / 5 | [tracker/S24.md](../tracker/S24.md) | [stages/S23-S24-analytics-release.md](../stages/S23-S24-analytics-release.md) |
+| S25 Product: publishers, trust, standard library (NEW) | 0 / 17 | [tracker/S25.md](../tracker/S25.md) | [stages/S25-product-library.md](../stages/S25-product-library.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 9 / 13 (2 parked) | [tracker/S14.md](../tracker/S14.md) | [stages/S14-context-engine.md](../stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [tracker/S15.md](../tracker/S15.md) | [stages/S15-contextual-emr-core.md](../stages/S15-contextual-emr-core.md) |
 | S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 10 (1 parked, 1 moved to S20) | [tracker/S16.md](../tracker/S16.md) | [stages/S16-S17-followup-authoring.md](../stages/S16-S17-followup-authoring.md) |

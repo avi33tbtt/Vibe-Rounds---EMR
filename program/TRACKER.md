@@ -26,6 +26,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M5 | Studio analytics | 0 / 11 | [plan/M5.md](plan/M5.md) |
 | M6 | Profile packs and EMR features | 0 / 16 | [plan/M6.md](plan/M6.md) |
 | M7 | Content review, Connectome and owner checks | 1 / 7 | [plan/M7.md](plan/M7.md) |
+| M9 | Product: publishers, trust, standard library (before M8) | 0 / 18 | [plan/M9.md](plan/M9.md) |
 | M8 | Release | 0 / 5 | [plan/M8.md](plan/M8.md) |
 
 Map of the whole plan: `FHIR_STACK_PLAN.md`. Stage counts and parked items: `plan/STAGES.md`. Found issues: `tracker/LATER.md`.
@@ -33,9 +34,12 @@ Map of the whole plan: `FHIR_STACK_PLAN.md`. Stage counts and parked items: `pla
 ## Direction (owner 2026-12-14, E-12)
 Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FHIR R4 resources; earlier "openEHR-like" wording was wrong, see the assessment). VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source through standards (FHIR R4, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART). **One recommender: VCF.** Our EMR already stores FHIR R4 resources (versioned, in PostgreSQL) and is one FHIR source, a client of VCF, and the reference for other EMRs; its core stands on its own. A stock HAPI server is the proof. Automatic adaptation to an uploaded profile is out of scope; a validation report is in (S21.02). Note: `stages/S19-S21-fhir-native.md`. Audit: `AUDIT_2026-12-14.md`.
 
+## Product direction (owner 2026-12-14, E-13)
+The work is now productization, not only integration. The Marketplace is open: anyone (person, lab, hospital, government) publishes; each EMR admin chooses what to trust. AI fills the Marketplace with drafts, clinicians review, and the reviewed set becomes the Vibe Rounds standard library, with other publishers beside it. Items can be linked (pathway, its Case analytics, its Cohort analytics) so using a pathway offers its analytics. The Connectome shows content from one, several or all publishers. Plan: `plan/M9.md`, note `stages/S25-product-library.md`.
+
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |
 | 2026-12-14 | S18.02, W05 | `[~]` `market-sync.js` + vendored VCC `reader.js`/`sync.js`; the two list files are read from the local clone and verified; 3 tests pass |
 | 2026-12-14 | S0.12a, W04 | existing browser checks run in CI, green; `CI` fixed (ubuntu-24.04); S0.12b (VCC graph, Import tab checks) open |
-| 2026-12-14 | plan | work list split into `plan/M1.md` to `M8.md` (W01 to W71); W04 set to `[~]`; no code changed |
