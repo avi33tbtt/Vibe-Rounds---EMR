@@ -49,7 +49,7 @@ test('a server that cannot be reached fails with words, not a crash', async () =
 
 test('the command line accepts tier 1 with an http base and nothing else', () => {
   assert.deepStrictEqual(parse(['--tier', '1', '--base', 'http://h/fhir/']), { tier: '1', base: 'http://h/fhir' });
-  assert.throws(() => parse(['--tier', '3', '--base', 'http://h']), /only --tier 1 and --tier 2/);   // S20.04d4a: tier 2 exists
+  assert.throws(() => parse(['--tier', '4', '--base', 'http://h']), /only --tier 1, --tier 2 and --tier 3/);   // S19.08d1: tier 3 exists
   assert.throws(() => parse(['--tier', '1', '--base', 'ftp://h']), /http/);
   assert.throws(() => parse(['--tier', '1', '--frob', 'x']), /usage/);
 });

@@ -84,9 +84,9 @@ test('a VCF that cannot be reached fails with words, not a crash', async () => {
   assert.deepStrictEqual(failed(r), ['$populate']); assert.match(r.checks.at(-1).detail, /refused/);
 });
 
-test('tier-check --tier 2 needs --vcf; tier 3 and unknown options are refused', () => {
+test('tier-check --tier 2 needs --vcf; tier 4 and unknown options are refused', () => {
   assert.strictEqual(parse(['--tier', '2', '--base', 'http://h/fhir', '--vcf', 'http://v/']).tier, '2');
   assert.throws(() => parse(['--tier', '2', '--base', 'http://h/fhir']), /--vcf/);
-  assert.throws(() => parse(['--tier', '3', '--base', 'http://h/fhir']), /only --tier 1 and --tier 2/);
+  assert.throws(() => parse(['--tier', '4', '--base', 'http://h/fhir']), /only --tier 1, --tier 2 and --tier 3/);
   assert.strictEqual(parse(['--tier', '1', '--base', 'http://h/fhir/']).base, 'http://h/fhir');
 });
