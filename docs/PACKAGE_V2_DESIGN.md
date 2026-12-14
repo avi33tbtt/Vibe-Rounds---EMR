@@ -1,7 +1,7 @@
 # Package format v2: design note (S28.00 / W95, S25.01 / W72, S25.02 / W73)
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-14. **Docs only: no code in any repo was changed for this note.**
-> Status: **DRAFT for the owner.** W95 and W72 stay `[ ]` until the owner answers Q1 to Q10 below. W73 (the format change itself) is built only after that.
+> Status: **OWNER ANSWERS RECORDED 2026-12-14 (section 7).** Q1 to Q9 taken as the recommendations (owner said "do next"); Q10 only partly answered, so W95 and W72 stay `[ ]` for D-26k. W73 (the format change itself) may start; it is built in the Marketplace repo.
 
 ## 1. What this note is for
 
@@ -102,3 +102,17 @@ Old items must keep reading at every step: the `test/market-sync.test.js`, `test
 - No signature was created or checked: `ccis-sign` was not run, and `release.json` is a proposal only.
 - E5 shows an unknown-type entry is not offered by the EMR; it was not tested whether every other path (for example a pack naming such a part) also leaves it out.
 - The count of items per status is from the Marketplace at `06ead6c`.
+
+## 7. Owner answers (recorded 2026-12-14)
+
+The owner replied "do next and push. name - Vibe Rounds". Read as follows; correct any line that is wrong.
+
+| Q | Recorded answer | Source |
+|---|---|---|
+| Q1 to Q9 | **Yes, as recommended** in section 4 | "do next" after the note was presented with a recommendation per question |
+| Q3 / Q4 | The first publisher is named **Vibe Rounds**, publisher id `vibe-rounds` (fits `^[a-z0-9][a-z0-9-]{1,31}$`). Own source, own lists, own signature. The owner holds the private key; `trusted-keys.json` stays owner-only | "name - Vibe Rounds" |
+| Q10 | **Not answered.** "Vibe Rounds" is a publisher (an organisation), not a named clinical reviewer, so it does not satisfy D-26k. No item can be `reviewed`, regular mode offers nothing, and the prototype runs in demo/testing mode. W08 (first-start items) can only mean "nothing" in regular mode | D-26k |
+
+What stays open: a **named clinical reviewer** (person, role, body) for D-26k, and then W08. If "Vibe Rounds" was meant as the reviewer name, say so; a person's name and role are still needed.
+
+Next: W73 / S25.02 in the Marketplace repo (P1 to P3, old items still read), then the small VCC row for the three new types (E5).
