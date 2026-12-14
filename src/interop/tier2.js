@@ -1,12 +1,13 @@
 'use strict';
 // S20.04d4a (W14 / S19.08c): tier 2 check: tier 1 plus SDC forms through VCF. PROTOTYPE. Synthetic data only. Not for clinical use.
-//   checkTier2({ base, vcf, patientId, formId, token, vcfToken, fetch, vcfFetch }) -> { passed, checks: [{ name, ok, detail }] }
+//   checkTier2({ base, vcf, patientId, formId, asOf, token, vcfToken, fetch, vcfFetch }) -> { passed, checks: [{ name, ok, detail }] }
 // Tier 2 (D-19a) = tier 1, and a VCF service can, against the server at `base`:
 //   $populate  Questionnaire/<form>/$populate with `fhirServer` = base reads the patient from the server and fills at least one answer;
-//   $extract   Questionnaire/<form>/$extract with `fhirServer` = base writes the extracted Observations to the server (PUT entries, own ids) and gets a transaction-response;
+//   $extract   Questionnaire/<form>/$extract of that response, marked `completed` (VCF never extracts an in-progress form; a clinician completes it), with `fhirServer` = base writes the extracted Observations to the server (PUT entries, own ids) and gets a transaction-response;
 //   read back  each written Observation is read from the server with the same value;
-//   resend     the same $extract again is accepted and the Observation is unchanged (PUT with its own id).
+//   resend     the same response sent to $extract again (so the same ids) is accepted and the Observation is unchanged (PUT with its own id).
 // This WRITES: Observations for `patientId` (default pt-fever-d, a fixture patient with a temperature). Use a throwaway or synthetic server.
+// `asOf` (optional, YYYY-MM-DD) is sent with $populate only, so the answer does not change with the date (scripts/vcf-hapi.js uses it).
 // `token` is the bearer VCF gives the server (fhirAuthorization, needs the write scope system/Observation.c on our EMR); `fetch` reads the server (add its sign-in);
 // `vcfToken` is VCF's own API token (VCF_API_TOKEN), `vcfFetch` the fetch for VCF (default: fetch). VCF must list `base` in VCF_FHIR_SERVERS. No dependencies.
 const { checkTier1 } = require('./tier1');
@@ -18,7 +19,7 @@ const param = (body, name) => (isObj(body) && Array.isArray(body.parameter) ? bo
 const filled = (qr) => (qr.item || []).filter((i) => Array.isArray(i.answer) && i.answer.length).length;
 const statusOk = (e) => isObj(e) && isObj(e.response) && /^2\d\d\b/.test(String(e.response.status));
 
-async function checkTier2({ base, vcf, patientId = 'pt-fever-d', formId = 'body-temperature', token, vcfToken, fetch: f = fetch, vcfFetch = f }) {
+async function checkTier2({ base, vcf, patientId = 'pt-fever-d', formId = 'body-temperature', asOf, token, vcfToken, fetch: f = fetch, vcfFetch = f }) {
   const t1 = await checkTier1({ base, patientId, fetch: f });
   const checks = t1.checks.map((c) => ({ ...c, name: 'tier 1: ' + c.name }));
   if (!t1.passed) return { passed: false, checks: [...checks, bad('tier 1', 'not met, so VCF was not called')] };
@@ -26,7 +27,7 @@ async function checkTier2({ base, vcf, patientId = 'pt-fever-d', formId = 'body-
 
   const root = String(vcf || '').replace(/\/+$/, '');
   const sdc = async (op, extra) => {
-    const body = { resourceType: 'Parameters', parameter: [{ name: 'subject', valueReference: { reference: `Patient/${patientId}` } }, ...extra, { name: 'fhirServer', valueUri: base }, ...(token ? [{ name: 'fhirAuthorization', valueString: token }] : [])] };
+    const body = { resourceType: 'Parameters', parameter: [{ name: 'subject', valueReference: { reference: `Patient/${patientId}` } }, ...(op === '$populate' && asOf ? [{ name: 'asOf', valueDate: asOf }] : []), ...extra, { name: 'fhirServer', valueUri: base }, ...(token ? [{ name: 'fhirAuthorization', valueString: token }] : [])] };
     const r = await vcfFetch(`${root}/Questionnaire/${formId}/${op}`, { method: 'POST', redirect: 'error', headers: { 'content-type': 'application/fhir+json', accept: 'application/fhir+json', ...(vcfToken ? { authorization: `Bearer ${vcfToken}` } : {}) }, body: JSON.stringify(body) });
     let json = null; try { json = await r.json(); } catch { /* not JSON */ }
     return { status: r.status, json };
@@ -43,9 +44,10 @@ async function checkTier2({ base, vcf, patientId = 'pt-fever-d', formId = 'body-
   });
   if (!pop.ok) return { passed: false, checks };
 
+  const done = { ...qr, status: 'completed' };   // what the clinician's "complete" does; the answers are VCF's own
   let sent = [];
   const first = await run('$extract writes', async () => {
-    const { status, json } = await sdc('$extract', [{ name: 'questionnaire-response', resource: qr }]);
+    const { status, json } = await sdc('$extract', [{ name: 'questionnaire-response', resource: done }]);
     if (status !== 200) return bad('$extract writes', `VCF answered ${status}${isObj(json) && json.error ? ': ' + JSON.stringify(json.error).slice(0, 200) : ''}`);
     const tx = (param(json, 'return') || {}).resource, written = (param(json, 'written') || {}).resource;
     if (!isObj(tx) || tx.type !== 'transaction' || !Array.isArray(tx.entry) || !tx.entry.length) return bad('$extract writes', 'no transaction Bundle with entries was returned');
@@ -68,7 +70,7 @@ async function checkTier2({ base, vcf, patientId = 'pt-fever-d', formId = 'body-
   });
 
   await run('resend', async () => {
-    const { status, json } = await sdc('$extract', [{ name: 'questionnaire-response', resource: qr }]);
+    const { status, json } = await sdc('$extract', [{ name: 'questionnaire-response', resource: done }]);
     const written = status === 200 && (param(json, 'written') || {}).resource;
     if (!written || !Array.isArray(written.entry) || !written.entry.every(statusOk)) return bad('resend', `the same $extract again was not accepted (VCF answered ${status})`);
     const { status: s, body } = await read(sent[0].id);

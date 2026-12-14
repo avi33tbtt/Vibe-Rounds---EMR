@@ -49,6 +49,18 @@ test('a server and a VCF that meet tier 2 pass every check, in order, and the to
   assert.strictEqual(log.filter(([m, u]) => m === 'POST' && u.endsWith('/$extract')).length, 2, 'extract twice: write and resend');
 });
 
+test('$extract gets the form completed, and $populate gets asOf only when given', async () => {
+  const seen = [], w = world();
+  const spy = async (url, init = {}) => { if (init.body) seen.push([url, JSON.parse(init.body)]); return w(url, init); };
+  assert.strictEqual((await checkTier2({ base: BASE, vcf: VCF, fetch: spy, asOf: '2026-12-08' })).passed, true);
+  const pops = seen.filter(([u]) => u.endsWith('/$populate')), exs = seen.filter(([u]) => u.endsWith('/$extract'));
+  assert.deepStrictEqual(pops[0][1].parameter.find((p) => p.name === 'asOf'), { name: 'asOf', valueDate: '2026-12-08' });
+  assert.ok(exs.every(([, b]) => b.parameter.find((p) => p.name === 'questionnaire-response').resource.status === 'completed'));
+  assert.ok(exs.every(([, b]) => !b.parameter.some((p) => p.name === 'asOf')));
+  const plain = []; await checkTier2({ base: BASE, vcf: VCF, fetch: async (u, i = {}) => { if (i.body) plain.push(JSON.parse(i.body)); return w(u, i); } });
+  assert.ok(!plain.some((b) => b.parameter.some((p) => p.name === 'asOf')));
+});
+
 test('each missing thing fails its own check', async () => {
   assert.deepStrictEqual(failed(await run({ popStatus: 412 })), ['$populate']);
   assert.deepStrictEqual(failed(await run({ empty: true })), ['$populate']);
