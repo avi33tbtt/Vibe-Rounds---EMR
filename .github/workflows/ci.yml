@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ships the PostgreSQL 16 client tools; 26.04 does not
     services:
       postgres:
         image: postgres:16
