@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W75 (S25.04) review record checks (Marketplace, extends check-governance.js). W74 (S25.03) is built  (engine ambiguity for same-id items of two publishers is open, see S25.md). W73 stays  until VCF, Case and Cohort readers are run against a v2 copy. Still open for the owner: Q10 / D-26k (a named clinical reviewer), which closes W95 and W72 and decides W08 (S18.05).**
+**NEXT: W75 (S25.04) review record checks (Marketplace, extends check-governance.js). W74 (S25.03) is built `[~]` (engine ambiguity for same-id items of two publishers is open, see S25.md). W73 stays `[~]` until VCF, Case and Cohort readers are run against a v2 copy. Still open for the owner: Q10 / D-26k (a named clinical reviewer), which closes W95 and W72 and decides W08 (S18.05).**
 
 ## How to read (keeps context small)
 1. This file.
