@@ -12,7 +12,7 @@
 | S23 Studio analytics (NEW) | 0 / 10 | [tracker/S23.md](../tracker/S23.md) | [stages/S23-S24-analytics-release.md](../stages/S23-S24-analytics-release.md) |
 | S24 Release (NEW) | 0 / 5 | [tracker/S24.md](../tracker/S24.md) | [stages/S23-S24-analytics-release.md](../stages/S23-S24-analytics-release.md) |
 | S25 Product: publishers, trust, standard library (NEW) | 0 / 17 | [tracker/S25.md](../tracker/S25.md) | [stages/S25-product-library.md](../stages/S25-product-library.md) |
-| S26 Programme reconciliation: repo map, contracts, order, acceptance skeleton (NEW) | 4 / 7 | [tracker/S26.md](../tracker/S26.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
+| S26 Programme reconciliation: repo map, contracts, order, acceptance skeleton (NEW) | 5 / 7 | [tracker/S26.md](../tracker/S26.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
 | S27 Interoperability layer: registry, adapters, conformance engine, mapping engine (NEW) | 0 / 13 | [tracker/S27.md](../tracker/S27.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
 | S28 Package format v2, signals, deterministic rules, agentic specs (NEW) | 0 / 10 | [tracker/S28.md](../tracker/S28.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
 | S29 CIP minimum viable (chat to structured submission) (NEW) | 0 / 8 | [tracker/S29.md](../tracker/S29.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |

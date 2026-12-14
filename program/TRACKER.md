@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W93 (S26.05) in `plan/M0.md`.**
+**NEXT: W94 (S26.06) in `plan/M0.md`.**
 
 ## How to read (keeps context small)
 1. This file.
@@ -19,7 +19,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 ## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M0 | Reconcile: repo map, contracts, order | 4 / 10 | [plan/M0.md](plan/M0.md) |
+| M0 | Reconcile: repo map, contracts, order | 5 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 3 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 0 / 9 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
@@ -52,6 +52,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S26.05, W93 | `[x]` `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure and security suites, each with steps, pass criteria and rows; nothing run, nothing marked passed |
 | 2026-12-14 | S26, M0 | plan consolidated: milestones M0 and M10 to M17, stages S26 to S33 (W89 to W158), ORDER.md, CONTRACTS.md, ECOSYSTEM_PLAN.md, E-14, D-26a to m; docs only, no code changed; S26.01 to S26.04 done |
 | 2026-12-14 | S21.05a | `[~]` Import: Accept all (store, route, button); 3 tests pass with fakes; not run on PostgreSQL or in a browser |
-| 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |

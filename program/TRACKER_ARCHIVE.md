@@ -1247,3 +1247,11 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-14 | S18.02, W05 | `[~]` `market-sync.js` + vendored VCC `reader.js`/`sync.js`; the two list files are read from the local clone and verified; 3 tests pass |
+
+
+### Batch 2026-12-14 d
+- **S26.05** (W93) [EMR] `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure suite, security suite, each with steps, pass criteria and rows; nothing run. DONE 2026-12-14
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |

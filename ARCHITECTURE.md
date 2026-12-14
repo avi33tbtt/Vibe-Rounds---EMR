@@ -113,15 +113,27 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `program/`
 - `AUDIT_2026-12-14.md` (28 lines): Tracker audit, 2026-12-14 (all pending rows)
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
+- `CONTRACTS.md` (19 lines): Contract register (E-14)
+- `ECOSYSTEM_PLAN.md` (541 lines): Vibe Rounds ecosystem: consolidated audit, target architecture and re-sequenced tracker proposal
 - `FHIR_STACK_PLAN.md` (28 lines): FHIR stack: the whole plan on one page
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
+- `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (59 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (57 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1249 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1257 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
+- `M0.md` (16 lines): M0: Reconcile: one repo map, one contract register, one order
 - `M1.md` (19 lines): M1: Trusted base and Marketplace tab
+- `M10.md` (15 lines): M10: Package format v2 and trust core
+- `M11.md` (21 lines): M11: Interoperability v0 and Demo 1: one package, two FHIR systems
+- `M12.md` (12 lines): M12: Signals and deterministic rules (Scenario A)
+- `M13.md` (16 lines): M13: EMR submission inbox and CIP minimum viable
+- `M14.md` (12 lines): M14: PHR minimum viable
+- `M15.md` (19 lines): M15: App-to-app flows
+- `M16.md` (13 lines): M16: CIO, read only
+- `M17.md` (14 lines): M17: Agentic and hybrid packages, cross-app validation
 - `M2.md` (17 lines): M2: Connect any FHIR EMR
 - `M3.md` (16 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
 - `M4.md` (21 lines): M4: FHIR Studio: elements, forms, pathways, rules
@@ -148,6 +160,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S22-studio.md` (47 lines): S22: FHIR Studio (inside VCF): elements, forms, pathways, rules
 - `S23-S24-analytics-release.md` (18 lines): S23 and S24: analytics from the Studio, and release
 - `S25-product-library.md` (15 lines): Stage S25: Product: publishers, trust, standard library
+- `S26-S33-ecosystem.md` (34 lines): Stages S26 to S33: ecosystem consolidation (CIP, PHR, interoperability layer, rules and agentic packages, CIO)
 - `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
 - `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
 - `S5-vcf.md` (32 lines): Stage S5: Forms from VCF
@@ -177,7 +190,15 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S23.md` (15 lines): Tracker S23 (open rows only)
 - `S24.md` (10 lines): Tracker S24 (open rows only)
 - `S25.md` (22 lines): Tracker S25 (open rows only)
+- `S26.md` (8 lines): Tracker S26 (open rows only)
+- `S27.md` (19 lines): Tracker S27 (open rows only)
+- `S28.md` (16 lines): Tracker S28 (open rows only)
+- `S29.md` (14 lines): Tracker S29 (open rows only)
 - `S3.md` (5 lines): Tracker S3 (open rows only)
+- `S30.md` (15 lines): Tracker S30 (open rows only)
+- `S31.md` (14 lines): Tracker S31 (open rows only)
+- `S32.md` (12 lines): Tracker S32 (open rows only)
+- `S33.md` (13 lines): Tracker S33 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
 - `S6.md` (6 lines): Tracker S6 (open rows only)
