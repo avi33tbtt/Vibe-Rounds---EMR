@@ -15,7 +15,9 @@
     "stack:e2e": "node --test test/stack-e2e.test.js",
     "smoke:live": "node scripts/live-smoke.js",
     "content:install": "node scripts/install-content.js",
-    "smart:test-app": "node scripts/smart-test-app.js"
+    "smart:test-app": "node scripts/smart-test-app.js",
+    "hapi": "node scripts/hapi.js all",
+    "hapi:down": "node scripts/hapi.js down"
   },
   "dependencies": {
     "express": "^5.3.0",

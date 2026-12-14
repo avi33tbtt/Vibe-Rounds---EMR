@@ -35,3 +35,21 @@ jobs:
         run: npm test
         env:
           EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+
+  # S19.04 (W10): the stock HAPI test server, started with one command, loaded with synthetic patients and read back. Needs only Docker and Node (no npm install).
+  hapi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start HAPI, load the patients, read them back
+        run: npm run hapi
+      - name: Server log (when it failed)
+        if: failure()
+        run: docker logs vibe-hapi 2>&1 | tail -80
+      - name: Stop HAPI
+        if: always()
+        run: npm run hapi:down
