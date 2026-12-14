@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-15 | W173 | S34.15f `[~]` (owner asked): Cohort `7cce582`, Generate button has the ABDM option; ABDM documents import as batch `<batch>_abdm`; import tests pass; NEXT stays S20.04c |
 | 2026-12-15 | W19 | S20.04b `[~]`: VCF `3a073ab`, `$populate` reads the patient from a listed FHIR server; EMR `scripts/vcf-hapi.js` step for CI job `hapi` (not run); VCF `npm test` 43 of 43; NEXT S20.04c |
 | 2026-12-15 | W173 | S34.15e `[~]`, so S34.15 all built: Cohort `1aed4e8`, importer takes ABDM bundles (ids unique per document, Prescription medicine code), database test passes with PostgreSQL 16; README, KNOWN-LIMITS; NEXT S20.04b [VCF] |
-| 2026-12-15 | W173 | S34.15d `[~]`: Cohort `c88949b`, option `abdm` in `generateBundle` and the endpoint, separate `abdm` field; default output identical to old code; selftests ok; NEXT S34.15e |
