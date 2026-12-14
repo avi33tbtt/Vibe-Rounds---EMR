@@ -19,7 +19,8 @@ const OBS_CATEGORY = 'http://terminology.hl7.org/CodeSystem/observation-category
 const VITAL_SIGNS = new Set(['core.body-temperature', 'core.body-height', 'core.body-weight', 'core.body-mass-index']);
 
 // S14.09c: checks everything and builds the records, but writes nothing, so a caller can store them in the same transaction as other records.
-async function prepareElement(client, user, { patientId, encounterId, element, value, effective } = {}) {
+// S20.04d2: `id` (optional) is the Observation's own id, for a record that arrives with one (VCF $extract); without it a new one is made, as before.
+async function prepareElement(client, user, { patientId, encounterId, element, value, effective, id } = {}) {
   await authorize(client, user, 'create', 'Observation', { patientId });
   if (user.role !== 'doctor' && user.role !== 'nurse') throw new ForbiddenError('only a doctor or a nurse records elements');
   const field = fieldFor(element);
@@ -44,7 +45,7 @@ async function prepareElement(client, user, { patientId, encounterId, element, v
     : field.code.system !== LOINC ? null
       : [{ coding: [{ system: OBS_CATEGORY, code: VITAL_SIGNS.has(field.id) ? 'vital-signs' : 'laboratory' }] }];
   const subject = 'Patient/' + patientId;
-  const observation = { resourceType: 'Observation', id: crypto.randomUUID(), status: 'final', ...(category ? { category } : {}),
+  const observation = { resourceType: 'Observation', id: id === undefined ? crypto.randomUUID() : id, status: 'final', ...(category ? { category } : {}),
     code: { coding: [{ ...field.code, display: field.name }] }, subject: { reference: subject }, encounter,
     effectiveDateTime: when, issued: now, ...typed };
   // The patient is the first target (the store reads it); `policy` names the element that asked for this record (S14.10).
