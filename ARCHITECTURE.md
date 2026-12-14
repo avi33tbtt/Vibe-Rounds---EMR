@@ -102,7 +102,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `DECISIONS_S4_08a.md` (9 lines): S4.08a: how a complaint is recorded (PROTOTYPE. Synthetic data only. Not for clinical use.)
 - `DECISION_S8_15g.md` (38 lines): S8.15g: decisions for the owner before the `v0.1.0-demo` tags
 - `FHIR_CONNECT_ASSESSMENT.md` (40 lines): FHIR connection assessment (S19.01, W01)
-- `FHIR_TIERS.md` (18 lines): FHIR capability tiers (S19.08)
+- `FHIR_TIERS.md` (27 lines): FHIR capability tiers (S19.08)
 - `INTEROP_DESIGN.md` (58 lines): Interoperability layer: design note (S27.01, W156)
 - `KNOWN-LIMITS.md` (30 lines): Known limits (EMR, v0.1.0-demo candidate)
 - `PACKAGE_V2_DESIGN.md` (120 lines): Package format v2: design note (S28.00 / W95, S25.01 / W72, S25.02 / W73)
@@ -140,7 +140,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (66 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (84 lines): Tracker (small index; read this first)
+- `TRACKER.md` (85 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1311 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
@@ -205,7 +205,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (7 lines): Tracker S18 (open rows only)
 - `S19.md` (29 lines): Tracker S19 (open rows only)
-- `S20.md` (32 lines): Tracker S20 (open rows only)
+- `S20.md` (35 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
@@ -277,7 +277,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `serve.js` (78 lines): Start the EMR, on loopback unless HOST says otherwise. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `smart-test-app.js` (76 lines): S19.09f (W43): a small SMART test app. It is launched from the EMR ("Open app" in a chart), takes the patient from the launch, and then tries four reads, two inside and t
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
-- `tier-check.js` (30 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `tier-check.js` (35 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `vcf-hapi.js` (143 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `s13-e2e.py` (43 lines)
