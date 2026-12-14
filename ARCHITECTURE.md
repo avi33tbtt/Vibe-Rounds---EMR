@@ -46,6 +46,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | the whole stack with one command (S8.13) | `scripts/stack.js`, `scripts/loopback-only.js`, `test/stack.test.js`, `test/stack-e2e.test.js` (`npm run stack:e2e`); HTTPS: `scripts/tls-proxy.js`, `test/stack-https.test.js` |
 | live smoke test of the EMR + VCF pair (S12.14c) | `scripts/live-smoke.js` (`npm run smoke:live`, env `SMOKE_EMR_URL`, `SMOKE_USER`, `SMOKE_PASSWORD`), `test/live-smoke.test.js` |
 | backup and restore (S8.14a) | `scripts/backup.js`, `test/backup-db.test.js` |
+| Marketplace cache (S18.02) | `src/context/market-sync.js`, `src/context/market-install.js`, `vendor/vcc-market/*`, `test/market-sync.test.js`, `test/market-install.test.js` |
 | new route | register in `src/server/host.js`; follow the nearest sibling route file |
 
 ## Conventions
@@ -62,7 +63,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (350 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (353 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (34 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -112,11 +113,23 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `program/`
 - `AUDIT_2026-12-14.md` (28 lines): Tracker audit, 2026-12-14 (all pending rows)
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
+- `FHIR_STACK_PLAN.md` (28 lines): FHIR stack: the whole plan on one page
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (59 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (67 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (41 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1238 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+
+### `program/plan/`
+- `M1.md` (17 lines): M1: Trusted base and Marketplace tab
+- `M2.md` (14 lines): M2: Connect any FHIR EMR
+- `M3.md` (17 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
+- `M4.md` (21 lines): M4: FHIR Studio: elements, forms, pathways, rules
+- `M5.md` (17 lines): M5: Studio analytics
+- `M6.md` (22 lines): M6: Profile packs and EMR features
+- `M7.md` (13 lines): M7: Content review, Connectome and owner checks
+- `M8.md` (11 lines): M8: Release
+- `STAGES.md` (29 lines): Stage index (read only when asked)
 
 ### `program/stages/`
 - `S0-baseline.md` (22 lines): Stage S0: Baseline: prove what exists, decide what is open
@@ -131,6 +144,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S18-marketplace-tab.md` (12 lines): Stage S18: Marketplace tab in the EMR (sync, install, uninstall)
 - `S19-S21-fhir-native.md` (23 lines): S19 to S21: connect any FHIR EMR (owner 2026-12-14)
 - `S2-emr-core.md` (18 lines): Stage S2: EMR core and terminology
+- `S22-studio.md` (47 lines): S22: FHIR Studio (inside VCF): elements, forms, pathways, rules
+- `S23-S24-analytics-release.md` (18 lines): S23 and S24: analytics from the Studio, and release
 - `S3-feed-analytics.md` (23 lines): Stage S3: Feed to the two analytics apps
 - `S4-emr-screens.md` (20 lines): Stage S4: EMR clinical screens
 - `S5-vcf.md` (32 lines): Stage S5: Forms from VCF
@@ -143,9 +158,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `gen_filemap.py` (63 lines)
 
 ### `program/tracker/`
-- `LATER.md` (24 lines): Tracker: later, not scheduled (read only when asked)
+- `LATER.md` (23 lines): Tracker: later, not scheduled (read only when asked)
 - `PARKED.md` (135 lines): Parked rows (not deleted)
-- `S0.md` (7 lines): Tracker S0 (open rows only)
+- `S0.md` (9 lines): Tracker S0 (open rows only)
 - `S12.md` (19 lines): Tracker S12 (open rows only)
 - `S13.md` (12 lines): Tracker S13 (open rows only)
 - `S14.md` (10 lines): Tracker S14 (open rows only)
@@ -156,6 +171,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S19.md` (13 lines): Tracker S19 (open rows only)
 - `S20.md` (17 lines): Tracker S20 (open rows only)
 - `S21.md` (11 lines): Tracker S21 (open rows only)
+- `S22.md` (19 lines): Tracker S22 (open rows only)
+- `S23.md` (15 lines): Tracker S23 (open rows only)
+- `S24.md` (10 lines): Tracker S24 (open rows only)
 - `S3.md` (5 lines): Tracker S3 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
@@ -323,7 +341,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ui-tokens.css` (10 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes. Source: https://github.com/avi33tbtt/VibeRounds-Case-Based-C
 - `case-map.js` (75 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-map.test.js fails if the block changes.
 - `case-schema.js` (46 lines): VENDORED. Do not edit between the BEGIN and END lines; a test (test/vendor-schema.test.js) fails if the block changes.
-- `vendor-pin.json` (25 lines)
+- `vendor-pin.json` (40 lines)
 
 ### `vendor/vcf/`
 - `pin.json` (17 lines)

@@ -21,5 +21,20 @@
       "blockSha256": "11330c1f612bd6a99facc5184220fe2b6e874c5fa06c3fcb58fce1bc91a218b5",
       "localEdit": "none: the block between the markers is verbatim; only the header comment is added"
     }
+  },
+  "vcc-market": {
+    "source": "https://github.com/avi33tbtt/VibeRounds-Clinical-Connectome-VCC-FHIR",
+    "commit": "31c2b5c5909a31dc6a3c5a33f784476ba4ac38ff",
+    "rule": "Byte copies, same file names. Never edit here; change VCC and copy again.",
+    "files": {
+      "reader.js": {
+        "upstreamPath": "src/marketplace/reader.js",
+        "sha256": "sha256:0ab23fe57a9fd7418cbc06b3e4e41678bfa4a22fa5a74fed9eb5e337cb8cfaf3"
+      },
+      "sync.js": {
+        "upstreamPath": "src/marketplace/sync.js",
+        "sha256": "sha256:28d0eb0a8dc6f4292b14482857ab574b678b8c7aefc66c841cabf568e4991e1d"
+      }
+    }
   }
 }
