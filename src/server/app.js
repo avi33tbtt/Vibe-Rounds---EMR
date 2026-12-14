@@ -52,7 +52,20 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   app.get('/ui-tokens.css', (req, res) => res.sendFile(path.join(root, 'vendor', 'ui-tokens.css')));
   app.use(express.static(path.join(root, 'public')));
 
-  if (openRoutes) openRoutes(app);
+  // One sign-in for the EMR's own page and for the SMART consent page: throttle, check, audit, then the cookie. Resolves { user } or { wait } (throttled); throws AuthError.
+  async function signIn(req, res, username, password) {
+    const key = `${req.socket.remoteAddress}|${username.toLowerCase().slice(0, 64)}`;
+    const wait = throttle.attempt(key);
+    if (wait) { await G.auditAuth(pool, null, 'auth.login', 'refused', 'throttled', username); return { wait }; }
+    let s;
+    try { s = await A.login(pool, username, password); }
+    catch (e) { if (e && e.name === 'AuthError') await G.auditAuth(pool, null, 'auth.login', 'refused', 'bad-login', username); throw e; }
+    await G.auditAuth(pool, s.user, 'auth.login', 'allowed', null);   // before the cookie: if it cannot be written, there is no sign-in
+    throttle.clear(key);
+    res.cookie(COOKIE, s.token, { ...cookieOptions, expires: new Date(s.expiresAt) });
+    return { user: s.user };
+  }
+  if (openRoutes) openRoutes(app, { login: signIn, sessionUser: (req) => A.checkSession(pool, tokenOf(req)) });
 
   const api = express.Router();
   api.use((req, res, next) => {
@@ -68,20 +81,12 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   api.post('/auth/login', async (req, res) => {
     const { username, password } = req.body || {};
     if (typeof username !== 'string' || typeof password !== 'string') return fail(res, 400, 'BAD_REQUEST', 'username and password are required');
-    const key = `${req.socket.remoteAddress}|${username.toLowerCase().slice(0, 64)}`;
-    const wait = throttle.attempt(key);
-    if (wait) {
-      res.set('Retry-After', String(wait));
-      await G.auditAuth(pool, null, 'auth.login', 'refused', 'throttled', username);
+    const r = await signIn(req, res, username, password);
+    if (r.wait) {
+      res.set('Retry-After', String(r.wait));
       return fail(res, 429, 'TOO_MANY_ATTEMPTS', 'too many failed sign-ins; try again later');
     }
-    let s;
-    try { s = await A.login(pool, username, password); }
-    catch (e) { if (e && e.name === 'AuthError') await G.auditAuth(pool, null, 'auth.login', 'refused', 'bad-login', username); throw e; }
-    await G.auditAuth(pool, s.user, 'auth.login', 'allowed', null);   // before the cookie: if it cannot be written, there is no sign-in
-    throttle.clear(key);
-    res.cookie(COOKIE, s.token, { ...cookieOptions, expires: new Date(s.expiresAt) });
-    res.json({ user: publicUser(s.user) });
+    res.json({ user: publicUser(r.user) });
   });
 
   // Everything below needs a session

@@ -1,0 +1,10 @@
+/* S19.09d: the sign-in and consent pages of SMART on FHIR. No script, no outside file. PROTOTYPE. Synthetic data only. */
+body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+h1 { font-size: 1.3rem; }
+.banner { border: 2px solid #b45309; padding: .5rem .75rem; margin-bottom: 1rem; font-weight: 600; }
+.err { border: 2px solid #b91c1c; padding: .5rem .75rem; margin: 1rem 0; }
+label { display: block; margin: .75rem 0 .25rem; font-weight: 600; }
+input, select, button { font: inherit; padding: .5rem; min-height: 2.75rem; }
+input[type=text], input[type=password], select { width: 100%; box-sizing: border-box; }
+button { margin: 1rem .5rem 0 0; cursor: pointer; }
+ul { padding-left: 1.25rem; }

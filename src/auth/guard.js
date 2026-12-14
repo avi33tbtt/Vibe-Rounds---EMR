@@ -24,15 +24,22 @@ async function write(client, user, action, type, ref, outcome, reason) {
 }
 
 // Resolves true when allowed; throws ForbiddenError when refused. Both outcomes are written first.
-// S19.09c: a SMART client (user.smart = { context, scopes }) is held to its role AND its scopes, read only; ref.interaction 'search' needs the s scope, otherwise r is needed.
-// Every other authorize* function below treats such a client as not signed in: a bearer token reaches /api/fhir only.
+// S19.09c, S19.09d: a SMART client (user.smart = { scopes, ceiling, patient }) is held to its person's role (or the backend client's role), the client's own role ceiling AND its scopes, read only.
+// Scope grants: system/ and user/ scopes reach what the roles allow; patient/ scopes reach only the one patient chosen by the person (smart.patient): ref.patientId must be that patient.
+// ref.interaction 'search' needs the s scope, otherwise r. Every other authorize* function below treats such a client as not signed in: a bearer token reaches /api/fhir only.
+function smartGrant(smart, type, interaction) {
+  if (['system', 'user'].some((c) => allows(smart.scopes, c, type, interaction))) return 'any';
+  return allows(smart.scopes, 'patient', type, interaction) ? 'patient' : null;
+}
 async function authorize(client, user, action, type, ref = {}) {
   const signedIn = !!(user && typeof user.role === 'string');
-  const roleOk = signedIn && can(user.role, action, type);
-  const scopeOk = !user || !user.smart || (action === 'read' && allows(user.smart.scopes, user.smart.context, type, ref.interaction === 'search' ? 'search' : 'read'));
+  const sm = signedIn && user.smart;
+  const roleOk = signedIn && can(user.role, action, type) && (!sm || !sm.ceiling || can(sm.ceiling, action, type));
+  const grant = !sm ? 'any' : action === 'read' ? smartGrant(sm, type, ref.interaction === 'search' ? 'search' : 'read') : null;
+  const scopeOk = grant === 'any' || (grant === 'patient' && typeof sm.patient === 'string' && ref.patientId === sm.patient);
   const ok = roleOk && scopeOk;
   await write(client, user, action, type, ref, ok ? 'allowed' : 'refused', ok ? null : (!signedIn ? 'not-signed-in' : !roleOk ? 'role-not-permitted' : 'scope-not-granted'));
-  if (!ok) throw new ForbiddenError(!signedIn ? 'not signed in' : !roleOk ? `${user.role} may not ${action} ${type}` : `the token's scopes do not allow ${ref.interaction === 'search' ? 'searching' : action} ${type}`);
+  if (!ok) throw new ForbiddenError(!signedIn ? 'not signed in' : !roleOk ? `${user.role} may not ${action} ${type}` : `the token's scopes do not allow ${ref.interaction === 'search' ? 'searching' : action} ${type}${grant === 'patient' ? ' outside the chosen patient' : ''}`);
   return true;
 }
 

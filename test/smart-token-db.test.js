@@ -53,13 +53,14 @@ const fhir = (path, token, extra = {}) => fetch(`${base}/fhir/${path}`, { header
 const audits = async (where = "action IN ('smart.token','smart.bearer')") => (await pool.query(`SELECT username, role, action, resource_type, outcome, reason FROM emr.audit_log WHERE ${where} ORDER BY id`)).rows;
 const lastAudit = async () => (await pool.query('SELECT username, role, action, resource_type, outcome, reason FROM emr.audit_log ORDER BY id DESC LIMIT 1')).rows[0];
 
-test('discovery is open, lists only the backend flow, and points at this token endpoint', { skip }, async () => {
+test('discovery is open, lists what is built (backend and standalone app), and points at these endpoints', { skip }, async () => {
   const r = await fetch(`${base}/fhir/.well-known/smart-configuration`);
   assert.strictEqual(r.status, 200); const d = await r.json();
-  assert.strictEqual(d.token_endpoint, tokenUrl); assert.deepStrictEqual(d.grant_types_supported, ['client_credentials']);
-  assert.strictEqual(d.authorization_endpoint, undefined, 'no authorize endpoint is claimed: it is not built');
-  assert.deepStrictEqual(d.token_endpoint_auth_methods_supported, ['private_key_jwt']); assert.ok(d.capabilities.includes('client-confidential-asymmetric'));
-  assert.ok(!d.capabilities.some((c) => c.startsWith('launch')), 'no launch is claimed');
+  assert.strictEqual(d.token_endpoint, tokenUrl); assert.deepStrictEqual(d.grant_types_supported, ['client_credentials', 'authorization_code']);
+  assert.strictEqual(d.authorization_endpoint, `${base}/fhir/auth/authorize`); assert.deepStrictEqual(d.code_challenge_methods_supported, ['S256']);
+  assert.deepStrictEqual(d.token_endpoint_auth_methods_supported, ['private_key_jwt', 'none']); assert.ok(d.capabilities.includes('client-confidential-asymmetric'));
+  assert.ok(d.capabilities.includes('launch-standalone') && d.capabilities.includes('context-standalone-patient'));
+  assert.ok(!d.capabilities.includes('launch-ehr') && !d.scopes_supported.includes('launch') && !d.scopes_supported.includes('openid'), 'EHR launch and id tokens are not claimed: not built');
 });
 
 test('the CapabilityStatement says SMART and where the token endpoint is (to a signed-in user)', { skip }, async () => {
@@ -163,7 +164,7 @@ test('scope problems are said in words (invalid_scope) and nothing is dropped si
 
 test('the request itself must be well formed: grant type, assertion type, content type, size', { skip }, async () => {
   const good = { client_assertion_type: ASSERTION_TYPE, client_assertion: assertion({ clientId: 'lab-sync' }), scope: 'system/Observation.rs' };
-  let r = await post(form({ ...good, grant_type: 'authorization_code' })); assert.strictEqual(r.status, 400); assert.strictEqual((await r.json()).error, 'unsupported_grant_type');
+  let r = await post(form({ ...good, grant_type: 'password' })); assert.strictEqual(r.status, 400); assert.strictEqual((await r.json()).error, 'unsupported_grant_type');
   r = await post(form({ grant_type: 'client_credentials', client_assertion_type: 'x', client_assertion: good.client_assertion, scope: good.scope })); assert.strictEqual((await r.json()).error, 'invalid_request');
   r = await post(form({ grant_type: 'client_credentials', client_assertion_type: ASSERTION_TYPE, scope: good.scope })); assert.strictEqual((await r.json()).error, 'invalid_request', 'no assertion');
   r = await post(JSON.stringify({ grant_type: 'client_credentials', ...good }), { 'content-type': 'application/json' }); assert.strictEqual(r.status, 400); assert.strictEqual((await r.json()).error, 'unsupported_grant_type', 'JSON is not read as a form');

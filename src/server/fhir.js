@@ -37,7 +37,7 @@ const fhirRoutes = (pool, { smart } = {}) => (api) => {
     if (!TYPE_SET.has(type)) return res.status(404).set('Content-Type', FHIR_JSON).send(JSON.stringify(outcome('not-supported', `${String(type).slice(0, 40)} is not served here`)));
     const p = parseSearch(type, req.query);
     if (!p.ok) return res.status(400).set('Content-Type', FHIR_JSON).send(JSON.stringify({ resourceType: 'OperationOutcome', issue: p.problems.map((d) => ({ severity: 'error', code: 'not-supported', diagnostics: d })) }));
-    await authorize(pool, req.user, 'read', type, { patientId: p.patient || undefined, interaction: 'search' });   // role first; one audit row per search
+    await authorize(pool, req.user, 'read', type, { patientId: p.patient || (type === 'Patient' && p.id ? p.id : undefined), interaction: 'search' });   // role first; one audit row per search
     const where = ["c.type = $1", "c.status <> 'entered-in-error'"], args = [type];
     if (p.patient) { args.push(p.patient); where.push(`c.patient_id = $${args.length}`); }
     if (p.id) { args.push(p.id); where.push(`c.id = $${args.length}`); }

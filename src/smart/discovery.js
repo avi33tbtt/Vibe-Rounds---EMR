@@ -21,7 +21,7 @@ function smartConfiguration({ base, built }) {
     grant_types_supported: grants,
     token_endpoint_auth_methods_supported: ['private_key_jwt', ...(app ? ['none'] : [])],
     token_endpoint_auth_signing_alg_values_supported: ['RS384', 'ES384'],
-    scopes_supported: [...(app ? ['launch', 'launch/patient', 'openid', 'fhirUser'] : []), ...scopes.filter((s) => app || s.startsWith('system/'))],
+    scopes_supported: [...(has('ehr-launch') ? ['launch'] : []), ...(has('standalone') && has('patient-context') ? ['launch/patient'] : []), ...scopes.filter((s) => app || s.startsWith('system/'))],
     response_types_supported: app ? ['code'] : [],
     ...(app ? { code_challenge_methods_supported: ['S256'] } : {}),
     capabilities: [...new Set(capabilities)],
