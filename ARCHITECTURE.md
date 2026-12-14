@@ -140,7 +140,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (66 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (81 lines): Tracker (small index; read this first)
+- `TRACKER.md` (82 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1311 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
@@ -205,7 +205,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (7 lines): Tracker S18 (open rows only)
 - `S19.md` (29 lines): Tracker S19 (open rows only)
-- `S20.md` (29 lines): Tracker S20 (open rows only)
+- `S20.md` (32 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
@@ -318,7 +318,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `schema.js` (22 lines): S3.02b (E3.1): create the analytics feed tables public.fhir_{patient,encounter,observation,diagnosis,procedure,immunization,
 
 ### `src/fhir/`
-- `capability.js` (46 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `capability.js` (47 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `extract-transaction.js` (60 lines): S20.04d1 (W19): checks the transaction Bundle that VCF `$extract` returns (VCF S20.04c) before our EMR writes anything. Pure: no database, no network, nothing stored.
 - `search.js` (44 lines): S19.03c (W09): FHIR search parameters for the read layer. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 
@@ -342,7 +342,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/server/`
 - `allergies.js` (109 lines): S4.03a (E4.3): allergy list and writes, and the substance search. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `app.js` (133 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `app.js` (134 lines): S4.01a (E4.1): the HTTP app: sign in, who am I, sign out, and the gate for every later /api route. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `catalog.js` (12 lines): One terminology source per code system, for the search and save routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `clock.js` (32 lines): S5.04b2a: the clinic's time zone offset. A browser date-time field sends "2026-12-01T09:00" with no zone, which is not
 - `coding-queue.js` (152 lines): S4.07d (E4.7): the Needs coding queue, read only. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -352,7 +352,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `encounters.js` (96 lines): S4.04a (E4.4): encounters (visits and admissions). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `explorer-link.js` (21 lines): S8.08a: tells the page where the VCC visual explorer is. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `fhir-export.js` (26 lines): S8.12a (E7.1): FHIR export of one patient's whole chart. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `fhir.js` (72 lines): S19.03a, S19.03b (W09): the FHIR read layer over the resource store. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `fhir.js` (101 lines): S19.03a, S19.03b (W09): the FHIR read layer over the resource store. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `formulary.js` (47 lines): S4.07c (E4.7): formulary routes. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `host.js` (13 lines): Which address the server listens on. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `immunizations.js` (101 lines): S4.06c (E4.6): vaccine search and Immunization routes. PROTOTYPE. Synthetic data only. Not for clinical use.

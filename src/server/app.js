@@ -70,7 +70,8 @@ function createApp({ pool, routes, logger = console, secureCookie = false, throt
   const api = express.Router();
   api.use((req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (!['GET', 'HEAD'].includes(req.method) && !req.is('application/json') && req.headers['content-type'] !== 'application/json') {
+    if (!['GET', 'HEAD'].includes(req.method) && !req.is('application/json') && req.headers['content-type'] !== 'application/json'
+      && !(req.path === '/fhir' && req.is('application/fhir+json'))) {   // S20.04d3a: the one FHIR write (transaction) also takes the FHIR media type; it is not a form type, so a browser form cannot send it
       return fail(res, 415, 'JSON_REQUIRED', 'send application/json');
     }
     next();

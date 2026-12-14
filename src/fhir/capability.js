@@ -26,6 +26,7 @@ function capabilityStatement({ types = FHIR_TYPES.map((t) => ({ type: t, interac
     format: ['application/fhir+json', 'json'],
     rest: [{
       mode: 'server',
+      interaction: [{ code: 'transaction', documentation: 'POST /api/fhir: a transaction Bundle of Observation PUT entries (VCF $extract), signed-in doctor or nurse, all or none (S20.04d3a). Not batch; no other type.' }],
       documentation: 'Identified records. A signed-in session cookie is required; the role decides which types can be read. Records entered in error are not returned (410).',
       security: smart
         ? { cors: false, description: 'Session cookie (HttpOnly) or a SMART Backend Services bearer token (client_credentials, signed JWT, system/ scopes, read only).',
