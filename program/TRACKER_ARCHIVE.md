@@ -1307,3 +1307,4 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 | 2026-12-14 | W158 | S27.03c split into c1 and c2; c1 `[x]` (Case `801be24`): a canonical patient read through the connector's own sign-in, pinned adapter copy; Case 1633 pass / 0 fail / 54 skipped |
 | 2026-12-14 | W158 | S27.03c2 `[x]` (Cohort `ce23f09`), so S27.03c done; only d (HAPI and our EMR give the same output) is left |
 | 2026-12-14 | W14 | S19.08 split a to d; a `[~]`: tier 1 check (`scripts/tier-check.js`, 4 mock-server tests pass), docs, step in CI job `hapi`; owner chose to keep the feed (D-19h) |
+| 2026-12-14 | W16 | S20.04b2 `[x]`: VCC `38cc396`, `when` judges the `value` leaf (grammar as Marketplace, meaning as VCF; a result with a comparator is also unknown), matcher passes value and unit; 38 selftests pass |
