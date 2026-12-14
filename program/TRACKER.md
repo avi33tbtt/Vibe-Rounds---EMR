@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: S20.04b (VCF `$populate` reads the patient from a listed FHIR server; S20.04 split a to d, a done: VCF `a5f314a`, `$populate` and `$extract` as FHIR Parameters; it unblocks W14 / S19.08c). W16 / S20.04b done (b1 Marketplace `8f2bc91`, b2 VCC `38cc396`, b3 VCF `87bc8c2`, b4 EMR `vendor/vcf/` pinned to `87bc8c2`). M2 is otherwise waiting: W14 / S19.08c waits for S20.04, S19.08d for a FHIR write in our EMR; W13 / S19.07 waits for the owner's condition (D-19h); T02 test stop runs on `run tests`. W158 / S27.03d built, waits for the first CI run of job `hapi`. W12 and W14 a, b done (CI green). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W173 / S34.15 [Cohort], owner 2026-12-14: do first. Synthetic data generator gets an option to make ABDM (Ayushman Bharat Digital Mission) FHIR R4 bundles, after `Nirmitee-tech/abdm-fhir-bundle-examples`. See `plan/M2.md`, first row.** Then: S20.04b (VCF `$populate` reads the patient from a listed FHIR server; S20.04 split a to d, a done: VCF `a5f314a`, `$populate` and `$extract` as FHIR Parameters; it unblocks W14 / S19.08c). W16 / S20.04b done (b1 Marketplace `8f2bc91`, b2 VCC `38cc396`, b3 VCF `87bc8c2`, b4 EMR `vendor/vcf/` pinned to `87bc8c2`). M2 is otherwise waiting: W14 / S19.08c waits for S20.04, S19.08d for a FHIR write in our EMR; W13 / S19.07 waits for the owner's condition (D-19h); T02 test stop runs on `run tests`. W158 / S27.03d built, waits for the first CI run of job `hapi`. W12 and W14 a, b done (CI green). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -41,7 +41,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 6 / 11 | [plan/M2.md](plan/M2.md) |
+| M2 | Connect any FHIR EMR | 6 / 12 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -57,7 +57,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M17 | Agentic and hybrid, cross-app validation | 0 / 8 | [plan/M17.md](plan/M17.md) |
 | M8 | Release | 0 / 5 | [plan/M8.md](plan/M8.md) |
 
-One tracker for all work (owner 2026-12-14): the open rows of the Case and Cohort apps are rows W159 to W172 in M4, M7, M9, M10 and M11 (stage S34, `tracker/S34.md`), each with its original Case or Cohort id.
+One tracker for all work (owner 2026-12-14): the open rows of the Case and Cohort apps are rows W159 to W173 in M2, M4, M7, M9, M10 and M11 (stage S34, `tracker/S34.md`), each with its original Case or Cohort id.
 
 Map of the whole plan: `FHIR_STACK_PLAN.md`. Stage counts and parked items: `plan/STAGES.md`. Found issues: `tracker/LATER.md`.
 
