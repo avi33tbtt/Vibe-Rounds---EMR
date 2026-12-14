@@ -11,13 +11,13 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 **Archive rule:** finished rows live in `TRACKER_ARCHIVE.md`. Move rows there in one batch after about 5 rows turn `[x]` (or at a stage end), taking them from the stage file. When a task finishes, tick it in its stage file, update the counts and **Next** here, and add one line to the log below (keep the last 5).
 
 ## Direction (owner 2026-12-14, E-12)
-Connect any FHIR EMR. Each repo keeps its own storage. VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source through standards (FHIR R4, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART). **One recommender: VCF.** Our EMR is one FHIR source, a client of VCF, and the reference for other EMRs; its core stands on its own. A stock HAPI server is the proof. Automatic adaptation to an uploaded profile is out of scope; a validation report is in (S21.02). Note: `stages/S19-S21-fhir-native.md`. Audit: `AUDIT_2026-12-14.md`.
+Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FHIR R4 resources; earlier "openEHR-like" wording was wrong, see the assessment). VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source through standards (FHIR R4, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART). **One recommender: VCF.** Our EMR already stores FHIR R4 resources (versioned, in PostgreSQL) and is one FHIR source, a client of VCF, and the reference for other EMRs; its core stands on its own. A stock HAPI server is the proof. Automatic adaptation to an uploaded profile is out of scope; a validation report is in (S21.02). Note: `stages/S19-S21-fhir-native.md`. Audit: `AUDIT_2026-12-14.md`.
 
 ## Work list (in order; `who`: C = Claude builds, O = owner decides or acts)
 ### Phase 1. Know what exists, trust the base
 | W | Row | Task | Who | Done when |
 |---|---|---|---|---|
-| [ ] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | `docs/FHIR_CONNECT_ASSESSMENT.md` written |
+| [x] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | DONE: `docs/FHIR_CONNECT_ASSESSMENT.md` |
 | [ ] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | answers in `DECISIONS.md` |
 | [ ] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | no `[~]` without a reason; no `[x]` in stage files |
 | [ ] W04 | S0.12 | Browser checks in CI (headless Chromium) | C | checks run on push; browser `[~]` rows ticked or fixed |
@@ -31,10 +31,10 @@ Connect any FHIR EMR. Each repo keeps its own storage. VCF, Case, Cohort, Market
 ### Phase 3. Connect any FHIR EMR
 | W | Row | Task | Who | Done when |
 |---|---|---|---|---|
-| [ ] W09 | S19.03 | EMR FHIR read API and CapabilityStatement (split by resource group) | C | validator accepts samples; database test |
+| [ ] W09 | S19.03 | EMR FHIR read and search layer over the existing FHIR store, and CapabilityStatement | C | validator accepts samples; database test |
 | [ ] W10 | S19.04 | Stock HAPI server loaded with synthetic patients | C | one command starts it, a read returns patients |
-| [ ] W11 | S19.05 | Case and Cohort ingest from any FHIR source | C | same counts from our EMR and HAPI |
-| [ ] W12 | S19.06 | VCF takes patient context from a FHIR address | C | HAPI fever patient gets the same suggestion |
+| [ ] W11 | S19.05 | Prove the existing Case and Cohort FHIR-server connectors against HAPI and our EMR | C | same counts from our EMR and HAPI |
+| [ ] W12 | S19.06 | VCF honours CDS Hooks `fhirServer` when prefetch is missing | C | HAPI fever patient gets the same suggestion |
 | [ ] W13 | S19.07 | Retire the `fhir_*` feed (if W02 says so) | C | suites pass on ingest; feed code gone |
 | [ ] W14 | S19.08 | Tier test kit for vendors | C | our EMR passes tier 3, HAPI tier 1 |
 ### Phase 4. Standard shapes (SDC, CDS Hooks)
@@ -109,6 +109,7 @@ Connect any FHIR EMR. Each repo keeps its own storage. VCF, Case, Cohort, Market
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S19.01, W01 | assessment written (`docs/FHIR_CONNECT_ASSESSMENT.md`): EMR already stores FHIR resources; Case and Cohort already connect to any FHIR server; VCF takes a pushed Bundle; W09, W11, W12, W19, W20 reworded; no code changed |
 | 2026-12-14 | S19.00 | audit of all 101 open rows (`AUDIT_2026-12-14.md`); direction changed to E-12 (connect any FHIR EMR): S19 to S21 rewritten, S0.11 tick pass and S0.12 browser checks in CI added; no code changed |
 | 2026-12-14 | S19.00 | tracker sorted: 11 rows and stages S9, S10, S11 parked (`tracker/PARKED.md`), S5.18 and S7.13 moved to S20, new stages S19 to S21 for the FHIR-native direction (E-11); no code changed |
 | 2026-12-14 | S18.01 | new stage S18 (Marketplace tab, 5 rows); install and uninstall of one item built, 8 unit tests pass, smoke on the real Marketplace; VCC `31c2b5c`: self-tests read counts from the manifest |

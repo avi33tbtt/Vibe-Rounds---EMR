@@ -17,7 +17,7 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 | E-09 | UI follows the case and cohort apps | Owner |
 | E-10 | The EMR is the only writer of clinical records; VCF and VCC return suggestions and files | Assumed |
 | E-11 | Shared PostgreSQL with FHIR resources for EMR, Case and Cohort | Withdrawn 2026-12-14, replaced by E-12 |
-| E-12 | Connect any FHIR EMR: the EMR keeps its own model and storage; VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source (FHIR, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART); our EMR is one source and the reference; proof is a stock HAPI server (S19.04). Details D-19a to f open | Owner 2026-12-14 (direction); details Assumed |
+| E-12 | Connect any FHIR EMR: the EMR keeps its own storage (it already stores FHIR R4 resources, versioned, in PostgreSQL); VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source (FHIR, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART); our EMR is one source and the reference; proof is a stock HAPI server (S19.04). Details D-19a to f open | Owner 2026-12-14 (direction); details Assumed |
 
 D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none) and D-06 (VCC signals S6 before the visual explorer S8, reversing VCC V-017) are programme decisions, also Confirmed; they have no E- number.
 

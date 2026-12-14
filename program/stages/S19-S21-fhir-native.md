@@ -3,7 +3,7 @@
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Decision E-12 (replaces E-11, the shared-database plan, the same day).
 
 ## Idea
-The ecosystem is defined by standards at its edges: FHIR for data, SNOMED CT, LOINC and RxNorm for codes, SDC for forms, CDS Hooks for recommendations, SMART on FHIR for login. VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source. Our EMR is one such source and the reference other EMR makers can copy. It keeps its own model and storage; nothing is migrated.
+The ecosystem is defined by standards at its edges: FHIR for data, SNOMED CT, LOINC and RxNorm for codes, SDC for forms, CDS Hooks for recommendations, SMART on FHIR for login. VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source. Our EMR is one such source and the reference other EMR makers can copy. It already stores FHIR R4 resources in its own PostgreSQL store (an earlier "openEHR-like" description was wrong); nothing is migrated, and the connection layer is additive.
 
 ## Capability tiers (decision D-19a)
 1. **Read-only:** the EMR serves FHIR reads. VCF recommends, Case and Cohort ingest.
