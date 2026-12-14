@@ -42,10 +42,17 @@ function verified(root, entry) {
   return buf;
 }
 
+// S25.03 (W74): identity is (publisher, type, id, version). No publisher = `unknown`, and then the key is the old "type|id|version".
+const PUBLISHER = /^[a-z0-9][a-z0-9-]{1,31}$/;
+const publisherOf = (e) => (e && typeof e.publisher === 'string' && PUBLISHER.test(e.publisher) ? e.publisher : null);
+const keyOf = (x) => [x.type, x.id, x.version, ...(publisherOf(x) ? [x.publisher] : [])].join('|');
+// Where an item is kept in the installed folder: a publisher's items live under their own folder, so two publishers never share a path.
+const storedPath = (x) => (publisherOf(x) && !String(x.path).startsWith('publishers/') ? `publishers/${x.publisher}/${x.path}` : x.path);
+
 function collect(from) {
-  const items = new Map();                                 // "type|id|version" -> item
-  const add = (type, e, buf) => items.set([type, e.id, e.version].join('|'),
-    { type, id: e.id, version: e.version, status: e.status, ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
+  const items = new Map();                                 // key -> item
+  const add = (type, e, buf) => items.set(keyOf({ type, id: e.id, version: e.version, publisher: e.publisher }),
+    { type, id: e.id, version: e.version, ...(publisherOf(e) ? { publisher: e.publisher } : {}), status: e.status, ...(e.title ? { title: e.title } : {}), path: e.path, checksum: e.checksum, buf, json: parse(buf, e.path) });
 
   for (const e of entriesOf(from, 'encyclopedia/index.json', 'vibe-encyclopedia/1')) {
     if (TYPES.includes(e.type)) add(e.type, e, verified(from, e));
@@ -55,20 +62,21 @@ function collect(from) {
   for (const e of installList) {
     const type = e.kind === 'relation' ? 'relation-set' : (e.kind === 'pathway' && String(e.path).startsWith('encyclopedia/') ? 'trajectory-definition' : null);
     if (!type) continue;
-    const item = items.get([type, e.id, e.version].join('|'));
+    const item = items.get(keyOf({ type, id: e.id, version: e.version, publisher: e.publisher }));
     if (!item || item.path !== e.path || item.checksum !== e.checksum) fail('install-list.json and the encyclopedia index disagree: ' + e.id);
   }
   // Older-format pathways: the engine needs only their name and version, to say which one a relation points at.
   for (const e of installList.filter((x) => x.kind === 'pathway' && String(x.path).startsWith('artefacts/'))) add('pathway', e, verified(from, e));
   for (const e of installList.filter((x) => x.kind === 'pack')) {
     add('pack', e, verified(from, e));
-    const parts = items.get(['pack', e.id, e.version].join('|')).json.parts || {};
+    const pack = items.get(keyOf({ type: 'pack', id: e.id, version: e.version, publisher: e.publisher }));
+    const parts = pack.json.parts || {};
     for (const [group, type] of Object.entries(PACK_PARTS)) {
       for (const part of parts[group] || []) {
         // A pathway part may be a Case app or ccis-market pathway, which the EMR does not use.
         if (type === 'trajectory-definition' && (part.version === 'unversioned' ||
           installList.some((x) => x.kind === 'pathway' && x.id === part.id && x.version === part.version && !String(x.path).startsWith('encyclopedia/')))) continue;
-        const item = items.get([type, part.id, part.version].join('|'));
+        const item = items.get(keyOf({ type, id: part.id, version: part.version, publisher: part.publisher ?? e.publisher }));   // a part of a pack is the pack's publisher's, unless it names another
         if (!item || item.checksum !== part.checksum) fail(`pack ${e.id}: ${type} ${part.id} ${part.version} is missing or changed`);
       }
     }
@@ -83,6 +91,7 @@ function installContent(from, to) {
   const tmp = to + '.new', old = to + '.old';
   fs.rmSync(tmp, { recursive: true, force: true });
   for (const item of items) {
+    item.path = storedPath(item);
     const file = path.join(tmp, item.path);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, item.buf);
@@ -105,4 +114,4 @@ function loadInstalled(dir) {
   return record.entries.map((e) => ({ ...e, json: parse(verified(dir, e), e.path) }));
 }
 
-module.exports = { installContent, loadInstalled, collect, ContentError };
+module.exports = { installContent, loadInstalled, collect, ContentError, keyOf, storedPath, publisherOf };

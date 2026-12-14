@@ -8,12 +8,12 @@
 // An element or pathway that other content still names may be uninstalled: the engine then shows the gap, it never hides it (D-14f).
 const fs = require('node:fs');
 const path = require('node:path');
-const { collect, loadInstalled, ContentError } = require('./content');
+const { collect, loadInstalled, ContentError, keyOf, storedPath, publisherOf } = require('./content');
 
 const RECORD = 'installed.json', FORMAT = 'emr-installed-content/1', HISTORY_MAX = 200;
 const fail = (m) => { throw new ContentError(m); };
-const keyOf = (x) => [x.type, x.id, x.version].join('|');
-const sameId = (a, b) => a.type === b.type && a.id === b.id;
+// S25.03 (W74): a newer version replaces an older one of the SAME publisher only; no publisher = `unknown`.
+const sameId = (a, b) => a.type === b.type && a.id === b.id && (publisherOf(a) || 'unknown') === (publisherOf(b) || 'unknown');
 const strip = ({ buf, json, ...e }) => e;
 
 // What is installed now, with its bytes checked. No folder yet = nothing installed. An altered folder is refused, never repaired quietly.
@@ -44,7 +44,7 @@ function offered(from, to) {
   const have = current(to).entries;
   return collect(from).map((i) => {
     const mine = have.find((e) => sameId(e, i));
-    return { key: keyOf(i), type: i.type, id: i.id, version: i.version, status: i.status, draft: i.status === 'draft', title: i.title || i.id, path: i.path, checksum: i.checksum,
+    return { key: keyOf(i), type: i.type, id: i.id, version: i.version, ...(publisherOf(i) ? { publisher: i.publisher } : {}), status: i.status, draft: i.status === 'draft', title: i.title || i.id, path: i.path, checksum: i.checksum,
       installed: !!mine && keyOf(mine) === keyOf(i) && mine.checksum === i.checksum, installedVersion: mine ? mine.version : null };
   });
 }
@@ -55,7 +55,7 @@ function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString
   const wanted = [item];
   if (item.type === 'pack') {
     for (const group of Object.values(item.json.parts || {})) for (const part of group) {
-      const p = items.find((i) => i.id === part.id && i.version === part.version && i.checksum === part.checksum);
+      const p = items.find((i) => i.id === part.id && i.version === part.version && i.checksum === part.checksum && (publisherOf(i) || 'unknown') === (publisherOf(part) || publisherOf(item) || 'unknown'));
       if (p && !wanted.includes(p)) wanted.push(p);       // a part collect() leaves out (a Case app pathway) is not the EMR's
     }
   }
@@ -64,7 +64,7 @@ function installOne(from, to, key, { by = 'unknown', at = new Date().toISOString
   if (!todo.length) return { status: 'unchanged', added: [], replaced: [] };
   const replaced = entries.filter((e) => todo.some((w) => sameId(e, w))).map(keyOf);
   const kept = entries.filter((e) => !todo.some((w) => sameId(e, w)));
-  write(to, [...kept, ...todo], [...history, { op: 'install', key, by, at }]);
+  write(to, [...kept, ...todo.map((w) => ({ ...w, path: storedPath(w) }))], [...history, { op: 'install', key, by, at }]);
   return { status: 'installed', added: todo.map(keyOf), replaced };
 }
 
@@ -74,7 +74,7 @@ function uninstallOne(to, key, { by = 'unknown', at = new Date().toISOString() }
   if (!entry) fail('not installed: ' + key);
   if (entry.type !== 'pack') {
     const parts = (e) => Object.values(JSON.parse(e.buf.toString('utf8')).parts || {}).flat();
-    const users = entries.filter((e) => e.type === 'pack' && parts(e).some((p) => p.id === entry.id && p.version === entry.version)).map(keyOf);
+    const users = entries.filter((e) => e.type === 'pack' && parts(e).some((p) => p.id === entry.id && p.version === entry.version && (publisherOf(p) || publisherOf(e) || 'unknown') === (publisherOf(entry) || 'unknown'))).map(keyOf);
     if (users.length) fail(`${key} is part of an installed pack (${users.join(', ')}); uninstall the pack first`);
   }
   write(to, entries.filter((e) => e !== entry), [...history, { op: 'uninstall', key, by, at }]);

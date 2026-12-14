@@ -17,11 +17,11 @@ const { syncMarket, currentMarket } = require('../context/market-sync');
 const { ContentError } = require('../context/content');
 const { offered, installOne, uninstallOne } = require('../context/market-install');
 
-const KEY = /^[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._+-]{1,64}$/;
+const KEY = /^[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._-]{1,64}\|[A-Za-z0-9._+-]{1,64}(\|[a-z0-9][a-z0-9-]{1,31})?$/;   // S25.03: an optional fourth part, the publisher
 const ROOT = path.join(__dirname, '..', '..', 'content');
 const keyBody = (b) => {
   if (!b || typeof b !== 'object' || Array.isArray(b) || Object.keys(b).some((k) => k !== 'key') || typeof b.key !== 'string' || !KEY.test(b.key)) {
-    throw new S.ValidationError('the body must be { key } with key like "<type>|<id>|<version>"');
+    throw new S.ValidationError('the body must be { key } with key like "<type>|<id>|<version>" or "<type>|<id>|<version>|<publisher>"');
   }
   return b.key;
 };

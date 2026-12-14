@@ -103,3 +103,62 @@ test('a folder that holds something else is never overwritten', () => {
   refused(() => installOne(m.from, m.to, KEY.e1, who), /not empty/);
   assert.strictEqual(fs.readFileSync(path.join(m.to, 'mine.txt'), 'utf8'), 'keep');
 });
+
+// S25.03 (W74): the same topic from two publishers coexists; a newer version replaces only the same publisher's older one.
+function twoPublishers() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'emr-mi2-')), from = path.join(root, 'market'), to = path.join(root, 'installed');
+  const el = (rel, body, extra) => { const text = JSON.stringify(body); put(from, rel, text); return { id: 'ckd.stage', version: '0.1.0', status: 'draft', type: 'encyclopedia-element', path: rel, checksum: sha(text), ...extra }; };
+  const a = el('encyclopedia/encyclopedia-element/a/ckd.stage/0.1.0.json', { by: 'a' }, { publisher: 'lab-a' });
+  const b = el('encyclopedia/encyclopedia-element/b/ckd.stage/0.1.0.json', { by: 'b' }, { publisher: 'lab-b' });
+  const old = el('encyclopedia/encyclopedia-element/o/ckd.stage/0.1.0.json', { by: 'old' });                     // no publisher = unknown
+  const b2 = { ...el('encyclopedia/encyclopedia-element/b/ckd.stage/0.2.0.json', { by: 'b2' }, { publisher: 'lab-b' }), version: '0.2.0' };
+  put(from, 'encyclopedia/index.json', JSON.stringify({ format: 'vibe-encyclopedia/1', entries: [a, b, old, b2] }));
+  put(from, 'install-list.json', JSON.stringify({ format: 'vibe-market-install-list/1', entries: [] }));
+  return { from, to };
+}
+const K = { a: 'encyclopedia-element|ckd.stage|0.1.0|lab-a', b: 'encyclopedia-element|ckd.stage|0.1.0|lab-b', old: 'encyclopedia-element|ckd.stage|0.1.0', b2: 'encyclopedia-element|ckd.stage|0.2.0|lab-b' };
+
+test('two publishers offer the same id and version: distinct keys, the key without a publisher is unchanged', () => {
+  const m = twoPublishers();
+  assert.deepStrictEqual(keys(m).sort(), Object.values(K).sort());
+  assert.deepStrictEqual(offered(m.from, m.to).filter((i) => i.publisher).map((i) => i.publisher).sort(), ['lab-a', 'lab-b', 'lab-b']);
+});
+
+test('both publishers install side by side, each in its own folder, and read back', () => {
+  const m = twoPublishers();
+  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who); installOne(m.from, m.to, K.old, who);
+  const got = loadInstalled(m.to);
+  assert.strictEqual(got.length, 3);
+  assert.deepStrictEqual(got.map((e) => e.json.by).sort(), ['a', 'b', 'old']);
+  assert.ok(got.find((e) => e.publisher === 'lab-a').path.startsWith('publishers/lab-a/'));
+  assert.ok(!got.find((e) => !e.publisher).path.startsWith('publishers/'));
+  assert.ok(offered(m.from, m.to).filter((i) => i.installed).length === 3);
+});
+
+test('a newer version replaces the same publisher only; the other publisher and unknown stay', () => {
+  const m = twoPublishers();
+  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who); installOne(m.from, m.to, K.old, who);
+  const r = installOne(m.from, m.to, K.b2, who);
+  assert.deepStrictEqual(r, { status: 'installed', added: [K.b2], replaced: [K.b] });
+  assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.json.by).sort(), ['a', 'b2', 'old']);
+});
+
+test('uninstall removes one publisher only; an unknown key and a wrong publisher are refused in words', () => {
+  const m = twoPublishers();
+  installOne(m.from, m.to, K.a, who); installOne(m.from, m.to, K.b, who);
+  uninstallOne(m.to, K.a, who);
+  assert.deepStrictEqual(loadInstalled(m.to).map((e) => e.json.by), ['b']);
+  refused(() => installOne(m.from, m.to, 'encyclopedia-element|ckd.stage|0.1.0|lab-c', who), /not offered/);
+  refused(() => uninstallOne(m.to, K.a, who), /not installed/);
+});
+
+test('a pack brings the parts of its own publisher, not another publisher\'s part with the same id', () => {
+  const m = twoPublishers();
+  const text = JSON.stringify({ parts: { elements: [{ id: 'ckd.stage', version: '0.1.0', checksum: JSON.parse(fs.readFileSync(path.join(m.from, 'encyclopedia/index.json'), 'utf8')).entries.find((e) => e.publisher === 'lab-b' && e.version === '0.1.0').checksum }] } });
+  put(m.from, 'packs/p/pack.json', text);
+  const list = { format: 'vibe-market-install-list/1', entries: [{ id: 'p', kind: 'pack', version: '0.1.0', status: 'draft', publisher: 'lab-b', path: 'packs/p/pack.json', checksum: sha(text) }] };
+  put(m.from, 'install-list.json', JSON.stringify(list));
+  const r = installOne(m.from, m.to, 'pack|p|0.1.0|lab-b', who);
+  assert.deepStrictEqual(r.added.sort(), [K.b, 'pack|p|0.1.0|lab-b'].sort());
+  assert.deepStrictEqual(loadInstalled(m.to).filter((e) => e.type === 'encyclopedia-element').map((e) => e.json.by), ['b']);
+});
