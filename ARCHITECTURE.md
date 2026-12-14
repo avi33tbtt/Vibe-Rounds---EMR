@@ -64,7 +64,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (409 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (410 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (50 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -124,7 +124,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ORDER.md` (30 lines): Work order (E-14)
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (89 lines): Tracker (small index; read this first)
+- `TRACKER.md` (90 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1261 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
@@ -267,8 +267,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `engine.js` (111 lines): S14.06: what to capture and which pathway to suggest. Pure: content and context are given. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `field.js` (66 lines): S14.03: element -> input field, and typed input -> FHIR value. Pure. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `market-install.js` (87 lines): S18.01: install or uninstall ONE item of the Marketplace content in the EMR's installed folder. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market-policy.js` (24 lines): S25.06a: which Marketplace content this EMR may install (D-25e). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `market-signature.js` (45 lines): S25.05c: what the release signature of a Marketplace source says. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `market-sync.js` (90 lines): S18.02: bring the Marketplace into a verified cache. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `market-sync.js` (91 lines): S18.02: bring the Marketplace into a verified cache. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `writer.js` (63 lines): S14.04: one captured element value -> Observation (measurement or complaint) with its Encounter, plus one Provenance, all or none.
 
 ### `src/db/`
@@ -347,7 +348,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 108 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js` ...
+- 109 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-export-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js`, `import-convert.test.js`, `import-left-out.test.js`, `import-limit.test.js`, `import-outside.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)

@@ -8,7 +8,7 @@
 //   2. FIRST CHECK: the VCC snapshot does not carry encyclopedia/index.json or install-list.json (the manifest lists neither), but the EMR
 //      reads both. They are read from the local clone, every file they name is checked against its own sha256, and content.js cross-checks the
 //      two lists. If a file is missing, or the source is not a local clone, this says so and stops: it never guesses.
-//   S25.05c: every result also says what the release signature of the source says (market-signature.js). It flags; it does not refuse (S25.06).
+//   S25.05c: every result also says what the release signature of the source says (market-signature.js). S25.06b: 'tampered' is refused in both modes and the earlier snapshot stays; the other states are judged at install (market-policy.js).
 //   The two list files themselves carry no checksum in the Marketplace, so their sha256 goes into the state file and a change is reported as 'updated'.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -62,6 +62,7 @@ async function syncMarket(opts) {
   const fingerprint = sha([...files].map(([p, b]) => p + '\t' + sha(b)).sort().join('\n') + '\n' + vcc.fingerprint);
   const counts = { ...vcc.counts, content: files.size };
   const signature = releaseSignature(dir, new Map(lists), opts.trustedKeys || process.env.EMR_TRUSTED_KEYS || null);
+  if (signature.state === 'tampered') fail('signature', signature.words + ' Nothing was changed: the earlier snapshot stays.');
   if (previous && previous.state.fingerprint === fingerprint) {
     // Same content, but a source can be signed (or a key added) later: keep the stored answer current.
     fs.writeFileSync(stateFile(cacheDir) + '.new', JSON.stringify({ ...previous.state, signature }, null, 2) + '\n');

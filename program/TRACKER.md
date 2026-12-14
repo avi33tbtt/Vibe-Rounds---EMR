@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W77, sub-row S25.06b (EMR sync refuses a tampered source and keeps the earlier snapshot). S25.06a done: install is in regular mode unless `EMR_MARKET_MODE=demo`, so today's all-draft unsigned content installs only in demo mode. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W99 (S28.01, compatibility metadata: `runtime` and `compatibleApps`; check first what package v2 already built). W77 done: install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -40,7 +40,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 1 / 13 | [plan/M10.md](plan/M10.md) |
+| M10 | Package format v2 and trust core | 2 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
@@ -73,6 +73,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W77 | `[x]` S25.06b: sync refuses a tampered source and keeps the earlier snapshot |
 | 2026-12-14 | W77 | S25.06 split; S25.06a done: install policy, regular by default (drafts and unsigned content need `EMR_MARKET_MODE=demo`) |
 | 2026-12-14 | W76 | `[x]` S25.05c: EMR sync flags unsigned, tampered or untrusted sources in words; EMR 533 tests on PostgreSQL 16 with TZ=UTC: 504 pass, 0 fail, 29 skipped; one older feed test fails in the Asia/Kathmandu timezone (see `tracker/LATER.md`) |
 | 2026-12-14 | W76 | S25.05b done in the Marketplace (`c5e6225`): market check verifies the release signature, `require` on release tags; 339 pass, 0 fail, 4 skipped (with CCIS); live content has no signature yet, so a release tag fails until the owner signs (G5) |

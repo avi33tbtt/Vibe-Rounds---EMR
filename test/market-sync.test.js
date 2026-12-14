@@ -88,7 +88,21 @@ test('S25.05c: unsigned, verified, unchecked, not trusted and tampered are each 
   put(m.root, 'other.json', '{"keys":[]}');
   assert.strictEqual((await sync(3, path.join(m.root, 'other.json'))).signature.state, 'not-trusted');
   fs.appendFileSync(path.join(m.from, 'install-list.json'), '\n');   // a list changes after signing
-  const c = await sync(4, trusted);
-  assert.strictEqual(c.signature.state, 'tampered');
-  assert.match(c.signature.words, /differ from what was signed/);
+  await assert.rejects(sync(4, trusted), (e) => e.code === 'signature' && /differ from what was signed/.test(e.message));   // S25.06b
+  assert.strictEqual(currentMarket(m.cache).dir, a.dir, 'the earlier snapshot stays');
+});
+
+test('S25.06b: a tampered source is refused whatever the mode, also on the first sync, and nothing is cached', async () => {
+  const before = process.env.EMR_MARKET_MODE;
+  try {
+    for (const mode of ['demo', 'regular']) {
+      process.env.EMR_MARKET_MODE = mode;
+      const m = market();
+      put(m.from, 'refresh.json', '{"refresh":[]}');
+      const trusted = sign(m);
+      fs.appendFileSync(path.join(m.from, 'release.json'), ' ');
+      await assert.rejects(syncMarket({ cacheDir: m.cache, source: m.from, trustedKeys: trusted, now: at(0) }), (e) => e.code === 'signature' && /Nothing was changed/.test(e.message), mode);
+      assert.strictEqual(currentMarket(m.cache), null);
+    }
+  } finally { if (before === undefined) delete process.env.EMR_MARKET_MODE; else process.env.EMR_MARKET_MODE = before; }
 });
