@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: small VCC row (add clinical-rule, agentic-workflow, hybrid to `OTHER_TYPES`; propose it as a row, like W98), then W74 (S25.03). W73 (S25.02) is built in the Marketplace repo (`bef9a80`), `[~]` until VCF, Case and Cohort readers are run against a v2 copy. Still open for the owner: Q10 / D-26k (a named clinical reviewer), which closes W95 and W72 and decides W08 (S18.05).**
+**NEXT: W74 (S25.03) namespaced ids (Marketplace, EMR). Then run VCF, Case and Cohort readers against a v2 copy to close W73 (`[~]`). VCC row done (see log). Still open for the owner: Q10 / D-26k (a named clinical reviewer), which closes W95 and W72 and decides W08 (S18.05).**
 
 ## How to read (keeps context small)
 1. This file.
@@ -54,6 +54,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W73 | VCC row done: encyclopedia reader skips clinical-rule, agentic-workflow, hybrid (was `unknown-type`, refusing the whole encyclopedia); 38 selftests pass with Marketplace `bef9a80` and with a v2 copy holding a real clinical-rule item; the Marketplace builder indexes it too (publisher, origin carried) |
 | 2026-12-14 | W73 | S25.02 built in the Marketplace repo (`bef9a80`): one additive schema, format strings and live lists unchanged, 298 tests pass; found: terminology records already use `publisher` for the code-system owner (not read as package publisher); VCF, Case, Cohort readers not yet run against v2 |
 | 2026-12-14 | W95, W72 | owner answers Q1 to Q9 recorded (yes), publisher named Vibe Rounds (`vibe-rounds`); Q10 / D-26k still open; docs and tracker only, no code |
 | 2026-12-14 | W95, W72, W73 | design note only: `docs/PACKAGE_V2_DESIGN.md` (evidence from real readers, proposal P1 to P7, owner questions Q1 to Q10); no code changed; W95 and W72 stay `[ ]` until answered |
