@@ -15,6 +15,11 @@ The EMR records coded FHIR data, gets form suggestions from VCF and signals from
 | Case | https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App | Case analytics; schema and UI standard |
 | Cohort | https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App | Cohort analytics |
 | Market | https://github.com/avi33tbtt/Vibe-Rounds---Marketplace | Shared knowledge content |
+| CIP | https://github.com/avi33tbtt/Vibe-Rounds-Contextual-Interaction-Platform | Chat and channel collection into structured submissions. Scaffold only (docs, 3 draft schemas); own roadmap; plan S29 |
+| PHR | https://github.com/avi33tbtt/Vibe-Rounds---PHR | Separate patient app. Empty (LICENSE only); plan S30 |
+| CIO | not created yet | Orchestrator, read only first; created at S32.01 |
+
+Legacy or upstream, read only: `Vibe-Rounds---CCIS`, `Vibe-Rounds---Clinical-Intelligence-Studio`, `Vibe-Rounds---EMR-Enhancer-App` (D-26a). Each repo keeps its own detailed tracker; this programme tracks cross-repo contracts, integration and end-to-end acceptance. Consolidated plan: `ECOSYSTEM_PLAN.md`.
 
 ## 3. Data flow
 ```

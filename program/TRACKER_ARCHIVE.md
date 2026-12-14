@@ -1236,3 +1236,14 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 | 2026-12-14 | S14.09c | element values saved with a pathway step in one transaction (`values`); database test written, not run (no PostgreSQL here) |
 | 2026-12-14 | run tests | EMR `npm test` with PostgreSQL 16 and all five repos: 496 pass, 1 fail (stack e2e, fixed the same day in VCC `fae69e8`: 497 of 497); S14.08a, S14.09b, S14.09c ticked; 3 test fixes, 1 route fix, contract status examples updated |
 | 2026-12-14 | run tests (other repos) | VCF 40/40, VCC 38, Market 290 pass, Case 1682 pass 1 open (Cohort pin drift, your decision), Cohort passes after a market-copy sync; S13.06.3c, S13.08b to d, S12.05, S12.11b, S12.12b ticked; browser checks not run |
+
+
+### Batch 2026-12-14 c: ecosystem plan (S26.01 to S26.04 done)
+- **S26.01** (W89) [EMR] Repo map (8 repos, roles, owning tracker, legacy trio) and the three flows added to MASTER_PLAN and STACK_ARCHITECTURE (README points to them). DONE 2026-12-14
+- **S26.02** (W90) [EMR] Drift fixes: README file list and repo count, audit marked as snapshot, STAGES order line (stack flow text waits for S19.07). DONE 2026-12-14
+- **S26.03** (W91) [EMR] `CONTRACTS.md`: register of 11 contracts with owner, status, home, row. DONE 2026-12-14
+- **S26.04** (W92) [EMR] Plan consolidated: `ECOSYSTEM_PLAN.md`, `ORDER.md`, milestones M0 and M10 to M17, stages S26 to S33, decisions E-14 and D-26a to m. DONE 2026-12-14
+
+| Date | Row | Result |
+|---|---|---|
+| 2026-12-14 | S18.02, W05 | `[~]` `market-sync.js` + vendored VCC `reader.js`/`sync.js`; the two list files are read from the local clone and verified; 3 tests pass |

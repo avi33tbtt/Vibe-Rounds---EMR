@@ -20,7 +20,15 @@
 | Case | VibeRounds-Case-Based-Clinical-Analytics-App | Case analytics; schema and UI standard | Node 18, Express 5, PostgreSQL | `ARCHITECTURE.md` |
 | Cohort | VibeRounds-Clinical-Analytics-App | Cohort analytics, disease modules | Node, Express, PostgreSQL | `ARCHITECTURE.md` |
 | Market | Vibe-Rounds---Marketplace | Checksum-pinned shared content (`fhir/`) | JSON + scripts | `ARCHITECTURE.md` |
+| CIP | Vibe-Rounds-Contextual-Interaction-Platform | Chat collection to structured submissions (scaffold) | none yet | `docs/01-system-architecture.md` |
+| PHR | Vibe-Rounds---PHR | Patient app (empty) | open (D-26h) | none yet |
 All under https://github.com/avi33tbtt/.
+
+## Three flows (E-14; keep them apart)
+1. **Intelligence:** VCF authors, review and signing, Marketplace publishes, an app installs what its runtime supports.
+2. **Execution:** the installed definition runs inside the consuming app (EMR forms and alert rules; CIP collection; PHR monitoring; Case and Cohort analytics; VCC drawing). Never in the Marketplace or VCF.
+3. **App to app:** data and events move through versioned APIs and FHIR (QuestionnaireResponse, Observation, Task, CarePlan, Provenance). Held in the EMR inbox until a clinician accepts. Never through the Marketplace; never by reading another app's database.
+Contracts: `CONTRACTS.md`. Order: `ORDER.md`.
 
 ## Who uses what (owner, 2026-12-10, D-08)
 | Part | What the user does with it |

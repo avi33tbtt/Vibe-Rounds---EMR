@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W06 (S18.03) in `plan/M1.md`.**
+**NEXT: W93 (S26.05) in `plan/M0.md`.**
 
 ## How to read (keeps context small)
 1. This file.
@@ -16,17 +16,26 @@
 
 Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` blocked (say why).
 
-## Milestones (in this order)
+## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M1 | Trusted base and Marketplace tab | 3 / 9 | [plan/M1.md](plan/M1.md) |
-| M2 | Connect any FHIR EMR | 0 / 8 | [plan/M2.md](plan/M2.md) |
-| M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 9 | [plan/M3.md](plan/M3.md) |
+| M0 | Reconcile: repo map, contracts, order | 4 / 10 | [plan/M0.md](plan/M0.md) |
+| M1 | Trusted base and Marketplace tab | 3 / 11 | [plan/M1.md](plan/M1.md) |
+| M10 | Package format v2 and trust core | 0 / 9 | [plan/M10.md](plan/M10.md) |
+| M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
+| M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
+| M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 15 | [plan/M11.md](plan/M11.md) |
+| M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
 | M4 | FHIR Studio: elements, forms, pathways, rules | 0 / 15 | [plan/M4.md](plan/M4.md) |
 | M5 | Studio analytics | 0 / 11 | [plan/M5.md](plan/M5.md) |
-| M6 | Profile packs and EMR features | 0 / 16 | [plan/M6.md](plan/M6.md) |
 | M7 | Content review, Connectome and owner checks | 1 / 7 | [plan/M7.md](plan/M7.md) |
-| M9 | Product: publishers, trust, standard library (before M8) | 0 / 18 | [plan/M9.md](plan/M9.md) |
+| M9 | Product: trust UI, companions, standard library | 0 / 12 | [plan/M9.md](plan/M9.md) |
+| M13 | EMR inbox and CIP minimum viable | 0 / 10 | [plan/M13.md](plan/M13.md) |
+| M14 | PHR minimum viable | 0 / 6 | [plan/M14.md](plan/M14.md) |
+| M15 | App-to-app flows (Scenario B, sleep example) | 0 / 13 | [plan/M15.md](plan/M15.md) |
+| M6 | Profile import and EMR features | 0 / 12 | [plan/M6.md](plan/M6.md) |
+| M16 | CIO, read only | 0 / 7 | [plan/M16.md](plan/M16.md) |
+| M17 | Agentic and hybrid, cross-app validation | 0 / 8 | [plan/M17.md](plan/M17.md) |
 | M8 | Release | 0 / 5 | [plan/M8.md](plan/M8.md) |
 
 Map of the whole plan: `FHIR_STACK_PLAN.md`. Stage counts and parked items: `plan/STAGES.md`. Found issues: `tracker/LATER.md`.
@@ -37,9 +46,12 @@ Connect any FHIR EMR. Each repo keeps its own storage (the EMR already stores FH
 ## Product direction (owner 2026-12-14, E-13)
 The work is now productization, not only integration. The Marketplace is open: anyone (person, lab, hospital, government) publishes; each EMR admin chooses what to trust. AI fills the Marketplace with drafts, clinicians review, and the reviewed set becomes the Vibe Rounds standard library, with other publishers beside it. Items can be linked (pathway, its Case analytics, its Cohort analytics) so using a pathway offers its analytics. The Connectome shows content from one, several or all publishers. Plan: `plan/M9.md`, note `stages/S25-product-library.md`.
 
+## Ecosystem direction (owner go-ahead 2026-12-14, E-14)
+Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to app), one package contract (Marketplace format v2) for rules, agentic and hybrid packages, an interoperability layer (registry, adapters, conformance engine, mapping engine), and PHR and CIP built to a minimum viable foundation before any "integrated" claim. Milestones M0 and M10 to M17, stages S26 to S33. Order: `ORDER.md`. Reasoning and audit: `ECOSYSTEM_PLAN.md`. Contracts: `CONTRACTS.md`. Decisions D-26a to m: `stages/S26-S33-ecosystem.md`. Open: D-26h (PHR stack), D-26k (clinical reviewer names).
+
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S26, M0 | plan consolidated: milestones M0 and M10 to M17, stages S26 to S33 (W89 to W158), ORDER.md, CONTRACTS.md, ECOSYSTEM_PLAN.md, E-14, D-26a to m; docs only, no code changed; S26.01 to S26.04 done |
 | 2026-12-14 | S21.05a | `[~]` Import: Accept all (store, route, button); 3 tests pass with fakes; not run on PostgreSQL or in a browser |
 | 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |
-| 2026-12-14 | S18.02, W05 | `[~]` `market-sync.js` + vendored VCC `reader.js`/`sync.js`; the two list files are read from the local clone and verified; 3 tests pass |

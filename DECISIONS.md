@@ -25,6 +25,20 @@ Source: `PLAN.md` section 2. Status words: **Owner** (set by the owner), **Assum
 | D-19d | Case and Cohort keep their own databases and ingest | Owner 2026-12-14 |
 | D-19e | Login: full SMART on FHIR now, including app launch, plus SMART Backend Services for server-to-server (S19.09) | Owner 2026-12-14 |
 | D-19f | Stock HAPI R4, run in CI, is the reference test server | Owner 2026-12-14 |
+| E-14 | Ecosystem consolidation: eight repos plus a CIO; three flows kept apart (intelligence, execution, app to app); one package contract (Marketplace format v2) for rules, agentic and hybrid packages; an interoperability layer of registry, adapters, conformance engine and mapping engine; PHR and CIP built to a minimum viable foundation before any "integrated" claim. Plan: `program/ECOSYSTEM_PLAN.md`, order `program/ORDER.md`, details D-26a to m in `program/stages/S26-S33-ecosystem.md` | Owner go-ahead 2026-12-14 |
+| D-26a | Status of other repos: `Vibe-Rounds---CCIS`, `Vibe-Rounds---Clinical-Intelligence-Studio`, `Vibe-Rounds---EMR-Enhancer-App` are legacy/upstream (read only, documented); `Clinical-Intelligence-Lab` is out of scope. The programme is the eight repos plus the CIO (new) | Adopted on owner go-ahead 2026-12-14 |
+| D-26b | Tracker hierarchy: the EMR `program/` is the hub for cross-repo contracts, integration and end-to-end acceptance; each repo keeps its own detailed tracker (CIP roadmap, Case, Cohort, CIO) | Adopted on owner go-ahead 2026-12-14 |
+| D-26c | One package contract: extend the Marketplace format to v2 (S25.02) with the new types and blocks; no parallel schema | Adopted on owner go-ahead 2026-12-14 (confirmed at S28.00) |
+| D-26d | Alert rules (monitor a value, raise an alert) are evaluated in the EMR with a pinned matcher; the definition and `when` grammar come from Marketplace and VCF; suggesting forms and pathways stays VCF only (E-12). If rejected, alerts go through VCF CDS Hooks and the EMR keeps no engine | Adopted on owner go-ahead 2026-12-14 (confirmed at S28.00) |
+| D-26e | CIO is a new standalone repo created at S32.01 (after M15), read only first; "Infrastructure Better" (software evolution) is not scheduled | Adopted on owner go-ahead 2026-12-14 |
+| D-26f | Interop layer home: registry content is versioned and signed as Marketplace artefact types; engines are small shared modules vendored with a pin (the existing pattern); no new service until a second consumer needs one | Adopted on owner go-ahead 2026-12-14 (confirmed at S27.01) |
+| D-26g | Mapping scope: configured and reviewed mappings only; validation reports are automatic; nothing is learned automatically (fits E-12) | Adopted on owner go-ahead 2026-12-14 |
+| D-26h | PHR is a separate app and a SMART patient-scope client of the EMR FHIR API; its stack is chosen at S30.00 | Open |
+| D-26i | First CIP channel: none; a test chat connector and web chat; no commercial provider until the owner chooses | Adopted on owner go-ahead 2026-12-14 |
+| D-26j | Terminology: demo subsets now; real releases stay behind S10 (after 2027-01-01) and the SNOMED CT licence | Adopted on owner go-ahead 2026-12-14 |
+| D-26k | Clinical reviewers: at least one named reviewer is needed for anything to become `reviewed` (S5.02, S7.10c, S25.14); until then all content stays draft and S25.15 cannot release | Open |
+| D-26l | LLM and agents are advisory only; no patient data goes to an external LLM without the consent step of the Case app policy CD-11, extended to the new apps | Adopted on owner go-ahead 2026-12-14 |
+| D-26m | Agent workflows run only in the CIO and are advisory; apps run deterministic packages; Marketplace distributes agent packages but only a runtime declaring `agent-exec` may run them | Adopted on owner go-ahead 2026-12-14 |
 
 D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get none) and D-06 (VCC signals S6 before the visual explorer S8, reversing VCC V-017) are programme decisions, also Confirmed; they have no E- number.
 
