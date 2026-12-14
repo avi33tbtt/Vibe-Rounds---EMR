@@ -24,3 +24,5 @@
 
 - Found 2026-12-14: `test/feed-project-db.test.js` (feed rows equal vendored mapResource, `onset_date`) fails when the machine timezone is Asia/Kathmandu (+05:45), also without the S25.05c change; passes with TZ=UTC. Check how date-only values are read into the feed.
 - Found 2026-12-14: `npm run content:install` (`installContent`) installs drafts and unsigned content without the S25.06 trust policy. It needs a local shell; decide whether it should follow `EMR_MARKET_MODE`.
+
+- Found 2026-12-14 (S34.08d3), Marketplace: `scripts/import-fhir.js` deletes all of `fhir/` before writing, including `fhir/vcf/` (released VCF forms, written by `import-vcf-forms.js`). Workaround: `git checkout -- fhir/vcf` after the import. Fix: remove only `fhir/case`, `fhir/cohort` and `fhir/manifest.json`.
