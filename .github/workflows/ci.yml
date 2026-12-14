@@ -84,6 +84,9 @@ jobs:
         run: node scripts/vcf-hapi.js apps/vcf
         env:
           HAPI_BASE: http://localhost:8090/fhir
+      # S19.08a (W14): stock HAPI meets tier 1 (docs/FHIR_TIERS.md).
+      - name: Tier 1 check against HAPI
+        run: node scripts/tier-check.js --tier 1 --base http://localhost:8090/fhir
       - name: Server log (when it failed)
         if: failure()
         run: docker logs vibe-hapi 2>&1 | tail -80
