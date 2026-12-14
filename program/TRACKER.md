@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W94 (S26.06) in `plan/M0.md`.**
+**NEXT: W06 (S18.03) in `plan/M1.md`.** (M0 has only owner-answer rows left: W15, W72, W95, W96.)
 
 ## How to read (keeps context small)
 1. This file.
@@ -19,7 +19,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 ## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M0 | Reconcile: repo map, contracts, order | 5 / 10 | [plan/M0.md](plan/M0.md) |
+| M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 3 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 0 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
@@ -54,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S26.06, W94 | `[x]` docs fixes: Marketplace README (publisher VCF, CCIS legacy) `4726e76`; CIP README, architecture, roadmap, changelog (current repo names, hub links) `dab94c7`; docs only; NEXT moved to W06 as M0 waits for owner answers |
 | 2026-12-14 | S34.07 to S34.12 | owner unlocked Z: Cohort Z0 to Z5 (W165 to W170) are `[ ]`, built in order when their turn comes; tracker only |
 | 2026-12-14 | S34, M4 M7 M9 M10 M11 | Case and Cohort open rows added as W159 to W172 (stage S34): Case J1d2 to J4, Cohort Z0 to Z5, P5d, P5e; plan and tracker only, no code changed |
-| 2026-12-14 | S26.05, W93 | `[x]` `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure and security suites, each with steps, pass criteria and rows; nothing run, nothing marked passed |
