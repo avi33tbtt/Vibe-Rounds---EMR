@@ -21,15 +21,15 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 5 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 3 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 0 / 9 | [plan/M10.md](plan/M10.md) |
+| M10 | Package format v2 and trust core | 0 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
-| M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 15 | [plan/M11.md](plan/M11.md) |
+| M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
-| M4 | FHIR Studio: elements, forms, pathways, rules | 0 / 15 | [plan/M4.md](plan/M4.md) |
+| M4 | FHIR Studio: elements, forms, pathways, rules | 0 / 16 | [plan/M4.md](plan/M4.md) |
 | M5 | Studio analytics | 0 / 11 | [plan/M5.md](plan/M5.md) |
-| M7 | Content review, Connectome and owner checks | 1 / 7 | [plan/M7.md](plan/M7.md) |
-| M9 | Product: trust UI, companions, standard library | 0 / 12 | [plan/M9.md](plan/M9.md) |
+| M7 | Content review, Connectome and owner checks | 1 / 8 | [plan/M7.md](plan/M7.md) |
+| M9 | Product: trust UI, companions, standard library | 0 / 19 | [plan/M9.md](plan/M9.md) |
 | M13 | EMR inbox and CIP minimum viable | 0 / 10 | [plan/M13.md](plan/M13.md) |
 | M14 | PHR minimum viable | 0 / 6 | [plan/M14.md](plan/M14.md) |
 | M15 | App-to-app flows (Scenario B, sleep example) | 0 / 13 | [plan/M15.md](plan/M15.md) |
@@ -37,6 +37,8 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M16 | CIO, read only | 0 / 7 | [plan/M16.md](plan/M16.md) |
 | M17 | Agentic and hybrid, cross-app validation | 0 / 8 | [plan/M17.md](plan/M17.md) |
 | M8 | Release | 0 / 5 | [plan/M8.md](plan/M8.md) |
+
+One tracker for all work (owner 2026-12-14): the open rows of the Case and Cohort apps are rows W159 to W172 in M4, M7, M9, M10 and M11 (stage S34, `tracker/S34.md`), each with its original Case or Cohort id.
 
 Map of the whole plan: `FHIR_STACK_PLAN.md`. Stage counts and parked items: `plan/STAGES.md`. Found issues: `tracker/LATER.md`.
 
@@ -52,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S34, M4 M7 M9 M10 M11 | Case and Cohort open rows added as W159 to W172 (stage S34): Case J1d2 to J4, Cohort Z0 to Z5, P5d, P5e; plan and tracker only, no code changed |
 | 2026-12-14 | S26.05, W93 | `[x]` `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure and security suites, each with steps, pass criteria and rows; nothing run, nothing marked passed |
 | 2026-12-14 | S26, M0 | plan consolidated: milestones M0 and M10 to M17, stages S26 to S33 (W89 to W158), ORDER.md, CONTRACTS.md, ECOSYSTEM_PLAN.md, E-14, D-26a to m; docs only, no code changed; S26.01 to S26.04 done |
-| 2026-12-14 | S21.05a | `[~]` Import: Accept all (store, route, button); 3 tests pass with fakes; not run on PostgreSQL or in a browser |

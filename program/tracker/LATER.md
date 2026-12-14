@@ -13,7 +13,7 @@
 - VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
 - Encyclopedia 6.4, 6.5 (suggestion response log, feedback to authors).
 - EMR E7.2 CCIS FHIR Mode mapping.
-- Case app IR10b, IR10c.
+- Case app IR10b, IR10c: done in Case 2026-12-13 (Case `docs/TRACKER_ARCHIVE.md`); Case `docs/KNOWN-LIMITS.md` line 10 still says "not built": stale, fix with the next Case docs commit.
 - CCIS Studio building analytics and publishing them, with their relations, to the Marketplace is the CCIS side; S7.04 and S7.12 only receive and check what arrives.
 - The `CCIS_TASK_TRACKER.md` files belong to the CCIS side and are not part of this programme.
 - Fixed 2026-12-14 (run tests, EMR): the stack e2e failure (Marketplace analytics name the code system "SNOMED CT", VCC accepted only short keys) is fixed in VCC `fae69e8`: system names are accepted as written. EMR `npm test` with all five repos: 497 of 497.

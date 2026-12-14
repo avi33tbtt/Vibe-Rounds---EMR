@@ -1255,3 +1255,4 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 | Date | Row | Result |
 |---|---|---|
 | 2026-12-14 | S25, M9 | productization plan added: publishers, trust levels, linked analytics, Connectome by publisher, standard library (W72 to W88); plan only, no code changed |
+| 2026-12-14 | S21.05a | `[~]` Import: Accept all (store, route, button); 3 tests pass with fakes; not run on PostgreSQL or in a browser |
