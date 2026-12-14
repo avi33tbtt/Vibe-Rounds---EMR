@@ -5,7 +5,7 @@
 | Tier | What a FHIR server offers | Check | State |
 |---|---|---|---|
 | 1 | Read only: recommendations (VCF) and analytics (Case, Cohort) | `node scripts/tier-check.js --tier 1 --base <FHIR base> [--patient <id>] [--token <bearer>]` | built (S19.08a, S19.08b) |
-| 2 | Tier 1 plus SDC forms through VCF (`$populate`, `$extract` that writes) | `node scripts/tier-check.js --tier 2 --base <FHIR base> --vcf <VCF address> [--patient <id>] [--token <bearer>] [--vcf-token <token>]` | check built (S20.04d4a, tried on mock servers only); real runs: S20.04d4b (HAPI), S20.04d4c (our EMR); S19.08c |
+| 2 | Tier 1 plus SDC forms through VCF (`$populate`, `$extract` that writes) | `node scripts/tier-check.js --tier 2 --base <FHIR base> --vcf <VCF address> [--patient <id>] [--token <bearer>] [--vcf-token <token>]` | check built (S20.04d4a, tried on mock servers only); real runs: S20.04d4b (HAPI), S20.04d4c (our EMR: first run found that VCF `$populate` reads QuestionnaireResponse, which our EMR does not serve yet, so tier 2 does not pass for our EMR; S20.04d4c2); S19.08c |
 | 3 | Tier 2 plus write-back | not built (our EMR now accepts the VCF `$extract` transaction, `POST /api/fhir`) | S19.08d |
 
 ## Tier 1 checks (all must pass; nothing is written)

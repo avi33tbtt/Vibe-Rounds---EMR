@@ -153,5 +153,5 @@ async function main(args) {
   process.exit(problems.length ? 1 : 0);
 }
 
-module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, populateBody, comparePopulate, tier2Problems, run };
+module.exports = { feverNoTemperature, prefetchFrom, compareCards, request, populateBody, comparePopulate, tier2Problems, run, startVcf };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });

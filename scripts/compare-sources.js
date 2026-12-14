@@ -27,14 +27,14 @@ function expected() {
 
 const listen = (server, port = 0) => new Promise((r, j) => { server.once('error', j); server.listen(port, '127.0.0.1', () => r(server.address().port)); });
 
-async function startEmr(dir) {
+async function startEmr(dir, { scopes = ['Patient', ...TYPES].map((t) => `system/${t}.rs`) } = {}) {   // `scopes`: what the one client may do (S20.04d4c adds system/Observation.c)
   const { Pool } = require('pg');
   const { createApp } = require('../src/server/app');
   const { fhirRoutes } = require('../src/server/fhir');
   const { createSmart } = require('../src/smart/token');
   const db = await makeFixtureStore();
   const key = makeKey('RS384');
-  fs.writeFileSync(path.join(dir, 'compare.json'), JSON.stringify(clientFile(key, { client_id: 'compare', name: 'Source comparison', scopes: ['Patient', ...TYPES].map((t) => `system/${t}.rs`) })));
+  fs.writeFileSync(path.join(dir, 'compare.json'), JSON.stringify(clientFile(key, { client_id: 'compare', name: 'Source comparison', scopes })));
   const u = new URL(process.env.EMR_TEST_ADMIN_URL); u.pathname = '/' + db.dbName;
   const pool = new Pool({ connectionString: u.toString() });
   const probe = http.createServer(), port = await listen(probe); await new Promise((r) => probe.close(r));
@@ -43,7 +43,7 @@ async function startEmr(dir) {
   if (smart.problems.length) throw new Error(smart.problems.join('; '));
   const server = createApp({ pool, openRoutes: smart.openRoutes, bearerAuth: smart.bearerAuth, logger: { error() {} }, routes: (api) => fhirRoutes(pool, { smart: smart.info })(api) }).listen(port, '127.0.0.1');
   await new Promise((r) => server.once('listening', r));
-  const connection = { baseUrl: `${origin}/api/fhir`, auth: { type: 'private_key_jwt', clientId: 'compare', privateKey: key.privateKey.export({ type: 'pkcs8', format: 'pem' }), kid: key.kid, alg: key.alg, scope: ['Patient', ...TYPES].map((t) => `system/${t}.rs`).join(' ') } };
+  const connection = { baseUrl: `${origin}/api/fhir`, auth: { type: 'private_key_jwt', clientId: 'compare', privateKey: key.privateKey.export({ type: 'pkcs8', format: 'pem' }), kid: key.kid, alg: key.alg, scope: scopes.join(' ') } };
   return { connection, close: async () => { server.closeAllConnections(); server.close(); await pool.end(); await db.close(); } };
 }
 
