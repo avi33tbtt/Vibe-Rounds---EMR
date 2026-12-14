@@ -14,16 +14,18 @@ const { buildPatientBundle } = require('../vcf/bundle');
 const { clinicDate } = require('./clock');
 const { loadInstalled } = require('../context/content');
 const { buildContext } = require('../context/builder');
-const { evaluate } = require('../context/engine');
+const { evaluate, pick } = require('../context/engine');
 const { writeElement } = require('../context/writer');
 const { authorize } = require('../auth/guard');
 
-const BODY_KEYS = ['elementId', 'value', 'effective'];
+const BODY_KEYS = ['elementId', 'value', 'effective', 'publisher'];   // S25.03: publisher is optional; it is needed only when two publishers offer the same element id
+const PUBLISHER = /^[a-z0-9][a-z0-9-]{1,31}$|^unknown$/;
 const ELEMENT_ID = /^[A-Za-z0-9.-]{1,64}$/;
 const bodyOf = (b) => {
   if (!b || typeof b !== 'object' || Array.isArray(b) || Object.keys(b).some((k) => !BODY_KEYS.includes(k)) || typeof b.elementId !== 'string' || !ELEMENT_ID.test(b.elementId)) {
-    throw new S.ValidationError('the body must be { elementId, value, effective? }');
+    throw new S.ValidationError('the body must be { elementId, value, effective?, publisher? }');
   }
+  if (b.publisher !== undefined && (typeof b.publisher !== 'string' || !PUBLISHER.test(b.publisher))) throw new S.ValidationError('publisher must be a plain publisher id');
   return b;
 };
 
@@ -66,9 +68,11 @@ function contextRoutes(pool, opts = {}) {
         return res.status(503).json({ error: { code: 'CONTEXT_UNAVAILABLE', message: 'the content or the engine is not available' } });
       }
       if (asked.status !== 'ok') return res.status(503).json({ error: { code: 'CONTEXT_UNAVAILABLE', message: asked.reason || 'the engine could not judge from this record' } });
-      const wanted = asked.elements.find((e) => e.id === body.elementId);
+      const found1 = pick(asked.elements, body.elementId, body.publisher);
+      if (found1.ambiguous) return res.status(409).json({ error: { code: 'AMBIGUOUS', message: `this element is offered by more than one publisher (${found1.publishers.join(', ')}); say which with publisher` } });
+      const wanted = found1.item;
       if (!wanted) return res.status(409).json({ error: { code: 'NOT_ASKED', message: 'this element is not asked for in this encounter now' } });
-      const item = content.find((c) => c.type === 'encyclopedia-element' && c.id === wanted.id && c.version === wanted.version);
+      const item = content.find((c) => c.type === 'encyclopedia-element' && c.id === wanted.id && c.version === wanted.version && (c.publisher || undefined) === (wanted.publisher || undefined));
       const client = await pool.connect();
       let saved;
       try { saved = await writeElement(client, req.user, { patientId, encounterId: req.params.id, element: item.json, value: body.value, effective: body.effective }); }

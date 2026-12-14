@@ -24,12 +24,19 @@ const { evaluate } = require('../context/engine');
 const { enginePathwayInput } = require('../pathways/engine-steps');
 const { prepareElement } = require('../context/writer');
 const { pathwayQuestionnaire, pathwayResponse, PathwayError } = require('../pathways/questionnaire');
+const { pick } = require('../context/engine');
 const { savedResponses, answersOf, saveBody } = require('./pathway-forms');
 const S = require('../store/resources');
 
 const PATHWAY_ID = /^[A-Za-z0-9.-]{1,64}$/;
 const DEFAULT_DIR = path.join(__dirname, '..', '..', 'content', 'installed');
 const VALUE_KEYS = ['elementId', 'value', 'effective'];
+// S25.03: optional publisher, only to tell apart two publishers' items of the same id
+const publisherOf = (v) => {
+  if (v === undefined) return undefined;
+  if (typeof v !== 'string' || !/^[a-z0-9][a-z0-9-]{1,31}$|^unknown$/.test(v)) throw new S.ValidationError('publisher must be a plain publisher id');
+  return v;
+};
 const fail = (res, status, code, error) => res.status(status).json({ code, error });
 
 function encounterPathwayFormRoutes(pool, opts = {}) {
@@ -58,7 +65,7 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
   }
 
   // Asks the engine which pathways it suggests for this patient. Sends the reply itself and returns null when there is no form to use.
-  async function formFor(req, res, patientId, pathwayId) {
+  async function formFor(req, res, patientId, pathwayId, publisher) {
     const bundle = await buildPatientBundle(pool, req.user, patientId);
     let out, content;
     try { content = loadInstalled(dir); out = evaluate(buildContext(bundle, { patientId, asOf: clinicDate() }), content, { demo }); } catch (e) {
@@ -66,7 +73,9 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
       res.json({ status: 'unavailable', reason: 'the content or the engine is not available' }); return null;
     }
     if (out.status !== 'ok') { res.json({ status: out.status, reason: out.reason || 'the engine could not judge from this record' }); return null; }
-    const entry = out.pathways.find((p) => p.id === pathwayId);
+    const found = pick(out.pathways, pathwayId, publisher);
+    if (found.ambiguous) { fail(res, 409, 'AMBIGUOUS', `this pathway is offered by more than one publisher (${found.publishers.join(', ')}); say which with publisher`); return null; }
+    const entry = found.item;
     if (!entry) { fail(res, 404, 'NOT_FOUND', 'this pathway is not suggested for this encounter now'); return null; }
     try {
       return { patientId, content, pathway: entry, questionnaire: pathwayQuestionnaire(enginePathwayInput(entry)) };
@@ -81,7 +90,7 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
       const patientId = await openEncounter(req);
       const { pathwayId } = req.query;
       if (typeof pathwayId !== 'string' || !PATHWAY_ID.test(pathwayId)) throw new S.ValidationError('pathwayId must be 1 to 64 letters, digits, "." or "-"');
-      const f = await formFor(req, res, patientId, pathwayId);
+      const f = await formFor(req, res, patientId, pathwayId, publisherOf(req.query.publisher));
       if (!f) return;
       res.json({ status: 'ok', encounterId: req.params.id, pathwayId, pathwayVersion: f.pathway.version, questionnaire: f.questionnaire,
         saved: await savedResponses(pool, f.patientId, f.questionnaire.id, req.params.id) });
@@ -89,10 +98,10 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
 
     api.post('/encounters/:id/pathway-form/save', async (req, res) => {
       const patientId = await openEncounter(req);
-      const { values: rawValues, ...rest } = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : { _: 1 };
+      const { values: rawValues, publisher: rawPublisher, ...rest } = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : { _: 1 };
       const { pathwayId, pathwayVersion, answers: given, replaces } = saveBody(rest);
       const values = valuesOf(rawValues);
-      const f = await formFor(req, res, patientId, pathwayId);
+      const f = await formFor(req, res, patientId, pathwayId, publisherOf(rawPublisher));
       if (!f) return;
       const encounterId = req.params.id;
       if (f.pathway.version !== pathwayVersion) throw new S.ConflictError(`the pathway is now version ${f.pathway.version}; open the form again`);
@@ -105,7 +114,7 @@ function encounterPathwayFormRoutes(pool, opts = {}) {
           if (!step) return fail(res, 422, 'BAD_VALUE', `"${stepId}" is not a step of this pathway`);
           if (!step.elements.some((e) => e.id === v.elementId)) return fail(res, 422, 'BAD_VALUE', `step ${stepId} does not record ${v.elementId}`);
           if (answers[stepId] !== undefined && answers[stepId] !== 'completed') return fail(res, 422, 'BAD_VALUE', `step ${stepId} records a value, so it is completed, not ${answers[stepId]}`);
-          const item = f.content.find((c) => c.type === 'encyclopedia-element' && c.id === v.elementId);
+          const item = f.content.find((c) => c.type === 'encyclopedia-element' && c.id === v.elementId && (c.publisher || undefined) === (f.pathway.publisher || undefined));
           if (!item) return fail(res, 422, 'BAD_VALUE', `${v.elementId} is not installed`);
           answers[stepId] = 'completed';
           try {

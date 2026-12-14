@@ -39,7 +39,7 @@ function stepsOf(item, elements) {
   }));
 }
 
-function evaluate(context, content, { demo = false } = {}) {
+function evaluateOne(context, content, { demo = false } = {}) {
   const res = { status: 'ok', asOf: (context && context.asOf) || null, demo, elements: [], pathways: [], suppressed: [], gaps: [], leftOut: [] };
   if (!context || context.status !== 'ok') return { ...res, status: 'insufficient-context', reason: (context && context.reason) || 'the record could not be read' };
   const { elements, trajectories, named, merged, leftOut } = prepare(content);
@@ -77,4 +77,35 @@ function evaluate(context, content, { demo = false } = {}) {
   return res;
 }
 
-module.exports = { evaluate };
+// S25.03 (W74): publisher-aware. The VCF matcher (vendor/vcf) knows ids only, so content is evaluated one publisher at a time and
+// never mixed: a relation set sees only the elements and pathways of its own publisher (content with no publisher is its own group,
+// `unknown`), and each result carries its publisher. Two publishers with the same id give two results, never one merged one.
+// Content with no publisher at all is one group, and the answer is exactly what it was before.
+const publisherOf = (x) => (x && typeof x.publisher === 'string' && x.publisher ? x.publisher : null);
+const tag = (list, publisher) => (publisher ? list.map((x) => ({ ...x, publisher })) : list);
+
+function evaluate(context, content, opts = {}) {
+  const groups = new Map();
+  for (const c of content) { const k = publisherOf(c); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+  if (groups.size === 0 || (groups.size === 1 && groups.has(null))) return evaluateOne(context, content, opts);   // no publisher anywhere: exactly as before
+  const order = [...groups.keys()].sort((a, b) => (a === null ? -1 : b === null ? 1 : a < b ? -1 : a > b ? 1 : 0));
+  // One publisher's unusable content (a relation set naming an element that publisher did not give) must not stop the others: it is left out, in words.
+  const broken = [];
+  const parts = order.map((k) => { try { return { publisher: k, r: evaluateOne(context, groups.get(k), opts) }; } catch (e) { broken.push({ id: k || 'unknown', publisher: k || 'unknown', reason: 'unusable-content', message: e.message }); return null; } }).filter(Boolean);
+  if (!parts.length) throw new Error(broken.map((b) => `${b.publisher}: ${b.message}`).join('; '));
+  const first = parts[0].r;
+  if (first.status === 'insufficient-context') return first;                       // the record, not the content: the same for every group
+  const ok = parts.filter((x) => x.r.status === 'ok');
+  if (!ok.length) return broken.length ? { ...first, leftOut: [...first.leftOut, ...broken] } : first;   // no group has relation content: unavailable, as before
+  const res = { ...ok[0].r, elements: [], pathways: [], suppressed: [], gaps: [], leftOut: [...broken] };
+  for (const { publisher, r } of ok) for (const k of ['elements', 'pathways', 'suppressed', 'gaps', 'leftOut']) res[k].push(...tag(r[k], publisher));
+  return res;
+}
+
+// One result by id. With two publishers' results of the same id the caller must name the publisher: { ambiguous: true } says so, nothing is guessed.
+function pick(list, id, publisher) {
+  const same = list.filter((x) => x.id === id && (publisher === undefined || (x.publisher || 'unknown') === publisher));
+  return same.length > 1 ? { ambiguous: true, publishers: same.map((x) => x.publisher || 'unknown') } : { item: same[0] };
+}
+
+module.exports = { evaluate, pick };
