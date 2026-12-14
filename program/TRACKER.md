@@ -2,19 +2,94 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Written 2026-12-08. Split into main and archive 2026-12-10; split by stage 2026-12-14.
 
+**`do next` = the first unticked `W` row.** When it finishes: tick the `W` row here, tick its row in the stage file, add a log line (keep the last 5). Rows only get a `W` number when they can be built or decided; everything else is in `PARKED.md` or `LATER.md`.
+
 Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` blocked (say why).
 
-**Read order for `do next`:** this file (small) -> the one stage file named under **Next** (`tracker/Sxx.md`) -> only the repo files the row names. Do **not** read other stage files, `LATER.md` or `TRACKER_ARCHIVE.md` unless asked. `ARCHITECTURE.md` only if the row needs it.
+**Read order for `do next`:** this file (the work list below) -> the stage file of the first unticked `W` row (`tracker/Sxx.md`, find the row by its id) -> only the repo files the row names. Do **not** read other stage files, `LATER.md`, `PARKED.md` or `TRACKER_ARCHIVE.md` unless asked.
 
 **Archive rule:** finished rows live in `TRACKER_ARCHIVE.md`. Move rows there in one batch after about 5 rows turn `[x]` (or at a stage end), taking them from the stage file. When a task finishes, tick it in its stage file, update the counts and **Next** here, and add one line to the log below (keep the last 5).
 
-## Progress (rows are in work order: the first rows are done next; finished stages are at the bottom)
+## Direction (owner 2026-12-14, E-12)
+Connect any FHIR EMR. Each repo keeps its own storage. VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source through standards (FHIR R4, SNOMED CT, LOINC, RxNorm, SDC, CDS Hooks, SMART). **One recommender: VCF.** Our EMR is one FHIR source, a client of VCF, and the reference for other EMRs; its core stands on its own. A stock HAPI server is the proof. Automatic adaptation to an uploaded profile is out of scope; a validation report is in (S21.02). Note: `stages/S19-S21-fhir-native.md`. Audit: `AUDIT_2026-12-14.md`.
+
+## Work list (in order; `who`: C = Claude builds, O = owner decides or acts)
+### Phase 1. Know what exists, trust the base
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | `docs/FHIR_CONNECT_ASSESSMENT.md` written |
+| [ ] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | answers in `DECISIONS.md` |
+| [ ] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | no `[~]` without a reason; no `[x]` in stage files |
+| [ ] W04 | S0.12 | Browser checks in CI (headless Chromium) | C | checks run on push; browser `[~]` rows ticked or fixed |
+### Phase 2. Marketplace tab (today's format, no rework)
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W05 | S18.02 | Sync: verified Marketplace cache | C | test: first, updated, up to date, bad checksum |
+| [ ] W06 | S18.03 | Routes and `market:admin` permission | C | database test |
+| [ ] W07 | S18.04 | The tab: items, sync, install, uninstall | C | browser check 1280 and 390 |
+| [ ] W08 | S18.05 | Which items come installed on first start | O | answer |
+### Phase 3. Connect any FHIR EMR
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W09 | S19.03 | EMR FHIR read API and CapabilityStatement (split by resource group) | C | validator accepts samples; database test |
+| [ ] W10 | S19.04 | Stock HAPI server loaded with synthetic patients | C | one command starts it, a read returns patients |
+| [ ] W11 | S19.05 | Case and Cohort ingest from any FHIR source | C | same counts from our EMR and HAPI |
+| [ ] W12 | S19.06 | VCF takes patient context from a FHIR address | C | HAPI fever patient gets the same suggestion |
+| [ ] W13 | S19.07 | Retire the `fhir_*` feed (if W02 says so) | C | suites pass on ingest; feed code gone |
+| [ ] W14 | S19.08 | Tier test kit for vendors | C | our EMR passes tier 3, HAPI tier 1 |
+### Phase 4. Standard shapes (SDC, CDS Hooks)
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W15 | S20.01 | Design note: items as Questionnaire, PlanDefinition, cards | O+C | open points answered |
+| [ ] W16 | S20.04b | Rule can test a value against a limit with a unit (was S16.02) | C | parity cases pass, wrong unit refused |
+| [ ] W17 | S20.02 | Forms made from element ids (was S5.18, a to d) | C | form matches hand-written drafts; browser check |
+| [ ] W18 | S20.03 | Element components, e.g. blood pressure (was S7.13) | C | checker accepts BP, refuses a bad part |
+| [ ] W19 | S20.04 | VCF serves SDC `$populate` and `$extract` | C | fever form populated from HAPI, extract written to HAPI |
+| [ ] W20 | S20.05 | CDS Hooks and `$apply` contract; EMR becomes a client | C | our EMR and HAPI get the same cards |
+| [ ] W21 | S20.07 | Remove the EMR's own engine | C | EMR suite passes; fever demo suggests through VCF |
+### Phase 5. Profile packs
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W22 | S21.01 | Pack format; fields a profile needs that the EMR lacks | O+C | written and answered |
+| [ ] W23 | S21.02 | Validation report against an installed pack (no auto-adapt) | C | bad sample refused with reason |
+| [ ] W24 | S21.03 | ABDM pack | C | sample OP consult Bundle validates |
+| [ ] W25 | S21.04 | US Core pack | C | sample encounter validates |
+| [ ] W26 | S21.05 | Reviewed Bundle import | C | three outside files import; bad file refused |
+### Phase 6. Reference EMR features (optional layer; core must work without them)
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W27 | S14.10 | Encounter record view with the reason for each item | C | fever encounter shows item and reason |
+| [ ] W28 | S14.13 | Record one full encounter on the live EMR | O | done |
+| [ ] W29 | S15.01 | OPD, IPD, emergency journeys design note | O+C | open points answered |
+| [ ] W30 | S15.02 to S15.07 | Vitals set, SOAP template and Composition, OPD consult form, saves accept the encounter, OPD fever visit end to end | C | browser check; core works with content removed |
+| [ ] W31 | S15.08 | Use the OPD visit, say what is missing | O | written feedback |
+| [ ] W32 | S16.01 | Design note: value rules, accept or skip, due list | O+C | open points answered |
+| [ ] W33 | S16.03 to S16.08 | Fever and snake bite relations, CarePlan add or skip, due list, fever chart, timeline, consistency | C | per row |
+| [ ] W34 | S16.10 | Demo stories end to end | C | fever and snake bite stories run |
+| [ ] W35 | S17.03 | One check for design consistency | C | planted fault of each kind fails |
+### Phase 7. Content and review (owner-paced; any time after W03)
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W36 | S7.10c, S7.10 | Clinical review of the encyclopedia slice, then finish 8.1 to 8.4 | O then C | named reviewer sets status |
+| [ ] W37 | S5.02 | Review the two draft relation sets (fever, HbA1c) and write HTN blood pressure | O then C | reviewer named or kept draft |
+| [ ] W38 | S12.12, S12.11 | Fever pack (pick the generator carrier), HTN pack | O then C | pack checker passes |
+| [ ] W39 | S7.07 | Publish released VCF forms under `fhir/` | C | catalog lists them |
+### Phase 8. Connectome and owner checks
+| W | Row | Task | Who | Done when |
+|---|---|---|---|---|
+| [ ] W40 | S8.04 to S8.07 | Visual graph canvas and modes: tick after browser checks (W04) | C | UI checks pass |
+| [ ] W41 | S8.09 | Browse the connectome yourself | O | done |
+| [ ] W42 | S0.02, S17.02 | OpenRouter key run for VCF AI; review the authoring guide | O | done |
+
+**Parked (not on the list, with reasons):** terminology (S10, after 1 January 2027), user guide (S11), release tags (S8.15), snake bite pack (S12.13), the old S9: `tracker/PARKED.md`. Found issues: `tracker/LATER.md`.
+
+## Stage files (row detail; work order is the list above)
 | Stage | Done / total | Open rows | Design note |
 |---|---|---|---|
 | S0 Baseline: prove what exists, decide what is open | 8 / 12 (1 parked) | [tracker/S0.md](tracker/S0.md) | [stages/S0-baseline.md](stages/S0-baseline.md) |
 | S18 Marketplace tab: sync, install, uninstall | 1 / 5 | [tracker/S18.md](tracker/S18.md) | [stages/S18-marketplace-tab.md](stages/S18-marketplace-tab.md) |
 | S19 Connect any FHIR EMR: read API, ingest, tiers, HAPI test (NEW) | 1 / 9 | [tracker/S19.md](tracker/S19.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
-| S20 Forms, pathways, recommender in standard shapes (SDC, CDS Hooks); Marketplace tab (NEW) | 0 / 8 | [tracker/S20.md](tracker/S20.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
+| S20 Forms, pathways, recommender in standard shapes (SDC, CDS Hooks); Marketplace tab (NEW) | 0 / 7 | [tracker/S20.md](tracker/S20.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S21 FHIR profile packs: ABDM first, US Core second (NEW, replaces S9) | 0 / 5 | [tracker/S21.md](tracker/S21.md) | [stages/S19-S21-fhir-native.md](stages/S19-S21-fhir-native.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 8 / 13 (2 parked) | [tracker/S14.md](tracker/S14.md) | [stages/S14-context-engine.md](stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [tracker/S15.md](tracker/S15.md) | [stages/S15-contextual-emr-core.md](stages/S15-contextual-emr-core.md) |
@@ -30,15 +105,6 @@ Status: `[ ]` to do, `[~]` built but not tested, `[x]` done and checked, `[!]` b
 | S8 Visual Connectome explorer, interoperability, hardening, release | 8 / 15 (2 parked) | [tracker/S8.md](tracker/S8.md) | [stages/S8-release.md](stages/S8-release.md) |
 | S12 Disease packs, pathways in the EMR, demo switch, two connected apps | 2 / 19 (5 parked) | [tracker/S12.md](tracker/S12.md) | [stages/S12-disease-packs.md](stages/S12-disease-packs.md) |
 | S13 CKD everywhere, installable diseases, generator with every disease | 10 / 13 | [tracker/S13.md](tracker/S13.md) | [stages/S13-ckd-installable-diseases.md](stages/S13-ckd-installable-diseases.md) |
-
-**Direction (owner 2026-12-14, E-12):** connect any FHIR EMR. The EMR keeps its own model; VCF, Case, Cohort, Marketplace and Connectome work against any FHIR source through standards; our EMR is one source and the reference; a stock HAPI server is the proof. Note: `stages/S19-S21-fhir-native.md`. Audit of all open rows: `AUDIT_2026-12-14.md`.
-
-**Next: `do next`** = **S19.01** (file `tracker/S19.md`): read-only assessment of what each repo takes in and gives out against the FHIR connection list. Then:
-1. S19.02 owner decisions, then S0.11 tick pass and archive batch.
-2. S18.02 to S18.04, the Marketplace tab (stays on today's format), and S0.12 browser checks in CI.
-3. S19.03 to S19.08, then S20, then S21. S14.10, S15 (optional content layer), S16, S17.03 resume after S20. One recommender: VCF (S20.05); the EMR's own engine is removed in S20.07.
-- Owner checklist (waiting for you): S19.02 and S20.01 decisions, S18.05 pre-installed items, S21.01, S0.02 OpenRouter key run, S8.09 browse the connectome, S7.10c clinical review, S12.12 owner part, S14.13 and S15.08 live use, S17.02 review, S15.01 and S16.01 design answers.
-- Parked rows (with the reason): `tracker/PARKED.md`. Not scheduled items and found issues: `tracker/LATER.md`.
 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
