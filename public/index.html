@@ -36,6 +36,7 @@
     <button type="button" role="tab" id="tab-patients" aria-controls="panel-patients" aria-selected="true">Patients</button>
     <button type="button" role="tab" id="tab-coding" aria-controls="panel-coding" aria-selected="false" tabindex="-1" hidden>Coding</button>
     <button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="false" tabindex="-1" hidden>Import</button>
+    <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" hidden>Marketplace</button>
   </nav>
   <p id="shellError" class="error" role="alert"></p>
   <main id="panel-patients" role="tabpanel" aria-labelledby="tab-patients">
@@ -522,6 +523,22 @@
       <p id="itemsError" class="error" role="alert"></p>
     </section>
   </main>
+  <main id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
+    <!-- S18.04: Marketplace tab. Admin only. Sync the cache, then install or uninstall one item; the question is asked in the page. -->
+    <section class="card" aria-labelledby="marketHeading">
+      <h2 id="marketHeading">Marketplace</h2>
+      <p class="note-meta">Items offered by the Marketplace cache. Sync reads the Marketplace again; Install and Uninstall change what this EMR uses.</p>
+      <p><button class="btn-primary" type="button" id="marketSync">Sync</button></p>
+      <p id="marketStatus" role="status"></p>
+      <div id="marketAsk" class="card" role="group" aria-label="Confirm" hidden>
+        <p id="marketAskText"></p>
+        <button type="button" id="marketYes" class="btn-primary">Yes, do it</button>
+        <button type="button" id="marketNo">Cancel</button>
+      </div>
+      <p id="marketError" class="error" role="alert"></p>
+    </section>
+    <div id="marketGroups"></div>
+  </main>
 </div>
 <script src="/app.js"></script>
 <script src="/explorer-link.js"></script>
@@ -548,5 +565,7 @@
 <script src="/needs-coding.js"></script>
 <script src="/import-view.js"></script>
 <script src="/import.js"></script>
+<script src="/market-view.js"></script>
+<script src="/market.js"></script>
 </body>
 </html>

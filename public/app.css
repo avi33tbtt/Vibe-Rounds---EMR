@@ -73,3 +73,8 @@ td button { margin-right:var(--space-2); }
 #decidePanel select, #decidePanel input { max-width:100%; }
 #pathwayFields label { overflow-wrap:anywhere; }
 #pathwayFields select { max-width:100%; }
+/* S18.04: Marketplace tab */
+#marketAsk { margin:var(--space-2) 0; }
+#marketAsk button { margin-right:var(--space-2); }
+#marketGroups section { margin-bottom:var(--space-3); }
+@media (max-width:480px) { #marketGroups th, #marketGroups td { padding:var(--space-1); } }

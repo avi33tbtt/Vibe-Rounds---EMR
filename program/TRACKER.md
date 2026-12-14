@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W07 (S18.04) in `plan/M1.md`.** (M0 has only owner-answer rows left: W15, W72, W95, W96.)
+**NEXT: W97 (S0.13) in `plan/M1.md`.** (W07 is built; its browser check at 1280 and 390 is still open and comes with T01.) (M0 has only owner-answer rows left: W15, W72, W95, W96.)
 
 ## How to read (keeps context small)
 1. This file.
@@ -54,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S18.04, W07 | `[~]` Marketplace tab (admin only): items by type with Installed, Draft and Newer-version marks, Sync, Install, Uninstall with in-page confirmation, refusals in words; `test/market-view.test.js` 4 pass; browser check at 1280 and 390 not done (no browser here) |
 | 2026-12-14 | S18.03, W06 | `[x]` Marketplace routes (items, sync, install, uninstall), permission `market:admin` admin only, audited, refusals in words; `test/server-market-db.test.js` 6 pass on PostgreSQL 16, related suites 32 pass; full suite not run (next test stop T01) |
 | 2026-12-14 | S26.06, W94 | `[x]` docs fixes: Marketplace README (publisher VCF, CCIS legacy) `4726e76`; CIP README, architecture, roadmap, changelog (current repo names, hub links) `dab94c7`; docs only; NEXT moved to W06 as M0 waits for owner answers |
-| 2026-12-14 | S34.07 to S34.12 | owner unlocked Z: Cohort Z0 to Z5 (W165 to W170) are `[ ]`, built in order when their turn comes; tracker only |
