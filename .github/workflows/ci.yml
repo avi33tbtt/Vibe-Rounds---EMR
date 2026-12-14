@@ -68,12 +68,21 @@ jobs:
         with:
           repository: avi33tbtt/VibeRounds-Clinical-Analytics-App
           path: apps/cohort
+      # S19.06b (W12): VCF, as it is on its main branch, reads a HAPI fever patient and gives the same cards as when our EMR's data is sent as prefetch.
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/VibeRounds-Context-Forms---VCF
+          path: apps/vcf
       - name: Install (EMR and both apps)
         run: npm ci && npm ci --prefix apps/case && npm ci --prefix apps/cohort
       - name: Compare what the connectors read from our EMR and from HAPI
         run: node scripts/compare-sources.js apps/case apps/cohort
         env:
           EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+          HAPI_BASE: http://localhost:8090/fhir
+      - name: VCF reads a HAPI fever patient (same cards as with prefetch)
+        run: node scripts/vcf-hapi.js apps/vcf
+        env:
           HAPI_BASE: http://localhost:8090/fhir
       - name: Server log (when it failed)
         if: failure()

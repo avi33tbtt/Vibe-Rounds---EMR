@@ -43,6 +43,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | FHIR export of a whole chart (S8.12a, doctor only, `chart.export`) | `src/server/fhir-export.js`, `test/fhir-export-db.test.js` |
 | FHIR read layer and CapabilityStatement (S19.03a to d; read and search of six types, session, permission, audit) | `src/fhir/capability.js`, `src/fhir/search.js`, `src/server/fhir.js`, `test/fhir-capability.test.js`, `test/server-fhir-db.test.js`, `test/fhir-validator-db.test.js` |
 | Connector comparison, our EMR and HAPI (S19.05; CI job `hapi`) | `scripts/compare-sources.js`, `test/compare-sources.test.js` |
+| VCF reads a HAPI fever patient, same cards as with prefetch (S19.06b; CI job `hapi`) | `scripts/vcf-hapi.js`, `test/vcf-hapi.test.js` |
 | FHIR source registry (S27.02; one config per source, closed schema, no credentials) | `registry/`, `src/interop/registry.js`, `test/interop-registry.test.js` |
 | Source adapter (S27.03a; discovery and canonical patient read, auth passed in by the caller) | `src/interop/adapter.js`, `test/interop-adapter.test.js`, `test/interop-adapter-emr-db.test.js` |
 | SMART on FHIR (S19.09a, b; scopes, client registry, discovery body; endpoints come in S19.09c) | `docs/SMART_DESIGN.md`, `src/smart/scopes.js`, `src/smart/clients.js`, `src/smart/discovery.js`, `test/smart-registry.test.js` |
@@ -69,7 +70,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (454 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (456 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (51 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -77,7 +78,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `.github/workflows/`
 - `browser.yml` (71 lines)
-- `ci.yml` (83 lines)
+- `ci.yml` (92 lines)
 
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
@@ -135,7 +136,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `README.md` (62 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (78 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1307 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1308 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -198,7 +199,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S16.md` (14 lines): Tracker S16 (open rows only)
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (7 lines): Tracker S18 (open rows only)
-- `S19.md` (23 lines): Tracker S19 (open rows only)
+- `S19.md` (25 lines): Tracker S19 (open rows only)
 - `S20.md` (17 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
