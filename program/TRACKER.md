@@ -9,6 +9,7 @@
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-14 | W171, W172 | S34.13 and S34.14 unblocked by the owner (`[!]` to `[ ]`); built when their turn comes; their conditions stay in the rows (licensed `Loinc.csv` never committed, labels unreviewed until a named clinician reviews them, verify \`$translate\` first); tracker only |
 | 2026-12-14 | W168 | S34.10 `[x]` (Cohort `6785f9e`): a disease-profile package imports into `disease-modules/` after the loader's checks; an unreviewed non-demo package is refused; tests pass; tracker only here |
 | 2026-12-14 | W167 | S34.09 `[x]` (Cohort `5657fc5`): a profile exports as a package in format v2 (manifest, checksums, `dataEgress`, drafts only); the Marketplace's checkers accept the files; also fixed the installed `dm2-htn` read after d4; tracker only here |
 | EMR (this tracker) | [Vibe-Rounds---EMR](https://github.com/avi33tbtt/Vibe-Rounds---EMR) | Active: system of record, programme hub |
