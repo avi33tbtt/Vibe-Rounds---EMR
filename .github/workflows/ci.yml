@@ -87,6 +87,12 @@ jobs:
       # S19.08a (W14): stock HAPI meets tier 1 (docs/FHIR_TIERS.md).
       - name: Tier 1 check against HAPI
         run: node scripts/tier-check.js --tier 1 --base http://localhost:8090/fhir
+      # S27.03d (W158): the source adapter gives the same canonical output from HAPI and from our EMR.
+      - name: Same canonical output from HAPI and our EMR
+        run: node scripts/compare-canonical.js
+        env:
+          EMR_TEST_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+          HAPI_BASE: http://localhost:8090/fhir
       - name: Server log (when it failed)
         if: failure()
         run: docker logs vibe-hapi 2>&1 | tail -80

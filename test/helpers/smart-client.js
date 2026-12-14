@@ -27,4 +27,12 @@ function sign(key, { clientId = 'lab-sync', tokenUrl, now = Date.now(), claims =
 const form = (o) => new URLSearchParams(o).toString();
 const ASSERTION_TYPE = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer';
 
-module.exports = { makeKey, clientFile, sign, form, ASSERTION_TYPE, b64u };
+// A bearer token for a client described as in scripts/compare-sources.js (connection.auth, private_key_jwt), from the token endpoint.
+async function bearerFor(auth, tokenUrl) {
+  const key = { alg: auth.alg, kid: auth.kid, privateKey: crypto.createPrivateKey(auth.privateKey) };
+  const r = await fetch(tokenUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form({ grant_type: 'client_credentials', client_assertion_type: ASSERTION_TYPE, client_assertion: sign(key, { clientId: auth.clientId, tokenUrl }), scope: auth.scope }) });
+  if (r.status !== 200) throw new Error(`the token endpoint answered ${r.status}`);
+  return (await r.json()).access_token;
+}
+
+module.exports = { bearerFor, makeKey, clientFile, sign, form, ASSERTION_TYPE, b64u };

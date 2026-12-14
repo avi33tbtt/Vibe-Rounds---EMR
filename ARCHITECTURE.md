@@ -46,6 +46,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 | VCF reads a HAPI fever patient, same cards as with prefetch (S19.06b; CI job `hapi`) | `scripts/vcf-hapi.js`, `test/vcf-hapi.test.js` |
 | Capability tier check (S19.08a; tier 1 read only; CI job `hapi`) | `docs/FHIR_TIERS.md`, `src/interop/tier1.js`, `scripts/tier-check.js`, `test/tier1.test.js`, `test/tier1-emr-db.test.js` (our EMR, S19.08b) |
 | FHIR source registry (S27.02; one config per source, closed schema, no credentials) | `registry/`, `src/interop/registry.js`, `test/interop-registry.test.js` |
+| Same canonical output from HAPI and our EMR (S27.03d; CI job `hapi`) | `scripts/compare-canonical.js`, `test/compare-canonical.test.js` |
 | Source adapter (S27.03a; discovery and canonical patient read, auth passed in by the caller) | `src/interop/adapter.js`, `test/interop-adapter.test.js`, `test/interop-adapter-emr-db.test.js` |
 | SMART on FHIR (S19.09a, b; scopes, client registry, discovery body; endpoints come in S19.09c) | `docs/SMART_DESIGN.md`, `src/smart/scopes.js`, `src/smart/clients.js`, `src/smart/discovery.js`, `test/smart-registry.test.js` |
 | explorer link (S8.08: problems, vitals, lab results) | `src/server/explorer-link.js`, `public/explorer-link.js`, env `EMR_EXPLORER_URL` |
@@ -71,7 +72,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (458 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (462 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (52 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -79,7 +80,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `.github/workflows/`
 - `browser.yml` (71 lines)
-- `ci.yml` (95 lines)
+- `ci.yml` (101 lines)
 
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
@@ -396,7 +397,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 126 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js` ...
+- 127 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)
@@ -422,7 +423,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `test/helpers/`
 - `fixture-store.js` (48 lines): S5.06d2a: a throwaway PostgreSQL database holding the four S1.05 fixtures, stored through the resource store.
 - `real-vcf.js` (82 lines): S5.06d1: start a real VCF (a clone named by env EMR_VCF_DIR) in demo mode on a free loopback port, and stop it again.
-- `smart-client.js` (30 lines): S19.09c: a throwaway SMART backend client for tests: makes a key pair, the client file content, and signed assertions. PROTOTYPE. Synthetic data only.
+- `smart-client.js` (38 lines): S19.09c: a throwaway SMART backend client for tests: makes a key pair, the client file content, and signed assertions. PROTOTYPE. Synthetic data only.
 
 ### `vendor/`
 - `ui-tokens.css` (10 lines): VENDORED. Do not edit between the BEGIN and END lines; test/vendor-tokens.test.js fails if the block changes. Source: https://github.com/avi33tbtt/VibeRounds-Case-Based-C

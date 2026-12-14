@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W14 / S19.08c (tier 2 check, SDC forms; waits for S20.04, so check S20.04 first, else take the next row). S19.08a, b built, not run (tier 1 check for HAPI in job `hapi`, for our EMR a database test). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: W16 / S20.04b (rule can test a value against a limit with a unit; M3). M2 is otherwise waiting: W14 / S19.08c waits for S20.04, S19.08d for a FHIR write in our EMR; W13 / S19.07 waits for the owner's condition (D-19h); T02 test stop runs on `run tests`. W158 / S27.03d built, waits for the first CI run of job `hapi`. W12 and W14 a, b done (CI green). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -41,7 +41,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 5 / 11 | [plan/M2.md](plan/M2.md) |
+| M2 | Connect any FHIR EMR | 6 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -73,6 +73,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W158 | S27.03d `[~]`: `scripts/compare-canonical.js` (adapter output from HAPI and our EMR, each patient, records compared), step in job `hapi`; 2 tests pass. CI `f8978a7` and `3513f29` green: W12 (S19.06b) and S19.08a, b ticked `[x]` |
 | 2026-12-14 | W14 | S19.08b `[~]`: our EMR tier 1 check as a database test (SMART token; no-token run must fail); not run here (no PostgreSQL); `startEmr` exported from compare-sources |
 | 2026-12-14 | W14 | S19.08 split a to d; a `[~]`: tier 1 check (`scripts/tier-check.js`, 4 mock-server tests pass), docs, step in CI job `hapi`; owner chose to keep the feed (D-19h) |
-| 2026-12-14 | W13 | S19.07 `[!]`: D-19c condition met (S19.05 done); keeping or retiring the feed is the owner's call; impact and 3 options written in `tracker/S19.md`; nothing deleted |
