@@ -32,7 +32,7 @@ function checkPublicUrl(u) {
 }
 
 // Is `req` (a parsed scope asked for) inside what the client file registered? A registered wildcard covers each served type; r and s are checked one by one.
-const covered = (registered, r) => registered.some((g) => g.kind === 'resource' && g.context === r.context && (g.type === '*' || g.type === r.type) && (!r.read || g.read) && (!r.search || g.search));
+const covered = (registered, r) => registered.some((g) => g.kind === 'resource' && g.context === r.context && (g.type === '*' || g.type === r.type) && (!r.read || g.read) && (!r.search || g.search) && (!r.create || (g.create && g.type === r.type)));
 
 function createSmart({ pool, clientsDir, clients, publicUrl, now = () => Date.now(), throttle = makeThrottle(), logger = console } = {}) {
   if (!pool) throw new Error('createSmart needs a pool');

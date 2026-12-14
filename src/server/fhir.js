@@ -7,7 +7,7 @@
 // A read goes through store.get: permission check and audit row first (so a refused role learns nothing about existence), then the latest version.
 // A record entered in error is not returned (410 Gone). Errors are FHIR OperationOutcome. Reads store nothing.
 // S20.04d3a (W19): POST /api/fhir takes the transaction Bundle that VCF `$extract` makes: the d1 check, then d2 for every entry, then ONE createAll (all or none).
-//   Signed-in session only: a SMART bearer token has no write scope yet (S20.04d3b), so authorize refuses it. Role: doctor or nurse (prepareElement).
+//   A signed-in session, or (S20.04d3b) a SMART backend token with the scope system/Observation.c; no other token can write. Role: doctor or nurse (prepareElement).
 //   The encounter is the patient's one active encounter (none or several: 409). The reply is a transaction-response Bundle: 201 for a new record, 200 for one already stored with the same content.
 const express = require('express');
 const S = require('../store/resources');
@@ -36,7 +36,9 @@ const fhirRoutes = (pool, { smart, elements } = {}) => (api) => {
     const checked = checkExtractTransaction(req.body);
     if (!checked.ok) return send(res, 400, { resourceType: 'OperationOutcome', issue: checked.problems.map((p) => ({ severity: 'error', code: 'invalid', diagnostics: (p.resource ? p.resource + ': ' : '') + p.message, ...(p.entry !== null ? { expression: [`Bundle.entry[${p.entry}]`] } : {}) })) });
     const patientId = checked.patientId;
-    await authorize(pool, req.user, 'create', 'Observation', { patientId });   // role first (and audited), so a refused role learns nothing about encounters
+    await authorize(pool, req.user, 'create', 'Observation', { patientId });   // role, ceiling and (for a token) the scope system/Observation.c, audited, so a refused caller learns nothing about encounters
+    // S20.04d3b: the scope is checked once, above. The steps below also read the Encounter and create the Provenance, which a token with only system/Observation.c could not do, so they run as the client's role (the ceiling was applied above).
+    const actor = req.user && req.user.smart ? { ...req.user, smart: undefined } : req.user;
     let list;
     try { list = installed(); } catch (e) { return send(res, 503, outcome('transient', 'the installed content is not available')); }
     const active = (await pool.query("SELECT id FROM emr.current WHERE type = 'Encounter' AND patient_id = $1 AND status = 'active' ORDER BY id", [patientId])).rows;
@@ -44,9 +46,9 @@ const fhirRoutes = (pool, { smart, elements } = {}) => (api) => {
     const client = await pool.connect();
     try {
       const prepared = [];
-      for (const observation of checked.observations) prepared.push(await prepareExtracted(client, req.user, { patientId, encounterId: active[0].id, observation, elements: list }));
+      for (const observation of checked.observations) prepared.push(await prepareExtracted(client, actor, { patientId, encounterId: active[0].id, observation, elements: list }));
       const fresh = prepared.flatMap((p) => p.resources);
-      if (fresh.length) await S.createAll(client, req.user, fresh);   // one transaction: all or none
+      if (fresh.length) await S.createAll(client, actor, fresh);   // one transaction: all or none
       send(res, 200, { resourceType: 'Bundle', type: 'transaction-response', entry: prepared.map((p) => ({ response: { status: p.existing ? '200 OK' : '201 Created', location: `Observation/${p.id}` } })) });
     } finally { client.release(); }
   });

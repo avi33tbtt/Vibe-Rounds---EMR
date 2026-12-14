@@ -35,7 +35,7 @@ async function authorize(client, user, action, type, ref = {}) {
   const signedIn = !!(user && typeof user.role === 'string');
   const sm = signedIn && user.smart;
   const roleOk = signedIn && can(user.role, action, type) && (!sm || !sm.ceiling || can(sm.ceiling, action, type));
-  const grant = !sm ? 'any' : action === 'read' ? smartGrant(sm, type, ref.interaction === 'search' ? 'search' : 'read') : null;
+  const grant = !sm ? 'any' : action === 'read' ? smartGrant(sm, type, ref.interaction === 'search' ? 'search' : 'read') : action === 'create' && allows(sm.scopes, 'system', type, 'create') ? 'any' : null;   // S20.04d3b: create only by a system scope
   const scopeOk = grant === 'any' || (grant === 'patient' && typeof sm.patient === 'string' && ref.patientId === sm.patient);
   const ok = roleOk && scopeOk;
   await write(client, user, action, type, ref, ok ? 'allowed' : 'refused', ok ? null : (!signedIn ? 'not-signed-in' : !roleOk ? 'role-not-permitted' : 'scope-not-granted'));

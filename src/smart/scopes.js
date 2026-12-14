@@ -3,7 +3,8 @@
 // parseScopes(text) -> { granted: [...], unsupported: [{ scope, reason }] }. The caller refuses a request that has any unsupported scope (invalid_scope); nothing is dropped silently.
 //   resource scope:  <context>/<Type or *>.<perms>   context system | patient | user; Type is one of the six D-19b types; perms is r, s or rs (read, search)
 //   other:           launch (EHR launch), launch/patient (standalone: ask which patient), openid, fhirUser
-// Not supported, so refused with a reason: create, update, delete (c u d: the layer is read only), SMART v1 scopes (read, write), granular scope
+// S20.04d3b: the one write scope is system/Observation.c (the VCF $extract transaction); alone, not with r or s, no wildcard.
+// Not supported, so refused with a reason: any other create, update, delete (the layer is read only), SMART v1 scopes (read, write), granular scope
 // parameters (?category=...), offline_access and online_access (no refresh tokens yet), and any type outside the six.
 const { FHIR_TYPES } = require('../fhir/capability');
 
@@ -20,7 +21,11 @@ function parseOne(s) {
   const [, context, type, perms, params] = m;
   if (params) return { reason: 'granular scopes (search parameters on a scope) are not supported' };
   if (type !== '*' && !FHIR_TYPES.includes(type)) return { reason: `${type} is not served here (served: ${FHIR_TYPES.join(', ')})` };
-  if (/[cud]/.test(perms)) return { reason: 'this server is read only: only r and s (read, search) are supported' };
+  if (/[ud]/.test(perms) || (/c/.test(perms) && perms !== 'c')) return { reason: 'this server is read only: only r and s (read, search) are supported, and c alone on system/Observation (S20.04d3b)' };
+  if (perms === 'c') {   // the one write: VCF $extract transaction. System context, Observation only, no wildcard, never mixed with r or s.
+    if (context === 'system' && type === 'Observation') return { scope: { kind: 'resource', context, type, read: false, search: false, create: true } };
+    return { reason: 'this server is read only; the one write scope is system/Observation.c' };
+  }
   if (!['r', 's', 'rs'].includes(perms)) return { reason: 'permissions must be r, s or rs, in that order' };
   return { scope: { kind: 'resource', context, type, read: perms.includes('r'), search: perms.includes('s') } };
 }
@@ -36,10 +41,10 @@ function parseScopes(text) {
 }
 
 // May these (already parsed) scopes do `interaction` ('read' or 'search') on `type`? `context` is 'system', 'patient' or 'user' (what the token is for).
-// A wildcard covers the six types only. Deny by default.
+// A wildcard covers the six types only, and never create (that is system/Observation.c by name). Deny by default.
 function allows(scopes, context, type, interaction) {
-  if (!CONTEXTS.includes(context) || !FHIR_TYPES.includes(type) || !['read', 'search'].includes(interaction)) return false;
-  return scopes.some((s) => s.kind === 'resource' && s.context === context && (s.type === '*' || s.type === type) && (interaction === 'read' ? s.read : s.search));
+  if (!CONTEXTS.includes(context) || !FHIR_TYPES.includes(type) || !['read', 'search', 'create'].includes(interaction)) return false;
+  return scopes.some((s) => s.kind === 'resource' && s.context === context && (interaction === 'create' ? s.type === type && s.create : (s.type === '*' || s.type === type) && (interaction === 'read' ? s.read : s.search)));
 }
 
 module.exports = { parseScopes, allows, CONTEXTS, OTHER };

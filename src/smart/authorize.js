@@ -32,7 +32,7 @@ function words(g, ehr) {
 
 // Is the scope asked for inside what the client file registered?
 const registeredCovers = (registered, r) => r.kind === 'resource'
-  ? registered.some((g) => g.kind === 'resource' && g.context === r.context && (g.type === '*' || g.type === r.type) && (!r.read || g.read) && (!r.search || g.search))
+  ? registered.some((g) => g.kind === 'resource' && g.context === r.context && (g.type === '*' || g.type === r.type) && (!r.read || g.read) && (!r.search || g.search) && (!r.create || (g.create && g.type === r.type)))
   : registered.some((g) => g.kind === r.kind);
 
 // -> { page: reason } (never redirect), { redirect: [error, description] }, or { ok, client, scopes, needPatient, params }
