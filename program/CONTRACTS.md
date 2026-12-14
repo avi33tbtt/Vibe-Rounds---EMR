@@ -10,7 +10,7 @@
 | 4 | Interaction (task, session, channel, consent) | CIP | draft schemas in CIP `contracts/` | CIP | EMR inbox, PHR | S29.01, S29.02 |
 | 5 | Submission (structured response, source, author, time, validation, confidence, review state) | EMR inbox, with CIP `response-envelope` as the start | unknown | CIP, PHR | EMR | S31.01, S29.07 |
 | 6 | Analytics specification | Marketplace | exists (`analytics-spec`; VCC reader lags) | VCF, CCIS | Case, Cohort, VCC | S0.14, S23.* |
-| 7 | Recommendation (CDS Hooks card, rationale, evidence, approval need) | VCF | planned | VCF | EMR, any EMR | S20.05 |
+| 7 | Recommendation (CDS Hooks card, rationale, evidence, approval need) | VCF | partial (`patient-view` cards with `com.viberounds.recommendation` data) | VCF | EMR, any EMR | S20.05 |
 | 8 | Package (publisher, version, deps, runtime, interop, signature, review) | Marketplace | v1 exists; v2 planned | VCF, Studio, other publishers | all apps, VCC | S25.02, S28.00, S28.01 |
 | 9 | Feedback / validation record | Marketplace | planned | reviewers | Marketplace, EMR admin | S25.04 |
 | 10 | Signal / event (id, type, source, subject, trigger, data refs, package@version, provenance, consent, status; idempotent) | EMR (producer) | none | EMR rule runtime, Cohort | CIO, PHR, VCC | S28.04 |

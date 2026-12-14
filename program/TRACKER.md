@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: S20.05 [VCF, EMR] (one recommender, VCF; size it and split it first, build only the first sub-row; W14 / S19.08 and S20.04 are done: CI `03acd57` green, tier 2 and tier 3 pass on real HAPI (first real run found that HAPI caches repeated searches, so the tier 3 resend search sends `Cache-Control: no-cache`) and for our EMR with a real VCF; W158 / S27.03d waited for the first CI run of job `hapi`: check it now). S20.04 d1 to d4 all built: tier 2 passes for VCF `a9c8b3d` against our EMR (`test/tier2-emr-db.test.js`), `QuestionnaireResponse` read and search served beyond D-19b; W14 / S19.08c built. S20.04 split a to d; a done: VCF `a5f314a`; c built: VCF `a9c8b3d`, `$extract` returns a transaction Bundle and writes it to a listed FHIR server only when `fhirServer` is given, selftests pass, not run against HAPI, full `npm test` not run; b built: VCF `3a073ab`, `$populate` reads the patient from a listed FHIR server, EMR `scripts/vcf-hapi.js` checks it in CI job `hapi`, not run yet). It unblocks W14 / S19.08c. W173 / S34.15 a to e all built (Cohort `3960f5c` to `1aed4e8`, ABDM option in the generator and importer, not NRCES-validated, not certified). W16 / S20.04b done (b1 Marketplace `8f2bc91`, b2 VCC `38cc396`, b3 VCF `87bc8c2`, b4 EMR `vendor/vcf/` pinned to `87bc8c2`). M2 is otherwise waiting: W14 / S19.08c waits for S20.04, S19.08d for a FHIR write in our EMR; W13 / S19.07 waits for the owner's condition (D-19h); T02 test stop runs on `run tests`. W158 / S27.03d built, waits for the first CI run of job `hapi`. W12 and W14 a, b done (CI green). W13 / S19.07: owner chose to keep the `fhir_*` feed for now (D-19h), waits for Case and Cohort suites on FHIR ingest only. W12 / S19.06b built, not run in CI (job `hapi`; VCF gives a HAPI fever patient the same card as with prefetch). S19.06a done (VCF). W11 / S19.05 done (both connectors, our EMR and HAPI, in CI). W10 / S19.04 done. Also open: S27.03d, W13, W14. W158 / S27.03a to c done. W157 / S27.02 done (`registry/`; `verified: false` until checked against running servers). W43 / S19.09 done. W09 / S19.03 a to c done, d built but not run (needs the validator on a machine that can reach packages.fhir.org, G8). T11 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`.**
+**NEXT: S20.05b [VCF] (`encounter-start` hook). S20.05 is split a to h in `tracker/S20.md`; a built 2026-12-15 (cards carry their facts as data). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -55,7 +55,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 6 / 12 | [plan/M2.md](plan/M2.md) |
+| M2 | Connect any FHIR EMR | 7 / 12 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -87,6 +87,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-15 | W20 | S20.05 split a to h; a `[~]`: VCF CDS Hooks cards carry `com.viberounds.recommendation`; W158 / S27.03 `[x]` (CI `2ae66c0`); NEXT S20.05b |
 | 2026-12-15 | W173 | S34.15f `[~]` (owner asked): Cohort `7cce582`, Generate button has the ABDM option; ABDM documents import as batch `<batch>_abdm`; import tests pass; NEXT stays S20.04c |
 | 2026-12-15 | W19 | S20.04b `[~]`: VCF `3a073ab`, `$populate` reads the patient from a listed FHIR server; EMR `scripts/vcf-hapi.js` step for CI job `hapi` (not run); VCF `npm test` 43 of 43; NEXT S20.04c |
-| 2026-12-15 | W173 | S34.15e `[~]`, so S34.15 all built: Cohort `1aed4e8`, importer takes ABDM bundles (ids unique per document, Prescription medicine code), database test passes with PostgreSQL 16; README, KNOWN-LIMITS; NEXT S20.04b [VCF] |
