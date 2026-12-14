@@ -56,6 +56,7 @@ try:
             pg.click('#close'); open_chart(pg, pid); said(pg, 'formStatus', 'suggested form')
             rows = pg.inner_text('#formRows')
             check(tag + 'temperature form suggested from a complaint, DEMO said', 'body-temperature' in rows and 'DEMO' in rows)
+            until(pg, '() => !["", "Loading…"].includes(document.getElementById("problemStatus").textContent)', timeout=15000)   # the list loads on its own
             check(tag + 'no problem was created', 'No problems' in pg.inner_text('#problemStatus'))
             pg.click('#formRows button'); pg.wait_for_selector('#formOpen', state='visible'); pg.wait_for_selector('#formFields input')
             check(tag + 'form fields shown', pg.locator('#formFields input[data-link-id]').count() >= 1 and fits(pg))
