@@ -2,13 +2,14 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W167 / S34.09 (Cohort: export a profile as a package in format v2: manifest, checksum, `dataEgress` declaration; needs S34.08 and W101, both done). W166 / S34.08 is done (a to d4). Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
+**NEXT: W168 / S34.10 (Cohort: import a package from the Marketplace into `disease-modules/` after the same `validateProfile` check; reviewed-by field required for non-demo status; an unreviewed non-demo package is refused). W166 and W167 done. Install is in regular mode unless `EMR_MARKET_MODE=demo`. Real signing waits for the owner's key (G5). Open points and the governance plan (G1, 0 = unclear): `LAST_OPEN_TASKS.md`. W74 `[~]`, W73 `[~]`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
 ## Repo links
 | Repo | Link | State |
 |---|---|---|
+| 2026-12-14 | W167 | S34.09 `[x]` (Cohort `5657fc5`): a profile exports as a package in format v2 (manifest, checksums, `dataEgress`, drafts only); the Marketplace's checkers accept the files; also fixed the installed `dm2-htn` read after d4; tracker only here |
 | EMR (this tracker) | [Vibe-Rounds---EMR](https://github.com/avi33tbtt/Vibe-Rounds---EMR) | Active: system of record, programme hub |
 | Marketplace | [Vibe-Rounds---Marketplace](https://github.com/avi33tbtt/Vibe-Rounds---Marketplace) | Active: shared content |
 | VCF | [VibeRounds-Context-Forms---VCF](https://github.com/avi33tbtt/VibeRounds-Context-Forms---VCF) | Active: context forms, recommender |
@@ -40,7 +41,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 7 / 13 | [plan/M10.md](plan/M10.md) |
+| M10 | Package format v2 and trust core | 8 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
