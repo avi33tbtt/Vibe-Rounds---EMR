@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W75 (S25.04) review record checks (Marketplace, extends check-governance.js). W74 (S25.03) is built `[~]` (engine ambiguity for same-id items of two publishers is open, see S25.md). W73 stays `[~]` until VCF, Case and Cohort readers are run against a v2 copy. Still open for the owner: Q10 / D-26k (a named clinical reviewer), which closes W95 and W72 and decides W08 (S18.05).**
+**NEXT: W76 (S25.05) signing: `release.json` over the four lists and its signature, tampered or unsigned flagged (Marketplace, EMR); needs the owner's private key for a real signature (Q4), so build the checker and tests with a test key first. Open: W74 `[~]` (engine ambiguity), W73 `[~]` (VCF, Case, Cohort readers), Q10 / D-26k (a named clinical reviewer; closes W95, W72, decides W08).**
 
 ## How to read (keeps context small)
 1. This file.
@@ -54,6 +54,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | W75 | S25.04 done in the Marketplace (2bf8bdd): review-record rule (named reviewer with role, date not in the future, scope; draft carries none; ai-draft refused above draft; passing technicalCheck never makes reviewed); 301 tests pass; live content all draft and passes |
 | 2026-12-14 | W74 | S25.03 built: Marketplace fb8145b (install-list checker per publisher) and EMR (key with optional publisher, sameId per publisher, stored path publishers/<id>/..., pack parts by publisher); 5 new EMR tests pass; EMR suite 225 pass, the same 13 DB-dependent tests fail before and after (no PostgreSQL here); engine still finds content by type and id (open) |
 | 2026-12-14 | W73 | VCC row done: encyclopedia reader skips clinical-rule, agentic-workflow, hybrid (was `unknown-type`, refusing the whole encyclopedia); 38 selftests pass with Marketplace `bef9a80` and with a v2 copy holding a real clinical-rule item; the Marketplace builder indexes it too (publisher, origin carried) |
 | 2026-12-14 | W73 | S25.02 built in the Marketplace repo (`bef9a80`): one additive schema, format strings and live lists unchanged, 298 tests pass; found: terminology records already use `publisher` for the code-system owner (not read as package publisher); VCF, Case, Cohort readers not yet run against v2 |
