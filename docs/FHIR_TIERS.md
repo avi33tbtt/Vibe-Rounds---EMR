@@ -32,7 +32,7 @@ Tier 3 is tier 2 and then a write the check makes itself, without VCF (D-19j). S
 2. `capability: transaction`: `GET [base]/metadata` states the `transaction` interaction.
 3. `write`: `POST [base]` with a transaction Bundle of one body temperature Observation (`PUT Observation/<own id>`, LOINC 8310-5, Cel) answers 2xx and a `transaction-response` with a 2xx entry.
 4. `read back`: the Observation is read with the same code and value.
-5. `resend`: the same Bundle again is accepted; a search by patient finds that id once, with the same value.
+5. `resend`: the same Bundle again is accepted; a search by patient (sent with `Cache-Control: no-cache`, because stock HAPI answers a repeated search from a cache for about a minute) finds that id once, with the same value.
 6. `all or none`: a transaction of one good new Observation and one broken entry (a non-numeric value) is refused (not 2xx), and the good one is not stored.
 The check is `src/interop/tier3.js`; `test/tier3.test.js` runs it against mock servers (no VCF, no database).
 HAPI: `scripts/vcf-hapi.js` runs this check (tier 2 first) after its own steps. Stock HAPI may accept a transaction with a broken entry or store part of it; if the first real run shows that, tier 3 stays unmet for HAPI and the finding is written here (the check is not weakened).

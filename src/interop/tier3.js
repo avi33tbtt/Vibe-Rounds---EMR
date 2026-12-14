@@ -49,7 +49,8 @@ async function checkTier3({ base, vcf, patientId = 'pt-fever-d', formId, token, 
   await run('resend', async () => {
     const r = await post(tx(o));
     if (!accepted(r, 1)) return bad('resend', `the same transaction again was not accepted (answered ${r.status})`);
-    const s = await f(`${base}/Observation?patient=${encodeURIComponent(patientId)}&_count=100`, { headers: { accept: 'application/fhir+json' }, redirect: 'error' });
+    // no-cache: a server (stock HAPI) may answer a repeated search from a cached result that is older than the write (found in CI job hapi, 2026-12-15)
+    const s = await f(`${base}/Observation?patient=${encodeURIComponent(patientId)}&_count=100`, { headers: { accept: 'application/fhir+json', 'cache-control': 'no-cache' }, redirect: 'error' });
     const b = await s.json();
     const n = s.status === 200 && Array.isArray(b.entry) ? b.entry.filter((e) => e.resource && e.resource.id === o.id).length : -1;
     const { body } = await read(o.id);

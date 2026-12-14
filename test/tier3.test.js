@@ -73,3 +73,10 @@ test('tier-check --tier 3 needs --vcf like tier 2', () => {
   assert.throws(() => parse(['--tier', '3', '--base', 'http://h/fhir']), /need --vcf/);
   assert.strictEqual(parse(['--tier', '3', '--base', 'http://h/fhir/', '--vcf', 'http://v']).tier, '3');
 });
+
+test('the resend search asks for a fresh answer (Cache-Control: no-cache), because a server may cache a repeated search', async () => {
+  const s = server(); const seen = [];
+  const f = async (u, i = {}) => { if (/\/Observation\?/.test(u)) seen.push((i.headers || {})['cache-control']); return s.f(u, i); };
+  const r = await run(s, { fetch: f });
+  assert.strictEqual(r.passed, true); assert.deepStrictEqual(seen, ['no-cache']);
+});
