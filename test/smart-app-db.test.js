@@ -124,7 +124,7 @@ test('every other fault goes back to the app with an error, in words, and the st
   const cases = [[{ response_type: 'token' }, 'unsupported_response_type', /code/], [{ state: undefined }, 'invalid_request', /state/], [{ aud: 'https://other.example/api/fhir' }, 'invalid_request', /aud/],
     [{ aud: undefined }, 'invalid_request', /aud/], [{ code_challenge_method: 'plain' }, 'invalid_request', /S256/], [{ code_challenge_method: undefined }, 'invalid_request', /S256/],
     [{ code_challenge: 'short' }, 'invalid_request', /43/], [{ scope: 'launch/patient patient/Observation.cruds' }, 'invalid_scope', /read only/], [{ scope: 'patient/Observation.rs' }, 'invalid_scope', /launch\/patient/],
-    [{ scope: 'launch/patient' }, 'invalid_scope', /patient\/ scope/], [{ scope: 'launch patient/Observation.rs' }, 'invalid_scope', /EHR launch is not built/], [{ scope: 'launch/patient patient/Patient.r openid fhirUser' }, 'invalid_scope', /id tokens/],
+    [{ scope: 'launch/patient' }, 'invalid_scope', /patient\/ scope/], [{ scope: 'launch patient/Observation.rs' }, 'invalid_scope', /not registered for this app/], [{ scope: 'launch/patient patient/Patient.r openid fhirUser' }, 'invalid_scope', /id tokens/],
     [{ scope: 'launch/patient patient/Patient.r offline_access' }, 'invalid_scope', /refresh/], [{ scope: 'launch/patient patient/Procedure.rs' }, 'invalid_scope', /not served/], [{ scope: 'system/Observation.rs' }, 'invalid_scope', /system/],
     [{ scope: 'launch/patient patient/MedicationRequest.rs' }, 'invalid_scope', /not registered/], [{ scope: '' }, 'invalid_scope', /./]];
   for (const [q, err, re] of cases) {
