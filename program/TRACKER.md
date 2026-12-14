@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT: W98 (S0.14) in `plan/M1.md`.** (W07 is built; its browser check at 1280 and 390 is still open and comes with T01.) (M0 has only owner-answer rows left: W15, W72, W95, W96.)
+**NEXT: T01 (test stop) in `plan/M1.md`.** (W07 is built; its browser check at 1280 and 390 is still open and comes with T01.) (M0 has only owner-answer rows left: W15, W72, W95, W96.)
 
 ## How to read (keeps context small)
 1. This file.
@@ -20,7 +20,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M | What | Done | File |
 |---|---|---|---|
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
-| M1 | Trusted base and Marketplace tab | 5 / 11 | [plan/M1.md](plan/M1.md) |
+| M1 | Trusted base and Marketplace tab | 6 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 0 / 13 | [plan/M10.md](plan/M10.md) |
 | M2 | Connect any FHIR EMR | 0 / 11 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
@@ -54,6 +54,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-14 | S0.14, W98 | `[x]` already fixed in VCC `0248061`; re-checked: 38 VCC selftests, 0 failed with a real Marketplace clone (`06ead6c`); no code change |
 | 2026-12-14 | S0.13, W97 | `[x]` Marketplace CI green on `06ead6c`, `check-market.js` ran; earlier red not reproducible; Tests step now annotates failures (Marketplace repo commit `06ead6c`) |
 | 2026-12-14 | S18.04, W07 | `[~]` Marketplace tab (admin only): items by type with Installed, Draft and Newer-version marks, Sync, Install, Uninstall with in-page confirmation, refusals in words; `test/market-view.test.js` 4 pass; browser check at 1280 and 390 not done (no browser here) |
-| 2026-12-14 | S18.03, W06 | `[x]` Marketplace routes (items, sync, install, uninstall), permission `market:admin` admin only, audited, refusals in words; `test/server-market-db.test.js` 6 pass on PostgreSQL 16, related suites 32 pass; full suite not run (next test stop T01) |
