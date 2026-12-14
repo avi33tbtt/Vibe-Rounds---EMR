@@ -24,3 +24,5 @@ D-05 (the EMR uses VCF SDC forms although Encyclopedia D2 says external EMRs get
 Owner 2026-12-10: only VCF suggests to the EMR. This replaces the VCC signals parts above and in PLAN.md (rows S6.21, S6.22).
 
 Owner 2026-12-13: the EMR also works out what to ask (D-14a to D-14f, `program/stages/S14-context-engine.md`; answers in `docs/CONTEXT_ENGINE.md` section 6). This changes "only VCF suggests to the EMR"; the setting `engine=vcf` is the way back. The EMR is still the only writer (E-10).
+
+Owner 2026-12-14 (E-12): one recommender, VCF; the EMR is a client of it through the standard contract (CDS Hooks, `$apply`). This replaces D-14a and D-14e: the EMR's own engine is removed after parity (S20.07). The core EMR stands on its own; Marketplace content (S15) is an optional layer.

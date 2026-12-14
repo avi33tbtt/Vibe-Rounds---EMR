@@ -1,5 +1,7 @@
 # Stage S15: EMR core as contextual elements and pathways
 
+> **Owner 2026-12-14 (E-12): the core EMR stands on its own.** Vitals, problems, allergies, medications, labs and the encounter screens work with no Marketplace content installed. S15 is an optional content layer on top (vitals element set, SOAP template, OPD fever consult form); removing it leaves a working EMR. The wording "EMR core as contextual elements" below means this layer, not a replacement of the core.
+
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Planned 2026-12-13 from the owner's idea. Status is ticked in `../TRACKER.md`. Starts after S14.
 
 **Owner's idea:** OPD, IPD, vitals, SOAP notes and consult forms also become contextual elements and pathways, all on FHIR and standard terminologies, delivered by the Marketplace, designed from clinical need.

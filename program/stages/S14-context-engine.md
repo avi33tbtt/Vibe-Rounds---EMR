@@ -1,5 +1,7 @@
 # Stage S14: Context engine in the EMR (contextual elements and pathways build the encounter)
 
+> **Owner 2026-12-14 (E-12): one recommender, VCF.** D-14a and D-14e below are replaced: the EMR is a client of VCF through CDS Hooks and `$apply` (S20.05) and its own engine is removed after parity (S20.07). Until then the local engine keeps the demo working. Built rows stay; no new engine features. Rows S14.10 and S14.13 remain; S14.11 and S14.12 are parked or moved.
+
 > **PROTOTYPE. Synthetic data only. Not for clinical use.** Planned 2026-12-13 at the owner's request. Status is ticked in `../TRACKER.md`, not here.
 
 **Idea (owner):** the EMR itself holds the engine. From the patient's FHIR record it works out which **contextual elements** to capture and which **pathway** to follow, shows them in the encounter, and writes what is captured as FHIR with SNOMED CT, LOINC and RxNorm codes. The encounter record is built this way.
