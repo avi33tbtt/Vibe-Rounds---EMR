@@ -1,0 +1,10 @@
+{
+  "client_id": "test-app",
+  "name": "SMART test app",
+  "type": "public-app",
+  "enabled": false,
+  "role": "doctor",
+  "scopes": ["launch", "patient/Patient.r", "patient/Observation.rs"],
+  "redirect_uris": ["http://localhost:4000/cb"],
+  "launch_uri": "http://localhost:4000/launch"
+}

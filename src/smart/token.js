@@ -41,7 +41,7 @@ function createSmart({ pool, clientsDir, clients, publicUrl, now = () => Date.no
   const tokenUrl = base + '/auth/token';
   let registry = clients, problems = [];
   if (!registry) { const l = loadClients(clientsDir); registry = l.clients; problems = l.problems; }
-  const built = ['backend', 'standalone', 'patient-context'];
+  const built = ['backend', 'standalone', 'ehr-launch', 'patient-context'];
   const authz = createAuthorize({ pool, registry, base, now, logger });
   const info = Object.freeze({ base, tokenUrl, built });
 

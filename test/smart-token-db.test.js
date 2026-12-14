@@ -60,7 +60,8 @@ test('discovery is open, lists what is built (backend and standalone app), and p
   assert.strictEqual(d.authorization_endpoint, `${base}/fhir/auth/authorize`); assert.deepStrictEqual(d.code_challenge_methods_supported, ['S256']);
   assert.deepStrictEqual(d.token_endpoint_auth_methods_supported, ['private_key_jwt', 'none']); assert.ok(d.capabilities.includes('client-confidential-asymmetric'));
   assert.ok(d.capabilities.includes('launch-standalone') && d.capabilities.includes('context-standalone-patient'));
-  assert.ok(!d.capabilities.includes('launch-ehr') && !d.scopes_supported.includes('launch') && !d.scopes_supported.includes('openid'), 'EHR launch and id tokens are not claimed: not built');
+  assert.ok(d.capabilities.includes('launch-ehr') && d.capabilities.includes('context-ehr-patient') && d.scopes_supported.includes('launch'), 'EHR launch is built (S19.09e) and said so');
+  assert.ok(!d.scopes_supported.includes('openid'), 'id tokens are not claimed: not built');
 });
 
 test('the CapabilityStatement says SMART and where the token endpoint is (to a signed-in user)', { skip }, async () => {

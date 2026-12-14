@@ -14,7 +14,8 @@
     "stack": "node scripts/stack.js",
     "stack:e2e": "node --test test/stack-e2e.test.js",
     "smoke:live": "node scripts/live-smoke.js",
-    "content:install": "node scripts/install-content.js"
+    "content:install": "node scripts/install-content.js",
+    "smart:test-app": "node scripts/smart-test-app.js"
   },
   "dependencies": {
     "express": "^5.3.0",

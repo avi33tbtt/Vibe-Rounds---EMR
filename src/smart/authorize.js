@@ -22,11 +22,12 @@ const page = (title, body) => `<!doctype html><html lang="en"><head><meta charse
 const hidden = (p) => PARAMS.map((k) => `<input type="hidden" name="${k}" value="${esc(p[k] || '')}">`).join('');
 const eligible = (role) => FHIR_TYPES.some((t) => can(role, 'read', t));
 
-function words(g) {
+function words(g, ehr) {
   if (g.kind === 'launch/patient') return 'Ask you which patient to use';
+  if (g.kind === 'launch') return 'Be given the patient you have open in the chart';
   const what = g.type === '*' ? 'all the record types this EMR serves (Patient, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance)' : `${g.type} records`;
   const how = g.read && g.search ? 'Read and search' : g.read ? 'Read single' : 'Search';
-  return `${how} ${what}${g.context === 'patient' ? ' of the patient you choose' : ' you are allowed to see'}`;
+  return `${how} ${what}${g.context === 'patient' ? (ehr ? ' of the patient opened in the chart' : ' of the patient you choose') : ' you are allowed to see'}`;
 }
 
 // Is the scope asked for inside what the client file registered?
@@ -107,13 +108,21 @@ function createAuthorize({ pool, registry, base, now = () => Date.now(), logger 
       const label = (r) => { const n = (r.json.name || [])[0] || {}; return [(n.given || []).join(' '), n.family].filter(Boolean).join(' ') || '(no name)'; };
       picker = `<label for="pt">Patient to share</label><select id="pt" name="patient" required><option value="">Choose a patient</option>${rows.map((r) => `<option value="${esc(r.id)}">${esc(label(r))} (${esc(r.id)})</option>`).join('')}</select>`;
     }
-    show(res, 200, 'Allow this app?', `${msg ? `<p class="err">${esc(msg)}</p>` : ''}<p>Signed in as <strong>${esc(user.username)}</strong> (${esc(user.role)}). The app <strong>${esc(v.client.name)}</strong> asks to:</p><ul>${v.scopes.map((g) => `<li>${esc(words(g))} <code>${esc(g.text)}</code></li>`).join('')}</ul>
+    // A browser holds a redirect after a form post to the page's form-action list, so the consent page (and only it) also names the registered return address of this app.
+    res.set('Content-Security-Policy', `default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self' ${new URL(v.params.redirect_uri).origin}`);
+    show(res, 200, 'Allow this app?', `${msg ? `<p class="err">${esc(msg)}</p>` : ''}<p>Signed in as <strong>${esc(user.username)}</strong> (${esc(user.role)}). The app <strong>${esc(v.client.name)}</strong> asks to:</p><ul>${v.scopes.map((g) => `<li>${esc(words(g, v.ehr))} <code>${esc(g.text)}</code></li>`).join('')}</ul>
 <p>It can never see more than your role allows, and it can only read. Every read is written to the audit log.</p>
 <form method="post" action="${esc(base)}/auth/authorize/decision">${hidden(v.params)}${picker}<button type="submit" name="decision" value="allow">Allow</button><button type="submit" name="decision" value="deny">Deny</button></form>`);
   }
 
   // Same-origin only for the two posts: a form on another site must not be able to sign a person in here or give consent for them.
-  const sameOrigin = (req) => { const o = req.headers.origin; const f = req.headers['sec-fetch-site']; return (o === undefined || o === origin) && (f === undefined || f === 'same-origin' || f === 'none'); };
+  // The pages send Referrer-Policy: no-referrer, so a browser sends `Origin: null` on a form post from our own page: `null` is accepted only when the browser itself says same-origin (Sec-Fetch-Site).
+  // Without that header (not a browser, or an old one) the Origin must be ours or absent. Found by the browser check (S19.09f); a plain HTTP client never shows it.
+  const sameOrigin = (req) => {
+    const o = req.headers.origin, f = req.headers['sec-fetch-site'];
+    if (f !== undefined) return (f === 'same-origin' || f === 'none') && (o === undefined || o === origin || o === 'null');
+    return o === undefined || o === origin;
+  };
   const body = express.urlencoded({ extended: false, limit: '16kb', type: 'application/x-www-form-urlencoded' });
 
   function routes(app, ctx) {
@@ -186,7 +195,7 @@ function createAuthorize({ pool, registry, base, now = () => Date.now(), logger 
     app.post('/api/fhir/auth/launch', express.json({ limit: '4kb' }), async (req, res) => {
       res.set('Cache-Control', 'no-store');
       const fail = (s, code, error) => res.status(s).json({ code, error });
-      if (!sameOrigin(req) || req.headers.origin === undefined) { await auditAuth(pool, null, 'smart.launch', 'refused', 'bad-origin'); return fail(403, 'BAD_ORIGIN', 'this must be sent from the EMR itself'); }
+      if (!sameOrigin(req) || req.headers.origin !== origin) { await auditAuth(pool, null, 'smart.launch', 'refused', 'bad-origin'); return fail(403, 'BAD_ORIGIN', 'this must be sent from the EMR itself'); }
       if (!req.is('application/json')) return fail(415, 'JSON_REQUIRED', 'send application/json');
       const user = await ctx.sessionUser(req);
       if (!user) return fail(401, 'AUTH_REQUIRED', 'sign in required');

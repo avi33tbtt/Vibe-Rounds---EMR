@@ -70,7 +70,8 @@ test('Open app: a launch id in the app address with iss; only its hash is stored
   assert.strictEqual((await lastAudit()).action, 'smart.launch'); assert.strictEqual((await lastAudit()).outcome, 'allowed');
   const rows = (await pool.query('SELECT * FROM emr.smart_launch')).rows.map((r) => JSON.stringify(r)).join(); assert.ok(!rows.includes(launch), 'only the hash is stored');
   const f = await ehr({ cookie, launch, extra: { patient: pB } });   // a patient field sent by the browser is ignored: the launch decides
-  assert.strictEqual(f.g.status, 200); assert.match(f.html, /Patient opened in the chart/); assert.ok(!/<select/.test(f.html), 'no picker'); assert.match(f.html, new RegExp(`\\(${pA}\\)`));
+  assert.strictEqual(f.g.status, 200); assert.match(f.html, /Patient opened in the chart/); assert.match(f.html, /Be given the patient you have open in the chart/); assert.match(f.html, /of the patient opened in the chart/); assert.ok(!/undefined/.test(f.html), 'every scope is said in words');
+  assert.ok(f.g.headers.get('content-security-policy').includes("form-action 'self' http://localhost:4000"), 'the redirect to the registered return address is allowed to the browser, and only that origin'); assert.ok(!/<select/.test(f.html), 'no picker'); assert.match(f.html, new RegExp(`\\(${pA}\\)`));
   assert.strictEqual(f.d.status, 302, await f.d.clone().text());
   const r = await exchange(locQ(f.d).get('code'), f.pk); assert.strictEqual(r.status, 200); const t = await r.json();
   assert.strictEqual(t.patient, pA); assert.strictEqual(t.scope, 'patient/Observation.rs patient/Patient.r');
@@ -148,4 +149,14 @@ test('the decision step holds on its own: a decision posted twice makes one code
   const one = await post('/auth/authorize/decision', { ...h, decision: 'allow' }, { cookie }); assert.ok(locQ(one).get('code'));
   const two = await post('/auth/authorize/decision', { ...h, decision: 'allow' }, { cookie }); assert.strictEqual(locQ(two).get('code'), null); assert.strictEqual(locQ(two).get('error'), 'invalid_request');
   const late = await post('/auth/authorize/decision', { ...h, decision: 'deny' }, { cookie }); assert.strictEqual(locQ(late).get('error'), 'access_denied');
+});
+
+test('a browser form post from our own page carries Origin: null (no-referrer policy): accepted only when the browser says same-origin', { skip }, async () => {
+  const cookie = await session('u-doctor'); const mk = async () => { const { launch } = await doLaunch(cookie); const pk = pkce(); return hiddenOf(await (await fetch(authUrl(launch, pk), { redirect: 'manual', headers: { cookie } })).text()); };
+  const send = (h, headers) => fetch(base + '/auth/authorize/decision', { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie, ...headers }, body: form({ ...h, decision: 'allow' }) });
+  const good = await send(await mk(), { origin: 'null', 'sec-fetch-site': 'same-origin' }); assert.strictEqual(good.status, 302); assert.ok(locQ(good).get('code'), 'a real browser post works');
+  for (const [name, headers] of [['cross-site form', { origin: 'null', 'sec-fetch-site': 'cross-site' }], ['null with no fetch metadata', { origin: 'null' }], ['another origin, same-origin claimed', { origin: 'https://evil.example', 'sec-fetch-site': 'same-origin' }]]) {
+    const r = await send(await mk(), headers); assert.strictEqual(r.status, 403, name); assert.strictEqual((await lastAudit()).reason, 'bad-origin', name);
+  }
+  assert.strictEqual((await launchReq({ client_id: 'chart-app', patient: pA }, { cookie, headers: { origin: 'null' } })).status, 403, 'the launch call needs our exact origin');
 });
