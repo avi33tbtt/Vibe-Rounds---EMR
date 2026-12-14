@@ -72,11 +72,12 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (462 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (466 lines): EMR architecture (read this instead of the repo)
+- `CLAUDE.md` (7 lines): Instructions for Claude
 - `DECISIONS.md` (52 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
-- `README.md` (70 lines): VibeRounds EMR (FHIR edition)
+- `README.md` (73 lines): VibeRounds EMR (FHIR edition)
 
 ### `.github/workflows/`
 - `browser.yml` (71 lines)
@@ -93,6 +94,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `pt-dm2htn-c.json` (388 lines)
 - `pt-fever-d.json` (228 lines)
 - `pt-htn-b.json` (288 lines)
+- `vcf-extract-transaction.json` (46 lines)
 
 ### `docs/`
 - `CONTEXT_ENGINE.md` (59 lines): Context engine in the EMR: design note (S14.01)
@@ -136,10 +138,10 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `LAST_OPEN_TASKS.md` (36 lines): Last open tasks
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
 - `ORDER.md` (30 lines): Work order (E-14)
-- `README.md` (62 lines): Programme: VibeRounds FHIR stack
+- `README.md` (66 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (78 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1308 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (81 lines): Tracker (small index; read this first)
+- `TRACKER_ARCHIVE.md` (1311 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -152,7 +154,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `M15.md` (19 lines): M15: App-to-app flows
 - `M16.md` (13 lines): M16: CIO, read only
 - `M17.md` (14 lines): M17: Agentic and hybrid packages, cross-app validation
-- `M2.md` (17 lines): M2: Connect any FHIR EMR
+- `M2.md` (18 lines): M2: Connect any FHIR EMR
 - `M3.md` (16 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
 - `M4.md` (22 lines): M4: FHIR Studio: elements, forms, pathways, rules
 - `M5.md` (17 lines): M5: Studio analytics
@@ -203,7 +205,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (7 lines): Tracker S18 (open rows only)
 - `S19.md` (29 lines): Tracker S19 (open rows only)
-- `S20.md` (17 lines): Tracker S20 (open rows only)
+- `S20.md` (29 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
@@ -218,7 +220,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S31.md` (14 lines): Tracker S31 (open rows only)
 - `S32.md` (12 lines): Tracker S32 (open rows only)
 - `S33.md` (13 lines): Tracker S33 (open rows only)
-- `S34.md` (37 lines): Tracker S34 (open rows only)
+- `S34.md` (51 lines): Tracker S34 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
 - `S6.md` (6 lines): Tracker S6 (open rows only)
@@ -265,6 +267,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `scripts/`
 - `backup.js` (59 lines): S8.14a (E7.3): back up and restore the stack's database with pg_dump and pg_restore. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `compare-canonical.js` (59 lines): S27.03d (W158): the source adapter gives the same canonical output from a running HAPI and from our EMR. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `compare-sources.js` (101 lines): S19.05 (W11): do the existing Case and Cohort FHIR connectors read the same records from our EMR and from HAPI? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `feed-rebuild.js` (17 lines): npm run feed:rebuild (S3.04c) Empties the analytics feed tables and projects every current resource again. PROTOTYPE. Synthetic data only.
 - `hapi.js` (133 lines): S19.04 (W10): a stock HAPI FHIR test server, started with one command and loaded with synthetic patients. PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -276,7 +279,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tier-check.js` (30 lines): S19.08a (W14): run a tier check against any FHIR server. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
-- `vcf-hapi.js` (115 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
+- `vcf-hapi.js` (143 lines): S19.06b (W12): does VCF give a HAPI fever patient the same suggestion as our EMR? PROTOTYPE. Synthetic data only. Not for clinical use.
 - `s13-e2e.py` (43 lines)
 - `browser-checks.sh` (55 lines)
 
@@ -315,6 +318,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/fhir/`
 - `capability.js` (46 lines): S19.03a (W09): the CapabilityStatement of our EMR as a FHIR R4 server. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `extract-transaction.js` (60 lines): S20.04d1 (W19): checks the transaction Bundle that VCF `$extract` returns (VCF S20.04c) before our EMR writes anything. Pure: no database, no network, nothing stored.
 - `search.js` (44 lines): S19.03c (W09): FHIR search parameters for the read layer. Pure: no database, no network. PROTOTYPE. Synthetic data only. Not for clinical use.
 
 ### `src/import/`
@@ -397,7 +401,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 127 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js`, `import-accept-all.test.js`, `import-check-bundle.test.js` ...
+- 129 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-canonical.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `extract-transaction.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js`, `hapi-loader.test.js`, `host-check.test.js`, `host.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)
@@ -455,8 +459,8 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `triggers.js` (80 lines): VCF trigger normaliser (T-021, F-023): FHIR Condition -> trigger set of concept ids.
 
 ### `vendor/vcf/vendor/vcc/`
-- `matcher.js` (269 lines): VENDORED FILE. DO NOT EDIT BY HAND.
+- `matcher.js` (316 lines): VENDORED FILE. DO NOT EDIT BY HAND.
 - `slice.js` (310 lines): VENDORED FILE. DO NOT EDIT BY HAND.
-- `when.js` (165 lines): VENDORED FILE. DO NOT EDIT BY HAND.
+- `when.js` (210 lines): VENDORED FILE. DO NOT EDIT BY HAND.
 
 <!-- FILEMAP:END -->
