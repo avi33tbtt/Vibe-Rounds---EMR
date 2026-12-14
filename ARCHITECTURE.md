@@ -62,14 +62,15 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (343 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (350 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (34 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
 - `README.md` (70 lines): VibeRounds EMR (FHIR edition)
 
 ### `.github/workflows/`
-- `ci.yml` (35 lines)
+- `browser.yml` (71 lines)
+- `ci.yml` (37 lines)
 
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
@@ -112,9 +113,9 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `AUDIT_2026-12-14.md` (28 lines): Tracker audit, 2026-12-14 (all pending rows)
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
-- `README.md` (55 lines): Programme: VibeRounds FHIR stack
+- `README.md` (59 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (67 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (117 lines): Tracker MAIN (index only)
+- `TRACKER.md` (41 lines): Tracker (small index; read this first)
 - `TRACKER_ARCHIVE.md` (1238 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -201,6 +202,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `stack.js` (216 lines): S8.13a, b: one command (npm run stack) starts VCF, the VCC explorer, the EMR and the Case and Cohort analytics apps on this machine,
 - `tls-proxy.js` (30 lines): S8.14b (E7.3): HTTPS in front of one app of the stack. Listens on this machine only and passes each request to the app's loopback port.
 - `s13-e2e.py` (43 lines)
+- `browser-checks.sh` (55 lines)
 
 ### `src/auth/`
 - `accounts.js` (62 lines): S2.02b: create a user, log in, check a session, log out. Each function takes a connected `pg` client.
