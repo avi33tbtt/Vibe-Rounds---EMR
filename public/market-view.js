@@ -1,9 +1,9 @@
 'use strict';
 // S18.04: the wording of the Marketplace tab as plain data (no DOM, so test/market-view.test.js can run it). PROTOTYPE. Synthetic data only. Not for clinical use.
 // Server text is only ever put on the page with textContent.
-const MARKET_TYPE_ORDER = ['pack', 'pathway', 'element', 'form'];
+const MARKET_TYPE_ORDER = ['pack', 'pathway', 'encyclopedia-element', 'relation-set', 'trajectory-definition', 'element', 'form'];
 
-const typeLabel = (t) => String(t || 'other').replace(/^./, (c) => c.toUpperCase()) + 's';
+const typeLabel = (t) => String(t || 'other').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) + 's';
 
 // items: [{ key, type, id, version, status, draft, title, installed, installedVersion }] from GET /api/market/items
 // -> [{ type, label, rows: [{ key, title, id, version, marks: [text], installed, canInstall, canUninstall }] }], types in a fixed order, then the rest A to Z.

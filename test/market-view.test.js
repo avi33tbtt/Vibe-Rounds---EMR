@@ -23,6 +23,7 @@ test('items are grouped by type in a fixed order, with installed, draft and newe
   assert.deepStrictEqual(g[1].rows[1].marks, ['Newer version (installed: 1.0.0)']);
   assert.strictEqual(g[1].rows[1].canInstall, true);
   assert.deepStrictEqual(marketGroups(undefined), []);
+  assert.deepStrictEqual(marketGroups([item({ type: 'relation-set', id: 'r', version: '1' }), item({ type: 'encyclopedia-element', id: 'e', version: '1' })]).map((x) => x.label), ['Encyclopedia elements', 'Relation sets']);
 });
 
 test('status, sync and confirmation texts', () => {
