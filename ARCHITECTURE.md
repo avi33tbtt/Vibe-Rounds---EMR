@@ -62,7 +62,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (23 lines)
-- `ARCHITECTURE.md` (322 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (342 lines): EMR architecture (read this instead of the repo)
 - `DECISIONS.md` (24 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -112,7 +112,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `MASTER_PLAN.md` (73 lines): Master plan: VibeRounds FHIR stack
 - `README.md` (55 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (65 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (47 lines): Tracker MAIN (index only)
+- `TRACKER.md` (49 lines): Tracker MAIN (index only)
 - `TRACKER_ARCHIVE.md` (1156 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/stages/`
@@ -291,6 +291,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `chart-export.check.py` (64 lines)
 - `complaints.check.py` (79 lines)
 - `context.check.py` (93 lines)
+- `encounter-pathway-fill.check.py` (103 lines)
 - `forms.check.py` (83 lines)
 - `pathway-fill.check.py` (97 lines)
 - `pathways.check.py` (80 lines)

@@ -105,4 +105,4 @@ function loadInstalled(dir) {
   return record.entries.map((e) => ({ ...e, json: parse(verified(dir, e), e.path) }));
 }
 
-module.exports = { installContent, loadInstalled, ContentError };
+module.exports = { installContent, loadInstalled, collect, ContentError };
