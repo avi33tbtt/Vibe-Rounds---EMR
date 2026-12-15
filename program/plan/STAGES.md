@@ -20,7 +20,7 @@
 | S31 EMR inbox and app-to-app flows (NEW) | 0 / 8 | [tracker/S31.md](../tracker/S31.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
 | S32 CIO (Clinical Intelligence Orchestrator), read only first (NEW) | 0 / 6 | [tracker/S32.md](../tracker/S32.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
 | S33 Cross-app scenarios and validation (NEW) | 0 / 7 | [tracker/S33.md](../tracker/S33.md) | [stages/S26-S33-ecosystem.md](../stages/S26-S33-ecosystem.md) |
-| S34 Case and Cohort app open rows, tracked here (NEW) | 0 / 15 (none blocked) | [tracker/S34.md](../tracker/S34.md) | [stages/S34-case-cohort-rows.md](../stages/S34-case-cohort-rows.md) |
+| S34 Case and Cohort app open rows, tracked here (NEW) | 1 / 35 (none blocked; S34.17 to S34.36 added 2026-12-15, W174 to W194) | [tracker/S34.md](../tracker/S34.md) | [stages/S34-case-cohort-rows.md](../stages/S34-case-cohort-rows.md) |
 | S14 Context engine in the EMR: elements and pathways build the encounter | 9 / 13 (2 parked) | [tracker/S14.md](../tracker/S14.md) | [stages/S14-context-engine.md](../stages/S14-context-engine.md) |
 | S15 EMR core as contextual elements and pathways | 0 / 8 | [tracker/S15.md](../tracker/S15.md) | [stages/S15-contextual-emr-core.md](../stages/S15-contextual-emr-core.md) |
 | S16 Intelligent follow-up: values, chosen pathways, due list, timeline | 0 / 10 (1 parked, 1 moved to S20) | [tracker/S16.md](../tracker/S16.md) | [stages/S16-S17-followup-authoring.md](../stages/S16-S17-followup-authoring.md) |

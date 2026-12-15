@@ -4,6 +4,7 @@
 
 | Pos | Milestone | What | Why here |
 |---|---|---|---|
+| 0 | M18 | Owner priority 2026-12-15: Case patterns, browser-only LLM in Case, Data Quality Engine in Case and Cohort (W174 to W194) | owner asked for these next; NEXT resumes at S20.05e4 after W194 |
 | 1 | M0 | Reconcile: map, contracts, acceptance, owner session | cheap; stops rework |
 | 2 | M1 | Trusted base and Marketplace tab (+ two CI fixes) | in flight; everything installs through it |
 | 3 | M10 | Package format v2 and trust core (W73 to W77, S28.01 to S28.03) | must precede Studio, or content is migrated twice |
