@@ -29,13 +29,13 @@
 | VCC (Connectome) | [VibeRounds-Clinical-Connectome-VCC-FHIR](https://github.com/avi33tbtt/VibeRounds-Clinical-Connectome-VCC-FHIR) | Active: knowledge and signals |
 | Case | [VibeRounds-Case-Based-Clinical-Analytics-App](https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App) | Active: case analytics |
 | Cohort | [VibeRounds-Clinical-Analytics-App](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App) | Active: cohort analytics |
+| CIO | [Vibe-Rounds---CIO](https://github.com/avi33tbtt/Vibe-Rounds---CIO) | Active (prototype): console, own `TRACKER.md`; started ahead of M15 on owner decision Q1 (D-26e); read only in v1; contract 12 (Tool) |
 | CIP | [Vibe-Rounds-Contextual-Interaction-Platform](https://github.com/avi33tbtt/Vibe-Rounds-Contextual-Interaction-Platform) | Scaffold (S29) |
 | PHR | [Vibe-Rounds---PHR](https://github.com/avi33tbtt/Vibe-Rounds---PHR) | Not built yet (S30) |
 | CCIS | [Vibe-Rounds---CCIS](https://github.com/avi33tbtt/Vibe-Rounds---CCIS) | Legacy, read only (CI still uses it) |
 | Studio (old) | [Vibe-Rounds---Clinical-Intelligence-Studio](https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio) | Legacy, read only |
 | EMR Enhancer (old) | [Vibe-Rounds---EMR-Enhancer-App](https://github.com/avi33tbtt/Vibe-Rounds---EMR-Enhancer-App) | Legacy, read only |
 
-CIO has no repo yet (created when its wave starts, D-N5).
 
 ## How to read (keeps context small)
 1. This file.
@@ -87,6 +87,7 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-15 | CIO 0.12 | Contract 12 (Tool, owner CIO) added to `CONTRACTS.md`; CIO repo linked in the repo table (replaces "CIO has no repo yet"); NEXT unchanged |
 | 2026-12-15 | W20 | S20.05e3b: the suggest route asks VCF through CDS Hooks with the clinic date; 72 related tests pass; NEXT S20.05e4 |
 | 2026-12-15 | W20 | S20.05e3 split a, b; a: VCF `55d22c8`, CDS Hooks takes the caller's date; NEXT S20.05e3b |
 | 2026-12-15 | W20 | S20.05e2: EMR `suggestByHook` gives the same result as `/suggest` with a real VCF (`1efe122`); not wired; NEXT S20.05e3 |

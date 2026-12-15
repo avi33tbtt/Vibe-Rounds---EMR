@@ -15,5 +15,6 @@
 | 9 | Feedback / validation record | Marketplace | planned | reviewers | Marketplace, EMR admin | S25.04 |
 | 10 | Signal / event (id, type, source, subject, trigger, data refs, package@version, provenance, consent, status; idempotent) | EMR (producer) | none | EMR rule runtime, Cohort | CIO, PHR, VCC | S28.04 |
 | 11 | Interop registry entry (source config, profile, terminology, mapping) | Marketplace content; shared engine | none | EMR, admins, publishers | all apps | S27.01, S27.08 |
+| 12 | Tool (name, JSON input and output schema, kind read / propose / run / write, mode list; one envelope: `status`, `source` (`llm` or `library`), `result`, `basis`, `unmatched`, `warnings`, `open_in`) | CIO (`src/envelope.js`, `src/tools.js`, `src/tool-catalog.js` in `Vibe-Rounds---CIO`) | draft, built in CIO rows 0.7 and 0.8 (catalog of 18 tools, no handlers yet); no other repo uses it | CIO (calls EMR, Cohort, Case, VCF, Marketplace) | CIO page, CIO orchestrator; an MCP wrapper later | CIO plan rows 1.* to 5.* |
 
 **Version rule (until S27.13 writes the policy):** a released file never changes; a change is a new version; old versions keep reading; a breaking change needs a new major version and a migration note.
