@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.20b [Case] (browser preview and ticket stores), then in order S34.20c (also the page's Result validator), S34.21 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.20c [Case] (browser evidence check, `insight-prompt.js` wiring, record load, Result validator), then in order (also the page's Result validator), S34.21 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -88,6 +88,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W178 | S34.20b done [Case] `577dbd1`: `llm-prepare-browser.js` (preview store, ticket store, `release` that awaits an audit hook and releases nothing if it fails); server preview tests copied and run against it; 63 related tests pass; served, not used yet; NEXT S34.20c |
 | 2026-12-16 | W178 | S34.20a done [Case] `a105ac8`: `llm-payload-browser.js` (whitelist, de-identification, caps, sync SHA-256, same results as `llm.js`); server tests copied and run against it, 35 of 35 pass both ways; served to the page, not used yet; NEXT S34.20b |
 | 2026-12-16 | W177 | S34.19 done [Case] `b10558e`: `docs/BROWSER_LLM_AUDIT.md` (18 routes, files, `llm_consent`, `LLM_CASE_DATA_ENABLED`, tests); failures read from code, not run; S34.20, 22 to 25 split; owner question on consent and audit open; NEXT S34.20a |
-| 2026-12-16 | W175, W176 | S34.18a, S34.18b done [Case]: `/patterns` comparison table and screen-reader line (`51fdf9d`), SVG timeline and lab sparkline (`736976e`); 19 of 19 page tests pass; Case phase CP done; NEXT S34.19 |
