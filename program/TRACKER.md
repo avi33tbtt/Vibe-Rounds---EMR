@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.23b [Case] (AI case explorer in the page: review and approve, guarded run, UI switched; S34.21 and S34.22 done 2026-12-16, S34.23a built), then in order S34.24 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.23b2 [Case] (explorer panel in `index.html` switched to the browser module; S34.23b1 built; S34.21 and S34.22 done 2026-12-16, S34.23a built), then in order S34.24 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,6 +74,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W181 | S34.23b split b1, b2; b1 built [Case] `eef2d76`: `review()` (approve, edit, reject) and guarded run in `llm-explore-browser.js`; 7 tests pass, full suite not run; NEXT S34.23b2 |
 | 2026-12-16 | W181 | S34.23a built [Case] `1b91398`: `llm-explore-browser.js` runs the explorer session, start, stop, continue and check in the page (audit first, failed call still counts the round); 6 new tests and 8 server explorer tests pass, full suite not run; UI still on the server routes; NEXT S34.23b |
 | 2026-12-16 | W180 | S34.22b done, so S34.22 done [Case] `5ab48df`: `query-guard.js`; run route is `POST /api/query/run` (no LLM gate); 44 related tests pass, full suite not run; NEXT S34.23a |
-| 2026-12-16 | W180 | S34.22a done [Case] `20cf03e`: `llm-query-browser.js` plans and checks in the page (parity-tested against `llm-query.js` and the SQL guard); `/api/llm/query/plan` and `/check` removed; 49 related tests pass, full suite not run; NEXT S34.22b |
