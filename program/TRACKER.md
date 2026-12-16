@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31c3 [Case] (rule C1 for the list analytics, using the record unit; design in `docs/DATA_QUALITY.md` section 7), then S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31d [Case] (rules C3 to C5: disease measure, treatment, screening; test on the demo pack, needs PostgreSQL), then S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,3 +74,4 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W189 | S34.31c3 `[~]`: Case `91e76f0`, rule C1 for the eight list analytics (record unit); NEXT S34.31d |
