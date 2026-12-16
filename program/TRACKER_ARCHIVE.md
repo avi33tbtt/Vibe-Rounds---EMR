@@ -1738,3 +1738,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W187 | S34.29 `[~]`: Case `34ae3c3`, `data-quality.js` part 3 (`findDuplicates`: repeated id, same patient/code/date/value/unit under other ids; counted, never deleted; `completeness` counts extras under `duplicated`); self-test passes; full `npm test` not run; NEXT S34.30 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W188 | S34.30 split a, b; a `[~]`: Case `3a55522`, `withQuality(result, spec)` (population, per-element counts, output denominator, exclusions counted once under the first reason, coverage; `not-computed` with a reason when there is no rule); self-test passes; full `npm test` not run; NEXT S34.30b |

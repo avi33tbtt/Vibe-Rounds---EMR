@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W188 | S34.30 split a, b; a `[~]`: Case `3a55522`, `withQuality(result, spec)` (population, per-element counts, output denominator, exclusions counted once under the first reason, coverage; `not-computed` with a reason when there is no rule); self-test passes; full `npm test` not run; NEXT S34.30b |
