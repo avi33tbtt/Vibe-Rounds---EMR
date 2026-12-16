@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.26 [Case and Cohort] (Data Quality Engine design, docs only), then S34.27 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.27 [Case and Cohort] (`data-quality.js` part 1, structural validation; design in `docs/DATA_QUALITY.md`), then S34.28 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -38,7 +38,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 ## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 7 / 21 | [plan/M18.md](plan/M18.md) |
+| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 8 / 21 | [plan/M18.md](plan/M18.md) |
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 13 / 13 | [plan/M10.md](plan/M10.md) |

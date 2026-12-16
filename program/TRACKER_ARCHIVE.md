@@ -1712,3 +1712,14 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W183 | S34.25b4 built [Case] `8925004`: e2e walk 5 of 5, delete list confirmed; S34.25 built in full `[~]`; NEXT S34.26 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### plan/M18.md
+| [x] W184 | S34.26 | Data Quality Engine design: `quality` object, six categories, denominators (both repos) | C | `docs/DATA_QUALITY.md` in Case and Cohort | `tracker/S34.md` |
+
+### tracker/S34.md
+- [x] **S34.26** [Case and Cohort] (DQ1) Design, docs only: the `quality` object (field names, the six categories and how each is read from FHIR: `dataAbsentReason`, "unknown" codes, `ServiceRequest` or `status: not-done` for not assessed, and so on), the denominator rule for each current analytic, where the shared file lives and how the copy is checked. Output: `docs/DATA_QUALITY.md` in both repos. Size S. (W184) **DONE 2026-12-16: `docs/DATA_QUALITY.md` written, same file in both repos.**
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W184 | S34.26 done: `docs/DATA_QUALITY.md` [Case, Cohort]; NEXT S34.27 |
