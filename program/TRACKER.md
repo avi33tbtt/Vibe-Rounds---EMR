@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31c [Case] (`case-quality-rules.js`: rules for the C1 list and C2 count analytics; design in `docs/DATA_QUALITY.md` section 7), then S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31c2 [Case] (record unit for list analytics: elements count only their own record type; design in `docs/DATA_QUALITY.md` sections 1 and 7), then S34.31c3, S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,3 +74,4 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W189 | S34.31c split c1 to c3 (list analytics count records, which needs a record unit first); c1 `[~]`: Case `cae3532`, rule C2 for `comorbidity-burden` and `medication-safety` registered in `server.js`; on the demo pack 6 of 7 cases usable (V2), 5 of 7 (V4); 714 engine-related tests pass; Cohort `dq-copy` re-synced (`e325bb1`); full `npm test` not run; NEXT S34.31c2 |
