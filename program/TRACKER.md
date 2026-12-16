@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W188 | S34.30b `[~]`, so S34.30 all built: Cohort `00bb480`, `dq-copy-sync.js`, `dq-copy/data-quality.js` + `PROVENANCE.json` (Case `3a55522`, sha256), `dq-copy.test.js` 4 of 4 pass (fails if the copy is edited), added to `npm test`; full `npm test` not run; NEXT S34.31 |
