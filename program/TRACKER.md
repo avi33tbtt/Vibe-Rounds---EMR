@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.28 [Case and Cohort] (`data-quality.js` part 2, completeness and the six-way classification; design in `docs/DATA_QUALITY.md`), then S34.29 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.29 [Case and Cohort] (`data-quality.js` part 3, basic duplicate detection; design in `docs/DATA_QUALITY.md`), then S34.30 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,3 +74,4 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W186 | S34.28 `[~]`: Case `8958bbd`, `data-quality.js` part 2 (`classify`, `classifyMember`, `completeness`; eight counts per element, refs max 50, entered-in-error dropped); self-test has every category and passes; full `npm test` not run; NEXT S34.29 |
