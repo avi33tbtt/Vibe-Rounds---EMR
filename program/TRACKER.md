@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31 [Case] (Case analytics results carry `quality`, server side; design in `docs/DATA_QUALITY.md`), then S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31b [Case] (engine adds `quality` to every Case result, from a rule per analytic id; design in `docs/DATA_QUALITY.md`), then S34.31c, S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,3 +74,4 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W189 | S34.31 split a to d (the views hide json_content, so quality needs its own read); a `[~]`: Case `faffa79`, `case-quality-read.js` (ids as one parameter, 20,000-record cap, raw JSON stays on the server), self-test passes; full `npm test` not run; NEXT S34.31b |
