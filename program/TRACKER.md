@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.20c3 [Case] (page wiring, record load), then in order S34.21 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.21 [Case] (case summary and ask-about-case run only in the browser; remove their `/api/llm/case/*` routes), then in order S34.22 to S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -52,7 +52,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 ## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 4 / 21 | [plan/M18.md](plan/M18.md) |
+| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 5 / 21 | [plan/M18.md](plan/M18.md) |
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
@@ -88,6 +88,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W178 | S34.20c3 done, so S34.20 done [Case] `80ea2cc`: `llm-case-load-browser.js` (record from the read-only Explorer route), `index.html` loads the five browser LLM modules, 6 tests; 10 UI and server tests fail here before and after because `dotenv` and `pg` are not installed in the sandbox; NEXT S34.21 |
 | 2026-12-16 | W178 | S34.20c2 done [Case] `5ff4134`: `result-check-browser.js` (validateResult for the page); 80 related tests pass; found: the server `validateResult` throws RangeError on an impossible date (`LATER.md`); NEXT S34.20c3 |
 | 2026-12-16 | W178 | S34.20c split c1 to c3; c1 done [Case] `135b803`: `llm-evidence-browser.js`, 8 server evidence cases run against it, 8 of 8 pass; served, not used yet; NEXT S34.20c2 |
-| 2026-12-16 | W178 | S34.20b done [Case] `577dbd1`: `llm-prepare-browser.js` (preview store, ticket store, `release` that awaits an audit hook and releases nothing if it fails); server preview tests copied and run against it; 63 related tests pass; served, not used yet; NEXT S34.20c |
