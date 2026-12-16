@@ -1728,3 +1728,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W185 | S34.27 `[~]`: Case `1721292`, `data-quality.js` part 1 (`validateResource`, `validateBatch`; REQUIRED, BAD_DATE, CODE_NO_SYSTEM, BAD_VALUE, BROKEN_REF), pure; `node data-quality.js --selftest` and `test/data-quality.test.js` pass; Cohort gets the byte copy at S34.30; NEXT S34.28 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W186 | S34.28 `[~]`: Case `8958bbd`, `data-quality.js` part 2 (`classify`, `classifyMember`, `completeness`; eight counts per element, refs max 50, entered-in-error dropped); self-test has every category and passes; full `npm test` not run; NEXT S34.29 |

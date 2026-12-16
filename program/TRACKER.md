@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W186 | S34.28 `[~]`: Case `8958bbd`, `data-quality.js` part 2 (`classify`, `classifyMember`, `completeness`; eight counts per element, refs max 50, entered-in-error dropped); self-test has every category and passes; full `npm test` not run; NEXT S34.29 |
