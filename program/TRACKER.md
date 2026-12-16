@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W187 | S34.29 `[~]`: Case `34ae3c3`, `data-quality.js` part 3 (`findDuplicates`: repeated id, same patient/code/date/value/unit under other ids; counted, never deleted; `completeness` counts extras under `duplicated`); self-test passes; full `npm test` not run; NEXT S34.30 |
