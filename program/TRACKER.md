@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W185 | S34.27 `[~]`: Case `1721292`, `data-quality.js` part 1 (`validateResource`, `validateBatch`; REQUIRED, BAD_DATE, CODE_NO_SYSTEM, BAD_VALUE, BROKEN_REF), pure; `node data-quality.js --selftest` and `test/data-quality.test.js` pass; Cohort gets the byte copy at S34.30; NEXT S34.28 |
