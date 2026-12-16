@@ -1,0 +1,38 @@
+name: Tracker archive
+
+# Moves finished rows and log lines into program/TRACKER_ARCHIVE.md, so they are not read each session.
+on:
+  push:
+    branches: [main]
+    paths: ['program/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tracker-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Archive finished rows
+        id: archive
+        continue-on-error: true   # a too-long NEXT line must not stop the commit
+        run: python3 program/tools/archive.py
+      - name: Commit and push if anything moved
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "tracker: archive finished rows and log (automatic)"
+          git pull --rebase
+          git push
+      - name: Fail if the index still needs shortening
+        if: steps.archive.outcome == 'failure'
+        run: exit 1

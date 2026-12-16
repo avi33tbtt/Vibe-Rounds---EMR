@@ -72,11 +72,11 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (468 lines): EMR architecture (read this instead of the repo)
-- `CLAUDE.md` (7 lines): Instructions for Claude
+- `ARCHITECTURE.md` (470 lines): EMR architecture (read this instead of the repo)
+- `CLAUDE.md` (8 lines): Instructions for Claude
 - `DECISIONS.md` (54 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
-- `PLAN.md` (209 lines): VibeRounds EMR (FHIR edition): plan and tracker
+- `PLAN.md` (162 lines): VibeRounds EMR (FHIR edition): plan and tracker
 - `README.md` (73 lines): VibeRounds EMR (FHIR edition)
 
 ### `.github/workflows/`
@@ -132,21 +132,21 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `ACCEPTANCE.md` (186 lines): Cross-repo acceptance scenarios (skeleton)
 - `AUDIT_2026-12-14.md` (28 lines): Tracker audit, 2026-12-14 (all pending rows)
 - `CONNECTOME_SLICES.md` (24 lines): Connectome slices: one source of relationships for every app
-- `CONTRACTS.md` (19 lines): Contract register (E-14)
-- `ECOSYSTEM_PLAN.md` (541 lines): Vibe Rounds ecosystem: consolidated audit, target architecture and re-sequenced tracker proposal
+- `CONTRACTS.md` (20 lines): Contract register (E-14)
+- `ECOSYSTEM_PLAN.md` (405 lines): Vibe Rounds ecosystem: consolidated audit, target architecture and re-sequenced tracker proposal
 - `FHIR_STACK_PLAN.md` (28 lines): FHIR stack: the whole plan on one page
 - `LAST_OPEN_TASKS.md` (36 lines): Last open tasks
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
-- `ORDER.md` (30 lines): Work order (E-14)
+- `ORDER.md` (31 lines): Work order (E-14)
 - `README.md` (66 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
-- `TRACKER.md` (92 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1311 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER.md` (76 lines): Tracker (small index; read this first)
+- `TRACKER_ARCHIVE.md` (1709 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
-- `M0.md` (18 lines): M0: Reconcile: one repo map, one contract register, one order
-- `M1.md` (19 lines): M1: Trusted base and Marketplace tab
-- `M10.md` (19 lines): M10: Package format v2 and trust core
+- `M0.md` (14 lines): M0: Reconcile: one repo map, one contract register, one order
+- `M1.md` (12 lines): M1: Trusted base and Marketplace tab
+- `M10.md` (8 lines): M10: Package format v2 and trust core
 - `M11.md` (22 lines): M11: Interoperability v0 and Demo 1: one package, two FHIR systems
 - `M12.md` (12 lines): M12: Signals and deterministic rules (Scenario A)
 - `M13.md` (16 lines): M13: EMR submission inbox and CIP minimum viable
@@ -154,12 +154,13 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `M15.md` (19 lines): M15: App-to-app flows
 - `M16.md` (13 lines): M16: CIO, read only
 - `M17.md` (14 lines): M17: Agentic and hybrid packages, cross-app validation
-- `M2.md` (18 lines): M2: Connect any FHIR EMR
+- `M18.md` (22 lines): M18: Owner priority 2026-12-15: Case patterns, browser-only LLM, Data Quality Engine
+- `M2.md` (12 lines): M2: Connect any FHIR EMR
 - `M3.md` (16 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
 - `M4.md` (22 lines): M4: FHIR Studio: elements, forms, pathways, rules
 - `M5.md` (17 lines): M5: Studio analytics
 - `M6.md` (18 lines): M6: Profile packs and EMR features
-- `M7.md` (14 lines): M7: Content review, Connectome and owner checks
+- `M7.md` (15 lines): M7: Content review, Connectome and owner checks
 - `M8.md` (11 lines): M8: Release
 - `M9.md` (25 lines): M9: Product: publishers, trust, standard library
 - `STAGES.md` (39 lines): Stage index (read only when asked)
@@ -194,33 +195,33 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `gen_filemap.py` (63 lines)
 
 ### `program/tracker/`
-- `LATER.md` (28 lines): Tracker: later, not scheduled (read only when asked)
+- `LATER.md` (31 lines): Tracker: later, not scheduled (read only when asked)
 - `PARKED.md` (135 lines): Parked rows (not deleted)
-- `S0.md` (11 lines): Tracker S0 (open rows only)
+- `S0.md` (10 lines): Tracker S0 (open rows only)
 - `S12.md` (19 lines): Tracker S12 (open rows only)
 - `S13.md` (12 lines): Tracker S13 (open rows only)
 - `S14.md` (10 lines): Tracker S14 (open rows only)
 - `S15.md` (16 lines): Tracker S15 (open rows only)
 - `S16.md` (14 lines): Tracker S16 (open rows only)
 - `S17.md` (9 lines): Tracker S17 (open rows only)
-- `S18.md` (7 lines): Tracker S18 (open rows only)
-- `S19.md` (32 lines): Tracker S19 (open rows only)
-- `S20.md` (50 lines): Tracker S20 (open rows only)
+- `S18.md` (4 lines): Tracker S18 (open rows only)
+- `S19.md` (11 lines): Tracker S19 (open rows only)
+- `S20.md` (39 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
 - `S24.md` (10 lines): Tracker S24 (open rows only)
-- `S25.md` (27 lines): Tracker S25 (open rows only)
-- `S26.md` (8 lines): Tracker S26 (open rows only)
-- `S27.md` (24 lines): Tracker S27 (open rows only)
-- `S28.md` (16 lines): Tracker S28 (open rows only)
+- `S25.md` (17 lines): Tracker S25 (open rows only)
+- `S26.md` (7 lines): Tracker S26 (open rows only)
+- `S27.md` (16 lines): Tracker S27 (open rows only)
+- `S28.md` (13 lines): Tracker S28 (open rows only)
 - `S29.md` (14 lines): Tracker S29 (open rows only)
 - `S3.md` (5 lines): Tracker S3 (open rows only)
 - `S30.md` (15 lines): Tracker S30 (open rows only)
 - `S31.md` (14 lines): Tracker S31 (open rows only)
 - `S32.md` (12 lines): Tracker S32 (open rows only)
 - `S33.md` (13 lines): Tracker S33 (open rows only)
-- `S34.md` (51 lines): Tracker S34 (open rows only)
+- `S34.md` (91 lines): Tracker S34 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
 - `S6.md` (6 lines): Tracker S6 (open rows only)
@@ -398,20 +399,20 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 
 ### `src/vcf/`
 - `bundle.js` (38 lines): S5.06a (E5.1): the request body for VCF's /suggest and /prefill (contracts/integration.md section 2).
-- `client.js` (204 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
+- `client.js` (205 lines): S5.06b (E5.1) and S5.07a (E5.2): the EMR's client for VCF's /suggest, /prefill and /extract (contracts/integration.md sections 1 and 2).
 
 ### `terminology/`
 - `demo-subset.json` (30 lines)
 
 ### `test/`
-- 138 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-canonical.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `extract-transaction.test.js`, `extract-writer-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-questionnaire-response-db.test.js`, `fhir-transaction-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js` ...
+- 139 `.js` files (tests, one per module or route): `audit-db.test.js`, `auth-audit-db.test.js`, `auth-db.test.js`, `backup-db.test.js`, `case-export-real-vcf.test.js`, `clock.test.js`, `coding-guard-db.test.js`, `coding-review-db.test.js`, `coding-rules.test.js`, `coding-store-db.test.js`, `coding-validator.test.js`, `compare-canonical.test.js`, `compare-sources.test.js`, `complaints-bundle-feed-db.test.js`, `context-builder.test.js`, `context-content.test.js`, `context-engine.test.js`, `context-field.test.js`, `context-view.test.js`, `context-writer-db.test.js`, `deidentify.test.js`, `emr-core-db.test.js`, `encounter-pathway-forms-db.test.js`, `explorer-link.test.js`, `extract-transaction.test.js`, `extract-writer-db.test.js`, `feed-bp-db.test.js`, `feed-grants-db.test.js`, `feed-project-db.test.js`, `feed-rebuild-db.test.js`, `feed-schema-db.test.js`, `fhir-capability.test.js`, `fhir-export-db.test.js`, `fhir-questionnaire-response-db.test.js`, `fhir-transaction-db.test.js`, `fhir-validator-db.test.js`, `fixtures.test.js`, `form-capture-db.test.js`, `forms-e2e-real-vcf.test.js`, `formulary-db.test.js` ...
 
 ### `test/browser/`
 - `chart-export.check.py` (66 lines)
 - `complaints.check.py` (84 lines)
 - `context.check.py` (98 lines)
 - `encounter-pathway-fill.check.py` (108 lines)
-- `forms.check.py` (88 lines)
+- `forms.check.py` (89 lines)
 - `market-tab.check.py` (97 lines)
 - `pathway-fill.check.py` (102 lines)
 - `pathways.check.py` (85 lines)

@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b4 [Case] (`e2e-case.js` check and the final delete list; S34.25b is split b1 to b4: b1 to b3 built 2026-12-16; old note: b4 `e2e-case.js` and delete list; S34.25a is built in full; S34.24 built in full 2026-12-16; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b4 [Case] (`e2e-case.js` check and the final delete list), then S34.26 to S34.36 (Data Quality Engine, Case and Cohort). Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -29,7 +29,7 @@
 3. Only the file in that row's "Open only" column, and in it only that row.
 4. Only the repo files the row needs.
 
-`do next` = the first `[ ]` row of that plan file. When it finishes: mark it there and in its stage file, update **NEXT** and the counts here, add one log line (keep 3). If the plan file has no `[ ]` row left, NEXT moves to the next milestone.
+`do next` = the first `[ ]` row of that plan file. When it finishes: mark it there and in its stage file, update **NEXT** and the counts here, add one log line (it is archived on push). If the plan file has no `[ ]` row left, NEXT moves to the next milestone.
 
 **Tests:** only at the `T` rows (test stops) in the plan files.
 
@@ -41,8 +41,8 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 | M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 7 / 21 | [plan/M18.md](plan/M18.md) |
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
-| M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
-| M2 | Connect any FHIR EMR | 7 / 12 | [plan/M2.md](plan/M2.md) |
+| M10 | Package format v2 and trust core | 13 / 13 | [plan/M10.md](plan/M10.md) |
+| M2 | Connect any FHIR EMR | 11 / 15 | [plan/M2.md](plan/M2.md) |
 | M3 | Standard shapes: SDC, CDS Hooks, one recommender | 0 / 8 | [plan/M3.md](plan/M3.md) |
 | M11 | Interoperability v0 and Demo 1 (one package, two FHIR systems) | 0 / 16 | [plan/M11.md](plan/M11.md) |
 | M12 | Signals and deterministic rules (Scenario A) | 0 / 6 | [plan/M12.md](plan/M12.md) |
@@ -71,9 +71,6 @@ The work is now productization, not only integration. The Marketplace is open: a
 ## Ecosystem direction (owner go-ahead 2026-12-14, E-14)
 Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to app), one package contract (Marketplace format v2) for rules, agentic and hybrid packages, an interoperability layer (registry, adapters, conformance engine, mapping engine), and PHR and CIP built to a minimum viable foundation before any "integrated" claim. Milestones M0 and M10 to M17, stages S26 to S33. Order: `ORDER.md`. Reasoning and audit: `ECOSYSTEM_PLAN.md`. Contracts: `CONTRACTS.md`. Decisions D-26a to m: `stages/S26-S33-ecosystem.md`. Open: D-26h (PHR stack), D-26k (clinical reviewer names).
 
-## Recent log (full log in TRACKER_ARCHIVE.md)
+## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W183 | S34.25b3 built [Case] `fc53fbd`: README, DECISIONS CD-15, About tab describe browser-only AI; full suite not run; NEXT S34.25b4 |
-| 2026-12-16 | W183 | S34.25b2 built [Case] `e086749`: `/api/llm` audit rules and busy label removed; full suite not run; NEXT S34.25b3 |
-| 2026-12-16 | W183 | S34.25b split b1 to b4; b1 built [Case] `861880e`: preview UI and scaffold tests fixed (15 of 15); full suite not run; NEXT S34.25b2 |

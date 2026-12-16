@@ -5,3 +5,4 @@
 3. If a task turns out bigger while building, stop, deliver what is complete, and add the rest as a new sub-row.
 4. Do not run the full test suite unless the owner says `run tests`.
 5. Keep replies short; never read large files whole (use `grep -n`, then read the lines needed); never read `program/TRACKER_ARCHIVE.md` unless asked.
+6. Do not archive by hand: mark rows `[x]` and add log lines; `program/tools/archive.py` moves them on push.

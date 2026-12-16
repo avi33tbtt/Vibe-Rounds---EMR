@@ -1423,3 +1423,287 @@ Earlier note: S8.15h (blocked: needs a final `run tests` on all repos and the ow
 | 2026-12-16 | W183 | S34.25a3 built [Case] `c05db57`: `ai-audit-browser.js`, one audit row before every AI send, a failed audit sends nothing; 372 of 377 related tests pass (5 failed before, S34.25b), full suite not run; NEXT S34.25a4 |
 | 2026-12-16 | W183 | S34.25a4 split a4a, a4b; a4a built [Case] `776a261`: `llm-routes.js` and `LLM_CASE_DATA_ENABLED` deleted, query run route moved to `query-run-route.js`; full suite not run; NEXT S34.25a4b |
 | 2026-12-16 | W183 | S34.25a4b split b1 to b3; b1 built [Case] `932f5a9`: four server `llm*.js` modules deleted, tests moved to the browser files; full suite not run; NEXT S34.25a4b2 |
+
+## Archived 2026-12-16: old plan sections
+
+### Old NEXT line of TRACKER.md
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b4 [Case] (`e2e-case.js` check and the final delete list; S34.25b is split b1 to b4: b1 to b3 built 2026-12-16; old note: b4 `e2e-case.js` and delete list; S34.25a is built in full; S34.24 built in full 2026-12-16; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+
+### PLAN.md sections 9 and 11
+## 9. Tasks
+**Phase 0: foundation**
+- [ ] **E0.1 (S)** Repo scaffold, CI, `npm test`, README, `DECISIONS.md`, `NOTICE.md`, `.gitignore` (`.env`, `terminology/licensed/`, `node_modules/`). Done when: CI green.
+- [ ] **E0.2 (S)** Confirm E-01, E-04, E-05, E-07, E-08. Done when: recorded in `DECISIONS.md`.
+- [ ] **E0.3 (S)** Vendor schema DDL, `mapResource`, UI tokens, with provenance. Done when: checksum test passes.
+
+**Phase 1: core**
+- [ ] **E1.1 (M)** Migrations for schema `emr`, append-only triggers. Done when: UPDATE and DELETE are refused in a test.
+- [ ] **E1.2 (M)** Auth, roles, audit (reuse EMR Enhancer / case app modules). Done when: permission matrix test passes.
+- [ ] **E1.3 (M)** Resource store: create, new version, entered-in-error, validation. Done when: version history test passes.
+
+**Phase 2: terminology**
+- [ ] **E2.1 (M)** Demo subset and search (reuse VCF `src/terminology`). Done when: search selftest passes.
+- [ ] **E2.2 (M)** Loaders for RF2, LOINC, RxNorm. Done when: synthetic release files load.
+- [ ] **E2.3 (S)** Coding-rule validator for section 3. Done when: an ICD or wrong-system coding is refused.
+
+**Phase 3: feed (before most UI, so integration is proven early)**
+- [ ] **E3.0 (S)** Seeded synthetic diabetes and hypertension patients written through the resource store (reuse the cohort app `synthetic.js`). Done when: same seed gives the same records.
+- [ ] **E3.1 (M)** Outbox and projector for the nine tables. Done when: rows equal `mapResource` output.
+- [ ] **E3.2 (M)** De-identifier allow-list. Done when: planted names, MRN and free text never appear in the feed.
+- [ ] **E3.3 (S)** Rebuild, grants, entered-in-error, BP component rows. Done when: real-PostgreSQL test passes.
+- [x] **E3.4 (S)** Case app opens a synthetic EMR patient from scope `batch:emr`. Done when: seen in a browser.
+
+**Phase 4: clinical screens** (each M, done when its route and browser checks pass)
+- [x] **E4.1** Shell and Patients  - [x] **E4.2** Chart and problems  - [x] **E4.3** Allergies and medications
+- [x] **E4.4** Encounters and vitals  - [ ] **E4.5** Lab orders, results, acknowledgement
+- [x] **E4.6** Procedures, immunizations, notes  - [ ] **E4.7** Coding queue and formulary
+
+**Phase 5: VCF**
+- [ ] **E5.1 (M)** Suggest and prefill proxy. - [ ] **E5.2 (M)** Fill, extract, review, save.
+  Done when: Fever to temperature form works end to end and is not re-suggested.
+
+**Phase 6: VCC**
+- [x] **E6.1** Signals panel: built, then removed (owner 2026-12-10: only VCF suggests to the EMR).
+
+**Phase 7: later**
+- [ ] **E7.1** FHIR export and staged import  - [ ] **E7.2** CCIS FHIR Mode mapping (one direction, explicit, versioned)
+- [ ] **E7.3** Backup, restore test, HTTPS (reuse EMR Enhancer chunks)
+
+**First slice:** diabetes plus hypertension, synthetic patients: register, diagnose (SNOMED CT), BP and HbA1c (LOINC), metformin (RxNorm), see the case in analytics. That is E0 to E3 plus E4.1 to E4.5.
+
+## 11. Log
+| Date | Task | Note |
+|---|---|---|
+| 2026-12-08 | plan | Written; nothing built or tested |
+
+### PLAN.md section 0
+## 0. Protocol ("do next")
+1. Clone this repo and only the repos the task names (`git clone --depth 1`). If a clone fails, stop.
+2. Read sections 0 to 5 and the one task. Do the first unticked task in section 9 only. Sizes: only S is built in one go (see `program/README.md`, "Split before building"); split anything M or bigger into S sub-rows first, build the first, and stop.
+3. Run the task's "Done when" check. Never tick a failed or unrun check.
+4. Deliver a zip of changed files only, tick the task, add a log line, ask "Run tests, or do next?".
+5. Other repos are edited only by their own plans (section 8). Reused code goes to `vendor/` with repo, path and commit.
+
+### ECOSYSTEM_PLAN.md section 9 (applied to the tracker 2026-12-14)
+## 9. Proposed tracker changes, repository by repository
+
+All new rows follow existing conventions: size S, a "Done when" acceptance line, a `[repo]` tag, status `[ ]`. IDs are **tentative**; numbering follows the next free stage numbers (S26+). Every row carries the safety acceptance from 5.8 where relevant. Rows marked **(merge)** extend an existing row instead of adding a duplicate.
+
+### 9.1 EMR programme hub (`program/`)
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| S26.R.01 | Repo map in `README.md`/`MASTER_PLAN.md` (8 repos + CIO placeholder, roles, owning tracker, legacy trio labelled) | D-N1, D-N2 | map present; VCC URL correct |
+| S26.R.02 | Fix drift T1 to T6 (README file list, audit snapshot note, STAGES W-to-S table) | R.01 | `gen_filemap`-style check or manual review passes; no dangling references |
+| S26.R.03 | `program/CONTRACTS.md` contract register (section 4) | R.01 | each of 11 contracts has owner/version/policy/consumers; unknown marked `unknown` |
+| S26.R.04 | `program/ORDER.md`: the wave plan (section 8) as the single work order, mapping W-rows to waves | owner answers | NEXT in `TRACKER.md` equals first open row of Wave order |
+| S26.R.05 | Owner decision batch D-N1..13 recorded in `DECISIONS.md` | owner | all answered or explicitly deferred |
+| S26.R.06 | Cross-repo acceptance suite skeleton (Scenario A to D, Demo 1) as test-stop rows | R.03 | scenarios listed with pass criteria; no code |
+| (merge) T-rows | Add test stops after each new wave | | follow existing T-row format |
+
+### 9.2 Marketplace
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| (merge) S25.02 | Format v2: add `type` values `clinical-rule`, `agentic-workflow`, `hybrid`; `runtime`, `interop`, `humanReview`, `safety`, `testCases` blocks; old items still read | D-N3, S20.01 | checker passes old and new; planted fault per new block fails |
+| P.03 | Runtime-capability and interop compatibility metadata + declared-apps list | S25.02 | checker refuses a package requiring an undefined capability |
+| I.09 | New artefact types `interop-profile`, `terminology-map`, `source-config` (content for the registry) | D-N6 | example for ABDM and US Core validates; signed like other items |
+| (merge) S25.04/05 | Review record, signing; **technical review and clinical review as separate fields** | | no item reaches `clinically-reviewed` without named reviewer |
+| R.07 | README fix: publisher is VCF Studio; CCIS legacy | D-N1 | docs consistent |
+| L.01 | Promote `slice-e2e` CI failure so later CI steps run | | CI reaches `check-market.js` |
+
+### 9.3 VCF
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| P.05 (merge S22.06 to S22.08, S20.04b) | Author deterministic rule (threshold + unit + temporal) with test cases and expected outcomes | S20.04b | HbA1c example fires/no-fires in test |
+| P.10 | Package validate + export in format v2 | S25.02 | bad package refused in words |
+| P.11 | Author `agentic-workflow` / `hybrid` spec (instructions, tools, permissions) as **data only** | Wave 9 start | spec validates; no execution in VCF |
+| I.10 | Terminology-aware validation using registry profiles (uses demo subsets) | I.02 | wrong binding refused |
+| (merge) S22.* | Studio rows unchanged; only order moves after trust core | | |
+
+### 9.4 EMR (runtime)
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| (merge) S18.03/04 | Install route also checks `runtime` + `interop` compatibility; blocked or marked unsupported | P.03 | incompatible package cannot be silently installed |
+| P.04 | **Signal contract** v1 (id, type, source, subject ref, trigger, data refs, package@version, timestamp, provenance, consent, status) with idempotency key and ordering rule | R.03 | schema + examples + duplicate/retry tests |
+| P.06 | Deterministic rule evaluation on new result (pinned matcher) | P.04, D-N4 | HbA1c result above configured threshold produces one alert, not two on replay |
+| P.07 | Alert history, acknowledgement, clinician action with provenance; never writes to the record silently | P.06 | permission tests: viewer cannot ack; audit row per action |
+| E.01 | **Submission inbox**: receive structured submissions (CIP, PHR) as held, unverified, with source, consent, channel, timestamp; accept/reject by clinician | contract 5, S19.09 | patient-entered data never appears as verified until accepted |
+| E.02 | Publish approved plans/tasks as FHIR `CarePlan`/`Task` for PHR | S19.03, S19.09 | PHR test client reads only its patient |
+| I.04 | Conformance v0 on every inbound/outbound (reuse S21.02) | S21.02 | bad Bundle refused with reason per target |
+| (merge) S19.03/09 | CapabilityStatement declares supported packages' runtime capabilities | | |
+
+### 9.5 Case Analytics and Cohort Analytics
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| (merge) S19.05 | Both prove connectors against HAPI and EMR | | same counts |
+| A.01 | Return structured findings with input provenance, package@version, limitations, timestamp (API shape CIO and EMR can consume) | R.03 | schema + test |
+| A.02 | Consume approved PHR monitoring data through the canonical contract, not a private path | PHR MVP, E.01 | accepted-only data used; unverified excluded by default |
+| (merge) S25.10/11 | Companions install | | |
+| A.03 | Cohort: population-signal output kept separate from patient-level alerts | P.04 | no patient identifiers in population signal |
+
+### 9.6 VCC
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| L.02 | Teach reader the `analytics-spec` type (from LATER) | | 38 selftests pass with Marketplace clone |
+| (merge) S22.11, S25.12 | New items, publisher filter | | |
+| V.01 | Show rule/agent/hybrid packages, runtime capabilities, review vs technical status | P.02 | browser check; read-only |
+| V.02 | Show interop sources/profiles/mappings and their relationships to packages | I.09 | browser check |
+
+### 9.7 CIP (own tracker; hub tracks contracts and acceptance only)
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| C.00 | Update docs to current repo names; agree identifiers and versioning with EMR/VCF (CIP roadmap Phase 0 open items) | R.03 | boxes ticked in CIP roadmap |
+| C.01 | Task lifecycle state machine + audit events + idempotency (CIP Phase 1) | C.00 | create/progress/cancel/expire tests with synthetic data |
+| C.02 | Consume element and pathway definitions from an installed package (read from Marketplace cache, not from EMR DB) | S25.02, C.01 | collection plan from a pathway |
+| C.03 | Test chat connector (channel-neutral interface; no vendor) | D-N9 | multi-turn test conversation completes |
+| C.04 | Identity linking and consent capture, uncertain matches fail safe | C.03 | wrong/ambiguous identity does not submit |
+| C.05 | Free text to structured value with confidence and clarification | C.03 | low confidence asks again |
+| C.06 | Submission to EMR inbox as QuestionnaireResponse (+ Provenance) via SDC `$extract` path where possible | E.01, S20.04 | submission arrives held; replay is a no-op |
+| C.07 | Retry, dead-letter, delivery status | C.06 | failure and duplicate tests |
+
+### 9.8 PHR (own repo; currently empty)
+
+| ID | Task | Depends | Done when |
+|---|---|---|---|
+| H.00 | Scope/design note: separate app, identity, auth, access model, stack (D-N8) | owner | note + decision recorded |
+| H.01 | Scaffold: app skeleton, auth, patient isolation tests | H.00 | one patient cannot read another |
+| H.02 | PHR-EMR identity linkage and safe matching | S19.09, H.01 | unmatched stays unlinked |
+| H.03 | Consume installed pathway/elements; render task list | S25.02 | package-driven tasks appear |
+| H.04 | Patient-entered data model with source and verification status | H.01 | entered data labelled patient-reported |
+| H.05 | Generic monitoring/journal framework (not sleep-specific) | H.03, H.04 | any package defines a journal |
+| H.06 | Submission to EMR inbox with consent and selective sharing | E.01 | held until clinician accepts |
+| H.07 | Reminders and completion/missing-data handling | H.05 | reminder test |
+| H.08 | **Sleep monitoring as an example package** (VCF authored → Marketplace → PHR) | H.05, P.10 | no sleep code in PHR core |
+
+### 9.9 Interoperability layer (cross-repo stage S27; mostly extends S19/S21)
+
+| ID | Task | Owner repo | Depends | Done when |
+|---|---|---|---|---|
+| I.01 | Design note: registry, adapters, conformance, mapping, canonical contracts, versioning/migration, what is NOT claimed | hub | D-N6, D-N7 | owner reviewed |
+| I.02 | Registry v0: source config files (FHIR version, profiles, terminology, capabilities, auth type), version-controlled | EMR/shared | S19.08 | two sources described; schema validated |
+| I.03 | Adapter interface and two adapters (our EMR, HAPI), capability discovery | EMR, Case, Cohort | S19.03, S19.04 | same canonical output from both |
+| I.04 | Conformance engine v0 (generalise S21.02: per-source, inbound/outbound) | EMR | S21.02 | unsupported/ambiguous reported, not guessed |
+| I.05 | Canonical clinical contract + terminology bindings (start from EMR `coding-rules.json`) | hub | R.03 | doc + schema |
+| I.06 | Mapping engine v0: source→canonical→target, keeps original coding and provenance, emits lossy report | shared | I.04, I.05 | lossy case visible in output |
+| I.07 | Terminology resolution using demo subsets only | shared | D-N10 | known code resolves, unknown reported |
+| I.08 | **Demo 1:** two FHIR systems with different profiles/terminology, same package executes on both | hub | Waves 3, 4 | recorded run, source provenance preserved, outbound validated per target |
+| I.11 | Versioning and migration policy for mappings, profiles, contracts | hub | I.01 | policy doc |
+| I.12 | Provider-switch test: replace HAPI config with another server without code change | hub | I.08 | config-only change passes |
+
+### 9.10 CIO (new repo, Wave 9)
+
+Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
+
+| ID | Task | Done when |
+|---|---|---|
+| O.00 | Create repo `Vibe-Rounds---CIO` and scaffold, only after Wave 8 gate and D-N5 | repo exists with architecture doc |
+| O.01 | Read-only context retrieval via authorised EMR FHIR API | traceable read, no write paths |
+| O.02 | Package discovery and capability matching from Marketplace | lists compatible packages |
+| O.03 | Case Better read-only explanation using Case Analytics findings | provenance and uncertainty shown |
+| O.04 | Data Better: route a collection request to CIP or PHR after human approval | no direct DB or EMR write |
+| O.05 | Human review points and decision log | every output reviewable |
+| Deferred | Brief-C M6/M7 (Infrastructure Better), M9/M10 research workflows | not scheduled; advisory-only if ever |
+
+### 9.11 Cross-repo validation (S33, hub)
+
+| ID | Scenario | Pass criteria |
+|---|---|---|
+| X.A | HbA1c monitoring (Brief-R A) | author → publish → install → result → alert → ack → audit trail names package version |
+| X.B | Missing data (Brief-R B) | EMR detects → CIO (or manual) routes → CIP/PHR collects → inbox → accept; consent and source kept |
+| X.C | Hybrid (Brief-R C) | rule signal → CIO workflow → Case module → traceable summary → clinician decision recorded |
+| X.D | Population (Brief-R D) | cohort package → population signal → report → VCC shows lineage |
+| X.E | Demo 1 two-system | as I.08 |
+| X.F | Failure suite | incompatible package blocked; unsigned refused; duplicate event; unavailable data; permission denial |
+| X.G | Security/privacy | isolation, consent, minimisation; SECURITY_REVIEW findings 3 to 19 answered |
+
+---
+
+## Archived 2026-12-16 by tools/archive.py
+
+### plan/M0.md
+| [x] W89 | S26.01 | Repo map (8 repos, roles, owning tracker, legacy trio) and the three flows added to MASTER_PLAN and STACK_ARCHITECTURE (README points to them) | C | DONE 2026-12-14 | (done) |
+| [x] W90 | S26.02 | Drift fixes: README file list and repo count, audit marked as snapshot, STAGES order line (stack flow text waits for S19.07) | C | DONE 2026-12-14 | (done) |
+| [x] W91 | S26.03 | `CONTRACTS.md`: register of 11 contracts with owner, status, home, row | C | DONE 2026-12-14 | (done) |
+| [x] W92 | S26.04 | Plan consolidated: `ECOSYSTEM_PLAN.md`, `ORDER.md`, milestones M0 and M10 to M17, stages S26 to S33, decisions E-14 and D-26a to m | C | DONE 2026-12-14 | (done) |
+| [x] W93 | S26.05 | Acceptance skeleton `ACCEPTANCE.md`: Scenarios A to F, Demo 1, failure suite, security suite (nothing run) | C | DONE 2026-12-14 | (done) |
+| [x] W94 | S26.06 | Docs fixes in other repos: Marketplace README and CIP docs agree with MASTER_PLAN | C | DONE 2026-12-14 (Market `4726e76`, CIP `dab94c7`, docs only) | (done) |
+
+### plan/M1.md
+| [x] W01 | S19.01 | Assess what each repo takes in and gives out against the FHIR connection list | C | DONE: `docs/FHIR_CONNECT_ASSESSMENT.md` | (done) |
+| [x] W02 | S19.02 | Decide tiers, resource set, fate of the feed, login, HAPI as reference (D-19a to f) | O | DONE: D-19a to f in `DECISIONS.md` | (done) |
+| [x] W03 | S0.11 | Tick pass on the 45 `[~]` rows, then archive batch | C | DONE: 31 rows ticked, 14 open with a reason | (done) |
+| [x] W05 | S18.02 | Sync: verified Marketplace cache | C | test: first, updated, up to date, bad checksum | `tracker/S18.md` |
+| [x] W06 | S18.03 | Routes and `market:admin` permission | C | DONE 2026-12-14: `test/server-market-db.test.js` 6 pass on PostgreSQL 16 | (done) |
+| [x] W07 | S18.04 | The tab: items, sync, install, uninstall | C | DONE 2026-12-14: `test/browser/market-tab.check.py` 25 ok at 1280 and 390 px; `test/market-view.test.js` 4 pass | `tracker/S18.md` |
+| [x] W97 | S0.13 | Marketplace CI: fix `test/slice-e2e.test.js` (needs the CCIS checkout) so CI no longer stops before `check-market.js` (from LATER.md) | C | DONE 2026-12-14: Marketplace CI green on `06ead6c`, `check-market.js` ran (the earlier red on `4726e76` did not reproduce locally with the same pins; cause unknown, likely transient) | (done) |
+| [x] W98 | S0.14 | VCC reader accepts the Marketplace `analytics-spec` type (from LATER.md) | C | DONE 2026-12-14: already fixed in VCC `0248061` (S8.15a, `analytics-spec` is a listed type the reader skips); re-checked: with Marketplace `06ead6c` as `VCC_MARKETPLACE_DIR`, `npm test` in VCC `31c2b5c` runs 38 selftests, 0 failed. No code change | (done) |
+| [x] T01 | test stop | Run the tests for M1 build rows and W04; fix failures | C | DONE 2026-12-14: EMR 522 pass, 0 fail, 0 skipped (PostgreSQL 16, clones of VCF, VCC, Case, Cohort, Marketplace); Marketplace 321 tests 0 fail (4 need a jar, EMR_DIR or Studio) and CI green; VCC 38 selftests 0 failed with a Marketplace clone. W05 and W07 ticked. W04 stays `[~]`: S0.12b still open, and `scripts/browser-checks.sh` as a whole was not run here (only the new market-tab check) | `README.md`, "Test stops" |
+
+### plan/M10.md
+| [x] W73 | S25.02 | Publisher, review, origin, companions in the format | C | checker passes old and new | `tracker/S25.md` |
+| [x] W74 | S25.03 | Namespaced ids | C | test with two publishers | `tracker/S25.md` |
+| [x] W75 | S25.04 | Review record and checker | C | planted faults fail | `tracker/S25.md` |
+| [x] W76 | S25.05 | Publisher registry and signing | C | tampered or unsigned flagged | `tracker/S25.md` |
+| [x] W77 | S25.06 | EMR modes (demo/testing, regular) and trust policy in cache and install | C | test trusted, untrusted, draft, tampered | `tracker/S25.md` |
+| [x] W99 | S28.01 | Compatibility metadata: `runtime` (required capability list) and `compatibleApps`; checker refuses an undefined capability | C | planted undefined capability fails | `tracker/S28.md` |
+| [x] W100 | S28.02 | EMR declares the runtime capabilities it has (today no rule-eval, no agent-exec); install and cache refuse or mark unsupported a package that needs more, in words | C | a package needing rule-eval cannot install until S28.06; refusal test | `tracker/S28.md` |
+| [x] W101 | S28.03 | Validate and export a package in format v2 | C | bad package refused in words; good one passes the Marketplace checker | `tracker/S28.md` |
+| [x] W165 | S34.07 | [Cohort] Read Studio and CCIS package contracts; decide how a Cohort disease profile maps to a pathway package, an analytics package and a rule pack (all numbers in the rule pack, none in the profile body). Docs only. Read W95 (S28.00) first; must agree with package format v2. (from Cohort tracker Z0) | C | design note agrees with S28.00 | `tracker/S34.md` |
+| [x] W166 | S34.08 | [Cohort] Split each Cohort disease profile into profile body (codes, classes, items) and rule pack (thresholds); loader reads both. Needs S34.07 (from Cohort tracker Z1) | C | validateProfile passes on both parts; split: S34.08a to d4 all done (Cohort `24fb77d`, Marketplace `2ea3f2c`) | `tracker/S34.md` |
+| [x] W167 | S34.09 | [Cohort] Export a Cohort disease profile as a package (manifest, checksum, `dataEgress` declaration) in format v2. Needs S34.08, W101 (from Cohort tracker Z2) | C | package passes the Marketplace checker | `tracker/S34.md` |
+| [x] W168 | S34.10 | [Cohort] Import a package from the Marketplace into Cohort `disease-modules/` after the same `validateProfile`; reviewed-by field required for non-demo status. Needs S34.09 (from Cohort tracker Z3) | C | unreviewed non-demo package refused | `tracker/S34.md` |
+| [x] T11 | test stop | Run the tests for the M10 build rows; fix failures | C | suites and checks of the touched repos pass; `[~]` rows ticked or given a reason; done 2026-12-14: EMR 543 pass, 0 fail, 0 skipped (PostgreSQL 16, TZ=UTC, all five sibling clones set); Marketplace 321 pass, 0 fail, 31 skipped; Cohort `npm test` exit 0; VCF, VCC, Case `npm test` exit 0; W73 to W75 ticked | `README.md`, "Test stops" |
+
+### plan/M18.md
+| [x] W174 | S34.17 | Case patterns CP1 to CP8c (core, route, workspace section, `/patterns` page shell and script) | C | built and pushed in Case (`d5629f6`) | `tracker/S34.md` |
+| [x] W175 | S34.18a | Case `/patterns`: comparison table and screen-reader line (CP8d1) | C | test passes | `tracker/S34.md` |
+| [x] W176 | S34.18b | Case `/patterns`: SVG timeline and lab sparkline (CP8d2) | C | test passes | `tracker/S34.md` |
+| [x] W177 | S34.19 | Case browser-only LLM: audit, docs only; owner question on consent and audit | C+O | `docs/BROWSER_LLM_AUDIT.md`; rows confirmed | `tracker/S34.md` |
+| [x] W178 | S34.20 | Case: message building, whitelist, de-identification and caps move to the browser | C | same cases as the server tests pass in the browser | `tracker/S34.md` |
+| [x] W179 | S34.21 | Case: summary and ask in the browser; routes removed | C | works with only the browser settings | `tracker/S34.md` |
+| [x] W180 | S34.22 | Case: query plan and run in the browser; guarded SQL route stays | C | SQL guard tests pass | `tracker/S34.md` |
+
+### plan/M2.md
+| [x] W156 | S27.01 | Interoperability design note: Registry, Adapters, Conformance engine, Mapping engine as four parts; what exists (S19, S21, coding-rules.json); where content and engines live (D-26f); mapping scope (D-26g); what is not claimed | C | note written (`docs/INTEROP_DESIGN.md`, 2026-12-14); no new service or repo | `tracker/S27.md` |
+| [x] W43 | S19.09 | SMART on FHIR login and app launch (D-19e; split a to f, all done 2026-12-14) | C | test app launches and reads within its scopes; backend client gets a token | `tracker/S19.md` |
+| [x] W10 | S19.04 (CI job `hapi` green 2026-12-14) | Stock HAPI server loaded with synthetic patients | C | one command starts it, a read returns patients | `tracker/S19.md` |
+| [x] W11 | S19.05 | Prove the existing Case and Cohort FHIR-server connectors against HAPI and our EMR | C | same counts from our EMR and HAPI | `tracker/S19.md` |
+| [x] W12 | S19.06 (split a, b; both done 2026-12-14, CI green) | VCF honours CDS Hooks `fhirServer` when prefetch is missing | C | HAPI fever patient gets the same suggestion | `tracker/S19.md` |
+| [x] W14 | S19.08 (a to d all done; CI `03acd57` green: tier 2 and tier 3 pass on real HAPI, and for our EMR with a real VCF) | Tier test kit for vendors | C | our EMR passes tier 3, HAPI tier 1 | `tracker/S19.md` |
+| [x] W157 | S27.02 | Registry v0: one version-controlled source config per FHIR source (version, profiles, terminology, capabilities, auth type) for our EMR and HAPI; schema checked | C | both sources described; a malformed config refused | `tracker/S27.md` |
+| [x] W158 | S27.03 done (CI `2ae66c0`) | Adapter interface: one canonical read from our EMR and HAPI | C | same canonical output from both | `tracker/S27.md` |
+
+### plan/M7.md
+| [x] W39 | S7.07 | Publish released VCF forms under `fhir/` | C | catalog lists them | (done) |
+
+### tracker/S0.md
+  - [x] **S0.12a** [EMR, VCF, Case, Cohort] The existing check scripts run in CI. DONE 2026-12-14: `browser.yml`, all green (fixes: aged sample dates, waits blocked by the CSP, two outdated steps)
+
+### tracker/S19.md
+  - [x] **S19.03a** [EMR] `GET /api/fhir/metadata`: CapabilityStatement (R4 4.0.1) from `src/fhir/capability.js`, only what is built (read of the six D-19b types). **DONE 2026-12-14**: base is `/api/fhir`, not `/fhir`, because every route sits behind the session gate; SMART (S19.09) changes login later. Tests: `test/fhir-capability.test.js`, `test/server-fhir-db.test.js`; EMR 548 pass on PostgreSQL 16.
+  - [x] **S19.03b** [EMR] `GET /api/fhir/:Type/:id` for Patient, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance: store `get` (permission and audit first, a refused role learns nothing about existence), latest version, ETag, no-store, OperationOutcome errors, 410 for entered in error, other types 404 `not-supported`. **DONE 2026-12-14**, same tests.
+  - [x] **S19.03c** [EMR] Search per type: `patient`, `code`, `_count` with paging, `Bundle` of type `searchset`, same permission and audit; add `search-type` and the params to the CapabilityStatement only when built. Done when: database test passes, including a refused role and a wrong-patient check. **DONE 2026-12-14**: `src/fhir/search.js` (pure parser; unknown or repeated parameters refused in words), route in `src/server/fhir.js`, `search-type` and `searchParam` now in the CapabilityStatement; 10 tests; EMR 553 pass on PostgreSQL 16, 0 skipped.
+
+### tracker/S20.md
+  - [x] **S20.04a** [VCF] `POST /Questionnaire/ID/$populate` and `$extract`, FHIR Parameters in and out, over the existing prefill and extract; the patient Bundle comes in the request. Done when: same result as `/prefill` and `/extract`, refusals as OperationOutcome. Done: VCF `a5f314a`, `src/server/sdc-ops.js`, `npm test` 43 of 43
+  - [x] **S20.04b** **DONE 2026-12-15 (CI `03acd57`: test and hapi jobs green).** [VCF] `$populate` reads the patient from a FHIR server listed in `VCF_FHIR_SERVERS` (as S19.06, `fhir-fetch.js`) when no `bundle` is given. Done when: a fever form is populated from a HAPI patient (CI job `hapi`) Built: VCF `3a073ab` (`bundleForPopulate` in `fhir-fetch.js`; Parameters `fhirServer`, `fhirAuthorization`, `subject`; 412 `fhir-server`; module and HTTP tests; `npm test` 43 of 43); EMR `scripts/vcf-hapi.js` also runs `$populate` for `pt-fever-d` from a bundle and from HAPI (unit tests pass; whole script run against the real VCF and a mock HAPI, not against real HAPI: CI job `hapi` not run yet).
+  - [x] **S20.04c** **DONE 2026-12-15 (CI `03acd57`: test and hapi jobs green).** [VCF] `$extract` can return a transaction Bundle (PUT with deterministic ids) and write it to a listed FHIR server only when the caller asks. Done when: the extracted Observation is written to HAPI and read back Built: VCF `a9c8b3d` (`transaction` valueBoolean gives a transaction Bundle, `PUT Observation/<id>`; `fhirServer` + `fhirAuthorization` write it only to a server in `VCF_FHIR_SERVERS` and add `written`; `writeTransaction` in `fhir-fetch.js`; 412 `fhir-server`; selftests of sdc-ops, fhir-fetch and app pass, a loopback server stores the PUTs and the Observation is read back; full `npm test` not run). Not run against real HAPI: add a `$extract` write and read-back step to `scripts/vcf-hapi.js` (CI job `hapi`) with S20.04d.
+      - [x] **S20.04d4b** **DONE 2026-12-15 (CI `03acd57`: test and hapi jobs green).** [EMR] `scripts/vcf-hapi.js`: add the `$extract` write and read-back step (`fhirServer` = HAPI_BASE, then GET the Observation from HAPI). Done when: the step is in, its pure parts are tested, CI job `hapi` runs it (not run here). Size S Built: `scripts/vcf-hapi.js` (`tier2Problems`; the tier 2 step after `$populate`, `asOf` fixed), `src/interop/tier2.js` (`asOf`; the populated form is marked `completed` before `$extract`), `test/vcf-hapi-tier2.test.js` (real VCF, in-memory FHIR server: passes, one Observation stored under VCF's id, refused write named as 412) and `test/tier2.test.js`. Needs EMR_VCF_DIR for the real-VCF tests. Not run on real HAPI (CI job `hapi`). The Observation id comes from the response (its time included), so a new run writes a new Observation; only a resend of the same response is a no-op.
+  - [x] **S20.05a** [VCF] Each card carries its facts as data: `extension["com.viberounds.recommendation"]` (form id and version, relationship, review state, demo, evidence). Done when: `checkResponse` refuses a card without it and the fever card names the same form as its link. Size S. Built: `src/server/cds-hooks.js`, `docs/API.md`; VCF `dad3792`, `npm test` 43 of 43; EMR CI `b6a7756` green (test and hapi).
+  - [x] **S20.05b** [VCF] `encounter-start` hook: listed in discovery, same prefetch and cards as `patient-view`, `fillPrefetch` accepts it. Done when: the same patient gets the same cards from both hooks. Size S. Built: VCF `2351ac3`, second service `vcf-form-suggestions-encounter-start`; `npm test` 43 of 43; EMR CI `db86784` green (test and hapi).
+  - [x] **S20.05c** [VCF] Pathway cards (`kind: pathway`, steps and reason as data, no write action). Done when: an activated pathway relation gives one card and an inactive one none. Size S. Built: `cds-hooks.js` (pathway cards, no links, no actions), `app.js` self-test, docs; `cds-hooks`, `app`, `fhir-fetch`, `emr-contract` self-tests pass; VCF `1b4c29d`; EMR CI `c149251` green (test and hapi).
+    - [x] **S20.05e1** [VCF] The CDS Hooks answer carries status, reason, gaps and suppressed; card data has text, matched, missing. Done when: an insufficient result is not the same answer as no suggestion. Size S. Built: VCF `e4eb890`; EMR CI `4484b7f` green (test and hapi).
+    - [x] **S20.05e2** [EMR] A CDS Hooks method in `src/vcf/client.js` (prefetch from the EMR's own bundle) that returns the `/suggest` shape; a missing extension is `unavailable`. Not wired. Done when: against a real VCF the fever patient gives the same result as `suggest`. Note: a hook has no `asOf`, VCF uses its own date. Size S Built: `suggestByHook`, `test/vcf-client-cds.test.js` 4 of 4 with a real VCF, VCF `1efe122` (answer also carries `skipped`); EMR CI `18d82ab` green (test and hapi).
+      - [x] **S20.05e3a** [VCF] CDS Hooks takes `extension["com.viberounds.recommendation"].asOf`; a bad date is 400. Done when: the given date is the one used. Size S. Built: VCF `55d22c8`; EMR CI `7412f64` green (test and hapi).
+      - [x] **S20.05e3b** [EMR] `suggestByHook` sends the clinic date (or the caller's `asOf`) and `POST /api/patients/:id/suggest` uses it. Done when: the suggestion screens get the same answer as through `/suggest`, also between 00:00 and 05:45 Nepal time. Size S Built: route calls `suggestByHook`, client sends `asOf` and refuses another date; 72 related tests pass with PostgreSQL 16 and a real VCF; EMR CI `edc135e` green (test and hapi). Pathway forms (`src/server/pathway-forms.js`) still call `/suggest`: see e4.
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W183 | S34.25b3 built [Case] `fc53fbd`: README, DECISIONS CD-15, About tab describe browser-only AI; full suite not run; NEXT S34.25b4 |
+| 2026-12-16 | W183 | S34.25b2 built [Case] `e086749`: `/api/llm` audit rules and busy label removed; full suite not run; NEXT S34.25b3 |
+| 2026-12-16 | W183 | S34.25b split b1 to b4; b1 built [Case] `861880e`: preview UI and scaffold tests fixed (15 of 15); full suite not run; NEXT S34.25b2 |

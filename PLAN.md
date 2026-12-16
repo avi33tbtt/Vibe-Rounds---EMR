@@ -6,12 +6,8 @@
 
 > **Task order and status now live in [`program/TRACKER.md`](program/TRACKER.md).** This file is the EMR design; its section 9 boxes are not ticked.
 
-## 0. Protocol ("do next")
-1. Clone this repo and only the repos the task names (`git clone --depth 1`). If a clone fails, stop.
-2. Read sections 0 to 5 and the one task. Do the first unticked task in section 9 only. Sizes: only S is built in one go (see `program/README.md`, "Split before building"); split anything M or bigger into S sub-rows first, build the first, and stop.
-3. Run the task's "Done when" check. Never tick a failed or unrun check.
-4. Deliver a zip of changed files only, tick the task, add a log line, ask "Run tests, or do next?".
-5. Other repos are edited only by their own plans (section 8). Reused code goes to `vendor/` with repo, path and commit.
+## 0. Protocol
+Follow [`program/README.md`](program/README.md). Reused code goes to `vendor/` with repo, path and commit; other repos are edited only by their own plans (section 8).
 
 ## 1. Goal and boundary
 A FHIR R4 (4.0.1) EMR that is the system of record for the **FHIR stack**, coded in SNOMED CT, LOINC and RxNorm.
@@ -156,45 +152,7 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 | CCIS, Studio, EMR Enhancer | Boundary note only. No code change |
 
 ## 9. Tasks
-**Phase 0: foundation**
-- [ ] **E0.1 (S)** Repo scaffold, CI, `npm test`, README, `DECISIONS.md`, `NOTICE.md`, `.gitignore` (`.env`, `terminology/licensed/`, `node_modules/`). Done when: CI green.
-- [ ] **E0.2 (S)** Confirm E-01, E-04, E-05, E-07, E-08. Done when: recorded in `DECISIONS.md`.
-- [ ] **E0.3 (S)** Vendor schema DDL, `mapResource`, UI tokens, with provenance. Done when: checksum test passes.
-
-**Phase 1: core**
-- [ ] **E1.1 (M)** Migrations for schema `emr`, append-only triggers. Done when: UPDATE and DELETE are refused in a test.
-- [ ] **E1.2 (M)** Auth, roles, audit (reuse EMR Enhancer / case app modules). Done when: permission matrix test passes.
-- [ ] **E1.3 (M)** Resource store: create, new version, entered-in-error, validation. Done when: version history test passes.
-
-**Phase 2: terminology**
-- [ ] **E2.1 (M)** Demo subset and search (reuse VCF `src/terminology`). Done when: search selftest passes.
-- [ ] **E2.2 (M)** Loaders for RF2, LOINC, RxNorm. Done when: synthetic release files load.
-- [ ] **E2.3 (S)** Coding-rule validator for section 3. Done when: an ICD or wrong-system coding is refused.
-
-**Phase 3: feed (before most UI, so integration is proven early)**
-- [ ] **E3.0 (S)** Seeded synthetic diabetes and hypertension patients written through the resource store (reuse the cohort app `synthetic.js`). Done when: same seed gives the same records.
-- [ ] **E3.1 (M)** Outbox and projector for the nine tables. Done when: rows equal `mapResource` output.
-- [ ] **E3.2 (M)** De-identifier allow-list. Done when: planted names, MRN and free text never appear in the feed.
-- [ ] **E3.3 (S)** Rebuild, grants, entered-in-error, BP component rows. Done when: real-PostgreSQL test passes.
-- [x] **E3.4 (S)** Case app opens a synthetic EMR patient from scope `batch:emr`. Done when: seen in a browser.
-
-**Phase 4: clinical screens** (each M, done when its route and browser checks pass)
-- [x] **E4.1** Shell and Patients  - [x] **E4.2** Chart and problems  - [x] **E4.3** Allergies and medications
-- [x] **E4.4** Encounters and vitals  - [ ] **E4.5** Lab orders, results, acknowledgement
-- [x] **E4.6** Procedures, immunizations, notes  - [ ] **E4.7** Coding queue and formulary
-
-**Phase 5: VCF**
-- [ ] **E5.1 (M)** Suggest and prefill proxy. - [ ] **E5.2 (M)** Fill, extract, review, save.
-  Done when: Fever to temperature form works end to end and is not re-suggested.
-
-**Phase 6: VCC**
-- [x] **E6.1** Signals panel: built, then removed (owner 2026-12-10: only VCF suggests to the EMR).
-
-**Phase 7: later**
-- [ ] **E7.1** FHIR export and staged import  - [ ] **E7.2** CCIS FHIR Mode mapping (one direction, explicit, versioned)
-- [ ] **E7.3** Backup, restore test, HTTPS (reuse EMR Enhancer chunks)
-
-**First slice:** diabetes plus hypertension, synthetic patients: register, diagnose (SNOMED CT), BP and HbA1c (LOINC), metformin (RxNorm), see the case in analytics. That is E0 to E3 plus E4.1 to E4.5.
+Tasks, status and log are in [`program/TRACKER.md`](program/TRACKER.md). The old list is archived.
 
 ## 10. Open questions
 1. Is E-01 right, or should the EMR Enhancer be converted instead?
@@ -202,8 +160,3 @@ Each repo gets a `FHIR_EMR_INTEGRATION.md` with its own rows.
 3. Does national reporting need ICD? If yes, it should be a reviewed export-time crosswalk, not data entry.
 4. Same database as the analytics apps (E-07), or a separate analytics database the projector writes to?
 5. Encyclopedia D2 says external EMRs get no SDC forms. This plan treats this EMR as internal to the FHIR stack, so it uses VCF forms. Agreed?
-
-## 11. Log
-| Date | Task | Note |
-|---|---|---|
-| 2026-12-08 | plan | Written; nothing built or tested |

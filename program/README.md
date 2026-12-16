@@ -9,8 +9,8 @@ Read in this order, every session: `TRACKER.md` (small index), then only the one
 - `TRACKER.md` (index): NEXT, milestone counts, recent log (3 lines).
 - `plan/M0.md` to `M17.md`: the work lists. **`ORDER.md` gives the order of the milestones** (not the numbers). `plan/STAGES.md`: stage counts. `ECOSYSTEM_PLAN.md`: the consolidated plan and audit (read only when a decision is in question). `CONTRACTS.md`: the contract register.
 - `tracker/Sxx.md`: the open rows of one stage. `tracker/LATER.md`: not scheduled items and found issues (read only when asked).
-- `TRACKER_ARCHIVE.md`: finished rows (full text), long text of shortened rows, full log. Touch it only in a batch: after about 5 rows are `[x]`, or at a stage end. Move the `[x]` rows (and their `[x]` sub-rows) from main to the archive in that one commit, add their log lines, and keep the index log to the last 3 lines.
-- When a row turns `[x]` between batches, shorten its main line to one line (id, repo, result, commit).
+- `TRACKER_ARCHIVE.md`: finished rows (full text), old logs and old plan sections. Never edit it by hand.
+- **Archiving is automatic** (`tools/archive.py`, run by the `Tracker archive` workflow on every push to main): every `[x]` row and every log line moves to the archive; the file keeps one `Done (...)` line of ids, and the milestone counts are recomputed. Just mark rows `[x]` and add log lines; do not move or shorten them yourself. An id on a `Done` line is finished (for `Needs:`). Keep the NEXT line under 600 characters.
 
 ## Case and Cohort rows
 The open rows of the Case and Cohort apps are tracked here (stage S34, `tracker/S34.md`, rows W159 to W172), each with its original id. Build the row in its own repo; tick it here. The two apps' own trackers keep their history.
