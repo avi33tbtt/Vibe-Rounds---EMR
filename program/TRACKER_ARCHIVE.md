@@ -1773,3 +1773,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W189 | S34.31c3 `[~]`: Case `91e76f0`, rule C1 for the eight list analytics (record unit); NEXT S34.31d |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W189 | S34.31d split d1 to d4; d1 `[~]`: Case `d213466`, Cohort `064c26c`; NEXT S34.31d2 |
