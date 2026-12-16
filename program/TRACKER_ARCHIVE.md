@@ -1753,3 +1753,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W189 | S34.31 split a to d (the views hide json_content, so quality needs its own read); a `[~]`: Case `faffa79`, `case-quality-read.js` (ids as one parameter, 20,000-record cap, raw JSON stays on the server), self-test passes; full `npm test` not run; NEXT S34.31b |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W189 | S34.31b `[~]`: Case `8ddc4f7`, engine `setQualityRule(id, rule)`; every result carries `quality` (computed in the run's read-only transaction via 31a; no rule, too many records or a failure = `not-computed` with a reason; never fails the analytic); `validateResult` checks it; cached with the result; `test/case-quality-engine.test.js` 8 of 8, the 86 test files that use the engine pass (679 tests); full `npm test` not run; NEXT S34.31c |
