@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W189 | S34.31c split c1 to c3 (list analytics count records, which needs a record unit first); c1 `[~]`: Case `cae3532`, rule C2 for `comorbidity-burden` and `medication-safety` registered in `server.js`; on the demo pack 6 of 7 cases usable (V2), 5 of 7 (V4); 714 engine-related tests pass; Cohort `dq-copy` re-synced (`e325bb1`); full `npm test` not run; NEXT S34.31c2 |
