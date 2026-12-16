@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.24c [Case] (next steps and output insights in the browser: `llm-nextsteps.js`, `insight-prompt.js`, page buttons for next steps added if missing; S34.24 is split a to c, a and b built; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.24c2 [Case] (Output tab Next steps button using `LLMNextSteps`; S34.24c is split c1, c2, c1 built; S34.24 is split a to c, a and b built; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,6 +74,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W182 | S34.24c split c1, c2 (insights already in the page); c1 built [Case] `4b4f325`: `llm-nextsteps-browser.js`, 3 parity tests pass, full suite not run; NEXT S34.24c2 |
 | 2026-12-16 | W182 | S34.24b built [Case] `eec5eed`: `llm-recommend-browser.js`, catalog read from `/api/templates` and `/api/templates/user`, no `/api/llm/templates` call; 10 tests pass, full suite not run; NEXT S34.24c |
 | 2026-12-16 | W182 | S34.24a3 built, so S34.24a built [Case] `ce866f8`: Code review Propose uses `propose/prepare` and `/store` with `EnrichPropose`, no `/api/enrichment/propose` call; 21 UI tests pass, full suite not run; NEXT S34.24b |
-| 2026-12-16 | W182 | S34.24a2 built [Case] `38e1851`: database-only `propose/prepare` and `propose/store` routes (picks re-checked against candidates), audit rules; 34 related tests pass, full suite not run; NEXT S34.24a3 |
