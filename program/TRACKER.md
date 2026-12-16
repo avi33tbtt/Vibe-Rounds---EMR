@@ -74,6 +74,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W181 | S34.23b3 built, so S34.23 built [Case] `e07ab41`: `llm-explore-ui.test.js` rewritten for the in-page explorer, 18 explorer tests pass, full suite not run; fixed a late model answer shown after Stop; NEXT S34.24 (split a to c first) |
 | 2026-12-16 | W181 | S34.23b2 built [Case] `1dfedb7`: explorer panel runs in the page (`LLMExplore`), no `/api/llm/explore/*` call in it; `llm-explore-ui.test.js` is stale, so S34.23b3 added; page scripts parse, browser not checked; NEXT S34.23b3 |
-| 2026-12-16 | W181 | S34.23b split b1, b2; b1 built [Case] `eef2d76`: `review()` (approve, edit, reject) and guarded run in `llm-explore-browser.js`; 7 tests pass, full suite not run; NEXT S34.23b2 |
 | 2026-12-16 | W180 | S34.22b done, so S34.22 done [Case] `5ab48df`: `query-guard.js`; run route is `POST /api/query/run` (no LLM gate); 44 related tests pass, full suite not run; NEXT S34.23a |
