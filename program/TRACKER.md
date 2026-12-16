@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b4 [Case] (`e2e-case.js` check and the final delete list), then S34.26 to S34.36 (Data Quality Engine, Case and Cohort). Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.26 [Case and Cohort] (Data Quality Engine design, docs only), then S34.27 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 

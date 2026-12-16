@@ -1707,3 +1707,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 | 2026-12-16 | W183 | S34.25b3 built [Case] `fc53fbd`: README, DECISIONS CD-15, About tab describe browser-only AI; full suite not run; NEXT S34.25b4 |
 | 2026-12-16 | W183 | S34.25b2 built [Case] `e086749`: `/api/llm` audit rules and busy label removed; full suite not run; NEXT S34.25b3 |
 | 2026-12-16 | W183 | S34.25b split b1 to b4; b1 built [Case] `861880e`: preview UI and scaffold tests fixed (15 of 15); full suite not run; NEXT S34.25b2 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W183 | S34.25b4 built [Case] `8925004`: e2e walk 5 of 5, delete list confirmed; S34.25 built in full `[~]`; NEXT S34.26 |
