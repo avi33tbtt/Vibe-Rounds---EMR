@@ -1748,3 +1748,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W188 | S34.30b `[~]`, so S34.30 all built: Cohort `00bb480`, `dq-copy-sync.js`, `dq-copy/data-quality.js` + `PROVENANCE.json` (Case `3a55522`, sha256), `dq-copy.test.js` 4 of 4 pass (fails if the copy is edited), added to `npm test`; full `npm test` not run; NEXT S34.31 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W189 | S34.31 split a to d (the views hide json_content, so quality needs its own read); a `[~]`: Case `faffa79`, `case-quality-read.js` (ids as one parameter, 20,000-record cap, raw JSON stays on the server), self-test passes; full `npm test` not run; NEXT S34.31b |

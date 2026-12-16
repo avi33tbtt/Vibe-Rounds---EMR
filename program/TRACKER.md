@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W189 | S34.31 split a to d (the views hide json_content, so quality needs its own read); a `[~]`: Case `faffa79`, `case-quality-read.js` (ids as one parameter, 20,000-record cap, raw JSON stays on the server), self-test passes; full `npm test` not run; NEXT S34.31b |
