@@ -28,3 +28,4 @@
 - Found 2026-12-14 (S34.08d3), Marketplace: `scripts/import-fhir.js` deletes all of `fhir/` before writing, including `fhir/vcf/` (released VCF forms, written by `import-vcf-forms.js`). Workaround: `git checkout -- fhir/vcf` after the import. Fix: remove only `fhir/case`, `fhir/cohort` and `fhir/manifest.json`.
 
 - Found 2026-12-16 (S34.20c2), Case: `validateResult` in `case-analytics.js` throws a RangeError (not a validation error) on an impossible date such as `2026-13-45` in `scope.asOf` or a timeline event, because `new Date(...).toISOString()` throws. The browser copy `result-check-browser.js` is safe. Fix the server copy or delete it with S34.25.
+- 2026-12-16 [Case]: 9 UI tests fail the same before and after S34.25b1 and are not about LLM routes: `case-expected-ui` (3), `ui-shell` (3: tab order, hidden LLM badge), `ehr-ui` (1), `import-ui` (1), `synthetic-ui` (1). Look at them when asked.

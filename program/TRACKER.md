@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b [Case] (tests, audit rules, docs, About tab, `e2e-case.js`; S34.25a is built in full; S34.24 built in full 2026-12-16; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.25b2 [Case] (audit and header rules; S34.25b is split b1 to b4: b1 built 2026-12-16, then b3 docs and About tab, b4 `e2e-case.js` and delete list; S34.25a is built in full; S34.24 built in full 2026-12-16; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,6 +74,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W183 | S34.25b split b1 to b4; b1 built [Case] `861880e`: preview UI and scaffold tests fixed (15 of 15); full suite not run; NEXT S34.25b2 |
 | 2026-12-16 | W183 | S34.25a4b3b built [Case] `52a724f`, so S34.25a built: server model-call code gone; full suite not run; NEXT S34.25b |
 | 2026-12-16 | W183 | S34.25a4b3 split b3a, b3b; b3a built [Case] `4e32ab6`: `llm.js` and its old tests deleted; full suite not run; NEXT S34.25a4b3b |
-| 2026-12-16 | W183 | S34.25a4b2 built [Case] `9bd8bb7`: `llm-prepare.js`, `llm-preview.js`, `llm-evidence.js` deleted; full suite not run; NEXT S34.25a4b3 |
