@@ -73,7 +73,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
 - `ARCHITECTURE.md` (470 lines): EMR architecture (read this instead of the repo)
-- `CLAUDE.md` (8 lines): Instructions for Claude
+- `CLAUDE.md` (9 lines): Instructions for Claude
 - `DECISIONS.md` (54 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
 - `PLAN.md` (162 lines): VibeRounds EMR (FHIR edition): plan and tracker
@@ -82,6 +82,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### `.github/workflows/`
 - `browser.yml` (71 lines)
 - `ci.yml` (101 lines)
+- `tracker-archive.yml` (39 lines)
 
 ### `contracts/`
 - `coding-rules.examples.json` (41 lines)
@@ -138,10 +139,10 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `LAST_OPEN_TASKS.md` (36 lines): Last open tasks
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
 - `ORDER.md` (31 lines): Work order (E-14)
-- `README.md` (66 lines): Programme: VibeRounds FHIR stack
+- `README.md` (67 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (76 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1709 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1725 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
 
 ### `program/plan/`
 - `M0.md` (14 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -154,7 +155,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `M15.md` (19 lines): M15: App-to-app flows
 - `M16.md` (13 lines): M16: CIO, read only
 - `M17.md` (14 lines): M17: Agentic and hybrid packages, cross-app validation
-- `M18.md` (22 lines): M18: Owner priority 2026-12-15: Case patterns, browser-only LLM, Data Quality Engine
+- `M18.md` (21 lines): M18: Owner priority 2026-12-15: Case patterns, browser-only LLM, Data Quality Engine
 - `M2.md` (12 lines): M2: Connect any FHIR EMR
 - `M3.md` (16 lines): M3: Standard shapes: SDC, CDS Hooks, one recommender
 - `M4.md` (22 lines): M4: FHIR Studio: elements, forms, pathways, rules
@@ -192,13 +193,14 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S9-emr-ease-profiles.md` (14 lines): Stage S9: EMR ease of use and FHIR profiles
 
 ### `program/tools/`
+- `archive.py` (182 lines)
 - `gen_filemap.py` (63 lines)
 
 ### `program/tracker/`
 - `LATER.md` (31 lines): Tracker: later, not scheduled (read only when asked)
-- `PARKED.md` (135 lines): Parked rows (not deleted)
+- `PARKED.md` (132 lines): Parked rows (not deleted)
 - `S0.md` (10 lines): Tracker S0 (open rows only)
-- `S12.md` (19 lines): Tracker S12 (open rows only)
+- `S12.md` (18 lines): Tracker S12 (open rows only)
 - `S13.md` (12 lines): Tracker S13 (open rows only)
 - `S14.md` (10 lines): Tracker S14 (open rows only)
 - `S15.md` (16 lines): Tracker S15 (open rows only)

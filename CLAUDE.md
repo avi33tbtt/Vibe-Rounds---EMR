@@ -6,3 +6,4 @@
 4. Do not run the full test suite unless the owner says `run tests`.
 5. Keep replies short; never read large files whole (use `grep -n`, then read the lines needed); never read `program/TRACKER_ARCHIVE.md` unless asked.
 6. Do not archive by hand: mark rows `[x]` and add log lines; `program/tools/archive.py` moves them on push.
+7. Never write build notes in `program/tracker/`: append them to `program/logs/Sxx.md`. Do not read `program/logs/` unless a row needs it.

@@ -3,7 +3,8 @@
 
   python3 program/tools/archive.py          move them (safe to run again)
   python3 program/tools/archive.py --check  change nothing; fail if something should be moved
-The archive is only appended to. Run by .github/workflows/tracker-archive.yml on every push to main.
+Build notes inside the rows that stay in program/tracker/ move to program/logs/<same name>.md, and the row becomes one short line.
+The archive and the logs are only appended to. Run by .github/workflows/tracker-archive.yml on every push to main.
 """
 import datetime, pathlib, re, sys
 
@@ -11,6 +12,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 PROG = ROOT / 'program'
 ARCHIVE = PROG / 'TRACKER_ARCHIVE.md'
 DONE = 'Done (full text in the archive, do not read): '
+ROW = re.compile(r'^( *[-*] \[([ ~!x])\] +\*\*[^*]+\*\*)(.*)$')
+NOTE = re.compile(r'^ *[-*] (Sized|Found) 20\d\d-')
+# Where the build log starts inside a row that is still to do.
+LOG_START = re.compile(r'\s*(\*\*)?(?:DONE 20\d\d|BUILT\b|WRITTEN\b|Built[: ]|All built|Open 20\d\d-)')
+TITLE_MAX = 160
 NEXT_MAX = 600  # characters allowed in the NEXT line of TRACKER.md
 
 TABLE = re.compile(r'^\| *\[x\] *([^|]*)\|([^|]*)\|')
@@ -55,6 +61,45 @@ def add_ids(lines, ids):
     return lines + ['', DONE + ', '.join(ids)]
 
 
+def shorten(line, tag):
+    """Return the row without its build log. A built or finished row keeps only its first sentence."""
+    row = ROW.match(line)
+    if not row or line.endswith(tag):
+        return line
+    head, status, text = row.groups()
+    if status in '~x':
+        text = re.sub(r'\*\*[^*]*(Split|split|Audit|DONE|BUILT|WRITTEN|Owner)[^*]*\*\*', '', text)
+        text = re.sub(r'^\s*(BUILT|WRITTEN) [^:]*:', '', text)
+        owner = re.match(r'^(\s*(?:\[[^\]]*\]|\([^)]*\))(?:\s*\([^)]*\))*)?\s*(.*)$', text)
+        who, rest = owner[1] or '', owner[2]
+        title = re.split(r'(?<=[^.]{3}\.) |;? Size [SML]\b| Done when|' + LOG_START.pattern, rest)[0].strip()
+        if len(title) > TITLE_MAX:
+            title = title[:TITLE_MAX].rsplit(' ', 1)[0] + ' …'
+        short = f'{head}{who} {title}'.rstrip()
+    else:
+        start = LOG_START.search(text)
+        if not start:
+            return line
+        short = (head + text[:start.start()]).rstrip()
+    return short + tag if len(short) + len(tag) < len(line) else line
+
+
+def split_notes(path, lines):
+    """Return (kept lines, log lines) for one tracker file. LATER.md is a list of notes and stays as it is."""
+    if path.name == 'LATER.md':
+        return lines, []
+    tag, kept, log = f' Log: `logs/{path.name}`', [], []
+    for line in lines:
+        if NOTE.match(line):
+            log.append(line)
+            continue
+        short = shorten(line, tag)
+        if short != line:
+            log.append(line)
+        kept.append(short)
+    return kept, log
+
+
 def split_log(lines):
     """Take the data rows of the '## Recent log' table of TRACKER.md."""
     kept, moved, in_log = [], [], False
@@ -79,13 +124,18 @@ def counts(lines, plans):
 
 
 def run(check):
-    changes, archived, plans = {}, [], {}
+    changes, archived, plans, logs = {}, [], {}, {}
     for path in sorted(PROG.glob('plan/M*.md')) + sorted(PROG.glob('tracker/*.md')):
         old = path.read_text(encoding='utf-8')
         kept, moved, ids = split_done(old.split('\n'))
         if moved:
             kept = add_ids(kept, ids)
             archived += ['', f'### {path.relative_to(PROG)}', *moved]
+        if path.parent.name == 'tracker':
+            kept, notes = split_notes(path, kept)
+            if notes:
+                logs[path.name] = notes
+        if '\n'.join(kept).rstrip('\n') != old.rstrip('\n'):
             changes[path] = '\n'.join(kept).rstrip('\n') + '\n'
         if path.parent.name == 'plan':
             done = sum(len(x[len(DONE):].split(', ')) for x in kept if x.startswith(DONE))
@@ -114,6 +164,14 @@ def run(check):
         today = datetime.date.today().isoformat()
         with ARCHIVE.open('a', encoding='utf-8') as f:
             f.write('\n'.join(['', f'## Archived {today} by tools/archive.py', *archived]) + '\n')
+    for name, notes in logs.items():
+        target = PROG / 'logs' / name
+        target.parent.mkdir(exist_ok=True)
+        new_file = not target.exists()
+        with target.open('a', encoding='utf-8') as f:
+            if new_file:
+                f.write(f'# Build log for tracker/{name} (do not read unless a row needs it)\n')
+            f.write('\n'.join(['', f'## {datetime.date.today().isoformat()}', *notes]) + '\n')
     for path, text in changes.items():
         path.write_text(text, encoding='utf-8')
         print(f'updated: {path.relative_to(ROOT)}')
