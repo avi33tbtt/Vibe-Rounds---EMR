@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.18a [Case] (CP8d1, comparison table on `/patterns`), then in order S34.18b, S34.19 to S34.25 (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.19 [Case] (browser-only LLM audit, docs only; owner question on consent and audit), then in order S34.20 to S34.25 (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -52,7 +52,7 @@ Status: `[ ]` to do, `[~]` built but not checked, `[x]` done and checked, `[!]` 
 ## Milestones (work order is `ORDER.md`; this table is in that order)
 | M | What | Done | File |
 |---|---|---|---|
-| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 1 / 21 | [plan/M18.md](plan/M18.md) |
+| M18 | Owner priority: Case patterns, browser-only LLM, Data Quality Engine | 3 / 21 | [plan/M18.md](plan/M18.md) |
 | M0 | Reconcile: repo map, contracts, order | 6 / 10 | [plan/M0.md](plan/M0.md) |
 | M1 | Trusted base and Marketplace tab | 9 / 11 | [plan/M1.md](plan/M1.md) |
 | M10 | Package format v2 and trust core | 9 / 13 | [plan/M10.md](plan/M10.md) |
@@ -88,6 +88,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W175, W176 | S34.18a, S34.18b done [Case]: `/patterns` comparison table and screen-reader line (`51fdf9d`), SVG timeline and lab sparkline (`736976e`); 19 of 19 page tests pass; Case phase CP done; NEXT S34.19 |
 | 2026-12-15 | W174 to W194 | Tracker only: Case patterns CP1 to CP8c recorded done, CP8d split (S34.18a, b); browser-only LLM for Case (S34.19 to S34.25) and Data Quality Engine for Case and Cohort (S34.26 to S34.36) added as plan/M18.md; NEXT S34.18a |
 | 2026-12-15 | CIO 0.12 | Contract 12 (Tool, owner CIO) added to `CONTRACTS.md`; CIO repo linked in the repo table (replaces "CIO has no repo yet"); NEXT unchanged |
-| 2026-12-15 | W20 | S20.05e3b: the suggest route asks VCF through CDS Hooks with the clinic date; 72 related tests pass; NEXT S20.05e4 |
