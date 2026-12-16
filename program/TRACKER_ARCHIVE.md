@@ -1763,3 +1763,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-16 | W189 | S34.31c split c1 to c3 (list analytics count records, which needs a record unit first); c1 `[~]`: Case `cae3532`, rule C2 for `comorbidity-burden` and `medication-safety` registered in `server.js`; on the demo pack 6 of 7 cases usable (V2), 5 of 7 (V4); 714 engine-related tests pass; Cohort `dq-copy` re-synced (`e325bb1`); full `npm test` not run; NEXT S34.31c2 |
+
+## Archived 2026-12-16 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-16 | W189 | S34.31c2 `[~]`: Case `da02468`, record unit in `data-quality.js` (`unit: 'record'`: records of listed types are the members, element `total`, per-record eligibility, no conflicting/noRecord), `validateQuality` checks element totals, docs note (both repos); 716 engine-related tests pass; Cohort `dq-copy` re-synced and docs copied (`7258372`); full `npm test` not run; NEXT S34.31c3 |

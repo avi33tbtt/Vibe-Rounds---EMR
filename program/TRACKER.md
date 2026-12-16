@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W189 | S34.31c2 `[~]`: Case `da02468`, record unit in `data-quality.js` (`unit: 'record'`: records of listed types are the members, element `total`, per-record eligibility, no conflicting/noRecord), `validateQuality` checks element totals, docs note (both repos); 716 engine-related tests pass; Cohort `dq-copy` re-synced and docs copied (`7258372`); full `npm test` not run; NEXT S34.31c3 |
