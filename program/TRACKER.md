@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-16 | W189 | S34.31c3 `[~]`: Case `91e76f0`, rule C1 for the eight list analytics (record unit); NEXT S34.31d |
