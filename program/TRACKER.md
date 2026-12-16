@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31c2 [Case] (record unit for list analytics: elements count only their own record type; design in `docs/DATA_QUALITY.md` sections 1 and 7), then S34.31c3, S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.31c3 [Case] (rule C1 for the list analytics, using the record unit; design in `docs/DATA_QUALITY.md` section 7), then S34.31d, S34.32 to S34.36. Then back to S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks). Waiting: S20.05d (owner names the JWT issuers and keys), W13 / S19.07 (D-19h), T02 and the M18 `[~]` rows on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,3 +74,4 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W189 | S34.31c2 `[~]`: Case `da02468`, record unit in `data-quality.js` (`unit: 'record'`: records of listed types are the members, element `total`, per-record eligibility, no conflicting/noRecord), `validateQuality` checks element totals, docs note (both repos); 716 engine-related tests pass; Cohort `dq-copy` re-synced and docs copied (`7258372`); full `npm test` not run; NEXT S34.31c3 |
