@@ -2,7 +2,7 @@
 
 > **PROTOTYPE. Synthetic data only. Not for clinical use.**
 
-**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.24 [Case] (enrichment proposals, template recommend, next steps and insights in the browser; split a to c first; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
+**NEXT (owner 2026-12-15, M18, `plan/M18.md`): S34.24a2 [Case] (server routes for enrichment proposals that touch only the database; S34.24 is split a to c, a is split a1 to a3, a1 built; S34.21 and S34.22 done and S34.23 built 2026-12-16), then in order S34.25 (owner chose B: consent in the browser plus one small audit route, a failed audit blocks the send; built in S34.25) (Case browser-only LLM, server LLM removed), S34.26 to S34.36 (Data Quality Engine in Case and Cohort). Work happens in the Case and Cohort repos. Then back to: S20.05e4 [EMR] (`pathway-forms.js` asks through CDS Hooks, the last `/suggest` caller). S20.05d (JWT) waits for the owner to name the trusted issuers and keys. S20.05 is split a to h in `tracker/S20.md`; a to c built 2026-12-15 (card data; `encounter-start`; pathway cards). W158 / S27.03 done: CI `2ae66c0` job `hapi` compared HAPI and our EMR and passed. Older notes: `TRACKER_ARCHIVE.md` and the row text. Still waiting: W13 / S19.07 on the owner's condition (D-19h), T02 test stop on `run tests`.**
 
 **Last open tasks (governance plan G1, default 0 = unclear, and other open points): `LAST_OPEN_TASKS.md`.**
 
@@ -74,6 +74,6 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (full log in TRACKER_ARCHIVE.md)
 | Date | Row | Result |
 |---|---|---|
+| 2026-12-16 | W182 | S34.24 split a to c, a split a1 to a3; a1 built [Case] `e385df3`: `enrichment-propose-browser.js` (prompt and reply check in the page), 4 parity tests pass, full suite not run; NEXT S34.24a2 |
 | 2026-12-16 | W181 | S34.23b3 built, so S34.23 built [Case] `e07ab41`: `llm-explore-ui.test.js` rewritten for the in-page explorer, 18 explorer tests pass, full suite not run; fixed a late model answer shown after Stop; NEXT S34.24 (split a to c first) |
-| 2026-12-16 | W181 | S34.23b2 built [Case] `1dfedb7`: explorer panel runs in the page (`LLMExplore`), no `/api/llm/explore/*` call in it; `llm-explore-ui.test.js` is stale, so S34.23b3 added; page scripts parse, browser not checked; NEXT S34.23b3 |
 | 2026-12-16 | W180 | S34.22b done, so S34.22 done [Case] `5ab48df`: `query-guard.js`; run route is `POST /api/query/run` (no LLM gate); 44 related tests pass, full suite not run; NEXT S34.23a |
