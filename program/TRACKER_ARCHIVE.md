@@ -1858,3 +1858,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-17 | S34.33d4b | Study and survival quality rules built |
+
+## Archived 2026-12-17 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-17 | S34.33d5a | Split d5; coverage quality rules built |
