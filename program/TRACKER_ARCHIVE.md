@@ -1818,3 +1818,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-17 | S34.33b | catalog run carries quality (Cohort 10b6ddc) |
+
+## Archived 2026-12-17 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-17 | S34.33c1 | split c (c1 to c3); P1 rules built (Cohort 2bd2eb1) |
