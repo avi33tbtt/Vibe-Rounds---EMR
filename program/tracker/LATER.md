@@ -2,30 +2,10 @@
 
 > Part of `../TRACKER.md`.
 
-- Found 2026-12-12 (S13.02): Marketplace CI fails in `test/slice-e2e.test.js` (263 pass, 1 fail), the same on the commit before S13.02. The test needs the CCIS checkout, so it is skipped in a local run; because CI stops there, the later CI steps (including `check-market.js`) do not run.
-- Found 2026-12-11 (S8.14c): finding 1 in `docs/SECURITY_REVIEW_S8_14.md` (analytics apps held the EMR owner login) is fixed (owner asked; stack tests 4/4). Finding 2 (no sign-in lockout) is fixed too (`test/login-throttle.test.js` 2/2). Findings 3 to 19 are open.
-- Found 2026-12-11 (S8.02a): with the Marketplace clone beside VCC, `npm test` in VCC fails two selftests, `src/marketplace/encyclopedia.js` and `src/connectome/export-slices.js`: `encyclopedia/analytics-spec/dm.hba1c-recency/0.1.0.json: unknown type`. Market has a new `analytics-spec` type that VCC's encyclopedia reader does not know (all 36 pass without a clone). Needs a small VCC row; fits with S5.12c if the owner extends the format.
-- Found 2026-12-12 (run tests, EMR): `test/feed-project-db.test.js` fails when the machine's time zone is not UTC (it compares a database date with a zone-less string, off by the zone offset; seen at +05:45). Passes with `TZ=UTC`, as in CI. Not fixed.
-- Found 2026-12-12 (S12.06a): Cohort `disease-e2e-check.js` clears the text helpers, so its two V1 runs fail (passes with the registration order fixed in a scratch copy); `disease-v1-check.js` fails its first assertion (expects exactly four V1 analytics). Both are optional checks outside `npm test`.
-- Found 2026-12-11: VCF `scripts/ui-check-shared.py` failed because it ignored slices (nothing activated) and tested the retired `mapper.html`; fixed in the VCF audit 2026-12-11, now passes (fill, builder, llm, preview; 1280 and 390; light and dark); `ui-check-admin.py` also passes. VCF refuses to install a `pathway` list entry (`not-installable`), part of S5.12b. Case DB tests collide if run in parallel on one database (25 files); they pass one at a time.
-- Found 2026-12-11: `test/feed-project-db.test.js` (feed rows equal `mapResource`) fails when the machine's time zone is not UTC (here Asia/Katmandu, +05:45: expected 1646006400000, got 1645985700000, the zone offset); passes with `TZ=UTC`. Real VCF tests also needed the helper to activate VCF's shipped relations (S5.11); fixed in `test/helpers/real-vcf.js`. Still not run: S4.07i2b, i2c, i3 browser checks (no script exists), S3.08c and S3.09c (Case and Cohort repos), S5.16d admin screen check, S0.02 (your OpenRouter key).
-- Draft codes (owner 2026-12-10): all codes today are draft placeholders; Claude may add draft codes where a row needs them (S3.06b3 vaccine codes; body temperature and the three fixture medicines before S6.09), marked unverified, never verified. Replacing them with real terminology is S10.
-- VCF and VCC reading the feed tables directly (integration VCF EMR-3, VCC EMR-4). Needs an owner decision.
-- Encyclopedia 6.4, 6.5 (suggestion response log, feedback to authors).
-- EMR E7.2 CCIS FHIR Mode mapping.
-- Case app IR10b, IR10c: done in Case 2026-12-13 (Case `docs/TRACKER_ARCHIVE.md`); Case `docs/KNOWN-LIMITS.md` line 10 still says "not built": stale, fix with the next Case docs commit.
-- CCIS Studio building analytics and publishing them, with their relations, to the Marketplace is the CCIS side; S7.04 and S7.12 only receive and check what arrives.
-- The `CCIS_TASK_TRACKER.md` files belong to the CCIS side and are not part of this programme.
-- Fixed 2026-12-14 (run tests, EMR): the stack e2e failure (Marketplace analytics name the code system "SNOMED CT", VCC accepted only short keys) is fixed in VCC `fae69e8`: system names are accepted as written. EMR `npm test` with all five repos: 497 of 497.
-- How to run all tests in a sandbox (2026-12-14): `apt-get update && apt-get install -y postgresql`, start it, set a password for `postgres`, clone the five sibling repos (`Vibe-Rounds---Marketplace`, `VibeRounds-Context-Forms---VCF`, `VibeRounds-Clinical-Connectome-VCC-FHIR`, `VibeRounds-Case-Based-Clinical-Analytics-App`, `VibeRounds-Clinical-Analytics-App`), `npm ci` in Case and Cohort, then set `EMR_TEST_ADMIN_URL`, `EMR_MARKET_DIR`, `EMR_VCF_DIR`, `EMR_VCC_DIR`, `EMR_CASE_DIR`, `EMR_COHORT_DIR` and run `npm test` (about 1 minute). Browser checks need a headless browser and were not run.
-- Found 2026-12-14 (run tests, Case): `test/vendor.test.js` "REAL REPO vs cohort checkout" fails because Cohort has moved 152 commits past the commit Case pinned (`1589e5c`; Cohort main is `04d92c7`). At the pinned commit the test passes (8/8). The test says to re-sync deliberately: it is your decision when Case takes the newer Cohort files (188 files differ).
-- Run tests 2026-12-14, other repos: VCF 40/40 modules; VCC 38 selftests; Marketplace `node --test test/*.test.js` 290 pass, 31 skipped (need a CCIS checkout), plus its seven CI checks pass; Case 1682 pass, 1 fail (the pin above) after fixing a stale format name in `test/library-reader.test.js`; Cohort `npm test` passes after `market-copy-sync.js` brought in the current rules pack (it was stale, HTN module changed). Browser checks were not run.
-- Fixed 2026-12-14 (S0.12a): VCF sample dates had aged out of the 7 day window; the checks now move them to today (`scripts/fixture-dates.js`, VCF `104e73b`). VCF 40/40.
+Rows are in chunk files. Find one with `grep -rn <id> program/tracker/LATER/` and open only that file.
+New rows go at the end of the last chunk; start a new chunk if it would pass 4,000 bytes.
 
-- Found 2026-12-14: `test/feed-project-db.test.js` (feed rows equal vendored mapResource, `onset_date`) fails when the machine timezone is Asia/Kathmandu (+05:45), also without the S25.05c change; passes with TZ=UTC. Check how date-only values are read into the feed.
-- Found 2026-12-14: `npm run content:install` (`installContent`) installs drafts and unsigned content without the S25.06 trust policy. It needs a local shell; decide whether it should follow `EMR_MARKET_MODE`.
-
-- Found 2026-12-14 (S34.08d3), Marketplace: `scripts/import-fhir.js` deletes all of `fhir/` before writing, including `fhir/vcf/` (released VCF forms, written by `import-vcf-forms.js`). Workaround: `git checkout -- fhir/vcf` after the import. Fix: remove only `fhir/case`, `fhir/cohort` and `fhir/manifest.json`.
-
-- Found 2026-12-16 (S34.20c2), Case: `validateResult` in `case-analytics.js` throws a RangeError (not a validation error) on an impossible date such as `2026-13-45` in `scope.asOf` or a timeline event, because `new Date(...).toISOString()` throws. The browser copy `result-check-browser.js` is safe. Fix the server copy or delete it with S34.25.
-- 2026-12-16 [Case]: 9 UI tests fail the same before and after S34.25b1 and are not about LLM routes: `case-expected-ui` (3), `ui-shell` (3: tab order, hidden LLM badge), `ehr-ui` (1), `import-ui` (1), `synthetic-ui` (1). Look at them when asked.
+| Chunk | Holds |
+|---|---|
+| `LATER/LATER-01.md` | 15 notes, starting: Found 2026-12-12 (S13.02): Marketplace CI fails in `test/s … |
+| `LATER/LATER-02.md` | 9 notes, starting: How to run all tests in a sandbox (2026-12-14): `apt-get u … |

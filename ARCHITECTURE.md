@@ -72,7 +72,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 ### Root
 - `.gitignore` (7 lines)
 - `package.json` (26 lines)
-- `ARCHITECTURE.md` (470 lines): EMR architecture (read this instead of the repo)
+- `ARCHITECTURE.md` (472 lines): EMR architecture (read this instead of the repo)
 - `CLAUDE.md` (9 lines): Instructions for Claude
 - `DECISIONS.md` (54 lines): Decisions
 - `NOTICE.md` (9 lines): Notice
@@ -139,10 +139,22 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `LAST_OPEN_TASKS.md` (36 lines): Last open tasks
 - `MASTER_PLAN.md` (78 lines): Master plan: VibeRounds FHIR stack
 - `ORDER.md` (31 lines): Work order (E-14)
-- `README.md` (67 lines): Programme: VibeRounds FHIR stack
+- `README.md` (68 lines): Programme: VibeRounds FHIR stack
 - `STACK_ARCHITECTURE.md` (75 lines): Stack architecture (read first, every session)
 - `TRACKER.md` (76 lines): Tracker (small index; read this first)
-- `TRACKER_ARCHIVE.md` (1725 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+- `TRACKER_ARCHIVE.md` (1835 lines): Tracker ARCHIVE (finished work, full text; do not read each session)
+
+### `program/logs/`
+- `PARKED.md` (28 lines): Build log for tracker/PARKED.md (do not read unless a row needs it)
+- `S0.md` (5 lines): Build log for tracker/S0.md (do not read unless a row needs it)
+- `S12.md` (7 lines): Build log for tracker/S12.md (do not read unless a row needs it)
+- `S17.md` (4 lines): Build log for tracker/S17.md (do not read unless a row needs it)
+- `S19.md` (4 lines): Build log for tracker/S19.md (do not read unless a row needs it)
+- `S20.md` (18 lines): Build log for tracker/S20.md (do not read unless a row needs it)
+- `S21.md` (4 lines): Build log for tracker/S21.md (do not read unless a row needs it)
+- `S34.md` (144 lines): Build log for tracker/S34.md (do not read unless a row needs it)
+- `S5.md` (4 lines): Build log for tracker/S5.md (do not read unless a row needs it)
+- `S8.md` (11 lines): Build log for tracker/S8.md (do not read unless a row needs it)
 
 ### `program/plan/`
 - `M0.md` (14 lines): M0: Reconcile: one repo map, one contract register, one order
@@ -193,12 +205,12 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S9-emr-ease-profiles.md` (14 lines): Stage S9: EMR ease of use and FHIR profiles
 
 ### `program/tools/`
-- `archive.py` (182 lines)
+- `archive.py` (203 lines)
 - `gen_filemap.py` (63 lines)
 
 ### `program/tracker/`
-- `LATER.md` (31 lines): Tracker: later, not scheduled (read only when asked)
-- `PARKED.md` (132 lines): Parked rows (not deleted)
+- `LATER.md` (11 lines): Tracker: later, not scheduled (read only when asked)
+- `PARKED.md` (13 lines): Parked rows (not deleted)
 - `S0.md` (10 lines): Tracker S0 (open rows only)
 - `S12.md` (18 lines): Tracker S12 (open rows only)
 - `S13.md` (12 lines): Tracker S13 (open rows only)
@@ -208,7 +220,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S17.md` (9 lines): Tracker S17 (open rows only)
 - `S18.md` (4 lines): Tracker S18 (open rows only)
 - `S19.md` (11 lines): Tracker S19 (open rows only)
-- `S20.md` (39 lines): Tracker S20 (open rows only)
+- `S20.md` (17 lines): Tracker S20 (open rows only)
 - `S21.md` (14 lines): Tracker S21 (open rows only)
 - `S22.md` (19 lines): Tracker S22 (open rows only)
 - `S23.md` (15 lines): Tracker S23 (open rows only)
@@ -223,7 +235,7 @@ Feed: `public.fhir_{patient,encounter,observation,diagnosis,procedure,immunizati
 - `S31.md` (14 lines): Tracker S31 (open rows only)
 - `S32.md` (12 lines): Tracker S32 (open rows only)
 - `S33.md` (13 lines): Tracker S33 (open rows only)
-- `S34.md` (91 lines): Tracker S34 (open rows only)
+- `S34.md` (21 lines): Tracker S34 (open rows only)
 - `S4.md` (5 lines): Tracker S4 (open rows only)
 - `S5.md` (11 lines): Tracker S5 (open rows only)
 - `S6.md` (6 lines): Tracker S6 (open rows only)

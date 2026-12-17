@@ -18,6 +18,7 @@ NOTE = re.compile(r'^ *[-*] (Sized|Found) 20\d\d-')
 LOG_START = re.compile(r'\s*(\*\*)?(?:DONE 20\d\d|BUILT\b|WRITTEN\b|Built[: ]|All built|Open 20\d\d-)')
 TITLE_MAX = 160
 NEXT_MAX = 600  # characters allowed in the NEXT line of TRACKER.md
+CHUNK_MAX = 4500  # bytes; a larger tracker file is reported so it gets split
 
 TABLE = re.compile(r'^\| *\[x\] *([^|]*)\|([^|]*)\|')
 BULLET = re.compile(r'^( *)[-*] \[x\] +(\S+)')
@@ -84,11 +85,17 @@ def shorten(line, tag):
     return short + tag if len(short) + len(tag) < len(line) else line
 
 
+def stage_name(path):
+    """tracker/S34.md and its chunks tracker/S34/S34-01.md both belong to S34.md."""
+    return path.name if path.parent.name == 'tracker' else f'{path.parent.name}.md'
+
+
 def split_notes(path, lines):
-    """Return (kept lines, log lines) for one tracker file. LATER.md is a list of notes and stays as it is."""
-    if path.name == 'LATER.md':
+    """Return (kept lines, log lines) for one tracker file or chunk. LATER is a list of notes and stays as it is."""
+    name = stage_name(path)
+    if name == 'LATER.md':
         return lines, []
-    tag, kept, log = f' Log: `logs/{path.name}`', [], []
+    tag, kept, log = f' Log: `logs/{name}`', [], []
     for line in lines:
         if NOTE.match(line):
             log.append(line)
@@ -125,16 +132,25 @@ def counts(lines, plans):
 
 def run(check):
     changes, archived, plans, logs = {}, [], {}, {}
-    for path in sorted(PROG.glob('plan/M*.md')) + sorted(PROG.glob('tracker/*.md')):
+    done_ids = {}  # stage index file -> ids finished in its chunks
+    # Chunks come first, so their finished ids can be added to the index read after them.
+    for path in (sorted(PROG.glob('plan/M*.md')) + sorted(PROG.glob('tracker/*/*.md'))
+                 + sorted(PROG.glob('tracker/*.md'))):
         old = path.read_text(encoding='utf-8')
         kept, moved, ids = split_done(old.split('\n'))
+        chunk = path.parent.parent.name == 'tracker'
+        if chunk:
+            done_ids.setdefault(PROG / 'tracker' / stage_name(path), []).extend(ids)
+        elif done_ids.get(path):
+            kept = add_ids(kept, done_ids[path])
         if moved:
-            kept = add_ids(kept, ids)
+            if not chunk:
+                kept = add_ids(kept, ids)
             archived += ['', f'### {path.relative_to(PROG)}', *moved]
-        if path.parent.name == 'tracker':
+        if chunk or path.parent.name == 'tracker':
             kept, notes = split_notes(path, kept)
             if notes:
-                logs[path.name] = notes
+                logs.setdefault(stage_name(path), []).extend(notes)
         if '\n'.join(kept).rstrip('\n') != old.rstrip('\n'):
             changes[path] = '\n'.join(kept).rstrip('\n') + '\n'
         if path.parent.name == 'plan':
@@ -154,6 +170,11 @@ def run(check):
     if long_next:
         print(f'TRACKER.md: the NEXT line is {len(long_next[0])} characters (limit {NEXT_MAX}). '
               'Keep only the next row there; put history in the log.')
+
+    for path in sorted(PROG.glob('tracker/**/*.md')):
+        size = len(changes.get(path, path.read_text(encoding='utf-8')).encode())
+        if size > CHUNK_MAX:
+            print(f'{path.relative_to(ROOT)}: {size} bytes (limit {CHUNK_MAX}). Split it into chunks.')
 
     if check:
         for path in changes:
