@@ -1808,3 +1808,8 @@ Use Brief-C M0 to M5 as the CIO repo's own tracker. Hub rows only:
 
 ### Log lines from TRACKER.md
 | 2026-12-17 | S34.32 | Built (Case `ea377c0`); NEXT S34.33 |
+
+## Archived 2026-12-17 by tools/archive.py
+
+### Log lines from TRACKER.md
+| 2026-12-17 | S34.33a | split S34.33 (a to e); a built (Cohort 16cfabd) |

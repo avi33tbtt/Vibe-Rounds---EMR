@@ -74,4 +74,3 @@ Eight repos plus a CIO, three flows kept apart (intelligence, execution, app to 
 ## Recent log (moved to TRACKER_ARCHIVE.md by `tools/archive.py`; add new lines here)
 | Date | Row | Result |
 |---|---|---|
-| 2026-12-17 | S34.33a | split S34.33 (a to e); a built (Cohort 16cfabd) |
